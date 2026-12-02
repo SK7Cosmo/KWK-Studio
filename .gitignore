@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+coverage/
+*.tsbuildinfo
+*.log
+*.tmp
+.env
+.env.*
+Thumbs.db
+.DS_Store
+/renders/*
+!/renders/.gitkeep
+/out/
