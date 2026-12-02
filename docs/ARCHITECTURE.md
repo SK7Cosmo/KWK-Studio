@@ -27,4 +27,10 @@
 1. Create matching `src/episodes/<episode-id>/` and `public/episodes/<episode-id>/` folders. Place your narration and episode artwork in the public folder.
 2. Build the scene order around the recorded narration, with frame counts for each segment. Reference the audio with Remotion's `Audio` from `@remotion/media` (install the exact same Remotion version if adding that package) or `Html5Audio` from `remotion`. Set the registered duration to cover the full edit, including any intro or outro.
 3. If supplied, place existing branding media in `public/branding/` and pass `assets={{ logo: "logo.png", intro: "intro.mp4", outro: "outro.mp4" }}` to `Branding`. Include only filenames you have. Use `part="logo"` as an overlay with a sized style, or place `part="intro"` and `part="outro"` in their own timed sequences.
-4. Register the episode composition and review the existing release checklist in the [roadmap](ROADMAP.md).
+4. Register the episode composition and review its release scope in the [roadmap](ROADMAP.md).
+
+## Development completion checklist
+
+- Update the [visual asset catalog](VISUAL-ASSET-CATALOG.md#maintain-the-catalog) for changes to engines, scenes, artwork, references, episodes, composition IDs, render commands or customization parameters.
+- Verify the catalog paths, Studio IDs, command syntax and example props. Keep per-episode timings in the episode configuration.
+- Run `npm run typecheck`, `npm test` and `git diff --check`. Inspect a local test render when the change affects visuals.

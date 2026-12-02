@@ -14,52 +14,7 @@ const face = [
   "M266 243Q273 246 282 242M261 257Q270 262 279 257M258 274Q266 277 274 273M258 289Q265 291 273 287",
 ];
 
-const crown = [
-  "M202 158Q204 147 218 139L229 119Q238 105 247 105Q242 94 252 83Q256 68 274 58Q290 67 296 83Q306 93 300 105Q311 108 318 119L329 139Q344 148 344 158",
-  "M212 144Q272 125 333 144M223 132Q272 116 323 132M235 119Q272 105 312 119M248 103Q273 92 299 103",
-  "M254 89Q273 82 294 89M265 77Q274 72 283 77",
-  "M273 105Q262 116 273 125Q285 117 273 105Z",
-  "M216 150Q273 132 330 150",
-];
-
-const ornaments = [
-  "M180 258q-13 21 3 34q17 10 26-12q4-13-7-21M366 257q13 21-3 34q-17 10-26-12q-4-13 7-21",
-  "M184 275q8-12 15 0q-2 13-8 13q-6-1-7-13M348 275q8-12 15 0q-2 13-8 13q-6-1-7-13",
-  "M234 270C211 277 188 296 178 321Q229 366 273 366Q321 366 367 322C357 299 341 286 323 280",
-  "M201 299Q225 349 274 348Q326 347 346 299M187 312Q231 364 274 359Q324 357 357 313",
-  "M272 370Q261 381 272 391Q283 381 272 370Z",
-  "M270 437C248 421 248 402 273 391C296 403 295 421 270 437Z",
-  "M269 437C245 438 214 420 210 405Q242 401 269 437ZM274 437C300 438 331 420 334 405Q303 401 274 437Z",
-  "M273 441C228 453 189 436 177 419Q219 418 241 430M273 441C319 453 356 436 368 419Q326 418 304 430",
-];
-
-export const ganeshaPortrait: StrokeArtwork = {
-  viewBox: "115 48 315 410",
-  paths: [...face, ...crown, ...ornaments].map((d, i) => ({
-    d, width: i % 5 === 0 ? 2.5 : 1.55, stroke: i % 3 === 0 ? "#fae1a1" : "#d7a965",
-  })),
-};
-
 export const ganeshaStudy: StrokeArtwork = {
   viewBox: "130 127 286 224",
   paths: face.map((d, i) => ({ d, width: i < 5 ? 2.8 : 1.55 })),
 };
-
-export function TempleArch() {
-  return <svg viewBox="0 0 560 520" width="100%" height="100%" aria-hidden="true" fill="none">
-    <path d="M77 471V234C77 125 158 79 280 28c121 51 203 97 203 206v237" stroke="#c69a5f" strokeWidth="1.6" />
-    <path d="M93 466V239C93 143 167 92 280 45c112 47 187 98 187 194v227" stroke="#93663f" />
-    <path d="M108 438V232C108 156 185 102 280 62c95 40 172 94 172 170v206"
-      stroke="#c69a5f" strokeDasharray="1 8" strokeWidth="3" strokeLinecap="round" />
-    {Array.from({ length: 21 }, (_, i) => {
-      const angle = (i - 10) * 11;
-      return <path key={angle} d="M280 117q-9-11 0-23q9 12 0 23Z" transform={`rotate(${angle} 280 247)`}
-        stroke="#d8ab6b" opacity=".53" />;
-    })}
-    <circle cx="280" cy="247" r="139" stroke="#9e6d49" opacity=".55" />
-    <circle cx="280" cy="247" r="147" stroke="#c69a5f" strokeDasharray="1 6" opacity=".55" />
-    <path d="M62 471H498M113 481H447M65 321h30m-30 10h30m370-10h30m-30 10h30"
-      stroke="#be8a57" opacity=".65" />
-    <path d="M108 482q8-8 16 0-8 8-16 0zm328 0q8-8 16 0-8 8-16 0z" fill="#d7a965" />
-  </svg>;
-}

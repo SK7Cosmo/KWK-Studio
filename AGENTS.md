@@ -7,4 +7,5 @@
 - Load Tamil fonts from the repository and keep their license notices. Review Tamil text in an actual render and mark Tamil elements with `lang="ta"`.
 - Treat branding as optional input. Use supplied assets and keep generated media in `renders/`.
 - Check changes with `npm run typecheck`, `npm test` and a local test render when visuals change.
+- Update [the visual asset catalog](docs/VISUAL-ASSET-CATALOG.md#maintain-the-catalog) whenever you add, modify, rename or remove an animation engine, add or modify a scene, add or remove artwork or a reference asset, change a composition ID, add an episode, or change a documented render command or supported customization parameter. Before closing the work, check that the catalog matches the source paths, Studio IDs, commands and example props. Link to canonical timing configuration instead of copying its values.
 - Keep production independent of backends, databases, external AI APIs and cloud rendering. Get developer approval before adding a paid dependency or publishing anything.

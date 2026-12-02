@@ -2,6 +2,8 @@
 
 Use these React components inside a Remotion scene. Import each component and its exported `*Props` type from the matching file in `src/engines/`. Engine durations, delays, staggers, and reveal times are **seconds**. They are converted using the current composition FPS. Inside a `Sequence`, engine time starts at that sequence’s local frame zero. Trim or extend the sequence to edit the scene, and retime the engine props if you want its motion to finish at a different point in the cut.
 
+The [visual asset catalog](VISUAL-ASSET-CATALOG.md#reusable-animation-engines) gives examples and defaults for every engine and links to the scenes that use them.
+
 ## Interfaces and previews
 
 All previews are 1920 × 1080 at 30 FPS. Open `npm run studio` and select the listed composition in the sidebar. Each engine preview is 3.6 seconds. `AnimationShowcase` plays all eight in the order below in 28.8 seconds.
@@ -94,4 +96,4 @@ npm run typecheck
 npm test
 ```
 
-Replace the composition ID with any ID in the table to render its preview. For troubleshooting on Windows, if Webpack rejects a temporary path containing `!`, bundle to a local directory with `npm exec -- remotion bundle src/index.ts --out-dir=renders/kwk02-bundle`. Then pass the bundle’s absolute path as the entry to `remotion compositions`, `render`, or `still`.
+Replace the composition ID with any ID in the table to render its preview. For troubleshooting on Windows, if Webpack rejects a temporary path containing `!`, bundle to a local directory with `npm exec -- remotion bundle src/index.ts --out-dir=.cache/remotion-bundle`. Then pass the bundle’s absolute path as the entry to `remotion compositions`, `render`, or `still`.

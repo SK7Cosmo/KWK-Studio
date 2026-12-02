@@ -5,17 +5,16 @@ import { AmbientEffects } from "../../engines/AmbientEffects";
 import { ConceptDiagram } from "../../engines/ConceptDiagram";
 import { KineticTypography } from "../../engines/KineticTypography";
 import { PaperAnimation } from "../../engines/PaperAnimation";
-import { ShapeAnimation, type AnimatedShape } from "../../engines/ShapeAnimation";
 import { StrokeDrawing } from "../../engines/StrokeDrawing";
 import { resolveAnimationStyle } from "../../theme/animationStyles";
 import { tamilFonts } from "../../theme/tamilFonts";
 import { progressAtFrame } from "../../utils/timing";
 import { secondsToFrames } from "../../utils/video";
 import { Coffee } from "./artwork/Coffee";
-import { DevotionalPortrait, ShrineArch } from "./artwork/DevotionalPortrait";
 import { ganeshaStudy } from "./artwork/Ganesha";
 import { Growth } from "./artwork/Growth";
-import { FountainPen, Lamp, PaperGrain } from "./artwork/Paper";
+import { FountainPen, PaperGrain } from "./artwork/Paper";
+import { PillayarSuzhiMark } from "./artwork/PillayarSuzhiMark";
 
 export type SceneProps = { seconds: number };
 type Tone = Parameters<typeof resolveAnimationStyle>[0];
@@ -77,6 +76,7 @@ const titleUnderline = { viewBox: "0 0 560 48", paths: [
 
 export function Notebook({ seconds }: SceneProps) {
   const { beat, cue } = useCues(seconds);
+  const { cue: pen } = useCues(seconds * .75);
   const ink = cue(.65, 1.25);
   const focus = cue(1.45, 2);
   return <SceneSurface tone="traditionalInk" background="radial-gradient(ellipse at 51% 21%, #ba8661, #6d4538 64%, #4e3029)" dark>
@@ -95,6 +95,9 @@ export function Notebook({ seconds }: SceneProps) {
           <StrokeDrawing artwork={titleUnderline} preset="ink" stroke="#83543c" delay={beat * 1.28}
             duration={beat * .88} style={{ width: "98%", height: "23%" }} />
         </div>
+        <PillayarSuzhiMark ink="#422e29" style={area(34, 53, 31, 41)} progress={[
+          pen(.88, .82), pen(1.70, .97), pen(2.67, .7), pen(3.45, .48), pen(4, .48),
+        ]} />
       </PaperAnimation>
     </div>
     <div style={{ ...area(63, 67, 29, 14), transform: "rotate(-24deg)", filter: "drop-shadow(1px 13px 9px #341f27a8)" }}>
@@ -122,48 +125,6 @@ export function Questions({ seconds }: SceneProps) {
     <KineticTypography lang="ta" text="அதோட அர்த்தம் என்ன?" keywords={["அர்த்தம்"]} highlight="#933d2b" questionMark
       delay={beat * 1.23} stagger={beat * .17} duration={beat * .62}
       style={{ ...area(24, 65, 70), fontSize: 73, fontWeight: 650, color: "#532d29" }} />
-  </SceneSurface>;
-}
-
-export function Blessings({ seconds }: SceneProps) {
-  const { beat, cue } = useCues(seconds);
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const push = progressAtFrame(frame, { duration: Math.max(1, secondsToFrames(seconds, fps) - 1) });
-  const lampLight = cue(.1, .8);
-  const ambientDuration = seconds + .4;
-  return <SceneSurface tone="goldenDevotional" dark background="radial-gradient(ellipse at 50% 39%, #412728, #20141d 57%, #100b13)">
-    <AbsoluteFill style={{ transform: `scale(${1 + .046 * push})`, transformOrigin: "50% 46%" }}>
-      <svg viewBox="0 0 960 540" width="100%" height="100%" aria-hidden="true" style={area(0, 0, 100, 100)}>
-        <path d="M121 412V164Q121 75 213 19M839 412V164Q839 75 747 19M50 432H910M0 457H960M0 493H960"
-          fill="none" stroke="#ac7657" opacity=".13" />
-        <path d="M127 418V165Q127 83 219 21M833 418V165Q833 83 741 21M315 436L206 540M645 436L754 540"
-          fill="none" stroke="#ab7356" opacity=".085" />
-      </svg>
-      <div style={{ ...area(0, 0, 100, 100), opacity: .26 + .62 * cue(.12, 1.35) }}><ShrineArch /></div>
-      <div style={{ ...area(0, 0, 100, 100), opacity: lampLight }}>
-        <AmbientEffects viewBox="0 0 960 540" effects={[
-          { kind: "glow", x: 480, y: 235, size: 234, color: "#e7a663", intensity: .31, duration: ambientDuration },
-          { kind: "particles", x: 231, y: 394, size: 155, color: "#ffe3a8", intensity: .23, duration: ambientDuration, seed: 32 },
-          { kind: "particles", x: 729, y: 394, size: 155, color: "#ffe3a8", intensity: .19, duration: ambientDuration, seed: 53 },
-        ]} />
-      </div>
-      <div style={area(24, 6, 52, 77)}><DevotionalPortrait beat={beat} cue={cue} /></div>
-      <div style={{ ...area(9, 71, 17, 14), opacity: .15 + .85 * lampLight }}><Lamp /></div>
-      <div style={{ ...area(73, 71, 17, 14), opacity: .15 + .85 * lampLight }}><Lamp /></div>
-      <div style={{ ...area(0, 0, 100, 100), opacity: lampLight }}>
-        <AmbientEffects viewBox="0 0 960 540" effects={[
-          { kind: "glow", x: 173, y: 394, size: 120, color: "#faad5b", intensity: .58, duration: ambientDuration },
-          { kind: "glow", x: 787, y: 394, size: 120, color: "#faad5b", intensity: .54, duration: ambientDuration, seed: 26 },
-          { kind: "flame", x: 173, y: 395, size: 47, color: "#fab762", intensity: .92, duration: ambientDuration, seed: 13 },
-          { kind: "flame", x: 787, y: 395, size: 45, color: "#fab762", intensity: .9, duration: ambientDuration, seed: 26 },
-        ]} />
-      </div>
-    </AbsoluteFill>
-    <KineticTypography lang="ta" font="serif" text="விநாயகர் அருளுடன்" reveal="line"
-      delay={beat * 2.06} duration={beat * .78}
-      style={{ ...area(20, 84, 60), textAlign: "center", fontSize: 54, color: "#ffe5b3", fontWeight: 650,
-        textShadow: "0 3px 14px #1b1019" }} />
   </SceneSurface>;
 }
 
@@ -234,41 +195,35 @@ export function PageTurn({ seconds }: SceneProps) {
   </SceneSurface>;
 }
 
-const forms = [
-  { id: "circle", kind: "circle", cx: 219, cy: 264, r: 62 },
-  { id: "curve", kind: "path", d: "M419 308C446 307 484 290 505 253C518 233 524 213 544 207" },
-  { id: "line", kind: "line", x1: 678, y1: 263, x2: 801, y2: 263 },
-] satisfies AnimatedShape[];
 const formNames = ["வட்டம்", "வளைவு", "நேர்கோடு"];
+const recapNames = ["தொடக்கம்", "விரிவு", "தொடர்ச்சி"];
 const meanings = ["முதலும் முடிவும் இல்லை", "அருளால் விரியும் செயல்", "தடையின்றித் தொடரும் செயல்"];
 
-export function Forms({ seconds, step }: SceneProps & { step: number }) {
+export function Forms({ seconds, step }: SceneProps & { step: 0 | 1 | 2 }) {
   const { beat, cue } = useCues(seconds);
-  const activeX = [219, 480, 740][step];
-  const recap = step === 2 ? cue(2.04, .75) : 0;
-  const notes = step === 2 ? ["தொடக்கம்", "விரிவு", "தொடர்ச்சி"] : formNames;
+  const draw = cue(.17, 1.44);
+  const recap = step === 2 ? cue(3.02, .64) : 0;
   return <SceneSurface tone="parchment" background="radial-gradient(ellipse at 50% 43%, #faedd0, #e3c39b 76%, #c9a47e)">
     <Label style={{ ...area(9, 11, 82), textAlign: "center", color: "#764538", fontSize: 37 }}>இன்னொரு விளக்கம்</Label>
     <svg viewBox="0 0 960 540" width="100%" height="100%" aria-hidden="true" style={area(0, 0, 100, 100)}>
-      <path d="M105 264H855" stroke="#996349" strokeDasharray="1 7" opacity=".46" />
-      {[219, 480, 740].map((x) => <g key={x} fill="none" stroke="#b38a65">
-        <circle cx={x} cy="264" r="91" opacity=".44" /><circle cx={x} cy="264" r="97" opacity=".24" />
-        <path d={`M${x} 159v16m0 177v17m-106-105h16m179 0h16`} opacity=".53" />
-      </g>)}
-      <circle cx={activeX} cy="264" r={91 + cue(.25, 1.95) * 19} fill="none" stroke="#a95b40"
-        opacity={.13 + .25 * (1 - cue(.25, 1.95))} />
-      {step === 1 && <path d="M424 327q76-10 122-94m-107 97q83-7 125-86" fill="none"
-        stroke="#a95b40" strokeDasharray="2 6" opacity={cue(.65, 1.12) * .57} />}
+      <path d="M105 264H313M647 264H855" stroke="#996349" strokeDasharray="1 7" opacity=".46" />
+      <path d="M309 139v-12h12m318 0h12v12M309 373v12h12m318 0h12v-12"
+        fill="none" stroke="#b38a65" opacity=".53" />
     </svg>
-    <ShapeAnimation viewBox="0 0 960 540" style={area(0, 0, 100, 100)}
-      shapes={forms.slice(0, step + 1).map((form, i) => ({
-        ...form, at: i === step ? beat * .17 : 0, duration: i === step ? beat * 1.44 : 0,
-        stroke: i === step ? "#8d4335" : "#a17356", width: i === step ? 6 : 4,
-      }))} />
-    {notes.slice(0, step + 1).map((name, i) => <div key={i} style={{ ...area([11.8, 39, 66.1][i], 70, 22),
+    <PillayarSuzhiMark ink="#674637" emphasis={{ part: step, ink: "#8d4335" }}
+      style={area(29, 22.5, 42, 51)} progress={[
+        step === 0 ? draw : 1,
+        step === 0 ? 0 : step === 1 ? draw : 1,
+        step === 2 ? draw : 0,
+        step === 2 ? cue(1.9, .54) : 0,
+        step === 2 ? cue(2.48, .54) : 0,
+      ]} />
+    {formNames.slice(0, step + 1).map((name, i) => <div key={name} style={{ ...area([11.8, 39, 66.1][i], 74.5, 22),
       textAlign: "center", opacity: i === step ? cue(.77, .63) : 1 }}>
-      <Label style={{ color: i === step ? "#813d31" : "#704e3e", opacity: 1 - recap }}>{formNames[i]}</Label>
-      {step === 2 && <Label style={{ position: "absolute", inset: 0, color: "#813d31", opacity: recap }}>{name}</Label>}
+      <Label style={{ color: i === step ? "#813d31" : "#704e3e", opacity: 1 - recap }}>{name}</Label>
+      {step === 2 && <Label style={{ position: "absolute", inset: 0, color: "#813d31", opacity: recap }}>
+        {recapNames[i]}
+      </Label>}
     </div>)}
     <KineticTypography lang="ta" text={meanings[step]} reveal="line" delay={beat * .75} duration={beat * .62}
       style={{ ...area(10, 81, 80), textAlign: "center", color: "#53382e", fontSize: 51, fontWeight: 690 }} />

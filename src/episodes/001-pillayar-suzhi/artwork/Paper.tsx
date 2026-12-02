@@ -37,20 +37,3 @@ export function FountainPen() {
     <path d="M110 21h99q40 0 65 7" stroke="#eeb18b" strokeWidth="1.7" opacity=".52" />
   </svg>;
 }
-
-export function Lamp() {
-  const id = useId();
-  return <svg viewBox="0 0 220 106" width="100%" height="100%" aria-hidden="true">
-    <defs><linearGradient id={id} x2=".1" y2="1">
-      <stop stopColor="#ffe0a2" /><stop offset=".4" stopColor="#c78d4f" />
-      <stop offset=".8" stopColor="#6b422c" /><stop offset="1" stopColor="#c3834c" />
-    </linearGradient></defs>
-    <ellipse cx="113" cy="88" rx="56" ry="10" fill="#100b10" opacity=".54" />
-    <path d="M103 51q9 22-20 33 24 12 57 0-26-11-18-33Z" fill={"url(#" + id + ")"} stroke="#ca985f" />
-    <path d="M41 33Q62 62 106 66Q161 67 184 33Z" fill={"url(#" + id + ")"} stroke="#e6b575" />
-    <path d="M41 33Q70 17 121 23Q159 26 184 33Q161 49 106 46Q60 45 41 33Z" fill="#825333" stroke="#e7bd82" />
-    <path d="M48 32q32-8 71-5t58 6q-38 11-72 8t-57-9Z" fill="#da9d5c" opacity=".66" />
-    <path d="M98 35q18-9 20-19" fill="none" stroke="#43302a" strokeWidth="2" strokeLinecap="round" />
-    <path d="M61 44q51 24 104 1M94 83q16 5 37 0" fill="none" stroke="#ecb978" opacity=".74" />
-  </svg>;
-}
