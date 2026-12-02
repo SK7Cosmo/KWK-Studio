@@ -24,6 +24,8 @@ The conceptual sequence follows the narration. S08 introduces the circle without
 
 S04 uses the supplied Royal Golden Ganesha artwork. Adjust the fractional reveal cues and lighting positions in [RoyalGoldenBlessings.tsx](RoyalGoldenBlessings.tsx). Edit the artwork-aligned mask paths in [RoyalGoldenGanesha.tsx](artwork/RoyalGoldenGanesha.tsx). The independent S04 preview defaults to the S04 duration in the episode timeline. The earlier vector artwork is archived in Git at `3c2a843`.
 
+The KWK-04A coffee set appears in S01 on the morning table and in S12 on the evening table. S02 uses the original approved notebook and handwriting composition. See the [catalog](../../../docs/VISUAL-ASSET-CATALOG.md#reusable-filter-coffee-artwork) for the S01 and S12 still commands and the artwork's customization options.
+
 ## Local rendering
 
 ```powershell

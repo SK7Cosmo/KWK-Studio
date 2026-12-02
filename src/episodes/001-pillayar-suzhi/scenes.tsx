@@ -6,6 +6,7 @@ import { ConceptDiagram } from "../../engines/ConceptDiagram";
 import { KineticTypography } from "../../engines/KineticTypography";
 import { PaperAnimation } from "../../engines/PaperAnimation";
 import { StrokeDrawing } from "../../engines/StrokeDrawing";
+import { FilterCoffeeSet } from "../../illustrations/FilterCoffeeSet";
 import { resolveAnimationStyle } from "../../theme/animationStyles";
 import { tamilFonts } from "../../theme/tamilFonts";
 import { progressAtFrame } from "../../utils/timing";
@@ -58,7 +59,8 @@ function Label({ children, style }: { children: ReactNode; style: CSSProperties 
 export function Welcome({ seconds }: SceneProps) {
   const { beat } = useCues(seconds);
   return <SceneSurface tone="goldenDevotional" background="#432821" dark>
-    <Coffee seconds={seconds} evening={false} />
+    <Coffee seconds={seconds} evening={false}
+      vessel={<FilterCoffeeSet position={[732, 474]} duration={seconds} />} />
     <div style={{ ...area(7, 27, 45), color: "#fff0cc", textShadow: "0 3px 18px #29191b" }}>
       <div lang="en" style={{ fontFamily: "Georgia, serif", fontSize: 36, letterSpacing: 2 }}>Koffee with Kamala</div>
       <KineticTypography lang="ta" font="serif" text="வணக்கங்க!" reveal="line" delay={beat * .16} duration={beat * .74}
@@ -256,7 +258,10 @@ function Engagement({ kind, children }: { kind: "like" | "subscribe"; children: 
 export function Closing({ seconds }: SceneProps) {
   const { beat, cue } = useCues(seconds);
   return <SceneSurface tone="goldenDevotional" background="#432821" dark>
-    <Coffee seconds={seconds} evening />
+    <Coffee seconds={seconds} evening vessel={
+      <FilterCoffeeSet position={[734, 474]} scale={.96} duration={seconds + .4}
+        highlightIntensity={.67} steamIntensity={.65} steamSpeed={.85} />
+    } />
     <div style={{ ...area(7, 24, 52), color: "#fff0cc", textShadow: "0 3px 18px #29191b" }}>
       <KineticTypography lang="ta" font="serif" text="மீண்டும் சந்திப்போம்" reveal="line"
         delay={beat * .2} duration={beat * .7} style={{ fontSize: 73, fontWeight: 760 }} />

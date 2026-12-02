@@ -1,11 +1,11 @@
-import { useId } from "react";
+import { useId, type ReactElement } from "react";
 import { AmbientEffects } from "../../../engines/AmbientEffects";
 import { LayeredIllustration } from "../../../engines/LayeredIllustration";
 import { seededUnit } from "../../../utils/timing";
 
 const canvas = { width: 960, height: 540 };
 
-export function Coffee({ seconds, evening }: { seconds: number; evening: boolean }) {
+export function Coffee({ seconds, evening, vessel }: { seconds: number; evening: boolean; vessel?: ReactElement }) {
   const id = useId();
   const url = (name: string) => "url(#" + id + name + ")";
   const horizon = evening ? "#5c392d" : "#b77345";
@@ -64,14 +64,16 @@ export function Coffee({ seconds, evening }: { seconds: number; evening: boolean
           <path d="M517 438 671 363 941 398 935 546H602Z" fill={url("weave")} />
           <path d="M540 449 676 382 938 414M552 462l131-65 256 33M572 482l120-66 247 36"
             fill="none" stroke="#e3ac76" strokeWidth="2" opacity=".54" />
-          <ellipse cx="745" cy="443" rx="211" ry="56" fill={url("shadow")} />
-          <path d="M581 398q17 73 152 78 136-1 152-78Z" fill={url("brass")} stroke="#deb172" strokeWidth="2" />
-          <ellipse cx="733" cy="398" rx="153" ry="36" fill={url("lip")} stroke="#f1d29b" strokeWidth="2" />
-          <ellipse cx="733" cy="400" rx="131" ry="27" fill="#795032" />
-          <ellipse cx="733" cy="403" rx="113" ry="22" fill={url("brass")} />
-          <path d="M598 429c50 48 210 55 270 0M610 440c55 42 188 48 246 1" fill="none" stroke="#ffda91" opacity=".55" />
+          {!vessel && <>
+            <ellipse cx="745" cy="443" rx="211" ry="56" fill={url("shadow")} />
+            <path d="M581 398q17 73 152 78 136-1 152-78Z" fill={url("brass")} stroke="#deb172" strokeWidth="2" />
+            <ellipse cx="733" cy="398" rx="153" ry="36" fill={url("lip")} stroke="#f1d29b" strokeWidth="2" />
+            <ellipse cx="733" cy="400" rx="131" ry="27" fill="#795032" />
+            <ellipse cx="733" cy="403" rx="113" ry="22" fill={url("brass")} />
+            <path d="M598 429c50 48 210 55 270 0M610 440c55 42 188 48 246 1" fill="none" stroke="#ffda91" opacity=".55" />
+          </>}
         </> },
-        { id: "tumbler", plane: "foreground", content: <>
+        { id: "tumbler", plane: "foreground", content: vessel ?? <>
           <ellipse cx="733" cy="409" rx="95" ry="19" fill={url("shadow")} />
           <path d="M643 264 663 390q4 18 68 20 61-1 69-22l21-124Z" fill={url("brass")} stroke="#d4a064" strokeWidth="2" />
           <path d="M657 331c32 17 110 17 151 0m-148 15c34 17 106 17 146 0m-140 33c34 16 90 18 133-1"

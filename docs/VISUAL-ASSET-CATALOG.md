@@ -14,6 +14,7 @@ Use this catalog to choose an engine, find a scene to adapt, or render a local c
   - [Paper animations](#paper-animations)
   - [Scene transitions](#scene-transitions)
 - [Pillayar Suzhi scene catalog](#pillayar-suzhi-scene-catalog)
+- [Reusable filter coffee artwork](#reusable-filter-coffee-artwork)
 - [Asset directory inventory and attribution](#asset-directory-inventory-and-attribution)
 - [Remotion Studio and local rendering](#remotion-studio-and-local-rendering)
 - [Manual reuse examples](#manual-reuse-examples)
@@ -206,16 +207,16 @@ The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps IDs t
 
 ### S01 · Welcome over coffee
 
-- **Implementation and art** `Welcome` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx) and the programmatically drawn SVG in [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx).
-- **Visual and engines** A prepared filter-coffee tumbler, saucer and window at morning light. `LayeredIllustration` pans the room, `AmbientEffects` supplies steam and specks, and `KineticTypography` introduces the greeting and thanks.
-- **Transitions and reuse** Crossfade from intro, exit via paper to S02. Choose the `evening` variant, adjust emitter coordinates and color in `Coffee`, or replace the scene's Tamil greeting for another opener. For a preparation shot, reuse the cup, tray and steam and author the pouring motion separately.
+- **Implementation and art** `Welcome` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx) supplies the room and table. [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) supplies the brass tumbler, davara and steam.
+- **Visual and engines** `LayeredIllustration` pans the morning room and the new coffee set. The cup uses tapered brass profiles, reflected light, froth and frame-driven SVG vapor. `KineticTypography` introduces the greeting and thanks.
+- **Transitions and reuse** Crossfade from intro, exit via paper to S02. Adjust the [coffee set options](#reusable-filter-coffee-artwork) or replace the Tamil greeting for another opener. For a preparation shot, author the pouring motion around the reusable cup.
 - **Studio/render** `npm run render -- PillayarSuzhi-S01 renders/S01.mp4`
 
 ### S02 · Notebook and handwriting
 
-- **Implementation and art** `Notebook` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), the pen and paper grain in [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx), and the filled [PillayarSuzhiMark.tsx](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) SVG trace of [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
-- **Visual and engines** `PaperAnimation` opens a ruled page. `StrokeDrawing` draws the title underline. Section masks write the reference-shaped mark below the Tamil title in the accepted artistic order. The fountain pen is a still illustration.
-- **Transitions and reuse** Enter via paper, exit via crossfade. Change page `colors`, the title, the scene's `pen` cues or the trace's `ink`. For another topic, use the same notebook with new authored paths.
+- **Implementation and art** `Notebook` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx) for the pen and grain, and [PillayarSuzhiMark.tsx](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) for the SVG trace of [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
+- **Visual and engines** `PaperAnimation` opens a ruled page. `StrokeDrawing` draws the title underline. Section masks write the mark below the Tamil title in the accepted artistic order.
+- **Transitions and reuse** Enter via paper, exit via crossfade. Change page `colors`, the title, the scene's `pen` cues or the trace's `ink`. For another topic, use the notebook with new authored paths.
 - **Studio/render** `npm run render -- PillayarSuzhi-S02 renders/S02.mp4`
 
 ### S03 · The two questions
@@ -283,10 +284,56 @@ The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps IDs t
 
 ### S12 · Farewell and engagement
 
-- **Implementation and art** `Closing` and `Engagement` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), the evening SVG [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx), and inline Like and Subscribe icons.
-- **Visual and engines** `LayeredIllustration` and `AmbientEffects` move the evening coffee illustration. `KineticTypography` reveals farewell text. Frame-driven opacity and translation bring in the engagement icons and labels.
-- **Transitions and reuse** Enter via crossfade, exit via crossfade to the optional branding outro. Change the farewell, call-to-action labels and their entrance cues for a future episode.
+- **Implementation and art** `Closing` and `Engagement` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), the evening room and table in [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx), the brass cup and davara in [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx), and inline Like and Subscribe icons.
+- **Visual and engines** `LayeredIllustration` moves the evening setting and the coffee set. The set sits on the right with softened highlights and slower steam. `KineticTypography` reveals farewell text. Frame-driven opacity and translation bring in the engagement icons and labels.
+- **Transitions and reuse** Enter via crossfade, exit via crossfade to the optional branding outro. Change the farewell, call-to-action labels and their entrance cues for a future episode. Adjust the set's scale, placement and lighting independently of the text.
 - **Studio/render** `npm run render -- PillayarSuzhi-S12 renders/S12.mp4`
+
+## Reusable filter coffee artwork
+
+[src/illustrations/FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) exports `FilterCoffeeSet`, `FilterCoffeeSetProps` and `FilterCoffeePalette`. The component is a native SVG group. Mount it inside an SVG or as SVG content in `LayeredIllustration`. The position anchors the underside of the davara. Leave vertical space above the tumbler for steam and horizontal space for the soft tabletop shadow. At scale 1 the davara is about 300 SVG units wide.
+
+| Property | Default | How to use it |
+| --- | --- | --- |
+| `material` | `"polishedBrass"` | Use `"agedBrass"` for muted golden tones or `"copper"` for a warmer reddish finish. |
+| `palette` | Material palette | Supply any subset of `darkMetal`, `midMetal`, `gold`, `lightMetal`, `specular`, `coffee`, `crema`, `foam`, `steam` and `shadow`. |
+| `coffeeLevel`, `froth` | `0.83`, `0.5` | Values from 0 to 1. A level of 0 leaves the tumbler empty and suppresses steam. Froth controls the foam ribbons and bubble density. |
+| `steamIntensity`, `steamOpacity`, `steamSpeed` | `0.75`, `0.66`, `1` | Intensity controls visible strands. Opacity controls their transparency. Speed is a nonnegative multiplier for their frame-driven motion. |
+| `highlightIntensity`, `shadowIntensity` | `0.78`, `0.76` | Values from 0 to 1. Tune the specular accents and the contact shadows for the scene lighting. |
+| `position`, `scale` | `[0, 0]`, `1` | Set the anchor in parent SVG units and apply uniform scaling to the artwork, steam and shadow. |
+| `duration` | `4` seconds | Sets the steam lifetime and caps the reveal duration. The coffee set holds after its reveal. |
+| `reveal`, `revealDuration` | `"none"`, `0.65` seconds | Use `"fade"` for opacity only or `"settle"` for a fade and slight downward motion. Timing starts at the local frame zero. |
+
+```tsx
+import { FilterCoffeeSet } from "./illustrations/FilterCoffeeSet";
+
+export function Example() {
+  return <svg viewBox="0 0 960 540" width="100%" height="100%">
+    <FilterCoffeeSet position={[620, 425]} />
+  </svg>;
+}
+```
+
+For a long, quiet entrance on muted brass, pass these props inside the same SVG.
+
+```tsx
+import { FilterCoffeeSet } from "./illustrations/FilterCoffeeSet";
+
+export function Example() {
+  return <svg viewBox="0 0 960 540" width="100%" height="100%">
+    <FilterCoffeeSet position={[620, 425]} material="agedBrass" palette={{ steam: "#fff5de" }}
+      coffeeLevel={0.7} froth={0.35} highlightIntensity={0.6} steamIntensity={0.5}
+      steamOpacity={0.48} steamSpeed={0.7} duration={6} reveal="settle" revealDuration={0.9} />
+  </svg>;
+}
+```
+
+In Studio choose **PillayarSuzhi-S01** for the morning table or **PillayarSuzhi-S12** for the evening sign-off. For a future episode, add the group to your own scene's SVG and adjust its position and scale for the composition's safe area. Leave the surrounding layout and narration to the scene.
+
+```sh
+npm exec -- remotion still src/index.ts PillayarSuzhi-S01 renders/kwk04a/PillayarSuzhi-S01-filter-coffee-1080p.png --frame=90
+npm exec -- remotion still src/index.ts PillayarSuzhi-S12 renders/kwk04a/PillayarSuzhi-S12-filter-coffee-1080p.png --frame=90
+```
 
 ## Asset directory inventory and attribution
 
@@ -296,7 +343,7 @@ The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps IDs t
 | [public/fonts/](../public/fonts/) | `NotoSansTamil.ttf` and `NotoSerifTamil.ttf`, with `OFL-NotoSansTamil.txt` and `OFL-NotoSerifTamil.txt`. | Shared Tamil fonts. The [Sans notice](../public/fonts/OFL-NotoSansTamil.txt) and [Serif notice](../public/fonts/OFL-NotoSerifTamil.txt) credit The Noto Project Authors and specify SIL Open Font License 1.1. Load them via [tamilFonts.ts](../src/theme/tamilFonts.ts). |
 | [public/episodes/001-pillayar-suzhi/](../public/episodes/001-pillayar-suzhi/) | [ganesha-golden.jpg](../public/episodes/001-pillayar-suzhi/ganesha-golden.jpg) is the S04 raster source. [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg) is the raster reference for the traced mark. The [narration script PDF](../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf) is episode copy. | Episode-specific, developer-supplied. The repository records no creator credit or license grant for either JPEG. The trace reproduces the reference geometry and inherits that attribution and publication-rights question. |
 | [src/episodes/001-pillayar-suzhi/artwork/](../src/episodes/001-pillayar-suzhi/artwork/) | TSX-authored SVG. The Ganesha face is a line study, the Pillayar Suzhi mark is a trace, and `Coffee`, `Growth`, the pen and `PaperGrain` are programmatically authored illustrations. The royal artwork component overlays SVG masks on the JPEG. | Episode-owned implementations that can serve as templates. The Ganesha line study's contextual credit is recorded in the [storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md). Check the underlying reference rights before repurposing source-based artwork. |
-| [public/assets/illustrations/](../public/assets/illustrations/) and [src/illustrations/](../src/illustrations/) | The shared public illustration directory is empty except for its placeholder. [OrbitStudy.tsx](../src/illustrations/OrbitStudy.tsx) draws a shared SVG illustration in code. | Reusable. The current visual SVGs live in TSX paths and primitives. |
+| [public/assets/illustrations/](../public/assets/illustrations/) and [src/illustrations/](../src/illustrations/) | The shared public illustration directory is empty except for its placeholder. [OrbitStudy.tsx](../src/illustrations/OrbitStudy.tsx) and [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) draw shared SVG illustrations in code. | Reusable. The current visual SVGs live in TSX paths and primitives. |
 | [public/assets/textures/](../public/assets/textures/) | Empty except for its placeholder. Episode grain comes from [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx), with CSS paper textures in [PaperAnimation.tsx](../src/engines/PaperAnimation.tsx). | The directory is for future reusable texture files. |
 | [public/assets/audio/](../public/assets/audio/) and the [episode media directory](../public/episodes/001-pillayar-suzhi/) | The shared audio directory is empty except for its placeholder. This episode is awaiting its narration recording. The intro and outro MP4s can supply their own audio. | Shared sound assets belong under `public/assets/audio/`. Episode narration belongs under the episode's public directory. See [episode audio setup](../src/episodes/001-pillayar-suzhi/EPISODE.md#narration-and-artwork-review). |
 | [renders/](../renders/) | Git-ignored generated output. The local KWK-04 set under `renders/kwk04/` contains `PillayarSuzhi-S04-royal-golden-1080p.mp4`, `PillayarSuzhi-S04-royal-golden-midway-1080p.png`, `PillayarSuzhi-S04-royal-golden-complete-1080p.png` and `PillayarSuzhi-StrokeApproval-1080p.mp4`. | Review artifacts. They can be absent in a fresh checkout. Keep the working images and scenes in the source directories. |
