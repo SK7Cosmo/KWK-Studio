@@ -138,9 +138,9 @@ export function Resemblance({ seconds }: SceneProps) {
       <g fill="none" stroke="#965643">
         <circle cx="280" cy="264" r="145" opacity=".22" /><circle cx="680" cy="264" r="145" opacity=".22" />
         <path d="M480 153v223" strokeDasharray="2 6" opacity=".43" />
-        <path d="M330 312q64 35 106 10m88 0q53 29 100-12" pathLength="1" strokeDasharray="1 1"
+        <path d="M309 320Q348 355 386 337M536 316Q579 354 627 319" pathLength="1" strokeDasharray="1 1"
           strokeDashoffset={1 - cue(1.26, .85)} strokeWidth="2" opacity=".68" />
-        <path d="M242 220q29-49 78-16m293 15q38-43 78-18" pathLength="1" strokeDasharray="1 1"
+        <path d="M238 214Q267 175 312 194M610 212Q649 171 692 192" pathLength="1" strokeDasharray="1 1"
           strokeDashoffset={1 - cue(1.56, .83)} strokeWidth="2" opacity=".56" />
       </g>
     </svg>
