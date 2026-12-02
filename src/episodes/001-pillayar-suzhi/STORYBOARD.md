@@ -1,13 +1,13 @@
 # Pillayar Suzhi | பிள்ளையார் சுழி
 
-KWK-03 creative review. The reference is the [supplied narration script](../../../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf). The estimates total 2:34 and will be revised against the recording. On-screen Tamil is condensed for reading while the narration keeps its conversational phrasing.
+The reference is the [supplied narration script](../../../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf). The scene estimates total 2:34 before overlaps and branding. On-screen Tamil is condensed for reading while the narration keeps its conversational phrasing. See [episode timing and render instructions](EPISODE.md) for the KWK-04 cut.
 
 | Scene | Narration reference | Concept and animation style | Artwork and engines | Est. | Transition | Cultural and factual review |
 | --- | --- | --- | --- | ---: | --- | --- |
 | S01 | “வணக்கங்க” and thanks for the support on the introductory video | Morning light through an arched window. The camera moves into a filter coffee still life as steam curls upward and the greeting settles. | Brass tumbler and davara, froth, woven cloth, distant hills. LayeredIllustration, AmbientEffects, KineticTypography. | 23 s | Cut from the coffee table to a similarly lit writing desk. | Use a qualitative thank-you. |
 | S02 | The elders’ advice to begin by writing Pillayar Suzhi | A ruled notebook opens into view. Ink reveals the Tamil title and draws beneath it as the camera moves closer. | Sketchbook, fountain pen, ink strokes. PaperAnimation, StrokeDrawing. Approved mark artwork pending. | 8 s | Match the notebook ink to the first question’s underline. | The script mentions “உ” in the discussion. A developer-approved drawing and, if applicable, its stroke order are needed for the writing action. |
 | S03 | Why do we draw it? What does it mean? | Kinetic Tamil typography leads with “ஏன்”, then places the second question on a new baseline. | Ink underline, paper grain and animated punctuation. KineticTypography, StrokeDrawing. | 10 s | Cut from bright paper to the quiet shrine palette. | Captions keep the spoken “அதோட”. |
-| S04 | We begin by seeking Vinayagar’s blessings for a smooth undertaking | Golden lines reveal a frontal Ganesha portrait above a lotus beneath an ornamental arch. An oil lamp flickers off to the side. | Ganesha portrait, lotus, temple-inspired arch, brass lamp. StrokeDrawing, AmbientEffects, KineticTypography. | 13 s | Match cut from the upright portrait to the line study. | Review devotional treatment and placement of the flame. |
+| S04 | We begin by seeking Vinayagar’s blessings for a smooth undertaking | Warm light reveals the supplied golden Ganesha artwork. The rim, face and trunk come into view, then light passes over the crown, jewellery and floral border. The Tamil caption accompanies the finished artwork. | Royal Golden Ganesha JPEG, artwork-aligned SVG masks, AmbientEffects and KineticTypography. | 13 s | Crossfade from the portrait to the line study. | Review the final devotional treatment in the Royal Golden Ganesha preview. |
 | S05 | The speaker sees a resemblance between Ganesha’s face and Om | Two distinct ink studies with curved guides drawing attention to the visual echo. | Ganesha face study and Tamil Om glyph ௐ. StrokeDrawing and frame-driven SVG guides. | 11 s | Cut from the Om study to the sound diagram. | Treat the resemblance as the speaker’s observation. |
 | S06 | “அகரம் + உகரம் + மகரம்” and the speaker’s focus on the middle sound | The three terms appear in reading order on a teal field. A gold ring frames உகரம் at the emphasis cue. | Open diagram, timing marks, plus signs and Tamil labels. ConceptDiagram. | 14 s | Cut to parchment turning into view. | Label this as one spiritual interpretation. Keep any historical or linguistic origin claim out of the captions. |
 | S07 | “வேற ஒரு தத்துவம் கூட…” | A turned page introduces “இன்னொரு விளக்கம்”. | Parchment, drawn corner rules and ornament. PaperAnimation. | 5 s | The page’s color and ruled details carry into S08. | Introduce a second interpretation without changing the narration’s framing. |
@@ -19,20 +19,20 @@ KWK-03 creative review. The reference is the [supplied narration script](../../.
 
 ## Artwork and references
 
-- Original episode SVG and CSS artwork is in [artwork](artwork). Coffee and fountain pen are standalone components. The Ganesha portrait and face study share linework and can be used independently. The plant artwork is organized into paper-cut layers. The paper grain and all ambient motion are deterministic.
-- The Ganesha art is an original devotional portrait. The Metropolitan Museum of Art’s Tamil Nadu sculpture was consulted for iconographic context. No museum image is embedded or traced. [Met collection reference](https://www.metmuseum.org/art/collection/search/37397)
+- Original episode SVG and CSS artwork is in [artwork](artwork). Coffee and fountain pen are standalone components. S04 uses the supplied [Royal Golden Ganesha JPEG](../../../public/episodes/001-pillayar-suzhi/ganesha-golden.jpg). S05 uses the existing Ganesha line study. The plant artwork is organized into paper-cut layers. The paper grain and all ambient motion are deterministic.
+- The Metropolitan Museum of Art’s Tamil Nadu sculpture was consulted for iconographic context for the original vector portrait, available in the fallback preview. [Met collection reference](https://www.metmuseum.org/art/collection/search/37397)
 - The Tamil Om glyph uses U+0BD0. The shared font loader uses repository copies of Noto Serif Tamil and Noto Sans Tamil, with their licenses under [public/fonts](../../../public/fonts). [Unicode Tamil chart](https://www.unicode.org/charts/collation/chart_Tamil.html)
-- The script PDF contains no drawing of the completed mark. Please supply or approve a reference suitable for tracing and confirm the stroke order. S02 and S10 are pending that artwork. S05 is ready for review of the visual comparison.
-- S12 is a clean full-frame lead-in for the provided [outro.mp4](../../../public/branding/outro.mp4). KWK-04 can place that asset in its own sequence using the existing Branding component.
+- The script PDF contains no drawing of the completed mark. A reference JPG is present in the episode directory. The exact geometry and stroke order still need developer approval. S02 and S08–S10 retain the provisional art.
+- S12 leads into the optional [outro.mp4](../../../public/branding/outro.mp4) in the assembled cut.
 
 ## Remotion review
 
-Run `npm run studio` and open the **PillayarSuzhi** folder. **PillayarSuzhi-S01** through **PillayarSuzhi-S12** each preview independently at 1920 × 1080 and 30 FPS. Set the composition’s `seconds` input to adjust its duration. Choreography scales on shorter cuts and holds its final state on longer cuts. [Preview registration and provisional timing](previews.tsx)
+Run `npm run studio` and open the **PillayarSuzhi** folder. **PillayarSuzhi-S01** through **PillayarSuzhi-S12** each preview independently at 1920 × 1080 and 30 FPS. Set the composition’s `seconds` input to adjust its duration. Choreography scales on shorter cuts and holds its final state on longer cuts. [Scene preview registration](previews.tsx)
 
 **PillayarSuzhiVisualShowcase** uses 2.2-second excerpts from the independent scenes for a 26.4-second creative review. Local renders use one Remotion worker. For example:
 
 ```powershell
 npm run render -- PillayarSuzhiVisualShowcase renders/kwk03/PillayarSuzhiVisualShowcase-540p.mp4 --scale=0.5 --concurrency=1
-npm run render -- PillayarSuzhi-S04 renders/kwk03/PillayarSuzhi-S04-1080p.mp4 --scale=1 --codec=h264 --crf=17 --concurrency=1
+npm run render -- PillayarSuzhi-S04 renders/kwk04/PillayarSuzhi-S04-royal-golden-1080p.mp4
 npm exec -- remotion still src/index.ts PillayarSuzhi-S05 renders/kwk03/stills/S05.png --frame=94
 ```

@@ -7,7 +7,7 @@ export type TransitionDirection = "left" | "right" | "up" | "down";
 export type TransitionProps = {
   from: ReactNode; to: ReactNode; duration: number; delay?: number; direction?: TransitionDirection;
   effect: "crossfade" | "wipe" | "paper" | "ink" | "scale" | "slide";
-  easing?: Easing; paperColor?: string; seed?: number;
+  easing?: Easing; paperColor?: string; seed?: number; inkRoughness?: number;
 };
 
 function polygon(amount: number, direction: TransitionDirection, roughness = 0, seed = 1) {
@@ -23,6 +23,7 @@ function polygon(amount: number, direction: TransitionDirection, roughness = 0, 
 
 export function Transition({
   from, to, duration, delay = 0, direction = "right", effect, easing = "inOutCubic", paperColor = "#D5AB78", seed = 1,
+  inkRoughness = 34,
 }: TransitionProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -32,7 +33,7 @@ export function Transition({
   const translate = (value: number) => horizontal ? `translateX(${value * sign}%)` : `translateY(${value * sign}%)`;
   const sliding = effect === "slide";
   const clipped = effect === "wipe" || effect === "paper" || effect === "ink";
-  const roughness = effect === "ink" ? Math.sin(Math.PI * p) * 34 : 0;
+  const roughness = effect === "ink" ? Math.sin(Math.PI * p) * inkRoughness : 0;
   const origin = { left: "right center", right: "left center", up: "center bottom", down: "center top" }[direction];
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>

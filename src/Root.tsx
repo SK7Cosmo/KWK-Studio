@@ -4,6 +4,7 @@ import { TamilTypographyPreview } from "./compositions/TamilTypographyPreview";
 import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
 import { AnimationShowcase, enginePreviews, previewSeconds } from "./compositions/EnginePreviews";
 import { PillayarSuzhiPreviews } from "./episodes/001-pillayar-suzhi/previews";
+import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
 import { videoConfig } from "./utils/video";
 
 export function Root() {
@@ -37,6 +38,7 @@ export function Root() {
       <Composition id="AnimationShowcase" component={AnimationShowcase}
         {...videoConfig("landscape", Object.keys(enginePreviews).length * previewSeconds)} />
       <PillayarSuzhiPreviews />
+      <PillayarSuzhiCuts />
     </>
   );
 }

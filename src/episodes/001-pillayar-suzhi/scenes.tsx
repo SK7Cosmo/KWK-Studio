@@ -12,7 +12,8 @@ import { tamilFonts } from "../../theme/tamilFonts";
 import { progressAtFrame } from "../../utils/timing";
 import { secondsToFrames } from "../../utils/video";
 import { Coffee } from "./artwork/Coffee";
-import { ganeshaPortrait, ganeshaStudy, TempleArch } from "./artwork/Ganesha";
+import { DevotionalPortrait, ShrineArch } from "./artwork/DevotionalPortrait";
+import { ganeshaStudy } from "./artwork/Ganesha";
 import { Growth } from "./artwork/Growth";
 import { FountainPen, Lamp, PaperGrain } from "./artwork/Paper";
 
@@ -126,23 +127,43 @@ export function Questions({ seconds }: SceneProps) {
 
 export function Blessings({ seconds }: SceneProps) {
   const { beat, cue } = useCues(seconds);
-  return <SceneSurface tone="goldenDevotional" dark background="radial-gradient(ellipse at 49% 44%, #512c30, #271928 61%, #180f1b)">
-    <div style={{ ...area(22.5, 5, 55, 84), opacity: .32 + .62 * cue(.12, 1.4) }}><TempleArch /></div>
-    <AmbientEffects viewBox="0 0 960 540" style={area(0, 0, 100, 100)} effects={[
-      { kind: "glow", x: 481, y: 242, size: 237, color: "#d39057", intensity: .42, duration: seconds + .4 },
-      { kind: "particles", x: 278, y: 445, size: 118, color: "#ffe3a8", intensity: .38, duration: seconds + .4, seed: 32 },
-      { kind: "particles", x: 712, y: 427, size: 108, color: "#ffe3a8", intensity: .38, duration: seconds + .4, seed: 53 },
-    ]} />
-    <StrokeDrawing artwork={ganeshaPortrait} preset="gold" mode="simultaneous" easing="outCubic"
-      duration={beat * 1.94} delay={beat * .18} style={area(32, 15, 36, 67)} />
-    <div style={area(67, 71, 20, 17)}><Lamp /></div>
-    <AmbientEffects viewBox="0 0 960 540" style={area(0, 0, 100, 100)} effects={[
-      { kind: "glow", x: 745, y: 398, size: 55, color: "#f6a350", intensity: .49, duration: seconds + .4 },
-      { kind: "flame", x: 745, y: 398, size: 54, color: "#f9b75e", intensity: .95, duration: seconds + .4 },
-    ]} />
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const push = progressAtFrame(frame, { duration: Math.max(1, secondsToFrames(seconds, fps) - 1) });
+  const lampLight = cue(.1, .8);
+  const ambientDuration = seconds + .4;
+  return <SceneSurface tone="goldenDevotional" dark background="radial-gradient(ellipse at 50% 39%, #412728, #20141d 57%, #100b13)">
+    <AbsoluteFill style={{ transform: `scale(${1 + .046 * push})`, transformOrigin: "50% 46%" }}>
+      <svg viewBox="0 0 960 540" width="100%" height="100%" aria-hidden="true" style={area(0, 0, 100, 100)}>
+        <path d="M121 412V164Q121 75 213 19M839 412V164Q839 75 747 19M50 432H910M0 457H960M0 493H960"
+          fill="none" stroke="#ac7657" opacity=".13" />
+        <path d="M127 418V165Q127 83 219 21M833 418V165Q833 83 741 21M315 436L206 540M645 436L754 540"
+          fill="none" stroke="#ab7356" opacity=".085" />
+      </svg>
+      <div style={{ ...area(0, 0, 100, 100), opacity: .26 + .62 * cue(.12, 1.35) }}><ShrineArch /></div>
+      <div style={{ ...area(0, 0, 100, 100), opacity: lampLight }}>
+        <AmbientEffects viewBox="0 0 960 540" effects={[
+          { kind: "glow", x: 480, y: 235, size: 234, color: "#e7a663", intensity: .31, duration: ambientDuration },
+          { kind: "particles", x: 231, y: 394, size: 155, color: "#ffe3a8", intensity: .23, duration: ambientDuration, seed: 32 },
+          { kind: "particles", x: 729, y: 394, size: 155, color: "#ffe3a8", intensity: .19, duration: ambientDuration, seed: 53 },
+        ]} />
+      </div>
+      <div style={area(24, 6, 52, 77)}><DevotionalPortrait beat={beat} cue={cue} /></div>
+      <div style={{ ...area(9, 71, 17, 14), opacity: .15 + .85 * lampLight }}><Lamp /></div>
+      <div style={{ ...area(73, 71, 17, 14), opacity: .15 + .85 * lampLight }}><Lamp /></div>
+      <div style={{ ...area(0, 0, 100, 100), opacity: lampLight }}>
+        <AmbientEffects viewBox="0 0 960 540" effects={[
+          { kind: "glow", x: 173, y: 394, size: 120, color: "#faad5b", intensity: .58, duration: ambientDuration },
+          { kind: "glow", x: 787, y: 394, size: 120, color: "#faad5b", intensity: .54, duration: ambientDuration, seed: 26 },
+          { kind: "flame", x: 173, y: 395, size: 47, color: "#fab762", intensity: .92, duration: ambientDuration, seed: 13 },
+          { kind: "flame", x: 787, y: 395, size: 45, color: "#fab762", intensity: .9, duration: ambientDuration, seed: 26 },
+        ]} />
+      </div>
+    </AbsoluteFill>
     <KineticTypography lang="ta" font="serif" text="விநாயகர் அருளுடன்" reveal="line"
-      delay={beat * 1.26} duration={beat * .61}
-      style={{ ...area(26, 84, 48), textAlign: "center", fontSize: 49, color: "#ffe5aa", fontWeight: 650 }} />
+      delay={beat * 2.06} duration={beat * .78}
+      style={{ ...area(20, 84, 60), textAlign: "center", fontSize: 54, color: "#ffe5b3", fontWeight: 650,
+        textShadow: "0 3px 14px #1b1019" }} />
   </SceneSurface>;
 }
 
