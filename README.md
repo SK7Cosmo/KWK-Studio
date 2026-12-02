@@ -25,7 +25,7 @@ Studio prints the local preview URL. The first setup downloads Chrome Headless S
 | `TamilTypographyPreview` | 1920 × 1080 | 3 s | Three phrases in Noto Sans Tamil and Noto Serif Tamil |
 | `AnimationTimingPreview` | 1920 × 1080 | 2 s | A marker that changes position, opacity and scale |
 
-All four previews run at 30 FPS. The default render codec is H.264 and the default worker count is one.
+These foundation previews run at 30 FPS. KWK-02 adds eight engine previews and the animated `AnimationShowcase`. See the [animation engine guide](docs/ANIMATION-ENGINES.md) for the full Studio list and authoring examples. The default render codec is H.264 and the default worker count is one.
 
 ```sh
 npm run compositions

@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { FormatPreview } from "./compositions/FormatPreview";
 import { TamilTypographyPreview } from "./compositions/TamilTypographyPreview";
 import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
+import { AnimationShowcase, enginePreviews, previewSeconds } from "./compositions/EnginePreviews";
 import { videoConfig } from "./utils/video";
 
 export function Root() {
@@ -29,6 +30,11 @@ export function Root() {
         component={AnimationTimingPreview}
         {...videoConfig("landscape", 2)}
       />
+      {Object.entries(enginePreviews).map(([id, component]) => (
+        <Composition key={id} id={id} component={component} {...videoConfig("landscape", previewSeconds)} />
+      ))}
+      <Composition id="AnimationShowcase" component={AnimationShowcase}
+        {...videoConfig("landscape", Object.keys(enginePreviews).length * previewSeconds)} />
     </>
   );
 }

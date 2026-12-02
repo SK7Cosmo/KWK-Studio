@@ -12,7 +12,7 @@
     "render": "remotion render src/index.ts",
     "render:test": "remotion render src/index.ts AnimationTimingPreview renders/timing-test.mp4 --scale=0.25 --frames=0-59",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/foundation.test.ts"
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@remotion/fonts": "4.0.548",
