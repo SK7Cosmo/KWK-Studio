@@ -1,0 +1,359 @@
+{
+  "source": "public/episodes/001-pillayar-suzhi/Pillayar Suzhi Voice.mp3",
+  "sourceSha256": "d526270ea72876914dbe06ce0e960b10e3dc61a50930385bbf38b3c00a6573ff",
+  "decodedDurationMs": 212340,
+  "decodedSampleRateHz": 48000,
+  "decodedSampleFrames": 10192320,
+  "language": "ta",
+  "status": "Machine-transcribed and compared with the supplied script. Human listening verification is pending.",
+  "timestampBasis": "Each segment covers a contiguous review window on the gapless-decoded MP3 timeline. Scene narration times estimate speech edges within those windows.",
+  "textBasis": "Edited ASR reading with normalized spelling and punctuation. Square brackets identify undecided alternatives or unclear words. Review notes describe discrepancies without substituting script text.",
+  "runtime": "whisper.cpp v1.9.2, Windows x64 CPU",
+  "reviewEvidence": {
+    "smallFull": "renders/kwk05b/review/small-full.json",
+    "mediumFull": "renders/kwk05b/review/medium-full.json",
+    "mediumPassages": "renders/kwk05b/review/medium-part01.json through medium-part17.json",
+    "voiceActivity": "renders/kwk05b/review/vad-detail.txt"
+  },
+  "timelineProposal": {
+    "fps": 30,
+    "narrationStartFrameWithIntro": 150,
+    "narrationStartFrameWithoutIntro": 0,
+    "narrationDurationFrames": 6371,
+    "firstSceneDurationFramesWithoutIntro": 950,
+    "trailer": {
+      "outroStartFrameWithIntro": 6527,
+      "outroIncomingOverlapFrames": 15
+    },
+    "totalDurationFrames": {
+      "bothBrandingClips": 6677,
+      "introOnly": 6542,
+      "outroOnly": 6527,
+      "withoutBrandingClips": 6392
+    }
+  },
+  "segments": [
+    {
+      "id": 1,
+      "startMs": 0,
+      "endMs": 10000,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "வணக்கம் [அல்லது வணக்கங்க]. காஃபி வித் கமலா அப்படிங்கிற இந்த யூடியூப் சேனல் மூலமா உங்க எல்லார் கூடயும் மறுபடியும் பேசுறதுல ரொம்ப சந்தோஷங்க.",
+      "reviewNote": "The full passes read வணக்கம். A short pass ends the greeting in ங்க. The English channel name is rendered phonetically.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 2,
+      "startMs": 10000,
+      "endMs": 23900,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "இந்த சேனல் ஆரம்பிச்சு நான் போட்ட என்னுடைய [introductory] வீடியோ நல்லாவே reach ஆயிருந்துச்சுங்க. நிறைய பேர் பாத்துட்டு like பண்ணியிருக்கீங்க, subscribe கூட பண்ணியிருக்கீங்க. ரொம்ப சந்தோஷங்க.",
+      "reviewNote": "Code-switched words and the verbs in the thank-you need listening review. The full small pass loses most of the thank-you.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 3,
+      "startMs": 23900,
+      "endMs": 31550,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "இன்னிக்கு முதல் முறையா ஒரு டாபிக் எடுத்து அதைப் பத்தி பேசலாம்னு இருக்கேன். என்ன டாபிக் எடுத்து பேசலாம்னு யோசிச்சேங்க.",
+      "reviewNote": "The second sentence is supported by the clipped passes and adds to the script.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 4,
+      "startMs": 31550,
+      "endMs": 41550,
+      "sceneIds": [
+        "S02"
+      ],
+      "text": "பிள்ளையார் சுழி போட்டு செயல் எதையும் தொடங்குன்னு பெரியவர் [கூறுவாங்க]. அதைப் பத்தி பேசுனா நல்ல தொடக்கமா இருக்கும்னு யோசிச்சேங்க.",
+      "reviewNote": "The direct decode and short pass agree on the added good-opening comment. The exact elders phrase varies.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 5,
+      "startMs": 41550,
+      "endMs": 52280,
+      "sceneIds": [
+        "S03"
+      ],
+      "text": "பிள்ளையார் சுழி போட்டுத்தான் செயல் எதையும் தொடங்கணும்னு ஏன் சொன்னாங்க? அதனோட அர்த்தம் என்ன? எனக்குத் தெரிஞ்ச ஒரு சில விஷயத்தை share பண்ணிக்கிறேங்க.",
+      "reviewNote": "The PDF's separate why-write-it sentence appears consolidated. The beginning of the scene and its last verb need listening review.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 6,
+      "startMs": 52280,
+      "endMs": 64480,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "நாம தொடங்குற காரியம் எந்த தங்குதடையும் இல்லாம விநாயகப் பெருமானோட அருளால நல்லபடியா நடக்கணும் [என்கிறதுக்காக] நாம பிள்ளையார் சுழி போட்டு ஆரம்பிக்கிறோம்.",
+      "reviewNote": "The linking phrase after நடக்கணும் is uncertain.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 7,
+      "startMs": 64480,
+      "endMs": 78680,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "சரி, அது எப்படி [உங்கிற] ஒற்றை எழுத்து பிள்ளையார் சுழி ஆச்சு? தெரிஞ்சுக்கலாமா? பிள்ளையாரோட முக அமைப்பே பிரணவ மந்திரமான ஓம்ங்கிற மாதிரிதாங்க இருக்கும்.",
+      "reviewNote": "The single-letter question has inconsistent readings. The phonetic Om comparison is clear by context and cross-pass agreement.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 8,
+      "startMs": 78680,
+      "endMs": 94640,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "பிள்ளையாரோட இடது காதுல ஆரம்பிச்சு வலது காது வரைக்கும் வந்து, அப்படியே தும்பிக்கையோட அடிபாகத்துல சுருண்டிருக்குற இடம் வரைக்கும் பாத்தோம்னா, ஓம்ங்கிறது நமக்கு நல்ல தெளிவா தெரியுங்க.",
+      "reviewNote": "The recording adds the ear-to-ear and trunk description.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 9,
+      "startMs": 94640,
+      "endMs": 104460,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "ஓம் அப்படிங்கிறது அகரம், உகரம், மகரம் மூணும் சேர்ந்ததுதாங்க. அந்த [அ, உ, ம்]…",
+      "reviewNote": "Ordering of the three terms agrees across passes. The three isolated sounds and their pronunciation are flagged.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 10,
+      "startMs": 104460,
+      "endMs": 120120,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "மூணு எழுத்தும் ஒண்ணா சேர்ந்து சொன்னா ஓம்ங்கிற ஒலி வருங்க. அந்த மூணு எழுத்துகள்ல மையமா இருக்குற [உ]. உகரம்தாங்க நாம பிள்ளையார் சுழியா போடுறோம். இது ஒரு விளக்கம்.",
+      "reviewNote": "The localized decode confirms the repeated middle-sound emphasis. The isolated vowel before உகரம் is unclear.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 11,
+      "startMs": 120120,
+      "endMs": 136360,
+      "sceneIds": [
+        "S07",
+        "S08"
+      ],
+      "text": "வேற ஒரு தத்துவம் கூட இந்த பிள்ளையார் சுழிக்கு இருக்குங்க. பிள்ளையார் சுழி ஒரு முதலும் முடிவும் இல்லாத பூஜ்ய வடிவத்துல ஆரம்பிக்குதுங்க. அது ஆதியும் அந்தமும் இல்லாத இறைவனைக் குறிக்கிறதா நாம எடுத்துக்கணும்.",
+      "reviewNote": "ஆதியும் அந்தமும் இல்லாத is an addition. பூஜ்ய is a spelling normalization of the model's zero-form word.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 12,
+      "startMs": 136360,
+      "endMs": 149380,
+      "sceneIds": [
+        "S09"
+      ],
+      "text": "இறைவன் அருளால அந்த பூஜ்யத்துல இருந்து நாம் ஆரம்பிக்கிற செயலானது அடுத்த நிலைக்குப் போகுறத [சொல்றதுதாங்க], அந்த பூஜ்ய வடிவத்துல இருந்து வர்ற அந்த வளைவு.",
+      "reviewNote": "Exact links between the two descriptions vary. The decodes agree on அடுத்த நிலை and the curve.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 13,
+      "startMs": 149380,
+      "endMs": 160910,
+      "sceneIds": [
+        "S10"
+      ],
+      "text": "அந்த செயலானது இறைவன் அருளால எந்த தங்குதடையும் இல்லாம தொடர்ந்து நடந்துகிட்டே இருக்கணும். அப்படிங்கிறதை உணர்த்துதாங்க அந்த நேர்க்கோடு.",
+      "reviewNote": "A zero-duration repetition appeared in a raw pass at the start of the sentence.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 14,
+      "startMs": 160910,
+      "endMs": 179990,
+      "sceneIds": [
+        "S10"
+      ],
+      "text": "ஆக மொத்தம், இறைவன் அருளால ஆரம்பிக்கப்பட்டு, அவன் அருளால [விரிவடைந்து], எந்த தடையும் இல்லாம ஆரம்பிச்ச நல்ல காரியம் தொடர்ந்துகிட்டே இருக்கணுங்கிறதுக்காகத்தாங்க நாம பிள்ளையார் சுழி போட்டு எந்த ஒரு செயலையும் தொடங்குறோம். இப்போ புரியுதாங்க?",
+      "reviewNote": "The expansion word varies and the last sentence adds a phrase about starting any undertaking. A duplicate machine line straddled the following boundary.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 15,
+      "startMs": 179990,
+      "endMs": 191900,
+      "sceneIds": [
+        "S11"
+      ],
+      "text": "எது எப்படியோ, ஒரு விஷயத்தை இறைவன் அருளால ஆரம்பிச்சாலும் நம்மோட முயற்சி தொடர்ந்துகிட்டே இருந்தால்தாங்க, நமக்கு அதுல வெற்றி நிச்சயமா கிடைக்கும்.",
+      "reviewNote": "The success phrase is longer than the script. Several short decodes disagree on the exact pronouns.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 16,
+      "startMs": 191900,
+      "endMs": 203630,
+      "sceneIds": [
+        "S12"
+      ],
+      "text": "இந்த விளக்கம் உங்களுக்கு பிடிச்சிருக்கும்னு நினைக்கிறேன். பிடிச்சிருந்தா ஒரு like பண்ணுங்க. தொடர்ந்து என்னுடைய பதிவுகளைக் கேட்கணும்னு நினைச்சீங்கன்னா subscribe பண்ணுங்க. இன்னைக்கு [ஆன்மிகம்].",
+      "reviewNote": "ஆன்மிகம் is a candidate reading of யான் மீகம். Confirm the future-posts phrase and code-switched verbs by listening.",
+      "pendingListeningReview": true
+    },
+    {
+      "id": 17,
+      "startMs": 203630,
+      "endMs": 212340,
+      "sceneIds": [
+        "S12"
+      ],
+      "text": "அடுத்த எபிசோட்ல வேற ஒரு விஷயத்தைப் பத்தி பேசலாம்னு யோசிக்கிறேங்க. அதுவரைக்கும் bye. மீண்டும் மீண்டும் சந்திப்போம்.",
+      "reviewNote": "The two short decodes support the next-topic tease and the repeated மீண்டும். A line like tata or a second bye is unresolved.",
+      "pendingListeningReview": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "narrationStartMs": 350,
+      "narrationEndMs": 31420,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": -18,
+      "clipStartFrameWithIntro": 132,
+      "incomingOverlapFrames": 18,
+      "durationFrames": 968
+    },
+    {
+      "id": "S02",
+      "narrationStartMs": 31680,
+      "narrationEndMs": 41120,
+      "timingConfidence": "high-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 943,
+      "clipStartFrameWithIntro": 1093,
+      "incomingOverlapFrames": 7,
+      "durationFrames": 307
+    },
+    {
+      "id": "S03",
+      "narrationStartMs": 41890,
+      "narrationEndMs": 52030,
+      "timingConfidence": "high-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 1236,
+      "clipStartFrameWithIntro": 1386,
+      "incomingOverlapFrames": 14,
+      "durationFrames": 338
+    },
+    {
+      "id": "S04",
+      "narrationStartMs": 52480,
+      "narrationEndMs": 64380,
+      "timingConfidence": "high-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 1562,
+      "clipStartFrameWithIntro": 1712,
+      "incomingOverlapFrames": 12,
+      "durationFrames": 378
+    },
+    {
+      "id": "S05",
+      "narrationStartMs": 64670,
+      "narrationEndMs": 94430,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 1933,
+      "clipStartFrameWithIntro": 2083,
+      "incomingOverlapFrames": 7,
+      "durationFrames": 913
+    },
+    {
+      "id": "S06",
+      "narrationStartMs": 94910,
+      "narrationEndMs": 119900,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 2834,
+      "clipStartFrameWithIntro": 2984,
+      "incomingOverlapFrames": 12,
+      "durationFrames": 774
+    },
+    {
+      "id": "S07",
+      "narrationStartMs": 120320,
+      "narrationEndMs": 123710,
+      "timingConfidence": "high-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 3598,
+      "clipStartFrameWithIntro": 3748,
+      "incomingOverlapFrames": 10,
+      "durationFrames": 125
+    },
+    {
+      "id": "S08",
+      "narrationStartMs": 124160,
+      "narrationEndMs": 136360,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 3713,
+      "clipStartFrameWithIntro": 3863,
+      "incomingOverlapFrames": 10,
+      "durationFrames": 384
+    },
+    {
+      "id": "S09",
+      "narrationStartMs": 136590,
+      "narrationEndMs": 149250,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 4091,
+      "clipStartFrameWithIntro": 4241,
+      "incomingOverlapFrames": 6,
+      "durationFrames": 396
+    },
+    {
+      "id": "S10",
+      "narrationStartMs": 149590,
+      "narrationEndMs": 179950,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 4480,
+      "clipStartFrameWithIntro": 4630,
+      "incomingOverlapFrames": 7,
+      "durationFrames": 925
+    },
+    {
+      "id": "S11",
+      "narrationStartMs": 180190,
+      "narrationEndMs": 191650,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 5399,
+      "clipStartFrameWithIntro": 5549,
+      "incomingOverlapFrames": 6,
+      "durationFrames": 361
+    },
+    {
+      "id": "S12",
+      "narrationStartMs": 192030,
+      "narrationEndMs": 211870,
+      "timingConfidence": "medium-machine",
+      "listeningVerified": false,
+      "clipStartFrameRelativeToNarration": 5750,
+      "clipStartFrameWithIntro": 5900,
+      "incomingOverlapFrames": 10,
+      "durationFrames": 642
+    }
+  ]
+}

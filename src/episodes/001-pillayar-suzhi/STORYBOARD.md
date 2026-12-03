@@ -1,6 +1,6 @@
 # Pillayar Suzhi | பிள்ளையார் சுழி
 
-The reference is the [supplied narration script](../../../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf). On-screen Tamil is condensed for reading while the narration keeps its conversational phrasing. All twelve scenes are accepted for production. See [timing.ts](timing.ts) for current durations and actual overlaps and the [episode editing guide](EPISODE.md) for the KWK-04 closure.
+The reference is the [supplied narration script](../../../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf). On-screen Tamil is condensed for reading while the narration keeps its conversational phrasing. The table records the twelve KWK-04 scene approvals. See [the expanded storyboard](KWK-05C.1.md#3-proposed-expanded-storyboard), [review implementation](KWK-05C.2.md) and [visual timing](visual-timing.ts) for the subsequent narrated review.
 
 | Scene | Narration reference | Concept and animation style | Artwork and engines | Editorial transition cue | Cultural and factual review |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ The reference is the [supplied narration script](../../../public/episodes/001-pi
 
 Run `npm run studio` and open the **PillayarSuzhi** folder. **PillayarSuzhi-S01** through **PillayarSuzhi-S12** each preview independently at 1920 × 1080 and 30 FPS. Set the composition’s `seconds` input to adjust its duration. Choreography scales on shorter cuts and holds its final state on longer cuts. [Scene preview registration](previews.tsx)
 
-Open **PillayarSuzhiEpisode** for the assembled edit, **PillayarSuzhiTransitionPreview** for selected transitions, or **PillayarSuzhiStrokeApproval** for the accepted handwriting and conceptual reveals. The local preview commands use one Remotion worker.
+Open **PillayarSuzhiEpisode** for the assembled narrated edit, **PillayarSuzhiTransitionPreview** for the silent KWK-04 transition reel, or **PillayarSuzhiStrokeApproval** for the accepted handwriting and conceptual reveals. The [episode guide](EPISODE.md#local-rendering) lists the current episode preview commands.
 
 ```powershell
 npm run render:pillayar-preview

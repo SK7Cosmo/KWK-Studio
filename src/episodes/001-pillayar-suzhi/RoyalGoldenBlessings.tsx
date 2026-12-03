@@ -24,12 +24,23 @@ const details = [
 
 const { theme } = resolveAnimationStyle("goldenDevotional", { background: "#180a0b" });
 
-export function RoyalGoldenBlessings({ seconds }: SceneProps) {
+export function RoyalGoldenBlessings({ seconds, narration }: SceneProps & { narration?: {
+  invocation: number; details: number; caption: number;
+} }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lastFrame = Math.max(1, secondsToFrames(seconds, fps) - 1);
+  const at = (position: number) => {
+    if (!narration) return lastFrame * position;
+    const landmarks = [[0, 0], [.18, narration.invocation], [.41, narration.details], [.77, narration.caption], [1, seconds]];
+    const next = landmarks.findIndex(([fraction]) => fraction >= position);
+    if (next === 0) return 0;
+    const [left, start] = landmarks[next - 1];
+    const [right, end] = landmarks[next];
+    return secondsToFrames(start + (end - start) * (position - left) / (right - left), fps);
+  };
   const cue = (start: number, end: number) => progressAtFrame(frame, {
-    delay: lastFrame * start, duration: lastFrame * (end - start), easing: "inOutCubic",
+    delay: at(start), duration: at(end) - at(start), easing: "inOutCubic",
   });
   const atmosphere = cue(0, .16);
   const complete = cue(.62, .83);
@@ -54,7 +65,7 @@ export function RoyalGoldenBlessings({ seconds }: SceneProps) {
         sweep={sweep} sweepOpacity={.27 * Math.sin(Math.PI * sweep)}
         zoom={1 + .028 * frame / lastFrame} />
       <KineticTypography lang="ta" font="serif" text="விநாயகர் அருளுடன்" reveal="line"
-        delay={seconds * .77} duration={seconds * .105} slide={10}
+        delay={narration?.caption ?? seconds * .77} duration={seconds * .105} slide={10}
         style={{ position: "absolute", left: "20%", top: "84%", width: "60%", textAlign: "center",
           fontSize: 50, fontWeight: 650, color: "#ffe7ba", textShadow: "0 2px 14px #160607" }} />
     </AbsoluteFill>

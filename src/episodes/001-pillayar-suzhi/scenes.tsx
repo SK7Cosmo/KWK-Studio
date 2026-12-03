@@ -13,14 +13,14 @@ import { progressAtFrame } from "../../utils/timing";
 import { secondsToFrames } from "../../utils/video";
 import { Coffee } from "./artwork/Coffee";
 import { ganeshaStudy } from "./artwork/Ganesha";
-import { Growth } from "./artwork/Growth";
+import { Growth, type GrowthTiming } from "./artwork/Growth";
 import { FountainPen, PaperGrain } from "./artwork/Paper";
 import { PillayarSuzhiMark } from "./artwork/PillayarSuzhiMark";
 
 export type SceneProps = { seconds: number };
 type Tone = Parameters<typeof resolveAnimationStyle>[0];
 
-function area(x: number, y: number, w: number, h?: number): CSSProperties {
+export function area(x: number, y: number, w: number, h?: number): CSSProperties {
   return { position: "absolute", left: x + "%", top: y + "%", width: w + "%",
     height: h === undefined ? undefined : h + "%" };
 }
@@ -35,7 +35,7 @@ function useCues(seconds: number) {
   return { beat, cue };
 }
 
-function SceneSurface({ tone, background, children, dark = false }: {
+export function SceneSurface({ tone, background, children, dark = false }: {
   tone: Tone; background: string; children: ReactNode; dark?: boolean;
 }) {
   const { theme } = resolveAnimationStyle(tone);
@@ -47,12 +47,12 @@ function SceneSurface({ tone, background, children, dark = false }: {
   </Stage>;
 }
 
-function Caption({ children, style, sans = false }: { children: ReactNode; style: CSSProperties; sans?: boolean }) {
+export function Caption({ children, style, sans = false }: { children: ReactNode; style: CSSProperties; sans?: boolean }) {
   return <div lang="ta" style={{ fontFamily: tamilFonts[sans ? "sans" : "serif"], fontWeight: 650,
     lineHeight: 1.55, ...style }}>{children}</div>;
 }
 
-function Label({ children, style }: { children: ReactNode; style: CSSProperties }) {
+export function Label({ children, style }: { children: ReactNode; style: CSSProperties }) {
   return <Caption sans style={{ fontSize: 34, fontWeight: 550, ...style }}>{children}</Caption>;
 }
 
@@ -76,11 +76,24 @@ const titleUnderline = { viewBox: "0 0 560 48", paths: [
   { d: "M69 32C189 23 283 25 358 28", width: 1.4 },
 ] };
 
-export function Notebook({ seconds }: SceneProps) {
+export function Notebook({ seconds, narration }: SceneProps & { narration?: {
+  paper: number; title: number; underline: number;
+  strokes: readonly [number, number, number, number, number]; complete: number;
+} }) {
   const { beat, cue } = useCues(seconds);
   const { cue: pen } = useCues(seconds * .75);
-  const ink = cue(.65, 1.25);
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = (at: number, end: number) => progressAtFrame(frame, {
+    delay: secondsToFrames(at, fps), duration: secondsToFrames(end, fps) - secondsToFrames(at, fps), easing: "outCubic",
+  });
+  const ink = narration ? p(narration.title, narration.underline + .2) : cue(.65, 1.25);
   const focus = cue(1.45, 2);
+  const strokes = narration ? [
+    p(narration.strokes[0], narration.strokes[1]), p(narration.strokes[1], narration.strokes[2]),
+    p(narration.strokes[2], narration.strokes[3]), p(narration.strokes[3], narration.strokes[4]),
+    p(narration.strokes[4], narration.complete),
+  ] as const : [pen(.88, .82), pen(1.70, .97), pen(2.67, .7), pen(3.45, .48), pen(4, .48)] as const;
   return <SceneSurface tone="traditionalInk" background="radial-gradient(ellipse at 51% 21%, #ba8661, #6d4538 64%, #4e3029)" dark>
     <svg viewBox="0 0 960 540" width="100%" height="100%" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
       {Array.from({ length: 20 }, (_, i) => <path key={i} d={`M0 ${20 + i * 29}Q400 ${-2 + i * 30} 960 ${34 + i * 29}`}
@@ -88,18 +101,16 @@ export function Notebook({ seconds }: SceneProps) {
     </svg>
     <div style={{ ...area(10, 12, 79, 76), transform: `rotate(-3deg) scale(${1 + focus * .045})`, transformOrigin: "57% 54%",
       boxShadow: "0 26px 55px #28150fa0, 5px 10px #ae8158, 9px 16px #5d382b" }}>
-      <PaperAnimation effect="notebook" preset="sketchbook" duration={beat * .64}
+      <PaperAnimation effect="notebook" preset="sketchbook" delay={narration?.paper} duration={beat * .64}
         colors={{ surface: "#fbefd4", edge: "#c9a27f", ruling: "#77574026" }}>
         <div style={{ ...area(15, 24, 74, 44), color: "#422e29" }}>
           <div style={{ clipPath: `inset(0 ${100 * (1 - ink)}% 0 0)` }}>
             <Caption style={{ fontSize: 99, fontWeight: 760 }}>பிள்ளையார் சுழி</Caption>
           </div>
-          <StrokeDrawing artwork={titleUnderline} preset="ink" stroke="#83543c" delay={beat * 1.28}
+          <StrokeDrawing artwork={titleUnderline} preset="ink" stroke="#83543c" delay={narration?.underline ?? beat * 1.28}
             duration={beat * .88} style={{ width: "98%", height: "23%" }} />
         </div>
-        <PillayarSuzhiMark ink="#422e29" style={area(34, 53, 31, 41)} progress={[
-          pen(.88, .82), pen(1.70, .97), pen(2.67, .7), pen(3.45, .48), pen(4, .48),
-        ]} />
+        <PillayarSuzhiMark ink="#422e29" style={area(34, 53, 31, 41)} progress={strokes} />
       </PaperAnimation>
     </div>
     <div style={{ ...area(63, 67, 29, 14), transform: "rotate(-24deg)", filter: "drop-shadow(1px 13px 9px #341f27a8)" }}>
@@ -110,7 +121,7 @@ export function Notebook({ seconds }: SceneProps) {
 
 const questionInk = { viewBox: "0 0 397 22", paths: [{ d: "M4 16Q176 1 392 9", width: 1.6 }] };
 
-export function Questions({ seconds }: SceneProps) {
+export function Questions({ seconds, narration }: SceneProps & { narration?: { first: number; underline: number; meaning: number } }) {
   const { beat } = useCues(seconds);
   return <SceneSurface tone="parchment" background="radial-gradient(ellipse at 69% 36%, #f7dbad, #e0af7a 73%, #c19164)">
     <svg viewBox="0 0 960 540" width="100%" height="100%" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
@@ -120,12 +131,12 @@ export function Questions({ seconds }: SceneProps) {
       <path d="M62 88v36m-18-18h36M859 104v42m-21-21h42" stroke="#ae6549" opacity=".48" />
     </svg>
     <KineticTypography lang="ta" font="serif" text={"ஏன் பிள்ளையார் சுழி\nபோட வேண்டும்?"}
-      keywords={["ஏன்"]} highlight="#933d2b" questionMark delay={beat * .16} stagger={beat * .13} duration={beat * .56}
+      keywords={["ஏன்"]} highlight="#933d2b" questionMark delay={narration?.first ?? beat * .16} stagger={beat * .13} duration={beat * .56}
       style={{ ...area(10, 21, 83), fontSize: 87, fontWeight: 720, color: "#402628", lineHeight: 1.37 }} />
-    <StrokeDrawing artwork={questionInk} stroke="#9a4d31" duration={beat * .65} delay={beat * .85}
+    <StrokeDrawing artwork={questionInk} stroke="#9a4d31" duration={beat * .65} delay={narration?.underline ?? beat * .85}
       style={area(10, 43, 28, 5)} />
     <KineticTypography lang="ta" text="அதோட அர்த்தம் என்ன?" keywords={["அர்த்தம்"]} highlight="#933d2b" questionMark
-      delay={beat * 1.23} stagger={beat * .17} duration={beat * .62}
+      delay={narration?.meaning ?? beat * 1.23} stagger={beat * .17} duration={beat * .62}
       style={{ ...area(24, 65, 70), fontSize: 73, fontWeight: 650, color: "#532d29" }} />
   </SceneSurface>;
 }
@@ -232,20 +243,20 @@ export function Forms({ seconds, step }: SceneProps & { step: 0 | 1 | 2 }) {
   </SceneSurface>;
 }
 
-export function Effort({ seconds }: SceneProps) {
+export function Effort({ seconds, growth }: SceneProps & { growth?: GrowthTiming }) {
   const { beat } = useCues(seconds);
   return <SceneSurface tone="layeredPaperCut" background="#e7d7ac">
-    <Growth seconds={seconds} beat={beat} />
+    <Growth seconds={seconds} beat={beat} timing={growth} />
     <KineticTypography lang="ta" font="serif" text={"முயற்சி\nதொடரட்டும்"} reveal="line"
-      delay={beat * .37} stagger={beat * .28} duration={beat * .76}
+      delay={growth?.stem ?? beat * .37} stagger={beat * .28} duration={beat * .76}
       style={{ ...area(8.5, 26, 45), fontSize: 91, lineHeight: 1.39, fontWeight: 720, color: "#304330" }} />
     <div style={{ ...area(9, 59, 36, .25), background: "#746343", opacity: .55 }} />
   </SceneSurface>;
 }
 
-function Engagement({ kind, children }: { kind: "like" | "subscribe"; children: ReactNode }) {
-  return <span lang="en" style={{ display: "inline-flex", gap: 12, alignItems: "center", fontSize: 30 }}>
-    <svg viewBox="0 0 32 32" width="35" height="35" aria-hidden="true" fill="none" stroke="currentColor"
+export function Engagement({ kind, children, size = 30 }: { kind: "like" | "subscribe"; children?: ReactNode; size?: number }) {
+  return <span lang="en" style={{ display: "inline-flex", gap: 12, alignItems: "center", fontSize: size }}>
+    <svg viewBox="0 0 32 32" width={size + 5} height={size + 5} aria-hidden="true" fill="none" stroke="currentColor"
       strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       {kind === "like"
         ? <path d="M5 14h5v13H5zm5 1q5-3 6-10 4-2 5 2l-1 6h6q3 0 2 4l-3 8q-1 2-4 2H10" />

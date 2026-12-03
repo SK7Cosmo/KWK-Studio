@@ -22,8 +22,16 @@ Develop and review the twelve scenes for the approved Tamil script. See the [sto
 
 ## KWK-05 · Narration synchronization
 
-**Awaiting final narration.** Once available, align the recording to the episode, adjust animation cues, and review Tamil legibility, pacing and audio levels before production export.
+**Complete.** The original Tamil recording and 12 approved cues drive the canonical episode. The [final QA report](../src/episodes/001-pillayar-suzhi/KWK-05F.md) records the review of timing, picture and audio.
 
-## KWK-07/KWK-08 · Episode-level theme customization
+## KWK-06A · Pillayar Suzhi production
+
+**Complete.** The developer approved the 1080p production master. The [production report](../src/episodes/001-pillayar-suzhi/KWK-06A.md) records the exact delivery checksum, the verification results and the local regeneration command.
+
+## KWK-07 · Pillayar Suzhi archival
+
+The [archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) records verification, storage and the cleanup status. The [cleanup plan](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md) includes the original inventory and review evidence regeneration commands.
+
+## KWK-08 · Episode-level theme customization
 
 Provide a way to select and override the shared theme for an entire episode. Keep scene-level overrides available for exceptions and preserve the established defaults for existing episodes.

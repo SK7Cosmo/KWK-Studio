@@ -13,6 +13,7 @@
     "render:pillayar": "remotion render src/index.ts PillayarSuzhiEpisode",
     "render:pillayar-preview": "remotion render src/index.ts PillayarSuzhiTransitionPreview renders/kwk04/PillayarSuzhiTransitions-540p.mp4 --scale=0.5",
     "render:test": "remotion render src/index.ts AnimationTimingPreview renders/timing-test.mp4 --scale=0.25 --frames=0-59",
+    "review:narration": "node scripts/review-narration.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts"
   },
@@ -32,6 +33,7 @@
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.1",
     "typescript": "5.9.3"
   }
 }

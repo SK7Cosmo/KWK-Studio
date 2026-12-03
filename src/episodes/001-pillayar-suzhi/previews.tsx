@@ -61,7 +61,7 @@ const sceneMetadata: CalculateMetadataFunction<SceneProps> = ({ props, defaultPr
 
 export function PillayarSuzhiPreviews() {
   return <Folder name="PillayarSuzhi">
-    {scenes.map(({ id, component }) => {
+    {scenes.map(({ id, component }: SceneDefinition) => {
       const seconds = id === "S04" ? royalGoldenSeconds : previewSeconds;
       return <Composition key={id} id={`PillayarSuzhi-${id}`}
         component={component} defaultProps={{ seconds }} calculateMetadata={sceneMetadata}

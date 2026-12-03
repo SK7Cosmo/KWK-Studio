@@ -1,5 +1,5 @@
 import type { TransitionProps } from "../../engines/Transition";
-import { secondsToFrames } from "../../utils/video";
+import { secondsToFrames } from "../../utils/video.ts";
 
 type SceneId = `S${string}`;
 type Transition = { seconds: number; effect: TransitionProps["effect"] };

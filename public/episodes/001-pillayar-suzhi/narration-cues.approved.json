@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "001-pillayar-suzhi",
+  "source": "public/episodes/001-pillayar-suzhi/Pillayar Suzhi Voice.mp3",
+  "sourceSha256": "d526270ea72876914dbe06ce0e960b10e3dc61a50930385bbf38b3c00a6573ff",
+  "transcript": "src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json",
+  "timestampBasis": "Seconds relative to the decoded recording's start.",
+  "fps": 30,
+  "ticksPerSecond": 30000,
+  "decodedDurationSeconds": 212.34,
+  "scenes": [
+    {
+      "id": "S01",
+      "startTick": 10500,
+      "endTick": 942600,
+      "startSeconds": 0.35,
+      "endSeconds": 31.42,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:15.422Z"
+    },
+    {
+      "id": "S02",
+      "startTick": 950400,
+      "endTick": 1233600,
+      "startSeconds": 31.68,
+      "endSeconds": 41.12,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:24.100Z"
+    },
+    {
+      "id": "S03",
+      "startTick": 1256700,
+      "endTick": 1560900,
+      "startSeconds": 41.89,
+      "endSeconds": 52.03,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:17.976Z"
+    },
+    {
+      "id": "S04",
+      "startTick": 1574400,
+      "endTick": 1931400,
+      "startSeconds": 52.48,
+      "endSeconds": 64.38,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:14.257Z"
+    },
+    {
+      "id": "S05",
+      "startTick": 1940100,
+      "endTick": 2832900,
+      "startSeconds": 64.67,
+      "endSeconds": 94.43,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:21.974Z"
+    },
+    {
+      "id": "S06",
+      "startTick": 2847300,
+      "endTick": 3597000,
+      "startSeconds": 94.91,
+      "endSeconds": 119.9,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:06.427Z"
+    },
+    {
+      "id": "S07",
+      "startTick": 3609600,
+      "endTick": 3711300,
+      "startSeconds": 120.32,
+      "endSeconds": 123.71,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:02.412Z"
+    },
+    {
+      "id": "S08",
+      "startTick": 3724800,
+      "endTick": 4090800,
+      "startSeconds": 124.16,
+      "endSeconds": 136.36,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:28:09.942Z"
+    },
+    {
+      "id": "S09",
+      "startTick": 4097700,
+      "endTick": 4477500,
+      "startSeconds": 136.59,
+      "endSeconds": 149.25,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:57.942Z"
+    },
+    {
+      "id": "S10",
+      "startTick": 4487700,
+      "endTick": 5398500,
+      "startSeconds": 149.59,
+      "endSeconds": 179.95,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:51.646Z"
+    },
+    {
+      "id": "S11",
+      "startTick": 5405700,
+      "endTick": 5749500,
+      "startSeconds": 180.19,
+      "endSeconds": 191.65,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:45.990Z"
+    },
+    {
+      "id": "S12",
+      "startTick": 5760900,
+      "endTick": 6356100,
+      "startSeconds": 192.03,
+      "endSeconds": 211.87,
+      "listeningVerified": true,
+      "approvedAt": "2026-12-03T04:27:34.713Z"
+    }
+  ]
+}

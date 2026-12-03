@@ -203,13 +203,13 @@ Studio **TransitionPreview** · `npm run render -- TransitionPreview renders/tra
 
 ## Pillayar Suzhi scene catalog
 
-The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps IDs to components. The [episode timeline](../src/episodes/001-pillayar-suzhi/timing.ts) owns durations, narration references, overlap lengths and cue offsets. Entry and exit below name the default assembled effects. Omit the intro for a direct S01 opening or the outro to end on S12. Each individual preview is unbranded and accepts a `seconds` input. Its out-of-context length may differ from the episode edit. The render commands double as the exact Studio IDs.
+The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps the original preview IDs to components. Each individual preview is unbranded and accepts a `seconds` input. The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) adds the approved expansions and uses [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) for picture overlaps and phrase cues. The render commands below identify the independent scene previews by their exact Studio IDs.
 
 ### S01 · Welcome over coffee
 
 - **Implementation and art** `Welcome` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx) supplies the room and table. [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) supplies the brass tumbler, davara and steam.
 - **Visual and engines** `LayeredIllustration` pans the morning room and the new coffee set. The cup uses tapered brass profiles, reflected light, froth and frame-driven SVG vapor. `KineticTypography` introduces the greeting and thanks.
-- **Transitions and reuse** Crossfade from intro, exit via paper to S02. Adjust the [coffee set options](#reusable-filter-coffee-artwork) or replace the Tamil greeting for another opener. For a preparation shot, author the pouring motion around the reusable cup.
+- **Transitions and reuse** In the narrated cut, S01 begins on a cut after the intro and exits via paper to S02. Adjust the [coffee set options](#reusable-filter-coffee-artwork) or replace the Tamil greeting for another opener. For a preparation shot, author the pouring motion around the reusable cup.
 - **Studio/render** `npm run render -- PillayarSuzhi-S01 renders/S01.mp4`
 
 ### S02 · Notebook and handwriting
@@ -345,13 +345,17 @@ npm exec -- remotion still src/index.ts PillayarSuzhi-S12 renders/kwk04a/Pillaya
 | [src/episodes/001-pillayar-suzhi/artwork/](../src/episodes/001-pillayar-suzhi/artwork/) | TSX-authored SVG. The Ganesha face is a line study, the Pillayar Suzhi mark is a trace, and `Coffee`, `Growth`, the pen and `PaperGrain` are programmatically authored illustrations. The royal artwork component overlays SVG masks on the JPEG. | Episode-owned implementations that can serve as templates. The Ganesha line study's contextual credit is recorded in the [storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md). Check the underlying reference rights before repurposing source-based artwork. |
 | [public/assets/illustrations/](../public/assets/illustrations/) and [src/illustrations/](../src/illustrations/) | The shared public illustration directory is empty except for its placeholder. [OrbitStudy.tsx](../src/illustrations/OrbitStudy.tsx) and [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) draw shared SVG illustrations in code. | Reusable. The current visual SVGs live in TSX paths and primitives. |
 | [public/assets/textures/](../public/assets/textures/) | Empty except for its placeholder. Episode grain comes from [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx), with CSS paper textures in [PaperAnimation.tsx](../src/engines/PaperAnimation.tsx). | The directory is for future reusable texture files. |
-| [public/assets/audio/](../public/assets/audio/) and the [episode media directory](../public/episodes/001-pillayar-suzhi/) | The shared audio directory is empty except for its placeholder. This episode is awaiting its narration recording. The intro and outro MP4s can supply their own audio. | Shared sound assets belong under `public/assets/audio/`. Episode narration belongs under the episode's public directory. See [episode audio setup](../src/episodes/001-pillayar-suzhi/EPISODE.md#narration-and-artwork-review). |
+| [public/assets/audio/](../public/assets/audio/) and the [episode media directory](../public/episodes/001-pillayar-suzhi/) | The shared audio directory contains its placeholder. The episode directory contains the supplied [narration MP3](../public/episodes/001-pillayar-suzhi/Pillayar%20Suzhi%20Voice.mp3). The intro and outro MP4s supply their own audio. | The original recording is the source for [KWK-05B transcription and timing review](../src/episodes/001-pillayar-suzhi/KWK-05B.md). See [episode audio setup](../src/episodes/001-pillayar-suzhi/EPISODE.md#narration-and-artwork-review) for the composition inputs. |
 | [renders/](../renders/) | Git-ignored generated output. The local KWK-04 set under `renders/kwk04/` contains `PillayarSuzhi-S04-royal-golden-1080p.mp4`, `PillayarSuzhi-S04-royal-golden-midway-1080p.png`, `PillayarSuzhi-S04-royal-golden-complete-1080p.png` and `PillayarSuzhi-StrokeApproval-1080p.mp4`. | Review artifacts. They can be absent in a fresh checkout. Keep the working images and scenes in the source directories. |
 | [src/components/](../src/components/) and [src/utils/](../src/utils/) | Shared stage, branding, frame timing, Tamil text helpers and video-format configuration. | Reusable in future episodes. |
-| [src/engines/](../src/engines/) | Eight reusable frame-driven engines, including [Transition.tsx](../src/engines/Transition.tsx). | Engine-level controls are shared. Transition choices and timing are authored in each episode's [timeline](../src/episodes/001-pillayar-suzhi/timing.ts). |
+| [src/engines/](../src/engines/) | Eight reusable frame-driven engines, including [Transition.tsx](../src/engines/Transition.tsx). | Engine-level controls are shared. The episode [selects the effects](../src/episodes/001-pillayar-suzhi/timing.ts) and [fits the overlaps to the approved pauses](../src/episodes/001-pillayar-suzhi/visual-timing.ts). |
 | [src/theme/](../src/theme/) | Shared [theme presets](../src/theme/theme.ts), [animation palettes](../src/theme/animationStyles.ts) and font loader. | Shared defaults with per-scene overrides. |
 
 Creative approval records the developer's acceptance of the visual treatment. Publication clearance for the supplied raster artwork and branding media is a separate check. When adding an asset, record its provider, creator, source and known license or clearance in the owning episode's documentation.
+
+## Local narration cue review
+
+Run `npm run review:narration` for the standalone [narration reviewer](../src/narration-review/main.tsx). The [episode input](../src/episodes/001-pillayar-suzhi/narration-review.json) links the original recording, transcript and original script cues. The [KWK-05B transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) is the source for proposed speech intervals and review FPS. The reviewer uses the repository's Noto Sans Tamil font. The [review instructions](../README.md#review-narration-cues) cover playback, timestamp edits, human approval, JSON export and configuration for other episodes.
 
 ## Remotion Studio and local rendering
 
@@ -365,19 +369,20 @@ npm run render -- PillayarSuzhi-S11 renders/S11.mp4
 ```
 
 1. Open the local URL printed by Studio. Select a composition in the left sidebar and scrub the timeline to inspect animation.
-2. Expand **PillayarSuzhi** for S01–S12 and the stroke approval preview. In the composition inputs, adjust `seconds` on individual scene previews. Use the episode inputs for branding and narration. The format previews take `preset` and an optional `theme` override.
-3. Edit component props and cue data in source for engine previews and artwork. The previews use the shared engine APIs directly. To change the episode cut, edit [timing.ts](../src/episodes/001-pillayar-suzhi/timing.ts) and follow the [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md).
+2. Expand **PillayarSuzhi** for S01–S12 and the stroke approval preview. In the composition inputs, adjust `seconds` on individual scene previews. Select **PillayarSuzhiEpisode** for the full narrated cut and its branding inputs. The format previews take `preset` and an optional `theme` override.
+3. Edit component props and cue data in source for engine previews and artwork. The previews use the shared engine APIs directly. The episode cut uses [visual-timing.ts](../src/episodes/001-pillayar-suzhi/visual-timing.ts) and the [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json). See the [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md).
 4. Render an animation with the exact composition ID and an output path. The examples write into `renders/`. Add `--scale=0.5` for a smaller preview, or `--frames=0-59` to sample the first sixty frames of a sufficiently long composition.
 
-These are all **28 registered compositions**. The main registry is [Root.tsx](../src/Root.tsx).
+These are all **36 registered compositions**. The main registry is [Root.tsx](../src/Root.tsx).
 
 | Group | Registered composition IDs | Use |
 | --- | --- | --- |
 | Reusable engine previews | `StrokeDrawingPreview`, `TypographyPreview`, `ConceptDiagramPreview`, `LayeredIllustrationPreview`, `AmbientEffectsPreview`, `ShapeAnimationPreview`, `PaperAnimationPreview`, `TransitionPreview` | Individual engine demos. Edit [EnginePreviews.tsx](../src/compositions/EnginePreviews.tsx) or [EffectsPreviews.tsx](../src/compositions/EffectsPreviews.tsx) for sample data. |
 | Episode scene previews | `PillayarSuzhi-S01`, `PillayarSuzhi-S02`, `PillayarSuzhi-S03`, `PillayarSuzhi-S04`, `PillayarSuzhi-S05`, `PillayarSuzhi-S06`, `PillayarSuzhi-S07`, `PillayarSuzhi-S08`, `PillayarSuzhi-S09`, `PillayarSuzhi-S10`, `PillayarSuzhi-S11`, `PillayarSuzhi-S12` | Independent scene renders. Use the per-scene commands above. |
-| Complete episode | `PillayarSuzhiEpisode` | Assembled cut, optional branding and narration. Production command and prerequisites are in the [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering). |
+| Narrated expansion previews | `PillayarSuzhiExpanded-S01`, `PillayarSuzhiExpanded-S05`, `PillayarSuzhiExpanded-S06`, `PillayarSuzhiExpanded-S08`, `PillayarSuzhiExpanded-S09`, `PillayarSuzhiExpanded-S10`, `PillayarSuzhiExpanded-S12`, `PillayarSuzhiExpansionShowcase` | Seven independent scenes and a continuous 12-scene review showcase. Open **PillayarSuzhiNarrationReview** in Studio. |
+| Complete episode | `PillayarSuzhiEpisode` | Canonical narrated cut with the twelve approved scenes, 29 named nested sequences, and independently optional branding clips. The [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering) lists the full and focused preview commands. |
 | Landscape and portrait previews | `LandscapePreview`, `PortraitPreview` | The same orbit illustration in two layouts. See [FormatPreview.tsx](../src/compositions/FormatPreview.tsx) and [video.ts](../src/utils/video.ts). |
-| Creative approval previews | `PillayarSuzhiStrokeApproval`, `PillayarSuzhiTransitionPreview` | The handwriting and staged reveals, and selected assembled edits. Use the commands below. |
+| Creative approval previews | `PillayarSuzhiStrokeApproval`, `PillayarSuzhiTransitionPreview` | Handwriting and staged reveals, and the silent KWK-04 transition reel. Use the commands below. |
 | Other Studio compositions | `AnimationShowcase`, `TamilTypographyPreview`, `AnimationTimingPreview` | Combined engine demos, font legibility and deterministic movement. |
 
 ```sh
@@ -387,6 +392,37 @@ npm run render -- AnimationShowcase renders/animation-showcase.mp4
 ```
 
 Use `npm run render:test` for the timing smoke-test clip. For the Windows temporary-directory workaround when the path contains `!`, see [Render locally](ANIMATION-ENGINES.md#render-locally).
+
+### Canonical Pillayar Suzhi episode
+
+The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) serves production and the expansion showcase. The [production registration](../src/episodes/001-pillayar-suzhi/Episode.tsx) enables `includeIntro`, `includeOutro` and `includeMarks` by default. Each video switch can be turned off independently, and the cut adjusts if a clip is absent. The official videos retain their embedded audio. The production cut uses the complete original narration at source speed, with its frame range determined by [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts). The optional `theme` accepts the expansion color overrides listed below. For example, set `{"includeOutro":false,"theme":{"paper":"#f8e8ca","ink":"#613e31"}}` in the production inputs.
+
+Use the [episode preview commands](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering) to render a full 540p review file or the two 1080p branding handoffs. The generated files live under `renders/kwk05d/`. The [KWK-05D report](../src/episodes/001-pillayar-suzhi/KWK-05D.md) records the verified outputs and four branding modes.
+
+The [KWK-06A production report](../src/episodes/001-pillayar-suzhi/KWK-06A.md) gives the local 1080p export command and delivery checks for the developer-approved master. The production MP4 lives under the Git-ignored `exports/` directory. The developer intentionally skipped KWK-05E and approved the narration at source speed and source gain with the two official clips retaining their embedded audio. See the [KWK-07 archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) for retained assets and the [cleanup plan](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md) for review regeneration commands.
+
+### Narration-driven expansion previews
+
+The [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json) sets the twelve scene intervals. [Visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) defines timing conversion, transitions, picture tails and editable phrase cues. [Expanded scenes](../src/episodes/001-pillayar-suzhi/expanded-scenes.tsx) use 29 named Studio sequences over the shared artwork and registered scene IDs in [visual-previews.tsx](../src/episodes/001-pillayar-suzhi/visual-previews.tsx).
+
+| Preview scene | Choreography and reuse |
+| --- | --- |
+| S01 | Greeting and channel, introductory video, thank-you with the existing engagement icons, and a ruled notebook edge for the topic. Uses `Coffee`, `FilterCoffeeSet`, `PaperAnimation` and Tamil typography. |
+| S05 | Single-character question, face and ௐ, viewer-right then viewer-left ears, trunk curl and the settled comparison. The same study paths drive outline and emphasis. |
+| S06 | Three named sounds, individual letters, combined sound, middle position and the Ukāram interpretation. Uses `ConceptDiagram`, the existing Tamil glyph and the shared mark on episode-brown. |
+| S08–S10 | One drafting field holds the same SVG registration. The loop closes, the curve grows from its join and the extension and lower bars complete the mark. S10 gives each recap term its own emphasis. |
+| S12 | Evening coffee returns for reflection, Like, Subscribe, the open next-topic tease and farewell. The farewell holds through the recording tail. |
+| S02, S03, S04, S07, S11 | The showcase includes the notebook, two questions, gold portrait, page turn and growth landscape in the approved cue windows. |
+
+The review compositions default to narration at source speed. Set `narration` to `false` to mute the voice. The showcase also takes `includeIntro`, `includeOutro` and `includeMarks`. Both video switches default to `false`, and the supplied corner marks default to `true`. The optional `theme` object overrides `brown`, `deepBrown`, `cream`, `gold`, `paper`, `paperEdge`, `ink` and `accentInk` in the expansion treatments. For example, use `{"theme":{"paper":"#f8e8ca","ink":"#613e31"}}` in the S08 preview inputs. The cue sheet fixes the durations of these narrated previews. The original scene previews still take `seconds`.
+
+```powershell
+npm run studio
+npm run render -- PillayarSuzhiExpanded-S06 renders/kwk05c2/PillayarSuzhiExpanded-S06-540p.mp4 --scale=0.5
+npm run render -- PillayarSuzhiExpansionShowcase renders/kwk05c2/PillayarSuzhiExpansionShowcase-540p.mp4 --scale=0.5
+```
+
+See the [KWK-05C.2 review report](../src/episodes/001-pillayar-suzhi/KWK-05C.2.md) for the approved expansion's review outputs and phrase timing notes.
 
 ## Manual reuse examples
 

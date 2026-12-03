@@ -24,7 +24,9 @@ const leaves = [
   { x: 713, y: 157, angle: 233, size: .61, color: "#83956a" },
 ];
 
-export function Growth({ seconds, beat }: { seconds: number; beat: number }) {
+export type GrowthTiming = { roots: number; stem: number; leaves: number };
+
+export function Growth({ seconds, beat, timing }: { seconds: number; beat: number; timing?: GrowthTiming }) {
   const id = useId();
   const url = (name: string) => "url(#" + id + name + ")";
   return <>
@@ -57,9 +59,11 @@ export function Growth({ seconds, beat }: { seconds: number; beat: number }) {
         fill="none" stroke="#647657" strokeWidth="3" strokeLinecap="round" />
     </svg>
     <ShapeAnimation viewBox={viewBox} style={{ position: "absolute", inset: 0 }} shapes={[
-      ...roots.map((d, i) => ({ kind: "path" as const, id: d, d, at: beat * (i * .035 + .17), duration: beat * .93,
+      ...roots.map((d, i) => ({ kind: "path" as const, id: d, d,
+        at: timing ? timing.roots + i * .085 : beat * (i * .035 + .17), duration: timing ? 2 : beat * .93,
         stroke: i < 4 ? "#e7bb83" : "#bd946c", width: i < 4 ? 2.6 : 1.55 })),
-      { kind: "path", id: "stem", d: stem, at: beat * .52, duration: beat * 1.38, stroke: "#455d3e", width: 7 },
+      { kind: "path", id: "stem", d: stem, at: timing?.stem ?? beat * .52,
+        duration: timing ? timing.leaves - timing.stem : beat * 1.38, stroke: "#455d3e", width: 7 },
     ]} />
     <LayeredIllustration width={960} height={540} style={{ position: "absolute", inset: 0 }} layers={[
       { id: "seed", content: <g transform="rotate(-24 700 419)">
@@ -67,17 +71,20 @@ export function Growth({ seconds, beat }: { seconds: number; beat: number }) {
         <path d="M683 419Q697 399 717 414Q710 431 683 419Z" fill="#dc9b61" stroke="#f4c58c" strokeWidth="1.5" />
         <path d="M687 419q12-9 24-6" fill="none" stroke="#965839" strokeWidth="1.5" />
       </g> },
-      ...leaves.map(({ x, y, angle, size, color }, i) => ({
-        id: "leaf-" + i, origin: [x, y] as const,
-        reveal: { at: beat * (1.10 + .16 * i), duration: beat * .54 },
-        motion: { from: { scale: .1, rotation: 12 }, to: { scale: 1 }, at: beat * (1.10 + .16 * i), duration: beat * .67 },
-        content: <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
-          <path d="M1 2Q24-45 98-29Q76 5 43 7Q20 6 1 2Z" fill="#5b5437" opacity=".23" transform="translate(1 4)" />
-          <path d="M1 2Q24-45 98-29Q76 5 43 7Q20 6 1 2Z" fill={color} />
-          <path d="M3 1Q39-19 85-26M29-10l12-16m3 11 15 8m9-13 10-10"
-            stroke="#d4d7a0" strokeWidth="1.3" fill="none" opacity=".72" />
-        </g>,
-      })),
+      ...leaves.map(({ x, y, angle, size, color }, i) => {
+        const at = timing ? timing.leaves + i * .18 : beat * (1.10 + .16 * i);
+        return {
+          id: "leaf-" + i, origin: [x, y] as const,
+          reveal: { at, duration: beat * .54 },
+          motion: { from: { scale: .1, rotation: 12 }, to: { scale: 1 }, at, duration: beat * .67 },
+          content: <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
+            <path d="M1 2Q24-45 98-29Q76 5 43 7Q20 6 1 2Z" fill="#5b5437" opacity=".23" transform="translate(1 4)" />
+            <path d="M1 2Q24-45 98-29Q76 5 43 7Q20 6 1 2Z" fill={color} />
+            <path d="M3 1Q39-19 85-26M29-10l12-16m3 11 15 8m9-13 10-10"
+              stroke="#d4d7a0" strokeWidth="1.3" fill="none" opacity=".72" />
+          </g>,
+        };
+      }),
     ]} />
     <AmbientEffects viewBox={viewBox} style={{ position: "absolute", inset: 0 }} effects={[
       { kind: "glow", color: "#fff0a4", x: 807, y: 108, size: 164, intensity: .55, duration: seconds + .5 },

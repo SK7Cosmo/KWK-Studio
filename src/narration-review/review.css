@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("/NotoSansTamil.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.035em; }
+h2 { font-size: 1.18rem; }
+h3 { font-size: 1rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, input { font: inherit; }
+button {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .5rem .75rem;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); background: var(--background); }
+button:disabled { cursor: default; opacity: .6; }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.primary:hover:not(:disabled) { background: var(--foreground); }
+
+.app {
+  --rule: color-mix(in srgb, var(--line) 54%, var(--surface));
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 1.5rem max(1rem, calc((100% - 1240px) / 2)) 3rem;
+}
+.heading, .scene-heading, .boundary-time, .approval, .audio-info, .scene-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+}
+.heading { align-items: end; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.heading a, .episode, .hint, .audio-info, .scene-label { font-size: .82rem; }
+.episode { color: var(--muted); margin-bottom: .22rem; }
+.hint { color: var(--muted); }
+.time { font-variant-numeric: tabular-nums; }
+
+.transport, .scene, .scene-picker {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.transport {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem 1.2rem;
+  padding: .75rem 1rem;
+  box-shadow: 0 3px 12px #3226210c;
+}
+.audio-info { padding: 0 .25rem .45rem; }
+audio { display: block; width: 100%; height: 40px; }
+.export { display: grid; justify-items: start; gap: .25rem; font-size: .86rem; }
+.error { grid-column: 1 / -1; color: #8e321f; font-size: .86rem; }
+
+.workbench { display: grid; grid-template-columns: 225px minmax(0, 1fr); align-items: start; gap: 1rem; margin-top: 1rem; }
+.scene-picker { padding: .75rem; }
+.scene-picker h2 { margin: 0 .25rem .55rem; font-size: 1rem; }
+.scene-picker ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.scene-picker button { display: grid; gap: .1rem; width: 100%; padding: .4rem .55rem; text-align: left; border-color: transparent; }
+.scene-picker button[aria-current] { background: var(--background); border-color: var(--accent); }
+.scene-picker .time { font-size: .81rem; font-weight: 500; }
+.approved { color: #2f6241; }
+
+.scene { min-width: 0; padding: 1rem; }
+.scene-heading { margin-bottom: .3rem; }
+.scene-heading h2 { font-size: 1.35rem; }
+.boundaries, .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .65rem; }
+.boundary { min-width: 0; margin: 0; border: 1px solid var(--rule); border-radius: 8px; padding: .55rem .7rem .7rem; }
+.boundary legend { padding: 0 .25rem; color: var(--muted); font-size: .86rem; font-weight: 600; }
+.boundary strong { font-size: 1.28rem; }
+.boundary > p { margin-top: .3rem; }
+.nudges { display: flex; flex-wrap: wrap; gap: .33rem; margin-top: .55rem; }
+.nudges button { padding: .38rem .48rem; }
+.link-boundaries { display: flex; align-items: center; gap: .45rem; margin: .7rem 0; font-size: .87rem; }
+.link-boundaries input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
+
+.comparison { border-top: 1px solid var(--rule); padding-top: .8rem; }
+.comparison > section { min-width: 0; }
+.comparison > section + section { border-left: 1px solid var(--rule); padding-left: .8rem; }
+.tamil { font: .95rem/1.85 "Noto Sans Tamil", system-ui, sans-serif; overflow-wrap: anywhere; }
+.script { white-space: pre-line; margin-block-start: .5rem; }
+.segment { margin-block: .5rem .65rem; }
+.segment .tamil { margin-top: .2rem; }
+.segment details { font-size: .82rem; color: var(--muted); }
+.segment summary { cursor: pointer; }
+.segment details p { padding-top: .25rem; }
+.approval { border-top: 1px solid var(--rule); margin-top: .9rem; padding-top: .85rem; }
+.approval button { flex-shrink: 0; }
+
+@media (max-width: 760px) {
+  .app { padding-top: 1rem; }
+  .workbench { grid-template-columns: 1fr; }
+  .scene-picker ol { grid-template-columns: repeat(auto-fit, minmax(137px, 1fr)); }
+  .scene { scroll-margin-top: 10rem; }
+}
+@media (max-width: 560px) {
+  .transport, .boundaries, .comparison { grid-template-columns: 1fr; }
+  .export { grid-template-columns: 1fr auto; align-items: center; }
+  .export p { grid-column: 1 / -1; }
+  .comparison > section + section { border-left: 0; border-top: 1px solid var(--rule); padding: .8rem 0 0; }
+  .approval { flex-wrap: wrap; }
+}

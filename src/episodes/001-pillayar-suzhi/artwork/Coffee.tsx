@@ -1,15 +1,16 @@
 import { useId, type ReactElement } from "react";
 import { AmbientEffects } from "../../../engines/AmbientEffects";
-import { LayeredIllustration } from "../../../engines/LayeredIllustration";
+import { LayeredIllustration, type LayerMotion } from "../../../engines/LayeredIllustration";
 import { seededUnit } from "../../../utils/timing";
 
 const canvas = { width: 960, height: 540 };
 
-export function Coffee({ seconds, evening, vessel }: { seconds: number; evening: boolean; vessel?: ReactElement }) {
+export function Coffee({ seconds, evening, vessel, camera = { to: { x: evening ? -9 : 9, scale: 1.025 }, duration: seconds } }: {
+  seconds: number; evening: boolean; vessel?: ReactElement; camera?: LayerMotion;
+}) {
   const id = useId();
   const url = (name: string) => "url(#" + id + name + ")";
   const horizon = evening ? "#5c392d" : "#b77345";
-  const camera = { to: { x: evening ? -9 : 9, scale: 1.025 }, duration: seconds };
   return <LayeredIllustration {...canvas} camera={camera}
       layers={[
         { id: "room", plane: "background", content: <>
