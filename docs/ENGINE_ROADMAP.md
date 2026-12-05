@@ -1,0 +1,21 @@
+# Engine roadmap
+
+The [handoff capability matrix](KWK_HANDOFF.md#capability-matrix) describes the current engine. Every item below is a **proposed improvement**. P0 protects repeatable production and concurrent work. P1 reduces repeated effort after the second episode supplies evidence. P2 expands deliverables or optimizes measured costs.
+
+| Priority | Improvement | Impact, dependency and effort | Acceptance evidence |
+| --- | --- | --- | --- |
+| P0 | Episode scaffold and isolation | High impact for the second episode. Builds on existing registration, reviewer and two episode directories. Small to medium. | A fresh checkout can create and preview a sample with a unique ID, valid input config, storyboard, episode-owned files and isolated review outputs. Pillayar Suzhi remains compatible. |
+| P0 | Portable production QA | High impact on every export. Start with the existing cue tests and documented media checks. Medium. | Detect scene/cue mismatches, missing assets, truncated narration and invalid render metadata locally. Check canonical composition registration, all branding combinations, and selected visual regression samples. QA produces a report suitable for developer review. |
+| P1 | Episode palette contract (previously KWK-08) | Needed for categories with distinct treatments. Use the scaffold and a second episode to test sensible defaults and scene overrides. Medium. | Two distinct palettes work with shared components, safe margins and unchanged Pillayar Suzhi defaults. Scene overrides merge cleanly and supplied artwork keeps its approved colors. |
+| P1 | Reusable scene templates and asset discovery | Reduces visual authoring effort. Use second-episode needs to identify shared layouts, then add preview and provenance metadata for reusable assets. Medium. | A second episode reuses a complete scene template where appropriate and discovers visuals in the existing catalog or a maintained index. Programmatic visuals and verified supplied assets cover routine use without a paid generation dependency. |
+| P1 | Voiceover-to-storyboard synchronization | Reduces manual cue wiring. Builds on the reviewer, portable QA and the second episode's cue requirements. Medium. | A local tool or shared contract links storyboard scene IDs, approved cue bounds and optional phrase cues. Human listening approval remains required. Preserve the original recording. |
+| P1 | Cache and archival tooling | Improves portability and disk use. Builds on the existing retention inventory and explicit archive workflow. Small to medium. | Report output and cache sizes, verify approved backup fingerprints, and offer a dry-run cleanup plan with exact paths and retained assets. Require approval for destructive cleanup. |
+| P2 | Landscape and portrait thumbnails | Adds delivery formats after layout and episode palette contracts are proven. Medium. | Named still compositions or documented render tooling export both orientations with Tamil text and safe margins. Portrait teasers and reels stay in the user's manual workflow. |
+| P2 | Rendering efficiency | Optimize after measuring bundling, render time, memory and disk on real episodes. Medium. | Report representative baselines, document safe scale and worker settings, and verify focused renders and cache reuse preserve output. |
+| P2 | Publishing preparation | Streamlines the user's manual release process. Builds on portable QA and thumbnail outputs. Small to medium. | A local package records master path and checksum, title, description, credits, thumbnail variants and optional timestamps for review. The user publishes and confirms the URL and date. |
+
+## Recommended first engine task
+
+Implement the P0 scaffold as a small manual template or npm-driven initializer, selecting the least code that proves the workflow. Define the episode ID and folder layout, original-audio reference, reviewer config, storyboard and registry entry, distinct composition ID, and per-episode output location. Prove it with a disposable example and a stable-baseline regression check. Coordinate the registration boundary with KWK-EP. Ship portable checks for the scaffold's files and IDs before attempting a generalized timeline or renderer.
+
+The next episode can begin immediately with the [manual intake and production steps](PRODUCTION_PLAYBOOK.md#1-episode-intake).

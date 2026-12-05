@@ -1,0 +1,44 @@
+# Episode registry
+
+Record the approved source, production and publication state for each channel video. Update the entry when intake, approval, delivery, publication or archive verification changes.
+
+| Identifier | Title | Category | Status |
+| --- | --- | --- | --- |
+| `channel-introduction` (registry label) | [Koffee with Kamala channel introduction](#channel-introduction) | Channel introduction | Earlier channel video referenced by episode 001. Release metadata pending verification. |
+| `001-pillayar-suzhi` | [Pillayar Suzhi](#001-pillayar-suzhi) | Spirituality | First published content episode. Master approved and locally verified. Public URL/date pending verification. |
+
+## Channel introduction
+
+- **Production and publication:** The Pillayar Suzhi script, transcript comparison and S01 storyboard refer to an earlier introductory video and its audience response. The repository lacks its title metadata, standalone episode source, theme, narration, transcript, storyboard, composition, master and publication URL/date. [S01 storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) · [Transcript comparison](../src/episodes/001-pillayar-suzhi/KWK-05B.md#script-versus-recording)
+- **Branding:** The tracked `intro.mp4` and `outro.mp4` are approved branding inserts used by the Pillayar Suzhi cut. The repository provides no evidence that either clip is the earlier standalone introduction. [Shared branding assets](VISUAL-ASSET-CATALOG.md#asset-directory-inventory-and-attribution)
+- **Outstanding:** Record the developer-confirmed title, URL, date and archive reference when available. Keep it separate from content episode numbering.
+
+## 001-pillayar-suzhi
+
+| Field | Record |
+| --- | --- |
+| Title and category | Pillayar Suzhi, <span lang="ta">பிள்ளையார் சுழி</span>. Spirituality. |
+| Production and publication | First published content episode, confirmed by the project owner and recorded in the annotated `v1.0.0` tag. The public watch URL, exact publication date and platform metadata remain pending verification. |
+| Theme | Episode-specific brown, cream and gold, with a parchment notebook, gold portrait and warm morning/evening coffee scenes. [Expansion palette](../src/episodes/001-pillayar-suzhi/expanded-scenes.tsx) · [Supported color overrides](VISUAL-ASSET-CATALOG.md#narration-driven-expansion-previews) |
+| Script and recording | [Supplied Tamil script](../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf) · [Mother's original MP3](../public/episodes/001-pillayar-suzhi/Pillayar%20Suzhi%20Voice.mp3) |
+| Transcript and listening cues | [Timestamped transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) · [Tamil transcript text](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.ta.txt) · [Reviewer config](../src/episodes/001-pillayar-suzhi/narration-review.json) · [Approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json) |
+| Storyboard and timing | [Storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) · [Episode guide](../src/episodes/001-pillayar-suzhi/EPISODE.md) · [Canonical visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) |
+| Entry point | `PillayarSuzhiEpisode` in [Episode.tsx](../src/episodes/001-pillayar-suzhi/Episode.tsx), using [NarratedCut.tsx](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx). See the [catalog](VISUAL-ASSET-CATALOG.md#remotion-studio-and-local-rendering) for scene, expansion and legacy review IDs. |
+| Approved render | Local, Git-ignored `exports/001-pillayar-suzhi/PillayarSuzhi-Final-1080p.mp4`. Verified at 1920 × 1080, 30 FPS, 6,677 H.264 video frames and stereo 48 kHz AAC. The exact checksum, encoding flags and delivery checks live in [KWK-06A](../src/episodes/001-pillayar-suzhi/KWK-06A.md). |
+
+### Approved visual and audio decisions
+
+- Preserve the default branded opening and closing, official clips and their embedded audio, corner marks, and S01/S12 fallback behavior for review modes where clips are absent. Preserve Mother's original continuous Tamil narration at source speed and gain. KWK-05E audio processing was skipped by decision. [Episode guide](../src/episodes/001-pillayar-suzhi/EPISODE.md) · [Final QA](../src/episodes/001-pillayar-suzhi/KWK-05F.md)
+- Preserve the reference-traced geometry in S02 and S08–S10. The completed mark has the loop, widening curve, straight extension and two lower bars. S02 uses the approved artistic stroke order. Traditional stroke order remains unverified, and the lower bars have no separately assigned meaning in the script. [Mark source](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) · [Artwork review](../src/episodes/001-pillayar-suzhi/EPISODE.md#narration-and-artwork-review)
+- Keep the S04 Royal Golden Ganesha reveal and artwork-aligned masks. Preserve S05's trunk curl toward the **viewer's left** and the narration-led highlights across the face and Om comparison. [Episode scene catalog](VISUAL-ASSET-CATALOG.md#pillayar-suzhi-scene-catalog)
+- Keep `FilterCoffeeSet` on S01's morning table and S12's evening table. Keep S02's approved notebook and handwriting composition. [Coffee artwork and placement](VISUAL-ASSET-CATALOG.md#reusable-filter-coffee-artwork)
+
+### Outstanding
+
+- **Pending verification:** record the confirmed YouTube watch URL and public date. The release tag date is a Git event.
+- **Blocked:** verify the separate master backup against the approved delivery checksum before any approved archive cleanup. The [archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) states that the developer confirmed backups and that master backup location/checksum verification was still pending.
+- **Pending verification for repurposing:** confirm clearance and attribution for supplied artwork or branding when reusing it outside the approved context. See the [attribution inventory](VISUAL-ASSET-CATALOG.md#asset-directory-inventory-and-attribution).
+
+## Next episode
+
+Intake is pending. The checked-in tree contains one numbered content episode. Confirm the next title, category, script, original recording and visual direction, then assign the next unused ID and add its own registry entry. [Episode intake](PRODUCTION_PLAYBOOK.md#1-episode-intake)

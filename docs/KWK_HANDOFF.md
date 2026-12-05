@@ -1,0 +1,80 @@
+# KWK Studio handoff
+
+KWK Studio is the local, reusable video-production workspace for **Koffee with Kamala**, a Tamil YouTube channel whose approved branding names spirituality, cooking, home hacks, history and more. Pillayar Suzhi established the production workflow with a spiritual topic. The engine should support future topics and palettes without carrying that episode's creative decisions forward as defaults. [Channel branding inventory](VISUAL-ASSET-CATALOG.md#asset-directory-inventory-and-attribution)
+
+## Start a fresh session
+
+1. Read [AGENTS.md](../AGENTS.md). Run `git status --short --branch`, `git log -5 --oneline` and `git worktree list` in the supplied checkout. Use the current branch and files as evidence for the task.
+2. Read the guides below. Choose [KWK-ENG](KWK_ENG_BOOTSTRAP.md) for shared infrastructure or [KWK-EP](KWK_EP_BOOTSTRAP.md) for an individual episode.
+3. When using a different account, confirm it has access to the repository. Check for the episode's tracked inputs and any required local archives. A fresh checkout has source, fixtures and approved Pillayar Suzhi inputs. The delivery MP4, installed tools, browser review drafts and generated evidence may require a separate restore or setup. [Production playbook](PRODUCTION_PLAYBOOK.md)
+
+| Source | What it owns |
+| --- | --- |
+| [Engine architecture](ENGINE_ARCHITECTURE.md) | Source layout, composition registration, rendering and data contracts |
+| [Production playbook](PRODUCTION_PLAYBOOK.md) | Setup, repeatable episode production, command recipes, approval and QA gates |
+| [Engine roadmap](ENGINE_ROADMAP.md) | Priorities, dependencies and acceptance criteria for proposed work |
+| [Visual asset catalog](VISUAL-ASSET-CATALOG.md) and [engine guide](ANIMATION-ENGINES.md) | Studio IDs, assets, supported props, reuse examples and engine techniques |
+| [Episode registry](EPISODE_REGISTRY.md) | Episode status, publication evidence, approved decisions and outstanding work |
+| [Pillayar Suzhi episode guide](../src/episodes/001-pillayar-suzhi/EPISODE.md), [storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) and linked milestone reports | Episode-specific inputs, timing, approvals and delivery evidence |
+
+## Baseline on 5 December 2026
+
+Before the handoff edits, the working tree was clean and `master` and the local `origin/master` tracking ref both pointed to `45917f2`, tagged `v1.0.0`. The configured remote is `https://github.com/SK7Cosmo/KWK-Studio.git`. This is a local Git snapshot. The first release tag describes successful end-to-end production and publication. The npm package is private and has its own version in [package.json](../package.json).
+
+The engine has completed one approved long-form release. It has reusable visual primitives and a reusable cue reviewer, with manual episode assembly and release QA. A second episode is the next opportunity to verify the reuse boundaries.
+
+### Verification on 5 December 2026
+
+- `npm run typecheck` and all 17 `npm test` tests passed on Windows with Node 26.3.0 and npm 11.16.0. `npm run compositions` listed 36 compositions, including the branded canonical cut at 1920 × 1080, 30 FPS and 6,677 frames. Windows verification used a workspace-local temp directory and Chromium loopback access. [Troubleshooting](PRODUCTION_PLAYBOOK.md#storage-and-troubleshooting)
+- The local delivery file matched the recorded SHA-256, passed a full read-only FFmpeg decode, and matched the expected picture and audio metadata. The narration MP3 matched the cue export checksum. Existing render evidence confirmed the branding handoffs, coffee placement and S05 trunk orientation. The developer-confirmed publication is recorded in the [episode registry](EPISODE_REGISTRY.md).
+- Local Markdown paths and heading links, npm script references, all 36 catalog IDs and Git whitespace checks passed. All 15 catalog TSX examples type-checked. The handoff work touched documentation only. Approved sources and the delivery master were checked in place.
+
+## Completed milestones
+
+| Milestone | Evidence and outcome |
+| --- | --- |
+| KWK-01 | `2f6d6e6` established local Remotion, the two canvas formats, frame-based animation, Tamil fonts, theme presets and optional branding. |
+| KWK-02 | `4efce3a` and `92b060e` added eight shared animation engines, previews and timing tests. |
+| KWK-03 | `79790a7` implemented the first episode's twelve scenes. [Storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) |
+| KWK-04 and KWK-04A | `3c2a843` and `813a302` assembled and finalized the approved visual review cut. `04e8a2f` added the approved reusable coffee set in S01/S12. `75da015` corrected S05's trunk orientation. Tags `kwk-04-complete` and `kwk-04a-complete` mark the corresponding baselines. |
+| KWK-05 series | The shared local reviewer turned transcript proposals into 12 listening-approved outer cues. Narrated expansions, optional branding integration and final QA are recorded in [KWK-05B](../src/episodes/001-pillayar-suzhi/KWK-05B.md), [KWK-05C.1](../src/episodes/001-pillayar-suzhi/KWK-05C.1.md), [KWK-05C.2](../src/episodes/001-pillayar-suzhi/KWK-05C.2.md), [KWK-05D](../src/episodes/001-pillayar-suzhi/KWK-05D.md) and [KWK-05F](../src/episodes/001-pillayar-suzhi/KWK-05F.md). The developer skipped KWK-05E, the planned audio treatment. |
+| KWK-06A and v1 | The developer approved the 1080p master. The local master matches the delivery SHA-256 in the [production report](../src/episodes/001-pillayar-suzhi/KWK-06A.md). Commit `45917f2` captured the release source and reports. See the registry for publication evidence. |
+| KWK-07 archival and handoff | The [episode archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) and [inventory](../src/episodes/001-pillayar-suzhi/KWK-07-Inventory.csv) record retention and cleanup preflight. Backup checksum verification and approved cleanup remain open. This handoff establishes the repository entry points and workstream boundaries. |
+
+## Capability matrix
+
+| Capability | Status | Current behavior and boundary |
+| --- | --- | --- |
+| Local preview and render | Verified implementation | Studio, composition enumeration, MP4 and stills through Remotion. Landscape and portrait foundations exist. Pillayar Suzhi's production and review compositions are landscape. |
+| Reusable graphics | Verified implementation | Eight frame-driven engines plus stage, Tamil type, programmatic orbit and filter-coffee illustrations. Episode artwork and complete scenes are mostly episode-local. `src/scenes/` has only a placeholder. |
+| Themes | Verified implementation, partial coverage | Shared presets merge overrides. Pillayar Suzhi has local brown-and-gold treatments and expansion-only color props, with fixed colors in some scenes and art. A reusable whole-episode palette contract is proposed. |
+| Branding | Verified implementation | Supplied marks and clips are tracked. The shared component renders optional assets. Pillayar Suzhi selects branding inputs, timings, fallback logos and embedded audio in its own cut. |
+| Tamil narration and transcription | Verified implementation, manual stages | Tracked original audio and edited transcript. Previous offline Whisper, Silero and FFmpeg work is documented. A local reviewer accepts other episodes' input JSON and exports approved cues. npm does not generate transcripts. |
+| Storyboard synchronization | Verified implementation for Pillayar Suzhi | The 12 approved speech intervals drive the outer timeline. Internal visual beats and phrase accents are authored in TypeScript and reviewed against the voiceover. New episodes wire their own timelines. |
+| Asset discovery and generation | Verified implementation, manual discovery | Markdown catalog, supplied references and TSX artwork. Permissions and attribution for reused source art must be checked. There is no asset generator, searchable index or paid service dependency in routine production. |
+| QA and release packaging | Verified implementation, partial coverage | Type checking, 17 unit/regression tests, focused renders and release audit evidence. Media and visual checks are manual or depend on local historical helpers. |
+| Publication and derivatives | Approved workflow and pending verification | The user publishes, handles portrait teasers and reels manually, and supplies publication details. Landscape and portrait thumbnail tooling is proposed. See the [episode registry](EPISODE_REGISTRY.md). |
+
+## Parallel workstreams
+
+| Workstream | Owns | Coordinates |
+| --- | --- | --- |
+| **KWK-ENG** | Shared `src/engines/`, `src/components/`, `src/compositions/`, `src/utils/`, `src/theme/`, `src/illustrations/`, shared reviewer, tooling, common tests and render configuration | Changes that affect an established episode's defaults, output, IDs, props, fonts, media paths or review format require compatibility checks. Obtain explicit approval for any intentional change to approved output. |
+| **KWK-EP** | `src/episodes/<id>/`, `public/episodes/<id>/`, episode tests, approved copy and cues, episode visuals and local outputs | Add the episode registration in `src/Root.tsx` and update the registry/catalog. Raise shared changes with KWK-ENG and keep the episode moving on the available stable APIs. |
+
+- Suggested branches are `codex/kwk-eng/<task-slug>` and `codex/kwk-ep/<episode-id>`. Start both from the same user-reviewed baseline. Keep shared edits narrow in `src/Root.tsx`, the catalog and the registry. Coordinate before changing shared media, dependency locks, render defaults or the reviewer schema.
+- For simultaneous Codex sessions, separate Git worktrees are beneficial. Each gets its own branch, checkout, tool state, local output paths and dependencies. Use separate listening-review ports with a stable URL per session. Share an approved archive or input copy as read-only data where practical. For sequential work, one checkout is sufficient. This handoff uses the existing checkout.
+- Keep composition IDs, supported props and defaults, approved cue semantics, and frame and audio behavior compatible. Engine changes should be additive or explicitly opted into by a new episode. When a new episode requires shared work, make the smallest compatible dependency explicit and sequence it ahead of integration. Keep unrelated engine work off the episode's critical path.
+- Before integration, inspect the diff for cross-workstream edits, run the [common QA checks](PRODUCTION_PLAYBOOK.md#5-qa-and-approval) and recheck registered compositions. When a shared change affects rendered output, inspect a focused before/after render of the approved episode and check narration, branding, timing and Tamil legibility as applicable. KWK-EP obtains approval for inputs, cues, picture and the release master. KWK-ENG documents compatibility and obtains approval before any intentional change to the published baseline. The user decides when to integrate and performs all commits and pushes.
+
+## Resume work
+
+- **KWK-ENG:** Start with the proposed [second-episode scaffold and isolation contract](ENGINE_ROADMAP.md#recommended-first-engine-task). Validate it against the released baseline and a disposable local example. Coordinate with the episode session only where it needs a shared contract.
+- **KWK-EP:** Start with the [next episode intake](PRODUCTION_PLAYBOOK.md#1-episode-intake). Confirm title, category, script, original narration, treatment and supplied assets. Create episode-owned files and use the current review and render workflow. The [registry](EPISODE_REGISTRY.md) records the status of the introduction, Pillayar Suzhi and the next episode.
+
+## Documentation maintenance
+
+- Use **Verified implementation** for behavior checked against source or tools, and cite the evidence. Use **Approved decision** for developer-approved policy or creative choices, with the approval record when available. Use **Proposed improvement** for backlog work and **Pending verification** for evidence still needed. Use **Blocked** with the dependency and the condition for resuming. Use **Deprecated** with the supported replacement and any retained compatibility or review use.
+- Update this handoff for material changes in maturity, milestones, current work or handoff requirements. Update architecture for source boundaries or contracts, the playbook for workflow and commands, the roadmap for priorities and delivery status, and the registry for episode inputs, approval, release or archival changes. Update the [catalog](VISUAL-ASSET-CATALOG.md#maintain-the-catalog) when visual interfaces, assets, composition IDs, episodes or supported render commands change.
+- Keep the source of truth with its owner. Link timing code, the cue export and release evidence from summary pages. Date baseline observations, identify the branch or tag where relevant, and capture concise decisions and open items. Keep session transcripts and credentials out of repository documentation.
+- Preserve historical evidence in place. For example, the KWK-05B cue proposals and centered audio suggestion were superseded by the listening-approved cue sheet and source-audio decision. The silent KWK-04 transition reel remains a supported visual reference. The [registry](EPISODE_REGISTRY.md#001-pillayar-suzhi) points to the active production cut.

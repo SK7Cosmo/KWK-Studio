@@ -1,6 +1,6 @@
 # KWK Studio visual asset catalog
 
-Use this catalog to choose an engine, find a scene to adapt, or render a local clip. The source TypeScript defines the APIs. Use the [animation engine guide](ANIMATION-ENGINES.md) for SVG preparation and timing fundamentals, and the [architecture guide](ARCHITECTURE.md) for repository conventions.
+Use this catalog to choose an engine, find a scene to adapt, or render a local clip. The source TypeScript defines the APIs. See the [animation engine guide](ANIMATION-ENGINES.md) for SVG preparation and timing fundamentals and the [engine architecture](ENGINE_ARCHITECTURE.md) for extension points. The [episode registry](EPISODE_REGISTRY.md) records creative approvals.
 
 ## Contents
 
@@ -13,6 +13,7 @@ Use this catalog to choose an engine, find a scene to adapt, or render a local c
   - [Shape animations](#shape-animations)
   - [Paper animations](#paper-animations)
   - [Scene transitions](#scene-transitions)
+- [Choose assets for a new episode](#choose-assets-for-a-new-episode)
 - [Pillayar Suzhi scene catalog](#pillayar-suzhi-scene-catalog)
 - [Reusable filter coffee artwork](#reusable-filter-coffee-artwork)
 - [Asset directory inventory and attribution](#asset-directory-inventory-and-attribution)
@@ -201,6 +202,17 @@ export function Example() {
 
 Studio **TransitionPreview** · `npm run render -- TransitionPreview renders/transition.mp4`
 
+## Choose assets for a new episode
+
+| Need | Reuse | Episode-owned inputs |
+| --- | --- | --- |
+| Layout and typography | [Stage](../src/components/Stage.tsx), [theme presets](../src/theme/theme.ts), [Tamil fonts](../src/theme/tamilFonts.ts), `KineticTypography` | Palette, language-marked copy, framing and type scale. The brown-and-gold Pillayar Suzhi expansion treatment stays in its episode. |
+| Animated illustration | `StrokeDrawing`, `LayeredIllustration`, `ShapeAnimation`, `PaperAnimation`, `AmbientEffects` and the shared SVGs in [src/illustrations/](../src/illustrations/) | Authored or approved artwork, paths and cues. The S04 portrait, S05 reference and S02/S08–S10 mark trace are Pillayar Suzhi dependencies. |
+| Concept sequence and handoffs | `ConceptDiagram` and `Transition` | Text, scene order, overlap and reveal timing. Use the new episode's approved narration cues. |
+| Channel identity | [Branding](../src/components/Branding.tsx) and the supplied [marks and clips](../public/branding/) | Which assets appear, cue timing and safe placement. Use the approved channel identity consistently. |
+
+Start with the shared components and confirm the relevant prop examples against source. Treat Pillayar Suzhi compositions as production references. Use a separate episode folder and composition ID for a new cut.
+
 ## Pillayar Suzhi scene catalog
 
 The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps the original preview IDs to components. Each individual preview is unbranded and accepts a `seconds` input. The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) adds the approved expansions and uses [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) for picture overlaps and phrase cues. The render commands below identify the independent scene previews by their exact Studio IDs.
@@ -355,11 +367,11 @@ Creative approval records the developer's acceptance of the visual treatment. Pu
 
 ## Local narration cue review
 
-Run `npm run review:narration` for the standalone [narration reviewer](../src/narration-review/main.tsx). The [episode input](../src/episodes/001-pillayar-suzhi/narration-review.json) links the original recording, transcript and original script cues. The [KWK-05B transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) is the source for proposed speech intervals and review FPS. The reviewer uses the repository's Noto Sans Tamil font. The [review instructions](../README.md#review-narration-cues) cover playback, timestamp edits, human approval, JSON export and configuration for other episodes.
+Run `npm run review:narration` for the standalone [narration reviewer](../src/narration-review/main.tsx). The [episode input](../src/episodes/001-pillayar-suzhi/narration-review.json) links the original recording, transcript and original script cues. The [KWK-05B transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) is the source for proposed speech intervals and review FPS. The reviewer uses the repository's Noto Sans Tamil font. The [playbook](PRODUCTION_PLAYBOOK.md#3-listening-approval-and-storyboard-timing) covers playback, edits, approval, JSON export and configuration for other episodes.
 
 ## Remotion Studio and local rendering
 
-Run from the repository root. The [README](../README.md#setup) covers initial local setup. The [render config](../remotion.config.ts) sets H.264, CRF 17, native scale, one worker and AAC when there is audio.
+Run from the repository root. The [playbook](PRODUCTION_PLAYBOOK.md#local-setup) covers setup. The [render config](../remotion.config.ts) sets H.264, CRF 17, native scale, one worker and AAC when there is audio. Worked examples use historical paths. Use a fresh filename to preserve approved renders or retained evidence.
 
 ```sh
 npm run studio
