@@ -1,0 +1,9 @@
+{
+  "id": "002-generations",
+  "title": "Generations",
+  "audio": "public/episodes/002-generations/narration.mp3",
+  "transcript": "src/episodes/002-generations/transcript.json",
+  "scenes": [
+    { "id": "S01", "scriptCue": "Replace this with the first scene's spoken words." }
+  ]
+}

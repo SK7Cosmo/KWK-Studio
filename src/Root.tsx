@@ -4,6 +4,7 @@ import { TamilTypographyPreview } from "./compositions/TamilTypographyPreview";
 import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
 import { AnimationShowcase, enginePreviews, previewSeconds } from "./compositions/EnginePreviews";
 import { PillayarSuzhiPreviews } from "./episodes/001-pillayar-suzhi/previews";
+import { GenerationsPreviews } from "./episodes/002-generations/Episode";
 import { PillayarSuzhiVisualPreviews } from "./episodes/001-pillayar-suzhi/visual-previews";
 import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
 import { videoConfig } from "./utils/video";
@@ -41,6 +42,7 @@ export function Root() {
       <PillayarSuzhiPreviews />
       <PillayarSuzhiVisualPreviews />
       <PillayarSuzhiCuts />
+      <GenerationsPreviews />
     </>
   );
 }
