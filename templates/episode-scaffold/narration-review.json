@@ -1,0 +1,9 @@
+{
+  "id": "__EPISODE_ID__",
+  "title": "__TITLE__",
+  "audio": "public/episodes/__EPISODE_ID__/narration.mp3",
+  "transcript": "src/episodes/__EPISODE_ID__/transcript.json",
+  "scenes": [
+    { "id": "S01", "scriptCue": "Replace this with the first scene's spoken words." }
+  ]
+}

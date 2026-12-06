@@ -14,6 +14,7 @@ Use this catalog to choose an engine, find a scene to adapt, or render a local c
   - [Paper animations](#paper-animations)
   - [Scene transitions](#scene-transitions)
 - [Choose assets for a new episode](#choose-assets-for-a-new-episode)
+- [Start a new episode](#start-a-new-episode)
 - [Pillayar Suzhi scene catalog](#pillayar-suzhi-scene-catalog)
 - [Reusable filter coffee artwork](#reusable-filter-coffee-artwork)
 - [Asset directory inventory and attribution](#asset-directory-inventory-and-attribution)
@@ -212,6 +213,23 @@ Studio **TransitionPreview** · `npm run render -- TransitionPreview renders/tra
 | Channel identity | [Branding](../src/components/Branding.tsx) and the supplied [marks and clips](../public/branding/) | Which assets appear, cue timing and safe placement. Use the approved channel identity consistently. |
 
 Start with the shared components and confirm the relevant prop examples against source. Treat Pillayar Suzhi compositions as production references. Use a separate episode folder and composition ID for a new cut.
+
+## Start a new episode
+
+Use the scaffold initializer for a new episode folder with a validated, collision-checked composition ID.
+
+```powershell
+npm run scaffold:episode -- 002-generations "Generations"
+npm run scaffold:episode -- 002-generations "Generations" --register
+```
+
+The command creates `src/episodes/002-generations/` (reviewer config, storyboard, timing, `EPISODE.md` and a placeholder scene) and `public/episodes/002-generations/`. The registered preview composition is `Generations-S01`, an independently adjustable 1920 × 1080, 30 FPS placeholder that reuses `Stage` and the shared `parchment` preset.
+
+```powershell
+npm run render -- Generations-S01 renders/002-generations/Generations-S01-540p.mp4 --scale=0.5
+```
+
+The scaffold refuses existing episode IDs, reused episode numbers and composition prefixes already registered under `src/`. Pass `--composition-prefix <Prefix>` to override the title-derived prefix. The [production playbook](PRODUCTION_PLAYBOOK.md#1-episode-intake) records the full intake workflow and the `--register` boundary.
 
 ## Pillayar Suzhi scene catalog
 

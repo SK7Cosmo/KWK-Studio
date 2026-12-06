@@ -45,6 +45,7 @@ The engine has completed one approved long-form release. It has reusable visual 
 
 | Capability | Status | Current behavior and boundary |
 | --- | --- | --- |
+| Episode scaffold and isolation | Verified implementation | `npm run scaffold:episode -- <episode-id> <title>` creates `src/episodes/<id>/` and `public/episodes/<id>/` with a validated, collision-checked `<Prefix>-S01` preview composition, reviewer config, storyboard and episode-owned outputs. Duplicate IDs, reused episode numbers and registered composition prefixes are rejected without writing files. See the [playbook intake](PRODUCTION_PLAYBOOK.md#1-episode-intake) and the [engine roadmap](ENGINE_ROADMAP.md). |
 | Local preview and render | Verified implementation | Studio, composition enumeration, MP4 and stills through Remotion. Landscape and portrait foundations exist. Pillayar Suzhi's production and review compositions are landscape. |
 | Reusable graphics | Verified implementation | Eight frame-driven engines plus stage, Tamil type, programmatic orbit and filter-coffee illustrations. Episode artwork and complete scenes are mostly episode-local. `src/scenes/` has only a placeholder. |
 | Themes | Verified implementation, partial coverage | Shared presets merge overrides. Pillayar Suzhi has local brown-and-gold treatments and expansion-only color props, with fixed colors in some scenes and art. A reusable whole-episode palette contract is proposed. |
@@ -69,7 +70,7 @@ The engine has completed one approved long-form release. It has reusable visual 
 
 ## Resume work
 
-- **KWK-ENG:** Start with the proposed [second-episode scaffold and isolation contract](ENGINE_ROADMAP.md#recommended-first-engine-task). Validate it against the released baseline and a disposable local example. Coordinate with the episode session only where it needs a shared contract.
+- **KWK-ENG:** The [second-episode scaffold and isolation contract](ENGINE_ROADMAP.md) is implemented and validated against the released baseline with a disposable example. The next engine task is [portable production QA](ENGINE_ROADMAP.md#portable-production-qa). Coordinate with the episode session only where it needs a shared contract.
 - **KWK-EP:** Start with the [next episode intake](PRODUCTION_PLAYBOOK.md#1-episode-intake). Confirm title, category, script, original narration, treatment and supplied assets. Create episode-owned files and use the current review and render workflow. The [registry](EPISODE_REGISTRY.md) records the status of the introduction, Pillayar Suzhi and the next episode.
 
 ## Documentation maintenance

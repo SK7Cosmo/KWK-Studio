@@ -18,6 +18,19 @@ Run from the repository root. Keep a working existing install for routine work. 
 
 ## 1. Episode intake
 
+Start a new episode with the scaffold initializer unless the episode already has an approved directory. The command validates the episode ID and composition prefix, refuses existing or duplicate IDs and registered composition IDs without writing files, and creates the episode-owned source and public directories.
+
+```powershell
+npm run scaffold:episode -- 002-generations "Generations"
+npm run scaffold:episode -- 002-generations "Generations" --register
+```
+
+- The episode ID uses a three-digit sequence and a lower-case slug (`NNN-topic-slug`, for example `002-generations`). The composition prefix is PascalCase and is derived from the title, or set explicitly with `--composition-prefix <Prefix>`.
+- Without `--register`, the command prints the exact `src/Root.tsx` lines to mount the preview folder. With `--register`, it patches `src/Root.tsx` for you. The generated preview composition is `<Prefix>-S01` inside a `<Prefix>` Studio folder.
+- Generated source lives in `src/episodes/<episode-id>/` with the reviewer config, storyboard, timing and a placeholder scene; public media goes in `public/episodes/<episode-id>/`; review renders go in `renders/<episode-id>/` and delivery exports in `exports/<episode-id>/`.
+- Preview independently with `npm run render -- <Prefix>-S01 renders/<episode-id>/<Prefix>-S01-540p.mp4 --scale=0.5`.
+- Rerunning for an existing ID, or with a composition prefix already registered by another episode, fails with a validation error and leaves the working tree unchanged.
+
 1. Confirm an unused episode ID and composition ID, the title, category, script, Mother's original MP3 or WAV, intended format, and the approved assets or references. Establish a visual treatment and palette for the subject. Record required acknowledgments or clearance with the supplied assets.
 2. Add `src/episodes/<episode-id>/` and `public/episodes/<episode-id>/`. Keep the source recording, script and episode-specific media in the matching public directory, and the production guide, storyboard, transcript and review config in the source directory. Preserve the received original and record its SHA-256. Keep generated previews and exports outside these source directories.
 3. Register the production status in the [episode registry](EPISODE_REGISTRY.md). Use the [Pillayar Suzhi storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) as a structural example. Establish scene IDs, expected spoken beats, visual intent, transitions, approved references and decision owners.
