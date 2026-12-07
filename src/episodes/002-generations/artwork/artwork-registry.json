@@ -1,0 +1,1715 @@
+{
+  "episodeId": "002-generations",
+  "archives": [
+    {
+      "id": "analog",
+      "filename": "KWK-EP02-Analog-Era-Master-Pack.zip",
+      "sha256": "1efde0c6c0c81e8bc07ab0ce3c88b268d156b1babbe41024bc0d7ea79b94eac0",
+      "entries": 41,
+      "images": 34
+    },
+    {
+      "id": "digital",
+      "filename": "KWK-EP02-Digital-Era-Conclusion-Master-Pack.zip",
+      "sha256": "ac72bc42c7d54b275692785ccd9e1aa95329f1a65e0f4c1317098ca0442a3b4d",
+      "entries": 19,
+      "images": 12
+    }
+  ],
+  "sets": [
+    {
+      "id": "GEN-01-WORKSHOP",
+      "sceneId": "S01",
+      "title": "Time Machine workshop with hero machine and usable foreground depth",
+      "originalPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png",
+        "episodes/002-generations/artwork/time-machine/gen-tm-03-hero.png"
+      ],
+      "components": [
+        "TimeMachineWorkshop",
+        "TimeMachineHero",
+        "CinematicBackdrop"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-CALLBACK",
+      "sceneId": "S01",
+      "title": "Approved Pillayar Suzhi inset over workshop",
+      "originalPaths": [
+        "episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg"
+      ],
+      "components": [
+        "Episode01Callback"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-CONTROLS",
+      "sceneId": "S01",
+      "title": "Control console with functional year display, S01 use locked",
+      "originalPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-04-control-panel.png"
+      ],
+      "components": [
+        "ControlPanel",
+        "MechanicalGears"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-LETTER",
+      "sceneId": "S01",
+      "title": "Writing, posting and waiting graphic over desk crop",
+      "originalPaths": [],
+      "components": [
+        "LetterWriting"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-MESSAGE",
+      "sceneId": "S01",
+      "title": "Phone and read-receipt graphic over workshop",
+      "originalPaths": [],
+      "components": [
+        "SmartphoneMessage"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-TITLE",
+      "sceneId": "S01",
+      "title": "Bilingual Generations title over time-machine hero",
+      "originalPaths": [],
+      "components": [
+        "GenerationTitles"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-THEMES",
+      "sceneId": "S01",
+      "title": "Technology, tradition and culture graphic group",
+      "originalPaths": [],
+      "components": [
+        "TechTradCulture"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-01-DEPART",
+      "sceneId": "S01",
+      "title": "Workshop portal, travelling clock and selector, S01 use locked",
+      "originalPaths": [],
+      "components": [
+        "PortalVortex",
+        "AnimatedClock",
+        "YearSelector"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "title": "Walkable rural Tamil village linked to cultivated field and shaded work veranda",
+      "originalPaths": [],
+      "components": [
+        "GenerationTitle",
+        "RuralWorld",
+        "ArrivalRift"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "title": "One tabletop set with folded Tamil newspaper, wooden radio and inland letter or envelope",
+      "originalPaths": [],
+      "components": [
+        "Newspaper",
+        "RadioSet",
+        "Letter"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-02-FAMILY",
+      "sceneId": "S02",
+      "title": "Multiple generations gathered around an elder in a Tamil home courtyard",
+      "originalPaths": [],
+      "components": [
+        "RuralWorld",
+        "WarmFamilyLight",
+        "TimeMachineTransition"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [
+        "Matching independent multi-age household layers. The wide cue uses the existing illustrated gathering."
+      ],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-03-TOWN",
+      "sceneId": "S03",
+      "title": "Tamil town street, period title and warm uncle-and-younger-relative reaction staging",
+      "originalPaths": [],
+      "components": [
+        "TownWorld",
+        "UncleRoom",
+        "GenerationTitle"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-03-WORK",
+      "sceneId": "S03",
+      "title": "Institutional room with dressable government desk, bank counter and classroom views",
+      "originalPaths": [],
+      "components": [
+        "CareersWorld",
+        "NightRoom",
+        "TimeMachineTransition"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [
+        "Career plates are empty or static. The animated cards supply people, paper and job context."
+      ],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-03-MEDIA",
+      "sceneId": "S03",
+      "title": "Telegram form, radio and monochrome television for closeup inserts",
+      "originalPaths": [],
+      "components": [
+        "MediaWorld",
+        "Telegram",
+        "RadioCabinet",
+        "Television"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [
+        "Dedicated telegram source art. Existing editable forms and broadcast animation cover the action."
+      ],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-04-HOME",
+      "sceneId": "S04",
+      "title": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "originalPaths": [],
+      "components": [
+        "LivingRoom",
+        "TechWall",
+        "TraditionRoom",
+        "TimeMachineTransition"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [
+        "Aligned, independently animatable device angles and a smaller-family plate. Existing SVGs cover both."
+      ],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-04-CAREER",
+      "sceneId": "S04",
+      "title": "Classroom to campus to workplace and business using a modular corridor and dressable desk",
+      "originalPaths": [],
+      "components": [
+        "CareerWorld",
+        "MilestoneCard"
+      ],
+      "programmatic": "existing",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-05-DIGITAL",
+      "sceneId": "S05",
+      "title": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "Device",
+        "GenerationTitle"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-05-STARTUP",
+      "sceneId": "S05",
+      "title": "Small Tamil startup team, modest computers, whiteboard and collaborative table",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "Device"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-06-LIFE",
+      "sceneId": "S06",
+      "title": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "Device",
+        "GenerationTitle"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-06-UI",
+      "sceneId": "S06",
+      "title": "Editable social, learning, payments and banking states; home screens free of account details",
+      "originalPaths": [],
+      "components": [
+        "Device",
+        "TapRing",
+        "VideoTiles"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-07-ALPHA",
+      "sceneId": "S07",
+      "title": "Tamil child with family devices in domestic learning and media space",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "Device",
+        "GenerationTitle",
+        "VideoTiles"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-07-LAB",
+      "sceneId": "S07",
+      "title": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "Device",
+        "TapRing"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-08-PRESENT",
+      "sceneId": "S08",
+      "title": "Infant and Tamil family near open window with horizon and negative space for cohort type",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "GenerationTitle",
+        "TamilLine"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-09-COURTYARD",
+      "sceneId": "S09",
+      "title": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "originalPaths": [],
+      "components": [
+        "DigitalPlate",
+        "TamilLine",
+        "TapRing"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    },
+    {
+      "id": "GEN-10-CLOSING",
+      "sceneId": "S10",
+      "title": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "originalPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png",
+        "branding/logo-circular.png"
+      ],
+      "components": [
+        "TimeMachineWorkshop",
+        "Branding",
+        "TamilLine"
+      ],
+      "programmatic": "implemented",
+      "remainingNeeds": [],
+      "missingEssentials": []
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "GEN-02-VILLAGE-BG-01",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-BG-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "5c11bdc0877bef43526483ee87afeb9a077c0ef5b734505199e77a0dd377e729",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-BG-01.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Empty establishing alternate. The hero is used for cohort arrival."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-HAY-CART",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-HAY-CART.png",
+      "source": "uploaded S02 archive",
+      "sha256": "1eb2c171e5d25e40283ab8aa934d89803f8a31644df570f9e697a9b3e892e73f",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        231,
+        250
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-HAY-CART.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Full scene with alpha 231–250 throughout. Supply an independent cart matte for layered animation."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-TRADE-TOOLS-GROUP",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-TRADE-TOOLS-GROUP.png",
+      "source": "uploaded S02 archive",
+      "sha256": "fb22b60fba8cf0376f479208ff435f30400c1bfec0d9150d7d9490e3e29bd733",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-TRADE-TOOLS-GROUP.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Checkerboard/light background is baked into fully opaque pixels. Use the existing illustrated trade tools or request a clean cutout."
+    },
+    {
+      "assetId": "GEN-02-FAMILY-ELDER-01",
+      "parentAssetSetId": "GEN-02-FAMILY",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-FAMILY/GEN-02-FAMILY-ELDER-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "f16aae361e31daeaadd3058c5235cc2cfb2fc9be4ab6bfb3285109a65033fded",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 61.2,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-FAMILY/GEN-02-FAMILY-ELDER-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-FARM-TOOLS-GROUP",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARM-TOOLS-GROUP.png",
+      "source": "uploaded S02 archive",
+      "sha256": "47edf2b4acf0339de5878a842bfab1baae545848becc9135e5cdfc765afebe48",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 46.84,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARM-TOOLS-GROUP.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-HERO",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-HERO.png",
+      "source": "uploaded S02 archive",
+      "sha256": "1c87b9fbeb0077fa133e598bf5910aa8756ee1295f45ee98b9c11353b4764b92",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-HERO.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-BULLOCK-CART",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-BULLOCK-CART.png",
+      "source": "uploaded S02 archive",
+      "sha256": "270cb8dafaedc4f391dad2da2a6362be081e2150d2ba98e6a7aef8aac7802fb3",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        233,
+        250
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-BULLOCK-CART.png",
+      "status": "technical-remediation",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Full scene with alpha 233–250 throughout. Use as a whole plate over a backing colour. Supply an isolated cart for parallax across the frame."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-ARTISAN-01",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-ARTISAN-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "7bccf4ef3c847ef8a971e271f497c8624928dd3183bebc5b7a326009799b23a3",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-ARTISAN-01.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Opaque portrait with a baked-in light background. Stage as an intact reference or request a clean cutout."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-FARM-WOMAN-01",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARM-WOMAN-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "2410a4f27150a467bf2c0321de550d84edfeb24c181e6e261bbfad9058432d07",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARM-WOMAN-01.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Opaque portrait with a baked-in light background. Stage as an intact reference or request a clean cutout."
+    },
+    {
+      "assetId": "GEN-02-COMMS-RADIO-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-RADIO-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "b8fed14a29f5cd2180d42de46816cd9c998f0b9dbbde75fecfb44f2d9036d4ca",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 24.72,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-RADIO-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-02-COMMS-DIAL-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-DIAL-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "a96d41311a028f8e8413f1f84b8530bf8633c680df6af8ccfc3d1e3c1f196273",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 50.4,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-DIAL-01.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Isolated dial with a baked tuning needle. Existing editable tuning animation is a better match for the radio close-up."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-WELL",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-WELL.png",
+      "source": "uploaded S02 archive",
+      "sha256": "5c14f067a001315b8bc32651df6a920b384ef80b8e23d67c0377fdf16400e4b4",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        221,
+        249
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-WELL.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Full scene with alpha 221–249 throughout. Supply an independent well matte if foreground animation is needed."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-FIELD-BG",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FIELD-BG.png",
+      "source": "uploaded S02 archive",
+      "sha256": "ae8256875bca3bc19631fd335063d2c8d829505f0b8f807d4164561a9b3d078c",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        4,
+        232
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FIELD-BG.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Alpha 4–232 across a complete scene. Supply a fully opaque paddy plate or purpose-built layer separation."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-POTTER-01",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-POTTER-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "b815c7983095ae69474417d8973c74fa1cdb39420c930df68900d90ebec90068",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 50.42,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-POTTER-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-02-COMMS-BG-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-BG-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "c28257cb739f1033cdf8b534b5446a05dd29d869875bf20dde0c98d7abee2e44",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-BG-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-02-COMMS-NEWSPAPER-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-NEWSPAPER-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "9931b9ccc192e7073db2fc6e04f4af882a31ca5ce0acad3467789f8664a45902",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-NEWSPAPER-01.png",
+      "status": "technical-remediation",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Opaque paper reference with a baked-in light background and blank masthead. Use the editable newspaper drawing."
+    },
+    {
+      "assetId": "GEN-02-COMMS-LETTER-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-LETTER-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "b102c73f8a1261a5bb93428b786c17f71727bc3ad8aee9cf3fc927e8c131411a",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 11.11,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-LETTER-01.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Flat inland letter with printed postal matter. Existing editable sheet-to-envelope fold supplies the required action."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-TRADE-VERANDA",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-TRADE-VERANDA.png",
+      "source": "uploaded S02 archive",
+      "sha256": "91c27390b0b92890bddb651d05dec2010b110ceb14d635ba8a4ef1b506934b55",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        230,
+        250
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-TRADE-VERANDA.png",
+      "status": "technical-remediation",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Full scene with alpha 230–250 throughout. Use as a whole plate over a backing colour."
+    },
+    {
+      "assetId": "GEN-02-FAMILY-BG-01",
+      "parentAssetSetId": "GEN-02-FAMILY",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-FAMILY/GEN-02-FAMILY-BG-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "96d7a08cef14bb7c45684bd08597175dac7a79f769135c5c7c80a5c40ca56cb9",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-FAMILY/GEN-02-FAMILY-BG-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-FARMER-01",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARMER-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "61885b37eba60b9a233765a08f96e3d4e1dc2af36ef1c1a47d71cac1a7046205",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 71.11,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-FARMER-01.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-02-COMMS-HANDS-01",
+      "parentAssetSetId": "GEN-02-COMMS",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-COMMS/GEN-02-COMMS-HANDS-01.png",
+      "source": "uploaded S02 archive",
+      "sha256": "faccce81b66a6242b44eaa38cb6cdbaa606f10cd142ab24175adfb189063c951",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 69.54,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-COMMS/GEN-02-COMMS-HANDS-01.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Clean hand pose with fixed grip and wristwatch. Consider only with a prop aligned to the grip and a period check."
+    },
+    {
+      "assetId": "GEN-03-WORK-GOVT-OFFICE",
+      "parentAssetSetId": "GEN-03-WORK",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-WORK/GEN-03-WORK-GOVT-OFFICE.png",
+      "source": "Gemini",
+      "sha256": "ff311b9f0dca1560edf1decf5b26b1adef5ed4892faad7e1215e6d04d1b6c360",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-WORK/GEN-03-WORK-GOVT-OFFICE.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-03-WORK-CLASSROOM",
+      "parentAssetSetId": "GEN-03-WORK",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-WORK/GEN-03-WORK-CLASSROOM.png",
+      "source": "Gemini",
+      "sha256": "c0490f79b0dc608399ce8cb489718e951470f754a53d61e0ba55f08c719de82e",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-WORK/GEN-03-WORK-CLASSROOM.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-03-WORK-BANK",
+      "parentAssetSetId": "GEN-03-WORK",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-WORK/GEN-03-WORK-BANK.png",
+      "source": "Gemini",
+      "sha256": "fd5dd8418f4ba865d7a48aea85304700661cd71d76bca76442e11e52064c2c6e",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-WORK/GEN-03-WORK-BANK.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-03-TOWN-FAMILY",
+      "parentAssetSetId": "GEN-03-TOWN",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-TOWN/GEN-03-TOWN-FAMILY.png",
+      "source": "Gemini",
+      "sha256": "e6910a6deb3ac67529fdfae5bf5b4bbb4232dc33d3ea199c569c13e2818b9062",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-TOWN/GEN-03-TOWN-FAMILY.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-04-CAREER-CAMPUS",
+      "parentAssetSetId": "GEN-04-CAREER",
+      "sceneId": "S04",
+      "pack": "analog",
+      "relativePath": "artwork/S04/GEN-04-CAREER/GEN-04-CAREER-CAMPUS.png",
+      "source": "Gemini",
+      "sha256": "b22b131aa1ad6779caabe9794d1e3326b54c92fe7810d0df699409245e60abf6",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S04/GEN-04-CAREER/GEN-04-CAREER-CAMPUS.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-04-CAREER-OFFICE",
+      "parentAssetSetId": "GEN-04-CAREER",
+      "sceneId": "S04",
+      "pack": "analog",
+      "relativePath": "artwork/S04/GEN-04-CAREER/GEN-04-CAREER-OFFICE.png",
+      "source": "Gemini",
+      "sha256": "51ffe0bf47b36c7af189b694378713a4756b246556f5d9563c69bbdab833d1dc",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S04/GEN-04-CAREER/GEN-04-CAREER-OFFICE.png",
+      "status": "cinematic-reference",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-03-TOWN-BG",
+      "parentAssetSetId": "GEN-03-TOWN",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-TOWN/GEN-03-TOWN-BG.png",
+      "source": "ChatGPT",
+      "sha256": "b0378030ebe7519a50235070ae60c5745588488cd2f63b8dfcd51811506aeee8",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-TOWN/GEN-03-TOWN-BG.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-02-VILLAGE-DUSK",
+      "parentAssetSetId": "GEN-02-VILLAGE",
+      "sceneId": "S02",
+      "pack": "analog",
+      "relativePath": "artwork/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-DUSK.png",
+      "source": "ChatGPT",
+      "sha256": "71933cb16eb6ebd7f54173e3a32a649e53f380fc0a6ecfb67f91243c236df963",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S02/GEN-02-VILLAGE/GEN-02-VILLAGE-DUSK.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Dusk establishing alternate. Scene closes on the joint family."
+    },
+    {
+      "assetId": "GEN-03-MEDIA-TV-FAMILY",
+      "parentAssetSetId": "GEN-03-MEDIA",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-MEDIA/GEN-03-MEDIA-TV-FAMILY.png",
+      "source": "ChatGPT",
+      "sha256": "de0869f76e1634ae24ea901cc836ff2663b1ac9987c3348449e5c8f04dee62ff",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-MEDIA/GEN-03-MEDIA-TV-FAMILY.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-04-HOME-BG",
+      "parentAssetSetId": "GEN-04-HOME",
+      "sceneId": "S04",
+      "pack": "analog",
+      "relativePath": "artwork/S04/GEN-04-HOME/GEN-04-HOME-BG.png",
+      "source": "ChatGPT",
+      "sha256": "96a81439e5862c85d346d34d2a3c658a6a923b42c8ff90b45409abe73f285744",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S04/GEN-04-HOME/GEN-04-HOME-BG.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-04-CAREER-WORKSHOP",
+      "parentAssetSetId": "GEN-04-CAREER",
+      "sceneId": "S04",
+      "pack": "analog",
+      "relativePath": "artwork/S04/GEN-04-CAREER/GEN-04-CAREER-WORKSHOP.png",
+      "source": "ChatGPT",
+      "sha256": "49f98574ae1a38b8dd60bf345125c5cecd47c736a50f4d557005dd0b2bd2454e",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S04/GEN-04-CAREER/GEN-04-CAREER-WORKSHOP.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "plate",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a complete setting plate."
+    },
+    {
+      "assetId": "GEN-04-HOME-VCR",
+      "parentAssetSetId": "GEN-04-HOME",
+      "sceneId": "S04",
+      "pack": "analog",
+      "relativePath": "artwork/S04/GEN-04-HOME/GEN-04-HOME-VCR.png",
+      "source": "ChatGPT",
+      "sha256": "a750a932af568c3ee82d531c2d6762897fc4bffd0c91f1a0abb57128c0286074",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 54.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S04/GEN-04-HOME/GEN-04-HOME-VCR.png",
+      "status": "cinematic-reference",
+      "use": "reference-only",
+      "presentation": "reference",
+      "visibleProviderMark": null,
+      "reviewNote": "Useful design reference. The baked diagonal cassette and deck perspective differ from the independently animated TechWall device family."
+    },
+    {
+      "assetId": "GEN-03-MEDIA-RADIO",
+      "parentAssetSetId": "GEN-03-MEDIA",
+      "sceneId": "S03",
+      "pack": "analog",
+      "relativePath": "artwork/S03/GEN-03-MEDIA/GEN-03-MEDIA-RADIO.png",
+      "source": "ChatGPT",
+      "sha256": "e64adf389fd93decd83296f83ae9fcd98b9bfe082dce5dac3345491a463a29f9",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "zeroAlphaPercent": 51.31,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S03/GEN-03-MEDIA/GEN-03-MEDIA-RADIO.png",
+      "status": "production-ready",
+      "use": "analog-preview",
+      "presentation": "layer",
+      "visibleProviderMark": null,
+      "reviewNote": "Reviewed as a compositable element."
+    },
+    {
+      "assetId": "GEN-05-DIGITAL-COMPUTER",
+      "parentAssetSetId": "GEN-05-DIGITAL",
+      "sceneId": "S05",
+      "pack": "digital",
+      "relativePath": "artwork/S05/GEN-05-DIGITAL/GEN-05-DIGITAL-COMPUTER.png",
+      "source": "Gemini",
+      "sha256": "2a1d5ba44a19d13a945305cfd1ce70920ca1986a402fed4772d132db71a0a603",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S05/GEN-05-DIGITAL/GEN-05-DIGITAL-COMPUTER.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-05-DIGITAL-ROOFTOP",
+      "parentAssetSetId": "GEN-05-DIGITAL",
+      "sceneId": "S05",
+      "pack": "digital",
+      "relativePath": "artwork/S05/GEN-05-DIGITAL/GEN-05-DIGITAL-ROOFTOP.png",
+      "source": "Gemini",
+      "sha256": "5655f5627352e0ad8f8587d00621b0757af261dff7a64751518cd6aaea8ff8f1",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S05/GEN-05-DIGITAL/GEN-05-DIGITAL-ROOFTOP.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-05-STARTUP",
+      "parentAssetSetId": "GEN-05-STARTUP",
+      "sceneId": "S05",
+      "pack": "digital",
+      "relativePath": "artwork/S05/GEN-05-STARTUP/GEN-05-STARTUP.png",
+      "source": "Gemini",
+      "sha256": "75e6f5fc60f83616030b827435479a68fea148d83ca55536b8ad1deaf8853044",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S05/GEN-05-STARTUP/GEN-05-STARTUP.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-06-LIFE-ROOM",
+      "parentAssetSetId": "GEN-06-LIFE",
+      "sceneId": "S06",
+      "pack": "digital",
+      "relativePath": "artwork/S06/GEN-06-LIFE/GEN-06-LIFE-ROOM.png",
+      "source": "Gemini",
+      "sha256": "27b59b40de9e19dad39d21dfa749ff8ae853fcefd2d083e44e55cc72b1767858",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S06/GEN-06-LIFE/GEN-06-LIFE-ROOM.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-06-LIFE-LEARNING",
+      "parentAssetSetId": "GEN-06-LIFE",
+      "sceneId": "S06",
+      "pack": "digital",
+      "relativePath": "artwork/S06/GEN-06-LIFE/GEN-06-LIFE-LEARNING.png",
+      "source": "Gemini",
+      "sha256": "5ebe5575c01d55706f4d973bd0d7a96e4da0547ffeea41eb5bee4111f9ffd8eb",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S06/GEN-06-LIFE/GEN-06-LIFE-LEARNING.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-06-LIFE-GLOBAL-CAREER",
+      "parentAssetSetId": "GEN-06-LIFE",
+      "sceneId": "S06",
+      "pack": "digital",
+      "relativePath": "artwork/S06/GEN-06-LIFE/GEN-06-LIFE-GLOBAL-CAREER.png",
+      "source": "Gemini",
+      "sha256": "582fe541e8867840aac2239b120bc6bfd0da887cbd4c23de7c558359c656bf64",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S06/GEN-06-LIFE/GEN-06-LIFE-GLOBAL-CAREER.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-07-ALPHA-HOME",
+      "parentAssetSetId": "GEN-07-ALPHA",
+      "sceneId": "S07",
+      "pack": "digital",
+      "relativePath": "artwork/S07/GEN-07-ALPHA/GEN-07-ALPHA-HOME.png",
+      "source": "Gemini",
+      "sha256": "63514318f01d5ea02739d912611bc1683b6fe4c1bdfbfb2f4311b9c225c1f2b2",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S07/GEN-07-ALPHA/GEN-07-ALPHA-HOME.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-07-ALPHA-LEARNING",
+      "parentAssetSetId": "GEN-07-ALPHA",
+      "sceneId": "S07",
+      "pack": "digital",
+      "relativePath": "artwork/S07/GEN-07-ALPHA/GEN-07-ALPHA-LEARNING.png",
+      "source": "Gemini",
+      "sha256": "854786081186b76cade9447e95d1aef121b75a06c4dc966f867385f2ae0d6ffa",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S07/GEN-07-ALPHA/GEN-07-ALPHA-LEARNING.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-07-LAB-MAKERSPACE",
+      "parentAssetSetId": "GEN-07-LAB",
+      "sceneId": "S07",
+      "pack": "digital",
+      "relativePath": "artwork/S07/GEN-07-LAB/GEN-07-LAB-MAKERSPACE.png",
+      "source": "Gemini",
+      "sha256": "3aaadaea54fd737df7b2432d789604ffaff9f3da87aec7c74fef671ee773975f",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S07/GEN-07-LAB/GEN-07-LAB-MAKERSPACE.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-07-LAB-HUMAN-AI",
+      "parentAssetSetId": "GEN-07-LAB",
+      "sceneId": "S07",
+      "pack": "digital",
+      "relativePath": "artwork/S07/GEN-07-LAB/GEN-07-LAB-HUMAN-AI.png",
+      "source": "Gemini",
+      "sha256": "ec54a0de8b2abe8a2feeaf6249e40304dc0d54c4314438fc8930430d5405b123",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S07/GEN-07-LAB/GEN-07-LAB-HUMAN-AI.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-08-PRESENT",
+      "parentAssetSetId": "GEN-08-PRESENT",
+      "sceneId": "S08",
+      "pack": "digital",
+      "relativePath": "artwork/S08/GEN-08-PRESENT/GEN-08-PRESENT.png",
+      "source": "Gemini",
+      "sha256": "0a1cbee7e39fe039269374d5bf028393b847907aa357ddea4adfd42fa6c47c1e",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S08/GEN-08-PRESENT/GEN-08-PRESENT.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    },
+    {
+      "assetId": "GEN-09-COURTYARD",
+      "parentAssetSetId": "GEN-09-COURTYARD",
+      "sceneId": "S09",
+      "pack": "digital",
+      "relativePath": "artwork/S09/GEN-09-COURTYARD/GEN-09-COURTYARD.png",
+      "source": "Gemini",
+      "sha256": "e7ed0f99f4fff563570562b64386c4d120a8705ef915497678d4c37338bbacf8",
+      "width": 1376,
+      "height": 768,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "pngChunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "caBX"
+      ],
+      "path": "episodes/002-generations/artwork/master-packs/S09/GEN-09-COURTYARD/GEN-09-COURTYARD.png",
+      "status": "cinematic-reference",
+      "use": "digital-edit",
+      "presentation": "plate",
+      "visibleProviderMark": "Gemini",
+      "reviewNote": "Visible Gemini mark at lower right. Retain full source bounds for editorial review."
+    }
+  ]
+}

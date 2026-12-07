@@ -6,6 +6,7 @@ Record the approved source, production and publication state for each channel vi
 | --- | --- | --- | --- |
 | `channel-introduction` (registry label) | [Koffee with Kamala channel introduction](#channel-introduction) | Channel introduction | Earlier channel video referenced by episode 001. Release metadata pending verification. |
 | `001-pillayar-suzhi` | [Pillayar Suzhi](#001-pillayar-suzhi) | Spirituality | First published content episode. Master approved and locally verified. Public URL/date pending verification. |
+| `002-generations` | [Generations](#002-generations) | Generational history and culture | Episode content approved. Officially branded Full HD delivery verified. |
 
 ## Channel introduction
 
@@ -39,6 +40,8 @@ Record the approved source, production and publication state for each channel vi
 - **Blocked:** verify the separate master backup against the approved delivery checksum before any approved archive cleanup. The [archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) states that the developer confirmed backups and that master backup location/checksum verification was still pending.
 - **Pending verification for repurposing:** confirm clearance and attribution for supplied artwork or branding when reusing it outside the approved context. See the [attribution inventory](VISUAL-ASSET-CATALOG.md#asset-directory-inventory-and-attribution).
 
-## Next episode
+## 002-generations
 
-Intake is pending. The checked-in tree contains one numbered content episode. Confirm the next title, category, script, original recording and visual direction, then assign the next unused ID and add its own registry entry. [Episode intake](PRODUCTION_PLAYBOOK.md#1-episode-intake)
+- **Approved decision** S01 is locked and S02–S04 have picture approval. The developer accepts visible Gemini marks and waived additional analog refinement and provider-usage checks. The episode uses the original Tamil narration at zero offset, source speed and source gain. [Storyboard](../src/episodes/002-generations/STORYBOARD.md) · [Approved scene boundaries](../src/episodes/002-generations/audio-sync/cue-scenes.json)
+- **Verified implementation** `Generations-Content` assembles S01–S10, one continuous narration track and the farewell hold. `Generations-Episode` wraps that cut in the official branding by default. All ten scenes retain independent Studio previews. [Studio IDs and artwork](VISUAL-ASSET-CATALOG.md#generations-scene-catalog)
+- **Approved content and verified delivery** The user approved the complete episode content. The branded master retains all approved picture frames and the complete narration, with the official KWK intro and outro. [KWK-02F.1 production report and MP4](../src/episodes/002-generations/KWK-02F-FINAL-PRODUCTION-REPORT.md)

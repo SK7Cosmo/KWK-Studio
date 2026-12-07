@@ -1,0 +1,3666 @@
+{
+  "episodeId": "002-generations",
+  "fps": 30,
+  "narration": {
+    "path": "public/episodes/002-generations/narration.mp3",
+    "sha256": "4CF1E2371279E9DD2CCDBACCB09DA451973362470DB795FD165C5F3E8E046197",
+    "decodedDurationMs": 415152,
+    "leadingOffsetMs": 0,
+    "sceneTimelineEndMs": 407224,
+    "sceneTimelineEndFrameExclusive": 12216
+  },
+  "sourceFiles": {
+    "sceneBoundaries": "cue-scenes.json",
+    "semanticCues": "cue-subscenes.json",
+    "rawGroq": "transcript-raw.json",
+    "editorTranscript": "../transcript.json",
+    "script": "../script.pdf",
+    "reviewConfig": "../narration-review.json"
+  },
+  "conventions": {
+    "timeline": "Times are absolute on the decoded MP3 clock. Both millisecond and frame ends are exclusive. Convert shared boundaries with floor(ms × 30 / 1000); for a scene-local frame subtract its approved start frame.",
+    "pictureCoverage": "Primary cues partition the approved S01–S10 picture range. Overlays are enclosed by their primary cue. Each primary stays active through intervening pauses; these are editorial windows with shared seams, rather than exact word onset/offset values.",
+    "references": "Raw IDs are zero-based IDs from the raw export. Editor transcript IDs are one-based and supplied for timestamp cross-reference. For conflicting wording or labels use the raw phrase with the local evidence and script context.",
+    "excerptLanguage": "ta",
+    "excerpts": "Short Tamil and code-switched excerpts are normalized for readability.",
+    "confidence": {
+      "VERIFIED": "Reliable phrase-level source alignment at editorial beat scale, with pinned picture seams where applicable.",
+      "ESTIMATED": "Provisional cut inferred within the raw speech interval using local recognition, adjacent anchors or waveform cues.",
+      "NEEDS_REVIEW": "Human verification required before a word-locked cut or animation."
+    },
+    "lockedSceneIds": [
+      "S01"
+    ]
+  },
+  "audioObservations": {
+    "recoveredSpeech": [
+      {
+        "sceneId": "S07",
+        "startMs": 301556,
+        "endMs": 317324,
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "Continuous speech with short internal pauses. Raw Groq and the local clip recover early familiarity with tech, mobile use, laptop, YouTube, Instagram, smart TV and OTT. Script says tablet; the recording evidence favours laptop."
+      },
+      {
+        "sceneId": "S07",
+        "startMs": 327424,
+        "endMs": 328204,
+        "rawGroqSegmentIds": [
+          76
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "The machine-importance sentence continues with its closing verb before the challenge question."
+      },
+      {
+        "sceneId": "S05",
+        "startMs": 216416,
+        "endMs": 220216,
+        "rawGroqSegmentIds": [
+          35
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "The technology mindset sentence continues here. The raw transcript carries the substantive clause."
+      },
+      {
+        "sceneId": "S09",
+        "startMs": 372024,
+        "endMs": 374124,
+        "rawGroqSegmentIds": [
+          100
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "The advanced-technology line starts before legacy cue S09-c."
+      },
+      {
+        "sceneId": "S10",
+        "startMs": 390764,
+        "endMs": 391864,
+        "rawGroqSegmentIds": [
+          109
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "The comment invitation precedes legacy cue S10-b."
+      },
+      {
+        "sceneId": "S10",
+        "startMs": 401044,
+        "endMs": 403924,
+        "rawGroqSegmentIds": [
+          114,
+          115
+        ],
+        "classification": "RECOVERED_SPEECH",
+        "note": "The next-episode teaser continues here. The farewell follows."
+      }
+    ],
+    "intentionalPictureHolds": [
+      {
+        "sceneId": "S01",
+        "startMs": 16900,
+        "endMs": 17260,
+        "startFrame": 507,
+        "endFrameExclusive": 517,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Pause between the Time Machine question and journey explanation. Preserve the locked activation."
+      },
+      {
+        "sceneId": "S01",
+        "startMs": 51180,
+        "endMs": 51520,
+        "startFrame": 1535,
+        "endFrameExclusive": 1545,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Pause after introducing the topic. Preserve the locked title-to-theme dissolve."
+      },
+      {
+        "sceneId": "S01",
+        "startMs": 60780,
+        "endMs": 61300,
+        "startFrame": 1823,
+        "endFrameExclusive": 1839,
+        "classification": "TRANSCRIPT_PAUSE",
+        "note": "Raw phrase gap before the audience question. Preserve the locked departure setup."
+      },
+      {
+        "sceneId": "S04",
+        "startMs": 177430,
+        "endMs": 177620,
+        "startFrame": 5322,
+        "endFrameExclusive": 5328,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Brief quiet interval after higher education. Hold the education frame."
+      },
+      {
+        "sceneId": "S05",
+        "startMs": 220240,
+        "endMs": 220560,
+        "startFrame": 6607,
+        "endFrameExclusive": 6616,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Breathing space between the technology mindset and earnings. Hold the workstation."
+      },
+      {
+        "sceneId": "S06",
+        "startMs": 260480,
+        "endMs": 260860,
+        "startFrame": 7814,
+        "endFrameExclusive": 7825,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Pause after the fingertip line. Keep the phone or map until online learning."
+      },
+      {
+        "sceneId": "S10",
+        "startMs": 390370,
+        "endMs": 390760,
+        "startFrame": 11711,
+        "endFrameExclusive": 11722,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Pause before the comments prompt. Keep the advice question visible."
+      },
+      {
+        "sceneId": "S10",
+        "startMs": 398950,
+        "endMs": 399910,
+        "startFrame": 11968,
+        "endFrameExclusive": 11997,
+        "classification": "MEASURED_QUIET_INTERVAL",
+        "note": "Quiet interval inside the teaser picture beat. Continue the workshop hold."
+      }
+    ],
+    "afterApprovedScenes": {
+      "startMs": 407224,
+      "endMs": 415152,
+      "classification": "LOW_LEVEL_RESIDUAL_AUDIO",
+      "timingConfidence": "NEEDS_REVIEW",
+      "note": "Local clip recognition ends on the farewell and Silero detects no following speech. Stereo PCM has background-level signal and brief peaks; listen to classify the residual sound and decide any later picture treatment outside the approved scene range."
+    }
+  },
+  "cues": [
+    {
+      "cueId": "S01-V01",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          0,
+          1,
+          2
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          1,
+          2,
+          3
+        ]
+      },
+      "narrationExcerptTa": "வணக்கங்க … Coffee with Kamala … Time Machine ஏறி Travel … இந்த Episodeல Time Machine பத்தி பேசுறேன்",
+      "conceptEn": "Greeting, invitation to travel and surprise at the Time Machine topic",
+      "startMs": 0,
+      "endMs": 17280,
+      "startFrame": 0,
+      "endFrameExclusive": 518,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Reveal the Time Machine in its workshop",
+      "artworkId": "GEN-01-WORKSHOP",
+      "artworkDescription": "Time Machine workshop with hero machine and usable foreground depth",
+      "animationOrCamera": "Approved slow workshop push and hero reveal",
+      "transitionOrHold": "Keep workshop under the callback",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "TimeMachineHero",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S01-V02",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          3,
+          4
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          4,
+          5
+        ]
+      },
+      "narrationExcerptTa": "Time Machineல Travel பண்ணி … அந்த காலத்திலிருந்து இப்போ காலம் வரை",
+      "conceptEn": "Promise to travel from the past to the present",
+      "startMs": 17280,
+      "endMs": 24500,
+      "startFrame": 518,
+      "endFrameExclusive": 735,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Control panel lights, gears and reversing year selector",
+      "artworkId": "GEN-01-CONTROLS",
+      "artworkDescription": "Control console with functional year display, S01 use locked",
+      "animationOrCamera": "Approved fixed control-panel cutaway with layered motion",
+      "transitionOrHold": "Preserve overlap with the letter sequence",
+      "reusableComponents": [
+        "ControlPanel",
+        "MechanicalGears",
+        "YearSelector"
+      ]
+    },
+    {
+      "cueId": "S01-V03",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "narrationExcerptTa": "ஒரு letter எழுதி … post பண்ணிட்டு … பதில் letter எப்படா வருனு காத்திருந்தது",
+      "conceptEn": "Write, post and wait for a reply",
+      "startMs": 24500,
+      "endMs": 31120,
+      "startFrame": 735,
+      "endFrameExclusive": 933,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Letter, post and elapsed-time motifs",
+      "artworkId": "GEN-01-LETTER",
+      "artworkDescription": "Writing, posting and waiting graphic over desk crop",
+      "animationOrCamera": "Approved workshop crop and emerging letter graphics",
+      "transitionOrHold": "Keep letter-to-phone crossfade",
+      "reusableComponents": [
+        "LetterWriting",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S01-V04",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "narrationExcerptTa": "WhatsAppல message அனுப்பிட்டு … blue tick வரல",
+      "conceptEn": "Immediate messaging and read-receipt humour",
+      "startMs": 31120,
+      "endMs": 39400,
+      "startFrame": 933,
+      "endFrameExclusive": 1182,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Phone with message and missing blue ticks",
+      "artworkId": "GEN-01-MESSAGE",
+      "artworkDescription": "Phone and read-receipt graphic over workshop",
+      "animationOrCamera": "Keep existing phone and message animation",
+      "transitionOrHold": "Resolve into the topic reveal",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S01-V05",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "narrationExcerptTa": "நாம பேசப் போற topic generations … தலைமுறைகளைப் பற்றி",
+      "conceptEn": "Reveal Generations as the episode topic",
+      "startMs": 39400,
+      "endMs": 51520,
+      "startFrame": 1182,
+      "endFrameExclusive": 1545,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Bilingual title over machine hero plate",
+      "artworkId": "GEN-01-TITLE",
+      "artworkDescription": "Bilingual Generations title over time-machine hero",
+      "animationOrCamera": "Approved title animation and slow push",
+      "transitionOrHold": "Preserve existing title-to-theme dissolve",
+      "reusableComponents": [
+        "GenerationTitles",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S01-V06",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          17
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          18
+        ]
+      },
+      "narrationExcerptTa": "generation … பேர் என்ன, time period என்ன, technology, tradition, culture",
+      "conceptEn": "Ask what cohorts are called and how technology, tradition and culture change",
+      "startMs": 51520,
+      "endMs": 61300,
+      "startFrame": 1545,
+      "endFrameExclusive": 1839,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Approved theme graphics over the workshop",
+      "artworkId": "GEN-01-THEMES",
+      "artworkDescription": "Technology, tradition and culture graphic group",
+      "animationOrCamera": "Keep the existing sequential graphic reveals",
+      "transitionOrHold": "Carry momentum into departure",
+      "reusableComponents": [
+        "TechTradCulture"
+      ]
+    },
+    {
+      "cueId": "S01-V07",
+      "sceneId": "S01",
+      "layer": "primary",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          18
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          19
+        ]
+      },
+      "narrationExcerptTa": "நாம் ஒவ்வொருத்தரும் எந்த generation … பாக்கலாமா?",
+      "conceptEn": "Invite viewers to identify their own generation",
+      "startMs": 61300,
+      "endMs": 66540,
+      "startFrame": 1839,
+      "endFrameExclusive": 1996,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Reverse clock, portal and selector land on 1928",
+      "artworkId": "GEN-01-DEPART",
+      "artworkDescription": "Workshop portal, travelling clock and selector, S01 use locked",
+      "animationOrCamera": "Approved clock reversal and portal move",
+      "transitionOrHold": "Keep the approved S02 handoff",
+      "reusableComponents": [
+        "PortalVortex",
+        "AnimatedClock",
+        "YearSelector",
+        "TimeMachineTransition"
+      ]
+    },
+    {
+      "cueId": "S01-O01",
+      "sceneId": "S01",
+      "layer": "overlay",
+      "parentCueId": "S01-V01",
+      "implementationStatus": "LOCKED_REFERENCE",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          1
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          2
+        ]
+      },
+      "narrationExcerptTa": "பிள்ளையார் சுழி பத்தி பக்தி மயமா பேசுன கமலா",
+      "conceptEn": "Recall the devotional Pillayar Suzhi episode",
+      "startMs": 6300,
+      "endMs": 12380,
+      "startFrame": 189,
+      "endFrameExclusive": 371,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Raw segment 1 ends at 12380 ms. The approved callback composition retains its own animation window."
+      },
+      "visualConcept": "Approved callback over the workshop",
+      "artworkId": "GEN-01-CALLBACK",
+      "artworkDescription": "Approved Pillayar Suzhi inset over workshop",
+      "animationOrCamera": "Keep existing figure and inset motion",
+      "transitionOrHold": "Return attention to the machine",
+      "reusableComponents": [
+        "Episode01Callback",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S02-V01",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          19
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          20
+        ]
+      },
+      "narrationExcerptTa": "Time Machineல போய் land ஆகப் போறது Silent Generation … 1928 to 1945",
+      "conceptEn": "Land in the Silent Generation and introduce its birth cohort",
+      "startMs": 66540,
+      "endMs": 77600,
+      "startFrame": 1996,
+      "endFrameExclusive": 2328,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "phraseWithinCue": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Portal opens on a Tamil village path and cohort title",
+      "artworkId": "GEN-02-VILLAGE",
+      "artworkDescription": "Walkable rural Tamil village linked to cultivated field and shaded work veranda",
+      "animationOrCamera": "Ease into the village wide shot",
+      "transitionOrHold": "Keep the village as the continuous base for the next three cues",
+      "reusableComponents": [
+        "S02SilentGeneration",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S02-V02",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          19
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          20
+        ]
+      },
+      "narrationExcerptTa": "விவசாயத்தையும்",
+      "conceptEn": "Agriculture was a common livelihood",
+      "startMs": 77600,
+      "endMs": 79100,
+      "startFrame": 2328,
+      "endFrameExclusive": 2373,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Paddy field and cultivation activity",
+      "artworkId": "GEN-02-VILLAGE",
+      "artworkDescription": "Walkable rural Tamil village linked to cultivated field and shaded work veranda",
+      "animationOrCamera": "Reframe toward the field and foreground hands",
+      "transitionOrHold": "Follow the same axis toward the work veranda",
+      "reusableComponents": [
+        "S02SilentGeneration",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S02-V03",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          19
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          20
+        ]
+      },
+      "narrationExcerptTa": "குடும்பத் தொழிலையும் அதிகமா செஞ்சிட்டு இருந்த",
+      "conceptEn": "Family occupations passed through households",
+      "startMs": 79100,
+      "endMs": 82600,
+      "startFrame": 2373,
+      "endFrameExclusive": 2478,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Hands working at a modest family workshop",
+      "artworkId": "GEN-02-VILLAGE",
+      "artworkDescription": "Walkable rural Tamil village linked to cultivated field and shaded work veranda",
+      "animationOrCamera": "Shift focus to tools and two generations of workers",
+      "transitionOrHold": "Leave the tools visible into the low-tech context",
+      "reusableComponents": [
+        "S02SilentGeneration",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S02-V04",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          19,
+          20
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          20,
+          21
+        ]
+      },
+      "narrationExcerptTa": "technology எதுவுமே பெரிசா இல்லாத காலகட்டம்",
+      "conceptEn": "Limited everyday access to modern technology",
+      "startMs": 82600,
+      "endMs": 86500,
+      "startFrame": 2478,
+      "endFrameExclusive": 2595,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Hold on practical manual tools and village life",
+      "artworkId": "GEN-02-VILLAGE",
+      "artworkDescription": "Walkable rural Tamil village linked to cultivated field and shaded work veranda",
+      "animationOrCamera": "Brief ease-out across the veranda",
+      "transitionOrHold": "Cut from work surface to the communications tabletop",
+      "reusableComponents": [
+        "S02SilentGeneration",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S02-V05",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          20
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          21
+        ]
+      },
+      "narrationExcerptTa": "newspaper",
+      "conceptEn": "Tamil newspapers as a source of information",
+      "startMs": 86500,
+      "endMs": 87900,
+      "startFrame": 2595,
+      "endFrameExclusive": 2637,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Set Tamil newspaper in the near plane",
+      "artworkId": "GEN-02-COMMS",
+      "artworkDescription": "One tabletop set with folded Tamil newspaper, wooden radio and inland letter or envelope",
+      "animationOrCamera": "Place paper in focus with radio behind it",
+      "transitionOrHold": "Keep all three props on one table",
+      "reusableComponents": [
+        "LetterWriting",
+        "CinematicBackdrop",
+        "S02SilentGeneration"
+      ]
+    },
+    {
+      "cueId": "S02-V06",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          20
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          21
+        ]
+      },
+      "narrationExcerptTa": "radio",
+      "conceptEn": "Radio as a shared listening medium",
+      "startMs": 87900,
+      "endMs": 88700,
+      "startFrame": 2637,
+      "endFrameExclusive": 2661,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Bring the radio and tuning dial into focus",
+      "artworkId": "GEN-02-COMMS",
+      "artworkDescription": "One tabletop set with folded Tamil newspaper, wooden radio and inland letter or envelope",
+      "animationOrCamera": "Short focus shift, move dial independently",
+      "transitionOrHold": "Carry motion into the envelope reveal",
+      "reusableComponents": [
+        "LetterWriting",
+        "CinematicBackdrop",
+        "S02SilentGeneration"
+      ]
+    },
+    {
+      "cueId": "S02-V07",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          20
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          21
+        ]
+      },
+      "narrationExcerptTa": "letter … communication modes",
+      "conceptEn": "Letters and the trio of communication modes",
+      "startMs": 88700,
+      "endMs": 92680,
+      "startFrame": 2661,
+      "endFrameExclusive": 2780,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Reveal envelope, then see all three media together",
+      "artworkId": "GEN-02-COMMS",
+      "artworkDescription": "One tabletop set with folded Tamil newspaper, wooden radio and inland letter or envelope",
+      "animationOrCamera": "Brief envelope insert and widen",
+      "transitionOrHold": "Hold the combined composition through the list wrap-up",
+      "reusableComponents": [
+        "LetterWriting",
+        "CinematicBackdrop",
+        "S02SilentGeneration"
+      ]
+    },
+    {
+      "cueId": "S02-V08",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          21
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          22
+        ]
+      },
+      "narrationExcerptTa": "பெரியவர்களுக்கு கட்டுப்பட்டு",
+      "conceptEn": "Respect for elders and their authority",
+      "startMs": 92680,
+      "endMs": 95600,
+      "startFrame": 2780,
+      "endFrameExclusive": 2868,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Editorial end follows the next beat start. Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows."
+      },
+      "visualConcept": "Elder at centre of household conversation",
+      "artworkId": "GEN-02-FAMILY",
+      "artworkDescription": "Multiple generations gathered around an elder in a Tamil home courtyard",
+      "animationOrCamera": "Ease toward the elder with relatives in foreground",
+      "transitionOrHold": "Open the frame toward the whole household",
+      "reusableComponents": [
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "TimeMachineTransition"
+      ]
+    },
+    {
+      "cueId": "S02-V09",
+      "sceneId": "S02",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          21
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          22
+        ]
+      },
+      "narrationExcerptTa": "கூட்டுக் குடும்பமா வாழ்ந்த காலம் அது",
+      "conceptEn": "Joint-family living",
+      "startMs": 95600,
+      "endMs": 98740,
+      "startFrame": 2868,
+      "endFrameExclusive": 2962,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model corroborates the order against raw segments 19–21. Use rounded local phrase/token estimates and waveform pauses inside the raw windows.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Wider shared courtyard gathering",
+      "artworkId": "GEN-02-FAMILY",
+      "artworkDescription": "Multiple generations gathered around an elder in a Tamil home courtyard",
+      "animationOrCamera": "Pull back, keep faces and body language readable",
+      "transitionOrHold": "Leave a clear portal handoff into S03",
+      "reusableComponents": [
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "TimeMachineTransition"
+      ]
+    },
+    {
+      "cueId": "S03-V01",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          22
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          23
+        ]
+      },
+      "narrationExcerptTa": "Baby Boomers … 1946ல இருந்து 1964 வரைக்கும்",
+      "conceptEn": "Introduce Baby Boomers and their birth cohort",
+      "startMs": 98740,
+      "endMs": 110000,
+      "startFrame": 2962,
+      "endFrameExclusive": 3300,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "phraseWithinCue": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "Period Tamil town establishes geography and cohort title",
+      "artworkId": "GEN-03-TOWN",
+      "artworkDescription": "Tamil town street, period title and warm uncle-and-younger-relative reaction staging",
+      "animationOrCamera": "Gently advance through the street",
+      "transitionOrHold": "Leave room for a contemporary reaction shot",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V02",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          22
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          23
+        ]
+      },
+      "narrationExcerptTa": "old style … Boomer Uncleனு … கேலி",
+      "conceptEn": "Gentle Boomer Uncle joke about old-fashioned ways",
+      "startMs": 110000,
+      "endMs": 117268,
+      "startFrame": 3300,
+      "endFrameExclusive": 3518,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "A younger person smiles at an uncle's familiar habit",
+      "artworkId": "GEN-03-TOWN",
+      "artworkDescription": "Tamil town street, period title and warm uncle-and-younger-relative reaction staging",
+      "animationOrCamera": "Move from the uncle's gesture to a warm reaction",
+      "transitionOrHold": "Cut on the family-trade reference",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "GenerationTitle",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V03",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "குடும்பத் தொழில விட்டுட்டு வெளியில போய்",
+      "conceptEn": "Shift from family occupations to outside employment",
+      "startMs": 117268,
+      "endMs": 122500,
+      "startFrame": 3518,
+      "endFrameExclusive": 3675,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "Follow a worker leaving the familiar workbench",
+      "artworkId": "GEN-03-WORK",
+      "artworkDescription": "Institutional room with dressable government desk, bank counter and classroom views",
+      "animationOrCamera": "Match the hand movement to an office threshold",
+      "transitionOrHold": "Keep the worker's point of view through the job examples",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V04",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "government job",
+      "conceptEn": "Government office work",
+      "startMs": 122500,
+      "endMs": 124200,
+      "startFrame": 3675,
+      "endFrameExclusive": 3726,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Editorial end follows the next beat start. Raw segment 23 and script page 1 support the example and ordering. The focused small-model clip approximately recognizes the teaching example, but the bank/teacher boundary is unreliable. Use a continuous workplace montage pending a listening pass."
+      },
+      "visualConcept": "Clerk at a modest public-office desk",
+      "artworkId": "GEN-03-WORK",
+      "artworkDescription": "Institutional room with dressable government desk, bank counter and classroom views",
+      "animationOrCamera": "Short desk insert with separate files",
+      "transitionOrHold": "Match desk height to the banking counter",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V05",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "bank",
+      "conceptEn": "Banking jobs",
+      "startMs": 124200,
+      "endMs": 125200,
+      "startFrame": 3726,
+      "endFrameExclusive": 3756,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 23 and script page 1 support the example and ordering. The focused small-model clip approximately recognizes the teaching example, but the bank/teacher boundary is unreliable. Use a continuous workplace montage pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Raw segment 23 and script page 1 support the example and ordering. The focused small-model clip approximately recognizes the teaching example, but the bank/teacher boundary is unreliable. Use a continuous workplace montage pending a listening pass."
+      },
+      "visualConcept": "Teller with ledger and customer counter",
+      "artworkId": "GEN-03-WORK",
+      "artworkDescription": "Institutional room with dressable government desk, bank counter and classroom views",
+      "animationOrCamera": "Change room dressing on a matched cut",
+      "transitionOrHold": "Keep the human gesture into the teaching example",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V06",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "teacher",
+      "conceptEn": "Teaching jobs",
+      "startMs": 125200,
+      "endMs": 128700,
+      "startFrame": 3756,
+      "endFrameExclusive": 3861,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 23 and script page 1 support the example and ordering. The focused small-model clip approximately recognizes the teaching example, but the bank/teacher boundary is unreliable. Use a continuous workplace montage pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "Teacher at chalkboard in a Tamil classroom",
+      "artworkId": "GEN-03-WORK",
+      "artworkDescription": "Institutional room with dressable government desk, bank counter and classroom views",
+      "animationOrCamera": "Pan slightly from chalkboard to students",
+      "transitionOrHold": "Hold until the communication contrast",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V07",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "letter தாண்டி telegram",
+      "conceptEn": "Telegrams extend communication beyond letters",
+      "startMs": 128700,
+      "endMs": 131300,
+      "startFrame": 3861,
+      "endFrameExclusive": 3939,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "Envelope and telegram form share a desk",
+      "artworkId": "GEN-03-MEDIA",
+      "artworkDescription": "Telegram form, radio and monochrome television for closeup inserts",
+      "animationOrCamera": "Paper match cut with editable text area",
+      "transitionOrHold": "Hand off to a similarly framed radio",
+      "reusableComponents": [
+        "LetterWriting",
+        "S03BabyBoomers",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V08",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "radio தாண்டி television … மெதுவா காலடி எடுத்து வச்ச",
+      "conceptEn": "Move from radio toward television gradually",
+      "startMs": 131300,
+      "endMs": 136900,
+      "startFrame": 3939,
+      "endFrameExclusive": 4107,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Editorial end follows the next beat start. Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23."
+      },
+      "visualConcept": "Radio and monochrome television in a family room",
+      "artworkId": "GEN-03-MEDIA",
+      "artworkDescription": "Telegram form, radio and monochrome television for closeup inserts",
+      "animationOrCamera": "Follow the gaze from radio to CRT glow",
+      "transitionOrHold": "Hold household reaction before the work coda",
+      "reusableComponents": [
+        "LetterWriting",
+        "S03BabyBoomers",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S03-V09",
+      "sceneId": "S03",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          23
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          24
+        ]
+      },
+      "narrationExcerptTa": "ரொம்ப கடினமா உழைச்சு முன்னுக்கு வந்தாங்க",
+      "conceptEn": "Progress through hard work",
+      "startMs": 136900,
+      "endMs": 139848,
+      "startFrame": 4107,
+      "endFrameExclusive": 4195,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium model supports the identity, joke, job block, media order and work coda. Use rounded phrase estimates and waveform pauses inside raw segments 22–23.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Return to one worker at the desk after dark",
+      "artworkId": "GEN-03-WORK",
+      "artworkDescription": "Institutional room with dressable government desk, bank counter and classroom views",
+      "animationOrCamera": "Slow pullback from hands under a lamp",
+      "transitionOrHold": "Keep the achievement understated before S04",
+      "reusableComponents": [
+        "S03BabyBoomers",
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S04-V01",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          24
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          25
+        ]
+      },
+      "narrationExcerptTa": "Generation X … 1965 to 80 periodல பிறந்தவங்க",
+      "conceptEn": "Introduce Gen X and its birth cohort",
+      "startMs": 139848,
+      "endMs": 146000,
+      "startFrame": 4195,
+      "endFrameExclusive": 4380,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "phraseWithinCue": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Title over a lived-in Tamil family room",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Slow push into the room",
+      "transitionOrHold": "Hold its layout across the changing technologies",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V02",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          24
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          25
+        ]
+      },
+      "narrationExcerptTa": "எல்லா விதமான மாற்றத்தையும் பார்த்து அனுபவிச்சுக்கிட்டு இருக்குற generation",
+      "conceptEn": "Gen X witnessed and continues to experience change",
+      "startMs": 146000,
+      "endMs": 156000,
+      "startFrame": 4380,
+      "endFrameExclusive": 4680,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Same room with a few period details swapped across time",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Match furniture framing while the era changes",
+      "transitionOrHold": "Return focus to the narrator's personal identification",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V03",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          24
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          25
+        ]
+      },
+      "narrationExcerptTa": "நான்கூட இந்த generationதாங்க",
+      "conceptEn": "Narrator identifies herself as Gen X",
+      "startMs": 156000,
+      "endMs": 158188,
+      "startFrame": 4680,
+      "endFrameExclusive": 4745,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Personal beat on a seated adult or narrator-aligned point of view",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Quiet push and a deliberate pause in the montage",
+      "transitionOrHold": "Start device sequence on the first named technology",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V04",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          25
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          26
+        ]
+      },
+      "narrationExcerptTa": "Color Television",
+      "conceptEn": "Colour television",
+      "startMs": 158188,
+      "endMs": 160300,
+      "startFrame": 4745,
+      "endFrameExclusive": 4809,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Colour CRT in the shared room",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Bring screen into focus and let colour arrive",
+      "transitionOrHold": "Keep the shared room for the telephone insert",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V05",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          25
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          26
+        ]
+      },
+      "narrationExcerptTa": "Landline Telephone",
+      "conceptEn": "Landline telephone",
+      "startMs": 160300,
+      "endMs": 162000,
+      "startFrame": 4809,
+      "endFrameExclusive": 4860,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Corded phone on a side table",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Matched cut to phone and isolated handset",
+      "transitionOrHold": "Follow the line of the cord toward the media deck",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V06",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          25
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          26
+        ]
+      },
+      "narrationExcerptTa": "VCR",
+      "conceptEn": "VCR and cassette",
+      "startMs": 162000,
+      "endMs": 163200,
+      "startFrame": 4860,
+      "endFrameExclusive": 4896,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Show cassette slot at useful reading scale",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Animate a cassette entering the slot",
+      "transitionOrHold": "Match its horizontal movement into the disc tray",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V07",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          25
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          26
+        ]
+      },
+      "narrationExcerptTa": "VCD",
+      "conceptEn": "VCD and disc player",
+      "startMs": 163200,
+      "endMs": 164688,
+      "startFrame": 4896,
+      "endFrameExclusive": 4940,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Separate VCD tray and disc insert",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Short match-motion insert",
+      "transitionOrHold": "Cut from disc reflection to the modern screen",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V08",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          26
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          27
+        ]
+      },
+      "narrationExcerptTa": "இன்னைக்கு இருக்குற latest technology வரை தெரிஞ்சு வச்சிருக்குற",
+      "conceptEn": "Continued familiarity with current technology",
+      "startMs": 164688,
+      "endMs": 171028,
+      "startFrame": 4940,
+      "endFrameExclusive": 5130,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Use modern tablet or screen in the same room",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Match the old-to-new screen framing",
+      "transitionOrHold": "Hold across the brief pause before schooling",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V09",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          27
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          28
+        ]
+      },
+      "narrationExcerptTa": "School Education தாண்டி … College, Higher Education",
+      "conceptEn": "School-to-college and higher education",
+      "startMs": 171028,
+      "endMs": 177748,
+      "startFrame": 5130,
+      "endFrameExclusive": 5332,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Clean match from classroom notebook to campus desk",
+      "artworkId": "GEN-04-CAREER",
+      "artworkDescription": "Classroom to campus to workplace and business using a modular corridor and dressable desk",
+      "animationOrCamera": "Follow the foreground paper through a matched cut",
+      "transitionOrHold": "Carry the education motif into work",
+      "reusableComponents": [
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S04-V10",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          28
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          29
+        ]
+      },
+      "narrationExcerptTa": "நல்ல வேலை, நல்ல சம்பளம்",
+      "conceptEn": "Employment and better pay",
+      "startMs": 177748,
+      "endMs": 180200,
+      "startFrame": 5332,
+      "endFrameExclusive": 5406,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Professional at work with a restrained pay reference",
+      "artworkId": "GEN-04-CAREER",
+      "artworkDescription": "Classroom to campus to workplace and business using a modular corridor and dressable desk",
+      "animationOrCamera": "Shift focus from work to a simple pay record",
+      "transitionOrHold": "Continue into business scale",
+      "reusableComponents": [
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S04-V11",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          28
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          29
+        ]
+      },
+      "narrationExcerptTa": "பெரிய அளவில business",
+      "conceptEn": "Larger business activity",
+      "startMs": 180200,
+      "endMs": 182108,
+      "startFrame": 5406,
+      "endFrameExclusive": 5463,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Widen to show a local enterprise and collaborators",
+      "artworkId": "GEN-04-CAREER",
+      "artworkDescription": "Classroom to campus to workplace and business using a modular corridor and dressable desk",
+      "animationOrCamera": "Change from desk detail to team scope",
+      "transitionOrHold": "Bridge to the household after the vocal pause",
+      "reusableComponents": [
+        "PeriodFigure",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S04-V12",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          29
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          30
+        ]
+      },
+      "narrationExcerptTa": "அளவான குடும்பம்",
+      "conceptEn": "A smaller household",
+      "startMs": 182108,
+      "endMs": 183600,
+      "startFrame": 5463,
+      "endFrameExclusive": 5508,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Editorial end follows the next beat start. Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional."
+      },
+      "visualConcept": "Compact family group at home",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Return to the anchor room wide",
+      "transitionOrHold": "Let the same group carry the next principle",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S04-V13",
+      "sceneId": "S04",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          29,
+          30
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          30,
+          31
+        ]
+      },
+      "narrationExcerptTa": "traditionalயும் technologyயை ஒன்னு சேர்த்து … பெருமையாவே சொல்லிக்கலாம்",
+      "conceptEn": "Tradition alongside technology and personal pride",
+      "startMs": 183600,
+      "endMs": 190188,
+      "startFrame": 5508,
+      "endFrameExclusive": 5705,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 24–30, the focused local device clip and waveform pauses support the estimates. The full-scene local decode drifted or dropped the education and work wording, so internal cuts there are provisional.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Family shares a practice beside useful everyday tech",
+      "artworkId": "GEN-04-HOME",
+      "artworkDescription": "One Tamil living room with swappable decade props and compact multigenerational gestures",
+      "animationOrCamera": "Move from shared action to family response",
+      "transitionOrHold": "Hold through pride line, then hand off to S05",
+      "reusableComponents": [
+        "S04GenerationX",
+        "PeriodFigure",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V01",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          31,
+          32
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          32,
+          33
+        ]
+      },
+      "narrationExcerptTa": "next நாம பார்க்கப்போறது Millennials … 1981 to 96",
+      "conceptEn": "Introduce the Millennial birth cohort",
+      "startMs": 190188,
+      "endMs": 196188,
+      "startFrame": 5705,
+      "endFrameExclusive": 5885,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Title enters over a familiar domestic room",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Slow push while typography stays stable",
+      "transitionOrHold": "Let the first CRT glow introduce the next beat",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V02",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          33
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          34
+        ]
+      },
+      "narrationExcerptTa": "digital புரட்சியின் வேர்கள்னு சொல்லலாம்",
+      "conceptEn": "Millennials as roots of the digital transformation",
+      "startMs": 196188,
+      "endMs": 201188,
+      "startFrame": 5885,
+      "endFrameExclusive": 6035,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass."
+      },
+      "visualConcept": "Power reaches the home workstation and TV corner",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Bring practical screens up in sequence",
+      "transitionOrHold": "Keep the desk as the base for the device list",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V03",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          35
+        ]
+      },
+      "narrationExcerptTa": "total transformation … computer",
+      "conceptEn": "Home computer takes centre stage",
+      "startMs": 201188,
+      "endMs": 204300,
+      "startFrame": 6035,
+      "endFrameExclusive": 6129,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass."
+      },
+      "visualConcept": "Isolate period desktop and keyboard",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Push into the desktop setup",
+      "transitionOrHold": "Keep the same workstation for the internet reveal",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V04",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          35
+        ]
+      },
+      "narrationExcerptTa": "internet",
+      "conceptEn": "Internet arrives at home",
+      "startMs": 204300,
+      "endMs": 205100,
+      "startFrame": 6129,
+      "endFrameExclusive": 6153,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass."
+      },
+      "visualConcept": "Show the workstation connecting with a simple editable UI",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Move focus from modem to screen",
+      "transitionOrHold": "Match a monitor highlight into the handset",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V05",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          35
+        ]
+      },
+      "narrationExcerptTa": "mobile phone",
+      "conceptEn": "Mobile phones enter everyday life",
+      "startMs": 205100,
+      "endMs": 206400,
+      "startFrame": 6153,
+      "endFrameExclusive": 6192,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass."
+      },
+      "visualConcept": "Bring a period handset into the near plane",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Cut to the handheld prop and light the screen",
+      "transitionOrHold": "Use a display match into satellite television",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V06",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          35
+        ]
+      },
+      "narrationExcerptTa": "satellite channel",
+      "conceptEn": "Satellite television arrives",
+      "startMs": 206400,
+      "endMs": 208000,
+      "startFrame": 6192,
+      "endFrameExclusive": 6240,
+      "timingConfidence": "NEEDS_REVIEW",
+      "timingEvidence": {
+        "start": "Raw segment 34 and script page 2 establish the subject and order. The focused small-model clip recovered approximate English device names, with inconsistent internal boundaries. This is a staging placeholder for the shared room, pending a listening pass.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 establishes the list order. Local small-model recognition supports the return to the home around 208 s. The medium model and a waveform pause near 213.5 s support the move to tradition."
+      },
+      "visualConcept": "Cut between the dish and the domestic TV",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Roof-to-TV match cut with an editable screen",
+      "transitionOrHold": "Reveal the household context after the screen match",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V07",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          35,
+          36
+        ]
+      },
+      "narrationExcerptTa": "வீட்டுக்குள்ள கொண்டு வந்த generation இதுதாங்க",
+      "conceptEn": "The new devices become part of home life",
+      "startMs": 208000,
+      "endMs": 213500,
+      "startFrame": 6240,
+      "endFrameExclusive": 6405,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segment 34 establishes the list order. Local small-model recognition supports the return to the home around 208 s. The medium model and a waveform pause near 213.5 s support the move to tradition.",
+        "end": "Editorial end follows the next beat start. Raw segment 34 establishes the list order. Local small-model recognition supports the return to the home around 208 s. The medium model and a waveform pause near 213.5 s support the move to tradition."
+      },
+      "visualConcept": "Widen to see the technologies in one lived-in room",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Ease out from the TV toward the workstation",
+      "transitionOrHold": "Keep the room for the technology mindset beat",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V08",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          34,
+          35
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          36,
+          37
+        ]
+      },
+      "narrationExcerptTa": "traditional … technology தான் இனி எல்லாமேனு புரிய வைச்சவங்க",
+      "conceptEn": "Technology takes a larger role as habits change",
+      "startMs": 213500,
+      "endMs": 220836,
+      "startFrame": 6405,
+      "endFrameExclusive": 6625,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segment 34 establishes the list order. Local small-model recognition supports the return to the home around 208 s. The medium model and a waveform pause near 213.5 s support the move to tradition.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Old desk tools coexist with a newly active workstation",
+      "artworkId": "GEN-05-DIGITAL",
+      "artworkDescription": "Tamil household room with CRT computer, connection UI, feature phone and satellite TV props",
+      "animationOrCamera": "Glide from analog desk items to the digital tools",
+      "transitionOrHold": "Carry the desk motif into the opportunity beat",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S05-V09",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          36
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          38
+        ]
+      },
+      "narrationExcerptTa": "பணம் சம்பாதிக்கிறது கஷ்டம் இல்ல … புத்தி மட்டும் இருந்தா",
+      "conceptEn": "Narrator describes earning opportunities through ingenuity",
+      "startMs": 220836,
+      "endMs": 224616,
+      "startFrame": 6625,
+      "endFrameExclusive": 6738,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Person drafts an idea at a modest desk",
+      "artworkId": "GEN-05-STARTUP",
+      "artworkDescription": "Small Tamil startup team, modest computers, whiteboard and collaborative table",
+      "animationOrCamera": "Push in from a grounded daily work setting",
+      "transitionOrHold": "Carry the sketch forward into the digital solution",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S05-V10",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          37,
+          38
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          38,
+          39
+        ]
+      },
+      "narrationExcerptTa": "இந்த computer உலகத்தில எல்லாத்தையும் சாதிக்கலாம்",
+      "conceptEn": "Computer skills open up possibilities",
+      "startMs": 224616,
+      "endMs": 228876,
+      "startFrame": 6738,
+      "endFrameExclusive": 6866,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Person turns the sketch into a simple working prototype",
+      "artworkId": "GEN-05-STARTUP",
+      "artworkDescription": "Small Tamil startup team, modest computers, whiteboard and collaborative table",
+      "animationOrCamera": "Match pencil movement into computer input",
+      "transitionOrHold": "Widen once the startup company is spoken",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S05-V11",
+      "sceneId": "S05",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          39,
+          40,
+          41
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          39
+        ]
+      },
+      "narrationExcerptTa": "startup company … பெரிய அளவில pick up ஆச்சு",
+      "conceptEn": "Startup companies gain momentum",
+      "startMs": 228876,
+      "endMs": 234316,
+      "startFrame": 6866,
+      "endFrameExclusive": 7029,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Reveal a small collaborative team developing the idea",
+      "artworkId": "GEN-05-STARTUP",
+      "artworkDescription": "Small Tamil startup team, modest computers, whiteboard and collaborative table",
+      "animationOrCamera": "Widen from prototype to team table",
+      "transitionOrHold": "Transition forward from desktop screen light",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S06-V01",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          40,
+          41
+        ]
+      },
+      "narrationExcerptTa": "the most spoken generation … Generation Z … 1997 to 2012",
+      "conceptEn": "Introduce Gen Z and its birth cohort",
+      "startMs": 234316,
+      "endMs": 245236,
+      "startFrame": 7029,
+      "endFrameExclusive": 7357,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Cohort display over a contemporary room and young person",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Slow push while the device sits in foreground",
+      "transitionOrHold": "Keep the room for the internet-native setup",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S06-V02",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          48,
+          49
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          41,
+          42
+        ]
+      },
+      "narrationExcerptTa": "internet inside … இவர்களை நாம சொல்லலாம் … smartphone",
+      "conceptEn": "Internet-native identity and the smartphone",
+      "startMs": 245236,
+      "endMs": 250096,
+      "startFrame": 7357,
+      "endFrameExclusive": 7502,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Bring a useful modern everyday smartphone into focus",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Shift focus from the person to the phone",
+      "transitionOrHold": "Use the same shell for the social-media screens",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S06-V03",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          50,
+          51
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          42
+        ]
+      },
+      "narrationExcerptTa": "WhatsApp, YouTube, Instagram",
+      "conceptEn": "Messaging, video and social feeds",
+      "startMs": 250096,
+      "endMs": 254456,
+      "startFrame": 7502,
+      "endFrameExclusive": 7633,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Cycle through three editable app-type states",
+      "artworkId": "GEN-06-UI",
+      "artworkDescription": "Editable social, learning, payments and banking states; home screens free of account details",
+      "animationOrCamera": "Simple staged taps across message, video and image tiles",
+      "transitionOrHold": "Hold the device rather than replace the room",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S06-V04",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          52,
+          53,
+          54
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "narrationExcerptTa": "உலகம் ரொம்ப பெரிசுங்க … எல்லாமே இவர்கள் கைக்குள்ள … விரல் அசைவுல",
+      "conceptEn": "The wider world within a finger's reach",
+      "startMs": 254456,
+      "endMs": 260876,
+      "startFrame": 7633,
+      "endFrameExclusive": 7826,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Connect a finger gesture to a globe or map motif",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Expand the small screen composition outward",
+      "transitionOrHold": "Bring attention back to a focused learning window",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S06-V05",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          55,
+          56
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          47,
+          48
+        ]
+      },
+      "narrationExcerptTa": "படிக்கிறதுக்கூட இந்த generation onlineலதாங்க",
+      "conceptEn": "Online learning",
+      "startMs": 260876,
+      "endMs": 264516,
+      "startFrame": 7826,
+      "endFrameExclusive": 7935,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Show a lesson or a class on a device",
+      "artworkId": "GEN-06-UI",
+      "artworkDescription": "Editable social, learning, payments and banking states; home screens free of account details",
+      "animationOrCamera": "Pan from notes into the lesson window",
+      "transitionOrHold": "Hold the learner before crossing to monetary tasks",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S06-V06",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          57,
+          58,
+          59
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          49,
+          50
+        ]
+      },
+      "narrationExcerptTa": "பணம் போட, எடுக்கக்கூட … bank பக்கம் போகமாட்டாங்க",
+      "conceptEn": "Depositing and withdrawing without a branch visit",
+      "startMs": 264516,
+      "endMs": 269036,
+      "startFrame": 7935,
+      "endFrameExclusive": 8071,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Brief counter motif gives way to banking on the device",
+      "artworkId": "GEN-06-UI",
+      "artworkDescription": "Editable social, learning, payments and banking states; home screens free of account details",
+      "animationOrCamera": "Reframe from counter silhouette to phone",
+      "transitionOrHold": "Clear the phone for the UPI state",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S06-V07",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          60
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          51
+        ]
+      },
+      "narrationExcerptTa": "UPI",
+      "conceptEn": "UPI payments",
+      "startMs": 269036,
+      "endMs": 269936,
+      "startFrame": 8071,
+      "endFrameExclusive": 8098,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Show scan-to-pay with fictional, nonfunctional data",
+      "artworkId": "GEN-06-UI",
+      "artworkDescription": "Editable social, learning, payments and banking states; home screens free of account details",
+      "animationOrCamera": "One scan pulse; keep the label readable",
+      "transitionOrHold": "Use the same UI system for digital banking",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S06-V08",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          51,
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      "narrationExcerptTa": "digital banking, internet banking, mobile banking … இன்னும் நிறைய",
+      "conceptEn": "Digital, internet and mobile banking",
+      "startMs": 269936,
+      "endMs": 274636,
+      "startFrame": 8098,
+      "endFrameExclusive": 8239,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68."
+      },
+      "visualConcept": "Shift between laptop and phone versions of the editable bank interface",
+      "artworkId": "GEN-06-UI",
+      "artworkDescription": "Editable social, learning, payments and banking states; home screens free of account details",
+      "animationOrCamera": "Matched layout between desktop and mobile",
+      "transitionOrHold": "Hold the last state before returning to the person",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop"
+      ]
+    },
+    {
+      "cueId": "S06-V09",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          65,
+          66,
+          67
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          55,
+          56,
+          57
+        ]
+      },
+      "narrationExcerptTa": "இந்த generation எதிர்பார்க்குறது … individuality, சுதந்திரம், equality",
+      "conceptEn": "Individuality, freedom and equality",
+      "startMs": 274636,
+      "endMs": 282800,
+      "startFrame": 8239,
+      "endFrameExclusive": 8484,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68.",
+        "end": "Editorial end follows the next beat start. Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68."
+      },
+      "visualConcept": "Show a self-directed choice, freedom to pursue it and peers given equal space in the shot",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Shift focus between people at shared eye height",
+      "transitionOrHold": "Hold the group as the narration leads into global careers",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S06-V10",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          67,
+          68
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          57
+        ]
+      },
+      "narrationExcerptTa": "abroadல வேலைக்கு போறதும் … crores கணக்குல சம்பாதிக்கிறதும்",
+      "conceptEn": "Overseas opportunities and the narrator's example of substantial earnings",
+      "startMs": 282800,
+      "endMs": 290600,
+      "startFrame": 8484,
+      "endFrameExclusive": 8718,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68.",
+        "end": "Editorial end follows the next beat start. Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68."
+      },
+      "visualConcept": "Connect a professional with an overseas destination and workplace",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Map-to-workplace match with a restrained optional earnings reference",
+      "transitionOrHold": "Hold the person, then hand off to the growing-up phrase",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S06-V11",
+      "sceneId": "S06",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          68
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          57
+        ]
+      },
+      "narrationExcerptTa": "இப்போ வளர்ந்துட்டு இருக்கிற",
+      "conceptEn": "Spoken lead-in to the generation now growing up",
+      "startMs": 290600,
+      "endMs": 291896,
+      "startFrame": 8718,
+      "endFrameExclusive": 8756,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Local medium clip supports individuality, freedom, equality and overseas work. The switch to global work and the Alpha lead-in are approximate internal cuts in raw segments 67–68.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "S06 image settles as the next cohort is introduced",
+      "artworkId": "GEN-06-LIFE",
+      "artworkDescription": "Tamil Gen Z room and global-career variants with performer space and a phone at reading scale",
+      "animationOrCamera": "Ease motion down and retain the stable base",
+      "transitionOrHold": "Carry lead-in into Alpha at the approved scene seam",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure",
+        "SmartphoneMessage",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V01",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          69
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          58
+        ]
+      },
+      "narrationExcerptTa": "Gen Alpha … 2013 to 2024ல பிறந்தவங்க",
+      "conceptEn": "Identify the generation growing up and its birth cohort",
+      "startMs": 291896,
+      "endMs": 298400,
+      "startFrame": 8756,
+      "endFrameExclusive": 8952,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "phraseWithinCue": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Child and family room with clear cohort typography",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Soft push toward the child",
+      "transitionOrHold": "Keep the home as the anchor for devices",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V02",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          69
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          58
+        ]
+      },
+      "narrationExcerptTa": "அதுக்குள் எல்லாமே தெரிஞ்சு வச்சிருக்காங்க",
+      "conceptEn": "Children already know how to use technology",
+      "startMs": 298400,
+      "endMs": 301556,
+      "startFrame": 8952,
+      "endFrameExclusive": 9046,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Child independently reaches for a familiar device",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "At child eye level, reframe toward the hands",
+      "transitionOrHold": "Keep the real setting for the explanation",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V03",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "காரணம் … they have born with the technology … பழகுறதுக்கு முன்னாடியே",
+      "conceptEn": "Technology is familiar from early childhood",
+      "startMs": 301556,
+      "endMs": 307400,
+      "startFrame": 9046,
+      "endFrameExclusive": 9222,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Hold the child in a normal domestic space with devices present",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Focus from the child to a nearby handset",
+      "transitionOrHold": "Introduce device actions in narration order",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V04",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "mobile எப்படி use பண்ணணும்",
+      "conceptEn": "Using a mobile phone early",
+      "startMs": 307400,
+      "endMs": 309400,
+      "startFrame": 9222,
+      "endFrameExclusive": 9282,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Finger finds a simple phone control",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Short push into a portrait screen insert",
+      "transitionOrHold": "Match the gesture to a larger keyboard device",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V05",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "laptop",
+      "conceptEn": "Familiarity with a laptop",
+      "startMs": 309400,
+      "endMs": 310900,
+      "startFrame": 9282,
+      "endFrameExclusive": 9327,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Laptop and hands in the same room",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Brief match of screen orientation and hands",
+      "transitionOrHold": "Keep its screen for the video cue",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V06",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "YouTube",
+      "conceptEn": "Video platform use",
+      "startMs": 310900,
+      "endMs": 311900,
+      "startFrame": 9327,
+      "endFrameExclusive": 9357,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Editable video thumbnails and play state",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "One tap and brief settle on video",
+      "transitionOrHold": "Carry into the image-feed graphic",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V07",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "Instagram",
+      "conceptEn": "Social-media familiarity",
+      "startMs": 311900,
+      "endMs": 313000,
+      "startFrame": 9357,
+      "endFrameExclusive": 9390,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Simple image-feed motif within the home setup",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Gentle swipe with a brief readable hold",
+      "transitionOrHold": "Cut to the larger household TV",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V08",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "smart TV",
+      "conceptEn": "Smart television at home",
+      "startMs": 313000,
+      "endMs": 314000,
+      "startFrame": 9390,
+      "endFrameExclusive": 9420,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Wide home screen framed within the TV",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "Match the mobile screen framing to the television",
+      "transitionOrHold": "Keep the physical device visible for OTT",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V09",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          70
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          59
+        ]
+      },
+      "narrationExcerptTa": "OTT channel … use",
+      "conceptEn": "OTT streaming on demand",
+      "startMs": 314000,
+      "endMs": 317324,
+      "startFrame": 9420,
+      "endFrameExclusive": 9519,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words."
+      },
+      "visualConcept": "Separate editable title tiles on the smart TV",
+      "artworkId": "GEN-07-ALPHA",
+      "artworkDescription": "Tamil child with family devices in domestic learning and media space",
+      "animationOrCamera": "One navigation action and settle",
+      "transitionOrHold": "Cut from the streamed interface to an AI display",
+      "reusableComponents": [
+        "SmartphoneMessage",
+        "CinematicBackdrop",
+        "GenerationTitle"
+      ]
+    },
+    {
+      "cueId": "S07-V10",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          71
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          60
+        ]
+      },
+      "narrationExcerptTa": "Artificial Intelligence",
+      "conceptEn": "Artificial intelligence",
+      "startMs": 317324,
+      "endMs": 319324,
+      "startFrame": 9519,
+      "endFrameExclusive": 9579,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segments 69–71 and the locally decoded Alpha clip establish the media order. The local model and waveform constrain approximate internal boundaries, with disagreements around individual words.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "AI task or results interface with a human user",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Move in on an editable abstract interface",
+      "transitionOrHold": "Keep the intervention visibly human-led",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S07-V11",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          72
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          60
+        ]
+      },
+      "narrationExcerptTa": "Virtual Reality",
+      "conceptEn": "Virtual reality",
+      "startMs": 319324,
+      "endMs": 320864,
+      "startFrame": 9579,
+      "endFrameExclusive": 9625,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Distinct physical headset and user eyeline",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Cut to a headset side profile and a short view cue",
+      "transitionOrHold": "Match the headset arc into the robotic arm",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S07-V12",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          73
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          60
+        ]
+      },
+      "narrationExcerptTa": "robotics அப்படின்னு",
+      "conceptEn": "Robotics as its own technology",
+      "startMs": 320864,
+      "endMs": 323224,
+      "startFrame": 9625,
+      "endFrameExclusive": 9696,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Compact robotic arm demonstrates motion",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Follow one slow arm movement",
+      "transitionOrHold": "Widen to include the human in the same composition",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S07-V13",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          74,
+          75,
+          76
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          60,
+          61
+        ]
+      },
+      "narrationExcerptTa": "மனுஷங்களுக்கு equalஆ … machineக்கும் முக்கியத்துவம் கொடுப்பாங்க",
+      "conceptEn": "Machines receive importance alongside people",
+      "startMs": 323224,
+      "endMs": 328204,
+      "startFrame": 9696,
+      "endFrameExclusive": 9846,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Pair the operator and machine without personifying the machine",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Reframe to give both comparable visual weight",
+      "transitionOrHold": "Hold past the final verb before introducing the challenge",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S07-V14",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          77
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          62
+        ]
+      },
+      "narrationExcerptTa": "இவங்களுடைய ஒரே challenge என்னது தெரியுமாங்க",
+      "conceptEn": "Set up the challenge posed by machines",
+      "startMs": 328204,
+      "endMs": 330824,
+      "startFrame": 9846,
+      "endFrameExclusive": 9924,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Focus shifts from the moving tool to the operator's decision",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Ease off the arm motion and reveal a clear control station",
+      "transitionOrHold": "Maintain eye contact and spatial continuity into the answer",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S07-V15",
+      "sceneId": "S07",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          78,
+          79
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          62
+        ]
+      },
+      "narrationExcerptTa": "அந்த machine எப்படி control பண்றதுன்னு கத்துக்கிறதுதாங்க",
+      "conceptEn": "Learn how to control machines",
+      "startMs": 330824,
+      "endMs": 335524,
+      "startFrame": 9924,
+      "endFrameExclusive": 10065,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Student uses the controller to pause or guide the robotic arm",
+      "artworkId": "GEN-07-LAB",
+      "artworkDescription": "One supervised maker-space with distinct AI screen, headset, small robotic arm and control station",
+      "animationOrCamera": "Rack focus from machine to hand, then settle the arm",
+      "transitionOrHold": "Use the final clause as the return-to-present handoff",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S08-V01",
+      "sceneId": "S08",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          80,
+          81
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          63
+        ]
+      },
+      "narrationExcerptTa": "Time Machineல travel பண்ணி நம்ம நிகழ்காலத்துக்கு வந்துட்டோங்க",
+      "conceptEn": "Return from the future-facing Alpha discussion to the present",
+      "startMs": 335524,
+      "endMs": 339524,
+      "startFrame": 10065,
+      "endFrameExclusive": 10185,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Come back through the workshop portal",
+      "artworkId": "GEN-01-DEPART",
+      "artworkDescription": "Workshop portal, travelling clock and selector, S01 use locked",
+      "animationOrCamera": "Reverse travel direction and settle the vortex",
+      "transitionOrHold": "Hold on the selector when the present is spoken",
+      "reusableComponents": [
+        "PortalVortex",
+        "AnimatedClock",
+        "YearSelector",
+        "TimeMachineTransition"
+      ]
+    },
+    {
+      "cueId": "S08-V02",
+      "sceneId": "S08",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          82
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          63
+        ]
+      },
+      "narrationExcerptTa": "that is 2026",
+      "conceptEn": "Name the present year as 2026",
+      "startMs": 339524,
+      "endMs": 341164,
+      "startFrame": 10185,
+      "endFrameExclusive": 10234,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Selector settles visibly on 2026",
+      "artworkId": "GEN-01-CONTROLS",
+      "artworkDescription": "Control console with functional year display, S01 use locked",
+      "animationOrCamera": "Roll, stop and hold the digits",
+      "transitionOrHold": "Dissolve into the present-day family",
+      "reusableComponents": [
+        "ControlPanel",
+        "MechanicalGears",
+        "YearSelector"
+      ]
+    },
+    {
+      "cueId": "S08-V03",
+      "sceneId": "S08",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          83,
+          84,
+          85,
+          86
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          63,
+          64,
+          65
+        ]
+      },
+      "narrationExcerptTa": "போன வருஷத்திலிருந்து … 2039 வரைக்கும் பிறக்குற குழந்தைகளை Gen Betaனு பேருங்க",
+      "conceptEn": "Introduce babies born 2025–2039 as Gen Beta",
+      "startMs": 341164,
+      "endMs": 348664,
+      "startFrame": 10234,
+      "endFrameExclusive": 10459,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Tamil family with infant and separate cohort graphic",
+      "artworkId": "GEN-08-PRESENT",
+      "artworkDescription": "Infant and Tamil family near open window with horizon and negative space for cohort type",
+      "animationOrCamera": "Gentle push, bring in years before the cohort name",
+      "transitionOrHold": "Hold long enough to read the identity",
+      "reusableComponents": [
+        "GenerationTitle",
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S08-V04",
+      "sceneId": "S08",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          87,
+          88,
+          89
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          65
+        ]
+      },
+      "narrationExcerptTa": "இவங்க இன்னும் என்னெல்லாம் செய்யப் போறாங்க தெரியலையே … பொறுத்திருந்து பாக்கணும்",
+      "conceptEn": "Leave Beta's future an open question",
+      "startMs": 348664,
+      "endMs": 354564,
+      "startFrame": 10459,
+      "endFrameExclusive": 10636,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Family near a window with an open horizon",
+      "artworkId": "GEN-08-PRESENT",
+      "artworkDescription": "Infant and Tamil family near open window with horizon and negative space for cohort type",
+      "animationOrCamera": "Pull back gently to expand the view",
+      "transitionOrHold": "Keep the future undetermined and dissolve to S09",
+      "reusableComponents": [
+        "GenerationTitle",
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V01",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          90,
+          91
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          66
+        ]
+      },
+      "narrationExcerptTa": "ஒவ்வொரு தலைமுறைக்கும் ஒரு speciality இருக்குங்க",
+      "conceptEn": "Every generation has its own strength",
+      "startMs": 354564,
+      "endMs": 357464,
+      "startFrame": 10636,
+      "endFrameExclusive": 10723,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Establish three generations in one courtyard",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Gentle wide push at seated eye level",
+      "transitionOrHold": "Keep their positions for the exchange",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V02",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          92,
+          93
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          66
+        ]
+      },
+      "narrationExcerptTa": "முந்தினத் தலைமுறைக்கிட்ட அனுபவம் இருந்துச்சு",
+      "conceptEn": "Older generations contribute lived experience",
+      "startMs": 357464,
+      "endMs": 360404,
+      "startFrame": 10723,
+      "endFrameExclusive": 10812,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Elder demonstrates from a worn notebook or tool",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Drift toward hands and objects",
+      "transitionOrHold": "Retain the younger listener in the eyeline",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V03",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          94
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          66
+        ]
+      },
+      "narrationExcerptTa": "இந்தத் தலைமுறைக்கிட்ட technology இருக்கு",
+      "conceptEn": "Younger generations contribute technology knowledge",
+      "startMs": 360404,
+      "endMs": 363224,
+      "startFrame": 10812,
+      "endFrameExclusive": 10896,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Young adult shares something practical on a tablet",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Shift focus to the tablet then the elder's response",
+      "transitionOrHold": "Link the two actions within the same composition",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V04",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          95,
+          96,
+          97
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          66,
+          67
+        ]
+      },
+      "narrationExcerptTa": "பழசையும் விடவும் வேண்டாம் … புதுசையும் avoid பண்ணவும் வேண்டாம்",
+      "conceptEn": "Make space for useful old and new knowledge",
+      "startMs": 363224,
+      "endMs": 368784,
+      "startFrame": 10896,
+      "endFrameExclusive": 11063,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Notebook and tablet share the table",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Glide laterally across the paired objects",
+      "transitionOrHold": "Hold the two objects for the selection beat",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V05",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          98,
+          99
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          67
+        ]
+      },
+      "narrationExcerptTa": "நல்லதை தெரிஞ்சுக்குவோம் … கெட்டதை விட்டுவோம்",
+      "conceptEn": "Choose what is good and leave what is harmful",
+      "startMs": 368784,
+      "endMs": 372024,
+      "startFrame": 11063,
+      "endFrameExclusive": 11160,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Hands choose one entry and set a spare card aside",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Stay on one simple hand action per clause",
+      "transitionOrHold": "Continue the shared conversation",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V06",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          100,
+          101
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          67,
+          68
+        ]
+      },
+      "narrationExcerptTa": "Advanced technology use பண்ணிக்குவோம்",
+      "conceptEn": "Use advanced technology where it helps",
+      "startMs": 372024,
+      "endMs": 376384,
+      "startFrame": 11160,
+      "endFrameExclusive": 11291,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Younger and older hands operate a shared device",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Brief practical screen insert, then rejoin faces",
+      "transitionOrHold": "Keep the benefit tied to the people using it",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V07",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          102
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          68
+        ]
+      },
+      "narrationExcerptTa": "நம்முடைய கலாச்சாரத்தையும்",
+      "conceptEn": "Preserve cultural practice",
+      "startMs": 376384,
+      "endMs": 378184,
+      "startFrame": 11291,
+      "endFrameExclusive": 11345,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "A younger relative learns a familiar kolam from an elder",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Pan gently from floor-level kolam to the people",
+      "transitionOrHold": "Stay with the same pair for the next beat",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V08",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          103
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          68
+        ]
+      },
+      "narrationExcerptTa": "நல்ல பழக்கத்தையும்",
+      "conceptEn": "Preserve good everyday habits",
+      "startMs": 378184,
+      "endMs": 379964,
+      "startFrame": 11345,
+      "endFrameExclusive": 11398,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "The pair tidies and shares the tools",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Follow their hands through the simple gesture",
+      "transitionOrHold": "Carry the action into the wider group",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S09-V09",
+      "sceneId": "S09",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          104,
+          105
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          68,
+          69
+        ]
+      },
+      "narrationExcerptTa": "மனித உறவுகளையும் மனித நேயத்தையும் … பாதுகாத்து வச்சுக்கணுங்க",
+      "conceptEn": "Protect relationships and compassion",
+      "startMs": 379964,
+      "endMs": 384904,
+      "startFrame": 11398,
+      "endFrameExclusive": 11547,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "People look up from objects to make eye contact and help one another",
+      "artworkId": "GEN-09-COURTYARD",
+      "artworkDescription": "Shared courtyard or veranda table with three generations exchanging skills and practices",
+      "animationOrCamera": "Ease back to a shared composition",
+      "transitionOrHold": "Hold their interaction through the seam",
+      "reusableComponents": [
+        "CinematicBackdrop",
+        "PeriodFigure"
+      ]
+    },
+    {
+      "cueId": "S10-V01",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          106,
+          107
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          70
+        ]
+      },
+      "narrationExcerptTa": "நீங்க எந்த generation?",
+      "conceptEn": "Ask viewers which generation they belong to",
+      "startMs": 384904,
+      "endMs": 387400,
+      "startFrame": 11547,
+      "endFrameExclusive": 11622,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Approved scene seam from cue-scenes.json, retained for picture coverage.",
+        "end": "Editorial end follows the next beat start. Raw segment 107 spans the question change. The short waveform pause near 387.2 s bounds the transition, but the exact onset of the advice question needs listening review."
+      },
+      "visualConcept": "Bring back the workshop with a clear first question",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Ease into a consistent host-facing crop",
+      "transitionOrHold": "Swap the text at the next question",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V02",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          107,
+          108
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          70,
+          71
+        ]
+      },
+      "narrationExcerptTa": "அடுத்த generationக்கு என்ன advice சொல்ல நினைக்கிறீங்க?",
+      "conceptEn": "Ask what advice viewers would give the next generation",
+      "startMs": 387400,
+      "endMs": 390764,
+      "startFrame": 11622,
+      "endFrameExclusive": 11722,
+      "timingConfidence": "ESTIMATED",
+      "timingEvidence": {
+        "start": "Raw segment 107 spans the question change. The short waveform pause near 387.2 s bounds the transition, but the exact onset of the advice question needs listening review.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Open the second editable Tamil question",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Gentle text reveal, keep the workshop steady",
+      "transitionOrHold": "Carry the advice question into the comment invitation",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V03",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          109
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          72
+        ]
+      },
+      "narrationExcerptTa": "Commentsல சொல்லுங்க",
+      "conceptEn": "Invite viewers to answer in comments",
+      "startMs": 390764,
+      "endMs": 391864,
+      "startFrame": 11722,
+      "endFrameExclusive": 11755,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Simple comment field or speech bubble",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "One underline or cursor motion",
+      "transitionOrHold": "Hold the question as the response prompt",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V04",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          110
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          73
+        ]
+      },
+      "narrationExcerptTa": "உங்களுக்கு இந்த episode புடிச்சிருந்தா",
+      "conceptEn": "Condition the engagement request on enjoying the episode",
+      "startMs": 391864,
+      "endMs": 394984,
+      "startFrame": 11755,
+      "endFrameExclusive": 11849,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Keep station visible and clear the question text",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Soft dim of comment graphic",
+      "transitionOrHold": "Give the like animation its own beat",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V05",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          111
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          73
+        ]
+      },
+      "narrationExcerptTa": "like பண்ணுங்க",
+      "conceptEn": "Invite viewers to like the episode",
+      "startMs": 394984,
+      "endMs": 396124,
+      "startFrame": 11849,
+      "endFrameExclusive": 11883,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Thumbs-up graphic in the action area",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "One restrained scale-up",
+      "transitionOrHold": "Leave room for the subscribe action",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V06",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          112
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          73
+        ]
+      },
+      "narrationExcerptTa": "வழக்கம் போல subscribe பண்ணுங்க",
+      "conceptEn": "Invite viewers to subscribe",
+      "startMs": 396124,
+      "endMs": 398564,
+      "startFrame": 11883,
+      "endFrameExclusive": 11956,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Separate editable subscribe graphic",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Introduce the button beside the like mark",
+      "transitionOrHold": "Clear actions before the next-episode teaser",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V07",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          113,
+          114,
+          115
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          74,
+          75
+        ]
+      },
+      "narrationExcerptTa": "அடுத்த episodeல வேற ஒரு புது விஷயத்தைப் பற்றி பேசலாங்க",
+      "conceptEn": "Tease a new topic in the next episode",
+      "startMs": 398564,
+      "endMs": 403924,
+      "startFrame": 11956,
+      "endFrameExclusive": 12117,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Editorial end follows the next beat start. Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments."
+      },
+      "visualConcept": "Workshop lights settle behind an open prompt",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Slow pullback with quiet console lighting",
+      "transitionOrHold": "Keep the new subject unpictured",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    },
+    {
+      "cueId": "S10-V08",
+      "sceneId": "S10",
+      "layer": "primary",
+      "implementationStatus": "PROPOSED",
+      "sourceTranscriptReferences": {
+        "rawGroqSegmentIds": [
+          116,
+          117
+        ],
+        "editorTranscriptSegmentIdsByTimeOverlap": [
+          75
+        ]
+      },
+      "narrationExcerptTa": "bye … மீண்டும் மீண்டும் சந்திப்போம்",
+      "conceptEn": "Say goodbye and promise to meet again",
+      "startMs": 403924,
+      "endMs": 407224,
+      "startFrame": 12117,
+      "endFrameExclusive": 12216,
+      "timingConfidence": "VERIFIED",
+      "timingEvidence": {
+        "start": "Phrase-level start in the raw Groq transcript, supported by the local PCM speech envelope or the order of nearby phrase segments.",
+        "end": "Approved exclusive scene seam. The picture holds to this boundary."
+      },
+      "visualConcept": "Workshop lights taper behind the KWK mark",
+      "artworkId": "GEN-10-CLOSING",
+      "artworkDescription": "Bookend the opening in the workshop with two questions, comment cue, like and subscribe, and KWK mark",
+      "animationOrCamera": "Soft fade down and keep title-safe space",
+      "transitionOrHold": "End at the approved S10 boundary; review residual recording separately",
+      "reusableComponents": [
+        "TimeMachineWorkshop",
+        "CinematicBackdrop",
+        "shared Branding"
+      ]
+    }
+  ]
+}

@@ -22,6 +22,8 @@ import { HERO_ART, HERO_SIZE } from "../components/TimeMachineHero";
 
 export type S01OpeningProps = {
   seconds: number;
+  /** The assembled episode mounts one master narration track instead. */
+  withAudio?: boolean;
 };
 
 const NARRATION = staticFile("episodes/002-generations/narration.mp3");
@@ -67,7 +69,7 @@ function Beat({
  *
  * Beat windows follow audio-sync/cue-subscenes.json exactly (30 fps).
  */
-export function S01Opening({ seconds }: S01OpeningProps) {
+export function S01Opening({ seconds, withAudio = true }: S01OpeningProps) {
   const { fps } = useVideoConfig();
   const theme = resolveTheme("cinematic", { safeArea: { horizontal: 0, vertical: 0 } });
 
@@ -76,7 +78,7 @@ export function S01Opening({ seconds }: S01OpeningProps) {
   return (
     <Stage theme={theme}>
       {/* Narration is the timing authority: untrimmed, unprocessed, zero offset. */}
-      <Audio src={NARRATION} />
+      {withAudio && <Audio src={NARRATION} />}
 
       <svg
         viewBox="0 0 1920 1080"

@@ -1,4 +1,5 @@
 node_modules/
+# Local tool scratch and caches. This tree also holds retained QA evidence and tools.
 .cache/
 coverage/
 *.tsbuildinfo
@@ -8,7 +9,10 @@ coverage/
 .env.*
 Thumbs.db
 .DS_Store
+# Generated review output. Preserve approved review media and production evidence here.
 /renders/*
 !/renders/.gitkeep
 /out/
+# Local delivery masters and original artwork intake archives.
 /exports/
+/artwork-inbox/

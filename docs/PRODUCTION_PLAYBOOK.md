@@ -39,9 +39,11 @@ npm run scaffold:episode -- 002-generations "Generations" --register
 
 ## 2. Transcription and cue proposals
 
-Transcribe the original locally, or prepare a timestamped transcript by listening. Use the decoded recording's start as zero and measure its decoded duration. For MP3, check delay and decoded sample count when container metadata disagrees. Never use the ASR output to infer the recording duration. The Pillayar Suzhi workflow used unprompted Tamil whisper.cpp passes, localized clips where needed, Silero voice activity detection and RMS around uncertain edges. Compare unclear phrases with the source and script, especially Tamil and English code-switching. [KWK-05B transcript provenance](../src/episodes/001-pillayar-suzhi/KWK-05B.md)
+Groq Whisper Large V3 is the preferred transcription backend. Episode 02 records the supplied Groq output and its provenance. **Pending verification.** Locate the Groq client and configuration entry point, confirm the selected model and credentials setup, and link the verified workflow. A timestamped transcript can also be prepared by listening. [Episode 02 transcription provenance](../src/episodes/002-generations/audio-sync/KWK-02A-audio-sync.md)
 
-For a local Whisper pass, adapt the inputs in this PowerShell example. The two input files must already be available. The ASR output is generated review evidence.
+Use the decoded recording's start as zero and measure its decoded duration. For MP3, check delay and decoded sample count when container metadata disagrees. Use the source recording to establish duration and compare unclear phrases against the source and script, especially Tamil and English code-switching.
+
+Use whisper.cpp as an on-demand offline fallback. For an explicit offline run, restore or acquire the pinned whisper.cpp 1.9.2 Windows x64 release, or build it as needed. Provision only the required model weights in the ignored `.cache/kwk05b-tools/` directory. The normal npm workflow and narration reviewer use existing inputs without provisioning local Whisper. Adapt the following PowerShell example after the original audio, executable and model are available. Retain the raw ASR output as review evidence. [Pillayar Suzhi transcript provenance](../src/episodes/001-pillayar-suzhi/KWK-05B.md) · [Offline tool versions and recipes](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md#kwk-05b-transcript-provenance-and-reviewer)
 
 ```powershell
 $kwkAudio = 'public/episodes/<episode-id>/<original-audio>.mp3'
@@ -98,7 +100,9 @@ git diff --check
 
 ## 6. Delivery and publishing preparation
 
-Use a fresh delivery path under `exports/<episode-id>/`. Record the active composition ID, effective props and encoding flags. The [KWK-06A recipe](../src/episodes/001-pillayar-suzhi/KWK-06A.md#regenerate-the-production-mp4) is the historical example for H.264/AAC and the delivery-quality settings. Its original output path identifies the approved master. Pick a separate output path when regenerating for comparison.
+Register new long-form delivery compositions with the shared [BrandedEpisode wrapper](../src/components/BrandedEpisode.tsx). Supply the approved content cut, its frame count and its silent closing picture. Use `productionBrandingTimeline` for composition duration. The wrapper adds both official clips by default with their embedded audio, cuts from the intro to the first content frame, then holds and dissolves the closing picture into the outro after the complete episode. Keep independent scenes and the content cut available for review.
+
+Use the branded production composition with both official clips enabled and a fresh delivery path under `exports/<episode-id>/`. Record the composition ID, effective props, encoding flags and exact content start offset for chapter preparation. Episode 02 demonstrates the shared wrapper and the separate assembly of an approved MP4. Episode 01 retains its approved delivery recipe. [KWK-02F.1 production workflow](../src/episodes/002-generations/KWK-02F-FINAL-PRODUCTION-REPORT.md#production-workflow) · [KWK-06A recipe](../src/episodes/001-pillayar-suzhi/KWK-06A.md#regenerate-the-production-mp4)
 
 Probe the export with local FFprobe and check duration, dimensions, FPS, frame count and audio stream. Decode with FFmpeg and investigate gaps, unexpected black frames, clipping or lost first/last words. Confirm Tamil captions, approved artwork and branding in encoded frames. Record SHA-256, file size, media facts and the output used for developer approval. Checksums identify exact bytes. Different browser or encoder builds can produce different files from the same project.
 
