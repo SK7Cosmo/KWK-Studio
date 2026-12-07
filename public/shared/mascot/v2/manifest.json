@@ -1,0 +1,22 @@
+{
+  "tumbler-standing.png": {
+    "width": 1151,
+    "height": 1017,
+    "anchor": [
+      0.5,
+      1
+    ],
+    "pose": "standing",
+    "steamBakedIn": false
+  },
+  "duo-nested.png": {
+    "width": 832,
+    "height": 1143,
+    "anchor": [
+      0.5,
+      1
+    ],
+    "pose": "nested",
+    "steamBakedIn": true
+  }
+}
