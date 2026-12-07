@@ -68,6 +68,17 @@ The engine has completed one approved long-form release. It has reusable visual 
 - Keep composition IDs, supported props and defaults, approved cue semantics, and frame and audio behavior compatible. Engine changes should be additive or explicitly opted into by a new episode. When a new episode requires shared work, make the smallest compatible dependency explicit and sequence it ahead of integration. Keep unrelated engine work off the episode's critical path.
 - Before integration, inspect the diff for cross-workstream edits, run the [common QA checks](PRODUCTION_PLAYBOOK.md#5-qa-and-approval) and recheck registered compositions. When a shared change affects rendered output, inspect a focused before/after render of the approved episode and check narration, branding, timing and Tamil legibility as applicable. KWK-EP obtains approval for inputs, cues, picture and the release master. KWK-ENG documents compatibility and obtains approval before any intentional change to the published baseline. The user decides when to integrate and performs all commits and pushes.
 
+## KWK-09A visual intelligence · current phase
+
+**7 December 2026 · KWK-09A.2 benchmark preparation complete, awaiting developer approval.** The KWK-09A.1 audit was accepted as the working baseline. No production source, approved artwork, composition or timing changed.
+
+- **Documents:** [audit](KWK-09A-visual-intelligence-audit.md), [production design](KWK-09A-artwork-production-design.md), [provider benchmark](KWK-09A-provider-benchmark.md), [implementation plan](KWK-09A-implementation-plan.md). The existing architecture guide, playbook, catalog and registry remain the primary references; do not create parallel documentation.
+- **Verified at this phase:** `npm run typecheck` passed; `npm test` passed 33 tests in 7 files; `npm run compositions` listed 48 compositions; no tracked file changed.
+- **Decisions:** benchmark actual providers before building manifest infrastructure; limit the manifest extension to `prompts`, `references`, `reviews` and `generations`; defer Episode 01/02 backfills, semantic image analysis, provider API integrations and reviewer interfaces; keep benchmark candidates under the ignored `renders/kwk09a-benchmark/` so Git does not grow; use approved SVG/TSX assets for precise religious symbols and composite them in Remotion rather than trusting generative geometry.
+- **Pending:** developer approval of the KWK-09A.2 preparation; provider access and paid-usage approval; cleared reference material; at least one recorded benchmark round.
+- **Exact next steps:** (1) approve the benchmark prompts and rubric; (2) supply provider access and references; (3) run B01–B06 and D1–D3 manually, three attempts each; (4) record scores in the benchmark document; (5) only then implement the lightweight manifest and tooling.
+- **Agent continuity:** free coding agents rotate by availability; Codex is reserved for critical episode delivery and essential intervention. This handoff entry and the four KWK-09A documents are the continuation record.
+
 ## Resume work
 
 - **KWK-ENG:** The [second-episode scaffold and isolation contract](ENGINE_ROADMAP.md) is implemented and validated against the released baseline with a disposable example. The next engine task is [portable production QA](ENGINE_ROADMAP.md#portable-production-qa). Coordinate with the episode session only where it needs a shared contract.
