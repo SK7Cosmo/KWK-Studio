@@ -1,6 +1,6 @@
 import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
 import { DEFAULT_FPS, videoConfig } from "../../utils/video";
-import { Placeholder, type SceneProps } from "./scenes";
+import { S01Opening, Placeholder, type SceneProps } from "./scenes";
 import { compositionPrefix, sceneTimings } from "./timing";
 
 const previewSeconds = sceneTimings.find(({ id }) => id === "S01")!.seconds;
@@ -13,7 +13,7 @@ const sceneMetadata: CalculateMetadataFunction<SceneProps> = ({ props, defaultPr
 export function GenerationsPreviews() {
   return (
     <Folder name={compositionPrefix}>
-      <Composition id={`Generations-S01`} component={Placeholder}
+      <Composition id={`Generations-S01`} component={S01Opening}
         defaultProps={{ seconds: previewSeconds }} calculateMetadata={sceneMetadata}
         {...videoConfig("landscape", previewSeconds)} />
     </Folder>

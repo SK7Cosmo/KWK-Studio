@@ -1,6 +1,7 @@
 import { AbsoluteFill } from "remotion";
 import { Stage } from "../../components/Stage";
 import { resolveTheme } from "../../theme/theme";
+import { S01Opening } from "./scenes/S01Opening";
 
 export type SceneProps = { seconds: number };
 
@@ -17,3 +18,5 @@ export function Placeholder({ seconds }: SceneProps) {
     </Stage>
   );
 }
+
+export { S01Opening };
