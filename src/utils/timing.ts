@@ -53,6 +53,27 @@ export function seededUnit(seed: number, index: number) {
   return ((hash ^ (hash >>> 13)) >>> 0) / 2 ** 32;
 }
 
+/** Exact frame-to-time conversion, rounded once to the nearest millisecond. */
+export function framesToMilliseconds(frames: number, fps: number): number {
+  if (!Number.isFinite(frames) || frames < 0) throw new Error(`frames must be a non-negative number; received ${frames}.`);
+  if (!Number.isFinite(fps) || fps <= 0) throw new Error(`fps must be a positive number; received ${fps}.`);
+  return Math.round((frames * 1000) / fps);
+}
+
+/** Human-readable clock for a millisecond value: HH:MM:SS.mmm. */
+export function formatTimecode(milliseconds: number): string {
+  if (!Number.isFinite(milliseconds) || milliseconds < 0) {
+    throw new Error(`milliseconds must be a non-negative number; received ${milliseconds}.`);
+  }
+  const total = Math.round(milliseconds);
+  const hours = Math.floor(total / 3_600_000);
+  const minutes = Math.floor((total % 3_600_000) / 60_000);
+  const seconds = Math.floor((total % 60_000) / 1000);
+  const millis = total % 1000;
+  const pad = (value: number, width = 2) => String(value).padStart(width, "0");
+  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}.${pad(millis, 3)}`;
+}
+
 export function entranceAtFrame(frame: number, durationInFrames: number) {
   const eased = progressAtFrame(frame, { duration: Math.max(1, durationInFrames), easing: "outCubic" });
 
