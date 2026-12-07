@@ -1,0 +1,870 @@
+{
+  "episodeId": "002-generations",
+  "timingSource": "visual-cues.json",
+  "cues": [
+    {
+      "cueId": "S01-V01",
+      "setId": "GEN-01-WORKSHOP",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Reveal the Time Machine in its workshop"
+    },
+    {
+      "cueId": "S01-V02",
+      "setId": "GEN-01-CONTROLS",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Control panel lights, gears and reversing year selector"
+    },
+    {
+      "cueId": "S01-V03",
+      "setId": "GEN-01-LETTER",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Letter, post and elapsed-time motifs"
+    },
+    {
+      "cueId": "S01-V04",
+      "setId": "GEN-01-MESSAGE",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Phone with message and missing blue ticks"
+    },
+    {
+      "cueId": "S01-V05",
+      "setId": "GEN-01-TITLE",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Bilingual title over machine hero plate"
+    },
+    {
+      "cueId": "S01-V06",
+      "setId": "GEN-01-THEMES",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Approved theme graphics over the workshop"
+    },
+    {
+      "cueId": "S01-V07",
+      "setId": "GEN-01-DEPART",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Reverse clock, portal and selector land on 1928"
+    },
+    {
+      "cueId": "S01-O01",
+      "setId": "GEN-01-CALLBACK",
+      "status": "locked-existing",
+      "artworkIds": [],
+      "picture": "Approved callback over the workshop"
+    },
+    {
+      "cueId": "S02-V01",
+      "setId": "GEN-02-VILLAGE",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-VILLAGE-HERO"
+      ],
+      "picture": "Illustrated portal and bilingual title over the village arrival."
+    },
+    {
+      "cueId": "S02-V02",
+      "setId": "GEN-02-VILLAGE",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-VILLAGE-BULLOCK-CART",
+        "GEN-02-VILLAGE-FARMER-01"
+      ],
+      "picture": "Paddy landscape, bullock cart and independently composited farmer."
+    },
+    {
+      "cueId": "S02-V03",
+      "setId": "GEN-02-VILLAGE",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-VILLAGE-TRADE-VERANDA",
+        "GEN-02-VILLAGE-POTTER-01"
+      ],
+      "picture": "Trade veranda with an independent potter and wheel."
+    },
+    {
+      "cueId": "S02-V04",
+      "setId": "GEN-02-VILLAGE",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-VILLAGE-HERO",
+        "GEN-02-VILLAGE-FARM-TOOLS-GROUP"
+      ],
+      "picture": "Foreground manual farm tools with camera drift across the village."
+    },
+    {
+      "cueId": "S02-V05",
+      "setId": "GEN-02-COMMS",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-COMMS-BG-01"
+      ],
+      "picture": "Editable Tamil newspaper opens on a wood tabletop."
+    },
+    {
+      "cueId": "S02-V06",
+      "setId": "GEN-02-COMMS",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-COMMS-BG-01",
+        "GEN-02-COMMS-RADIO-01"
+      ],
+      "picture": "Period radio floats into focus beside the newspaper."
+    },
+    {
+      "cueId": "S02-V07",
+      "setId": "GEN-02-COMMS",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-COMMS-BG-01",
+        "GEN-02-COMMS-RADIO-01"
+      ],
+      "picture": "Editable writing, envelope fold and flight. Newspaper and radio hold in the composition."
+    },
+    {
+      "cueId": "S02-V08",
+      "setId": "GEN-02-FAMILY",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-FAMILY-BG-01",
+        "GEN-02-FAMILY-ELDER-01"
+      ],
+      "picture": "Independent elder layer staged in a traditional tiled courtyard."
+    },
+    {
+      "cueId": "S02-V09",
+      "setId": "GEN-02-FAMILY",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Illustrated multi-generation household, lamp and 1945 to 1946 portal."
+    },
+    {
+      "cueId": "S03-V01",
+      "setId": "GEN-03-TOWN",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-TOWN-BG"
+      ],
+      "picture": "Period town plate and bilingual title."
+    },
+    {
+      "cueId": "S03-V02",
+      "setId": "GEN-03-TOWN",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-TOWN-FAMILY"
+      ],
+      "picture": "Two generations in conversation in a period home."
+    },
+    {
+      "cueId": "S03-V03",
+      "setId": "GEN-03-WORK",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-02-VILLAGE-TRADE-VERANDA"
+      ],
+      "picture": "Family workshop recalls the inherited trade before the jobs montage."
+    },
+    {
+      "cueId": "S03-V04",
+      "setId": "GEN-03-WORK",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-WORK-GOVT-OFFICE",
+        "GEN-03-WORK-BANK",
+        "GEN-03-WORK-CLASSROOM"
+      ],
+      "picture": "Government office leads the animated career montage with editable papers."
+    },
+    {
+      "cueId": "S03-V05",
+      "setId": "GEN-03-WORK",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-WORK-GOVT-OFFICE",
+        "GEN-03-WORK-BANK",
+        "GEN-03-WORK-CLASSROOM"
+      ],
+      "picture": "The bank card takes focus within the same montage."
+    },
+    {
+      "cueId": "S03-V06",
+      "setId": "GEN-03-WORK",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-WORK-GOVT-OFFICE",
+        "GEN-03-WORK-BANK",
+        "GEN-03-WORK-CLASSROOM"
+      ],
+      "picture": "The classroom card takes focus with editable chalkboard text."
+    },
+    {
+      "cueId": "S03-V07",
+      "setId": "GEN-03-MEDIA",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-MEDIA-RADIO"
+      ],
+      "picture": "Animated editable telegram form. The radio begins to enter toward the end."
+    },
+    {
+      "cueId": "S03-V08",
+      "setId": "GEN-03-MEDIA",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-03-MEDIA-RADIO",
+        "GEN-03-MEDIA-TV-FAMILY"
+      ],
+      "picture": "Radio to animated CRT, followed by the family gathered at the television with a screen overlay."
+    },
+    {
+      "cueId": "S03-V09",
+      "setId": "GEN-03-WORK",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Illustrated evening work with desk, lamp, sewing machine and 1964 to 1965 portal."
+    },
+    {
+      "cueId": "S04-V01",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-HOME-BG"
+      ],
+      "picture": "Colour-era living room with the bilingual generation title."
+    },
+    {
+      "cueId": "S04-V02",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-HOME-BG"
+      ],
+      "picture": "Same-room camera reframing and changeable CRT display."
+    },
+    {
+      "cueId": "S04-V03",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-HOME-BG"
+      ],
+      "picture": "Editable first-person note in the established living room."
+    },
+    {
+      "cueId": "S04-V04",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Original animated colour CRT starts the TechWall display."
+    },
+    {
+      "cueId": "S04-V05",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Original animated landline joins the display."
+    },
+    {
+      "cueId": "S04-V06",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Original VCR cassette action starts the existing tracking shot."
+    },
+    {
+      "cueId": "S04-V07",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Original player and disc tray continue the tracking shot."
+    },
+    {
+      "cueId": "S04-V08",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Original computer, pager and mobile reveal complete the VCR-to-mobile pan."
+    },
+    {
+      "cueId": "S04-V09",
+      "setId": "GEN-04-CAREER",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-CAREER-CAMPUS"
+      ],
+      "picture": "Animated education card with campus artwork and editable academic graphics."
+    },
+    {
+      "cueId": "S04-V10",
+      "setId": "GEN-04-CAREER",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-CAREER-CAMPUS",
+        "GEN-04-CAREER-OFFICE"
+      ],
+      "picture": "Office joins the education card with an editable pay slip."
+    },
+    {
+      "cueId": "S04-V11",
+      "setId": "GEN-04-CAREER",
+      "status": "implemented-preview",
+      "artworkIds": [
+        "GEN-04-CAREER-WORKSHOP"
+      ],
+      "picture": "Period machine workshop as the local business setting."
+    },
+    {
+      "cueId": "S04-V12",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Illustrated compact family around the television."
+    },
+    {
+      "cueId": "S04-V13",
+      "setId": "GEN-04-HOME",
+      "status": "implemented-preview",
+      "artworkIds": [],
+      "picture": "Illustrated tradition, technology and pride, then the 1980 to 1981 portal."
+    },
+    {
+      "cueId": "S05-V01",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Bilingual cohort reveal in the CRT household"
+    },
+    {
+      "cueId": "S05-V02",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Power trace lights the way from analog into the workstation"
+    },
+    {
+      "cueId": "S05-V03",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Beige CRT and keyboard frame an editable period desktop"
+    },
+    {
+      "cueId": "S05-V04",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "The same desktop connects through an editable dial-up window"
+    },
+    {
+      "cueId": "S05-V05",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Near-plane keypad handset with an editable calling display"
+    },
+    {
+      "cueId": "S05-V06",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-ROOFTOP"
+      ],
+      "picture": "Signal trace on the rooftop dish matches into an editable TV channel"
+    },
+    {
+      "cueId": "S05-V07",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Wider household view with the television and original CRT room"
+    },
+    {
+      "cueId": "S05-V08",
+      "setId": "GEN-05-DIGITAL",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-DIGITAL-COMPUTER"
+      ],
+      "picture": "Paper notes and computer tools meet in a desk comparison"
+    },
+    {
+      "cueId": "S05-V09",
+      "setId": "GEN-05-STARTUP",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-STARTUP"
+      ],
+      "picture": "A drawn notebook diagram develops over the startup office"
+    },
+    {
+      "cueId": "S05-V10",
+      "setId": "GEN-05-STARTUP",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-STARTUP"
+      ],
+      "picture": "The idea becomes an editable working prototype on the CRT"
+    },
+    {
+      "cueId": "S05-V11",
+      "setId": "GEN-05-STARTUP",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-05-STARTUP"
+      ],
+      "picture": "The office opens back up to the collaborative startup team"
+    },
+    {
+      "cueId": "S06-V01",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-LEARNING"
+      ],
+      "picture": "Bilingual Gen Z title over the young adult in her connected room"
+    },
+    {
+      "cueId": "S06-V02",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Foreground smartphone presents an editable connected home screen"
+    },
+    {
+      "cueId": "S06-V03",
+      "setId": "GEN-06-UI",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Same phone cycles through editable messaging, video and social states"
+    },
+    {
+      "cueId": "S06-V04",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "A tap launches a globe and a connection trace"
+    },
+    {
+      "cueId": "S06-V05",
+      "setId": "GEN-06-UI",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-LEARNING"
+      ],
+      "picture": "Editable laptop lesson and participant tiles over the study plate"
+    },
+    {
+      "cueId": "S06-V06",
+      "setId": "GEN-06-UI",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Bank-counter outline yields to mobile deposit and withdrawal controls"
+    },
+    {
+      "cueId": "S06-V07",
+      "setId": "GEN-06-UI",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Phone presents a fictional scan-to-pay pattern and timed UPI scan"
+    },
+    {
+      "cueId": "S06-V08",
+      "setId": "GEN-06-UI",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Editable desktop and mobile versions of the bank interface"
+    },
+    {
+      "cueId": "S06-V09",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-LEARNING"
+      ],
+      "picture": "Study scene with staged individuality, freedom and equality accents"
+    },
+    {
+      "cueId": "S06-V10",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-GLOBAL-CAREER"
+      ],
+      "picture": "Route from India into the overseas workplace and a restrained earnings caption"
+    },
+    {
+      "cueId": "S06-V11",
+      "setId": "GEN-06-LIFE",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-06-LIFE-ROOM"
+      ],
+      "picture": "Room returns with a short handoff to the growing generation"
+    },
+    {
+      "cueId": "S07-V01",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-LEARNING"
+      ],
+      "picture": "Bilingual Alpha title in the home learning room with a child and caregiver"
+    },
+    {
+      "cueId": "S07-V02",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-LEARNING"
+      ],
+      "picture": "Animated touch and shape matching over the child and family"
+    },
+    {
+      "cueId": "S07-V03",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-LEARNING"
+      ],
+      "picture": "Child and caregiver hold as a trace connects the domestic devices"
+    },
+    {
+      "cueId": "S07-V04",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-LEARNING"
+      ],
+      "picture": "Phone foreground with a simple touch and play control"
+    },
+    {
+      "cueId": "S07-V05",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-LEARNING"
+      ],
+      "picture": "Editable lesson on the laptop over the learning plate"
+    },
+    {
+      "cueId": "S07-V06",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-HOME"
+      ],
+      "picture": "Editable video library and play state on a familiar phone"
+    },
+    {
+      "cueId": "S07-V07",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-HOME"
+      ],
+      "picture": "Same phone switches to a generic photo feed"
+    },
+    {
+      "cueId": "S07-V08",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-HOME"
+      ],
+      "picture": "Editable smart TV channels, apps and input cards"
+    },
+    {
+      "cueId": "S07-V09",
+      "setId": "GEN-07-ALPHA",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-ALPHA-HOME"
+      ],
+      "picture": "Same TV becomes an on-demand streaming menu"
+    },
+    {
+      "cueId": "S07-V10",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-HUMAN-AI"
+      ],
+      "picture": "Editable AI task sorts shapes beside the human lab users"
+    },
+    {
+      "cueId": "S07-V11",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-MAKERSPACE"
+      ],
+      "picture": "Separate animated VR headset in the maker space"
+    },
+    {
+      "cueId": "S07-V12",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-MAKERSPACE"
+      ],
+      "picture": "An isolated robotic arm moves through a demonstration arc"
+    },
+    {
+      "cueId": "S07-V13",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-HUMAN-AI"
+      ],
+      "picture": "The arm rests alongside the lab operator"
+    },
+    {
+      "cueId": "S07-V14",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-HUMAN-AI"
+      ],
+      "picture": "The arm and editable operator panel frame a decision point"
+    },
+    {
+      "cueId": "S07-V15",
+      "setId": "GEN-07-LAB",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-07-LAB-HUMAN-AI"
+      ],
+      "picture": "A timed operator tap guides the arm into a paused state"
+    },
+    {
+      "cueId": "S08-V01",
+      "setId": "GEN-01-DEPART",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Approved workshop, portal and year drum bring the journey back to the present",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S08-V02",
+      "setId": "GEN-01-CONTROLS",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Approved console and year drum settle visibly on 2026",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-04-control-panel.png"
+      ]
+    },
+    {
+      "cueId": "S08-V03",
+      "setId": "GEN-08-PRESENT",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-08-PRESENT"
+      ],
+      "picture": "Bilingual Beta cohort and dates over the family with their newborn"
+    },
+    {
+      "cueId": "S08-V04",
+      "setId": "GEN-08-PRESENT",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-08-PRESENT"
+      ],
+      "picture": "The family and open window hold under an editable question about Beta’s future"
+    },
+    {
+      "cueId": "S09-V01",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "Three generations share a wide Tamil courtyard under an editable Tamil reflection"
+    },
+    {
+      "cueId": "S09-V02",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "A notebook foreground insert evokes the elder’s lived experience"
+    },
+    {
+      "cueId": "S09-V03",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "The notebook matches into an editable tablet as technology is mentioned"
+    },
+    {
+      "cueId": "S09-V04",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "Notebook and tablet sit together while the family stays in view"
+    },
+    {
+      "cueId": "S09-V05",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "Two cards separate to represent choosing what helps"
+    },
+    {
+      "cueId": "S09-V06",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "A route is traced and selected on an editable shared tablet"
+    },
+    {
+      "cueId": "S09-V07",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "A programmatically drawn kolam represents cultural practice"
+    },
+    {
+      "cueId": "S09-V08",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "Notebook and pencil move into order as a motif for good habits"
+    },
+    {
+      "cueId": "S09-V09",
+      "setId": "GEN-09-COURTYARD",
+      "status": "implemented",
+      "artworkIds": [
+        "GEN-09-COURTYARD"
+      ],
+      "picture": "The wide family returns with the line on relationships and compassion"
+    },
+    {
+      "cueId": "S10-V01",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Workshop bookend with the first editable Tamil question",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V02",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "The advice question takes over the same quiet composition",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V03",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "An editable comment bubble opens beneath the advice question",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V04",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "The question clears and the workshop holds through the conditional line",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V05",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Editable thumbs-up and Like control appear on cue",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V06",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Editable Subscribe appears beside Like",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V07",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Tamil next-episode teaser settles over the workshop",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png"
+      ]
+    },
+    {
+      "cueId": "S10-V08",
+      "setId": "GEN-10-CLOSING",
+      "status": "implemented",
+      "artworkIds": [],
+      "picture": "Official circular KWK logo and Tamil farewell settle into the post-S10 picture hold",
+      "repositoryPaths": [
+        "episodes/002-generations/artwork/time-machine/gen-tm-02-workshop.png",
+        "branding/logo-circular.png"
+      ]
+    }
+  ]
+}

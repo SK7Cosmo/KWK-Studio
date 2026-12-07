@@ -1,0 +1,131 @@
+{
+  "episodeId": "002-generations",
+  "fps": 30,
+  "leadingSilenceOffsetMs": 0,
+  "groqDurationMs": 415152,
+  "decodedContentEndMs": 407224,
+  "decodedFileDurationMs": 415152,
+  "timestampBasis": "Groq Whisper Large V3 segments aligned directly to repository narration.mp3 with zero offset; narration.mp3 is already trimmed and begins with voiceover.",
+  "scenes": [
+    {
+      "sceneId": "S01",
+      "title": "Introduction and Time Machine",
+      "groqStartMs": 0,
+      "groqEndMs": 66540,
+      "durMs": 66540,
+      "startMs": 0,
+      "endMs": 66540,
+      "startFrame": 0,
+      "endFrameExclusive": 1996,
+      "durFrames": 1996
+    },
+    {
+      "sceneId": "S02",
+      "title": "Silent Generation (1928-1945)",
+      "groqStartMs": 66540,
+      "groqEndMs": 98740,
+      "durMs": 32200,
+      "startMs": 66540,
+      "endMs": 98740,
+      "startFrame": 1996,
+      "endFrameExclusive": 2962,
+      "durFrames": 966
+    },
+    {
+      "sceneId": "S03",
+      "title": "Baby Boomers (1946-1964)",
+      "groqStartMs": 98740,
+      "groqEndMs": 139848,
+      "durMs": 41108,
+      "startMs": 98740,
+      "endMs": 139848,
+      "startFrame": 2962,
+      "endFrameExclusive": 4195,
+      "durFrames": 1233
+    },
+    {
+      "sceneId": "S04",
+      "title": "Generation X (1965-1980)",
+      "groqStartMs": 139848,
+      "groqEndMs": 190188,
+      "durMs": 50340,
+      "startMs": 139848,
+      "endMs": 190188,
+      "startFrame": 4195,
+      "endFrameExclusive": 5705,
+      "durFrames": 1510
+    },
+    {
+      "sceneId": "S05",
+      "title": "Millennials (1981-1996)",
+      "groqStartMs": 190188,
+      "groqEndMs": 234316,
+      "durMs": 44128,
+      "startMs": 190188,
+      "endMs": 234316,
+      "startFrame": 5705,
+      "endFrameExclusive": 7029,
+      "durFrames": 1324
+    },
+    {
+      "sceneId": "S06",
+      "title": "Generation Z (1997-2012)",
+      "groqStartMs": 234316,
+      "groqEndMs": 291896,
+      "durMs": 57580,
+      "startMs": 234316,
+      "endMs": 291896,
+      "startFrame": 7029,
+      "endFrameExclusive": 8756,
+      "durFrames": 1727
+    },
+    {
+      "sceneId": "S07",
+      "title": "Generation Alpha (2013-2024)",
+      "groqStartMs": 291896,
+      "groqEndMs": 335524,
+      "durMs": 43628,
+      "startMs": 291896,
+      "endMs": 335524,
+      "startFrame": 8756,
+      "endFrameExclusive": 10065,
+      "durFrames": 1309
+    },
+    {
+      "sceneId": "S08",
+      "title": "Generation Beta (2025-2039)",
+      "groqStartMs": 335524,
+      "groqEndMs": 354564,
+      "durMs": 19040,
+      "startMs": 335524,
+      "endMs": 354564,
+      "startFrame": 10065,
+      "endFrameExclusive": 10636,
+      "durFrames": 571
+    },
+    {
+      "sceneId": "S09",
+      "title": "Takeaway",
+      "groqStartMs": 354564,
+      "groqEndMs": 384904,
+      "durMs": 30340,
+      "startMs": 354564,
+      "endMs": 384904,
+      "startFrame": 10636,
+      "endFrameExclusive": 11547,
+      "durFrames": 911
+    },
+    {
+      "sceneId": "S10",
+      "title": "Closing and CTA",
+      "groqStartMs": 384904,
+      "groqEndMs": 407224,
+      "durMs": 22320,
+      "startMs": 384904,
+      "endMs": 407224,
+      "startFrame": 11547,
+      "endFrameExclusive": 12216,
+      "durFrames": 669
+    }
+  ]
+}

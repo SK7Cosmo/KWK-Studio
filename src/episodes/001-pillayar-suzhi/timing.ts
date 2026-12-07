@@ -1,4 +1,5 @@
 import type { TransitionProps } from "../../engines/Transition";
+import { officialClips } from "../../utils/production-branding.ts";
 import { secondsToFrames } from "../../utils/video.ts";
 
 type SceneId = `S${string}`;
@@ -35,8 +36,8 @@ export const sceneTimings: readonly SceneTiming[] = [
 ];
 
 export const brandingMedia = {
-  intro: { id: "intro", file: "intro.mp4", seconds: 5 },
-  outro: { id: "outro", file: "outro.mp4", seconds: 5, transition: { seconds: .7, effect: "crossfade" } },
+  intro: { id: "intro", ...officialClips.intro },
+  outro: { id: "outro", ...officialClips.outro, transition: { seconds: .7, effect: "crossfade" } },
   logo: "logo.png",
   circularLogo: "logo-circular.png",
   watermark: "watermark.png",

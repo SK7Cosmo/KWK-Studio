@@ -1,5 +1,6 @@
 import approved from "../../../public/episodes/001-pillayar-suzhi/narration-cues.approved.json" with { type: "json" };
 import { brandingMedia, sceneTimings } from "./timing.ts";
+import { closingHoldSeconds, outroDissolveSeconds } from "../../utils/production-branding.ts";
 import { secondsToFrames } from "../../utils/video.ts";
 
 export const approvedNarration = approved;
@@ -46,8 +47,8 @@ export function reviewTimeline(fps: number, includeIntro = false, includeOutro =
   const audioStart = includeIntro ? secondsToFrames(brandingMedia.intro.seconds, fps) : 0;
   const outroFrames = includeOutro ? secondsToFrames(brandingMedia.outro.seconds, fps) : 0;
   const audioFrames = Math.ceil(approved.decodedDurationSeconds * fps);
-  const outroStart = audioFrames + secondsToFrames(.2, fps);
-  const pictureEnd = outroStart + secondsToFrames(.5, fps);
+  const outroStart = audioFrames + secondsToFrames(closingHoldSeconds, fps);
+  const pictureEnd = outroStart + secondsToFrames(outroDissolveSeconds, fps);
   const scenes = speech.map((cue, index) => {
     const audioFrom = speech[index - 1]?.end ?? 0;
     const nextSpeech = speech[index + 1]?.start ?? pictureEnd;

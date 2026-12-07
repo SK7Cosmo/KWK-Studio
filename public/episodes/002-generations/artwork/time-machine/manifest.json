@@ -1,0 +1,64 @@
+{
+  "episode": "002-generations",
+  "fps": 30,
+  "assets": [
+    {
+      "file": "gen-tm-02-workshop.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Workshop plate; use empty rear portal for animated vortex"
+    },
+    {
+      "file": "gen-tm-03-hero.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "usage": "Hero cutaway; baked vortex"
+    },
+    {
+      "file": "gen-tm-03-variant.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Reference only; checkerboard baked into RGB"
+    },
+    {
+      "file": "gen-tm-04-control-panel.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Console close-up; controls baked in"
+    },
+    {
+      "file": "references/gen-tm-01-master.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Master concept"
+    },
+    {
+      "file": "references/asset-board.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Design reference only"
+    },
+    {
+      "file": "references/storyboard.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "usage": "Concept storyboard; timings superseded"
+    }
+  ],
+  "programmatic": [
+    "gears",
+    "clock hands",
+    "year selector",
+    "vortex",
+    "travel streaks",
+    "titles",
+    "letter and WhatsApp illustrations"
+  ]
+}

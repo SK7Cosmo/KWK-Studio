@@ -1,0 +1,49 @@
+{
+  "id": "002-generations",
+  "title": "Generations",
+  "audio": "public/episodes/002-generations/narration.mp3",
+  "transcript": "src/episodes/002-generations/transcript.json",
+  "scriptPdf": "src/episodes/002-generations/script.pdf",
+  "scenes": [
+    {
+      "id": "S01",
+      "scriptCue": "வணக்கங்க.. இன்னைக்கு நாம காபி வித் கமலா ல டைம் machine ஏறி travel பண்ணப் போறோம்.. Time Machine intro, Pillayar Suzhi callback, letter vs WhatsApp, topic generations, technology/tradition/culture."
+    },
+    {
+      "id": "S02",
+      "scriptCue": "Silent generation 1928 to 1945 - விவசாயம் மற்றும் குடும்பத் தொழில், newspaper/radio/letter, பெரியவர்களுக்கு கட்டுப்பட்டு கூட்டுக் குடும்பமா வாழ்ந்த காலம்."
+    },
+    {
+      "id": "S03",
+      "scriptCue": "Baby Boomers 1946 to 1964 - குடும்பத் தொழில விட்டுட்டு govt job, bank, teacher; telegram, television; கடினமா உழைத்து முன்னுக்கு வந்தாங்க."
+    },
+    {
+      "id": "S04",
+      "scriptCue": "Gen-X 1965 to 1980 - Color TV, landline, VCR, VCD முதல் latest technology; School→College, நல்ல வேலை, சம்பளம்."
+    },
+    {
+      "id": "S05",
+      "scriptCue": "Millennials 1981 to 1996 - digital புரட்சியின் வேர்கள்; computer, internet, mobile, satellite; startup pick up."
+    },
+    {
+      "id": "S06",
+      "scriptCue": "Generation-Z 1997 to 2012 - internet inside, smartphone, WhatsApp, YouTube, Instagram; UPI/digital banking; individuality, சுதந்திரம்."
+    },
+    {
+      "id": "S07",
+      "scriptCue": "Gen-Alpha 2013 to 2024 - born with technology, mobile, tablet, OTT; AI, VR, robotics; challenge machine control."
+    },
+    {
+      "id": "S08",
+      "scriptCue": "Gen-Beta 2025 to 2039 - Time machine திரும்பி 2026; Gen Beta என்ன செய்வார்களோ, பொறுத்திருந்து பார்ப்போம்."
+    },
+    {
+      "id": "S09",
+      "scriptCue": "ஒவ்வொரு தலைமுறைக்கும் ஒரு speciality; நல்லதை எடுத்துக்குவோம், கெட்டதை விடுவோம்; advanced technology + கலாச்சாரம், மனித உறவுகள்."
+    },
+    {
+      "id": "S10",
+      "scriptCue": "நீங்க எந்த generation? Comments, like, subscribe; அடுத்த episode புது விஷயம்; bye, மீண்டும் சந்திப்போம்."
+    }
+  ]
+}

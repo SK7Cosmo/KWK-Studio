@@ -1,0 +1,549 @@
+{
+  "sourceSha256": "9F6807AB8254E1545294DB725469F84084DC9CFE9482910457073AEF5BBECC63",
+  "language": "ta",
+  "decodedDurationMs": 415152,
+  "timestampBasis": "Groq Whisper Large V3 segments aligned directly to repository narration.mp3 with zero offset; narration.mp3 is already trimmed and begins with voiceover.",
+  "segments": [
+    {
+      "id": 1,
+      "startMs": 0,
+      "endMs": 6060,
+      "sceneIds": ["S01"],
+      "text": "வணக்கங்க, இன்றி நம்ம Coffee with Kamalaல, Time Machine ஏறி Travel பண்ணபப் போறோங்க."
+    },
+    {
+      "id": 2,
+      "startMs": 6300,
+      "endMs": 12380,
+      "sceneIds": ["S01"],
+      "text": "என்னடா, போன Episodeல, புள்ளையார் சுலிப்பத்தி, பக்தி மயமா பேசுனா Kamala,"
+    },
+    {
+      "id": 3,
+      "startMs": 12620,
+      "endMs": 16800,
+      "sceneIds": ["S01"],
+      "text": "திடீர்ந்த இந்த Episodeல, Time Machine பத்தி பேசுறேன் நண்கிறீங்கலா."
+    },
+    {
+      "id": 4,
+      "startMs": 17280,
+      "endMs": 22200,
+      "sceneIds": ["S01"],
+      "text": "ஆமாங்க, இன்றி நம்ம Time Machineல Travel பண்ணி, அந்த காலத்திலிருந்து,"
+    },
+    {
+      "id": 5,
+      "startMs": 22200,
+      "endMs": 24500,
+      "sceneIds": ["S01"],
+      "text": "இப்போ காலம் வரை பார்க்கப் போறோங்க"
+    },
+    {
+      "id": 6,
+      "startMs": 24500,
+      "endMs": 26240,
+      "sceneIds": ["S01"],
+      "text": "ஒரு letter எழுதி"
+    },
+    {
+      "id": 7,
+      "startMs": 26240,
+      "endMs": 27340,
+      "sceneIds": ["S01"],
+      "text": "post பண்ணிட்டு"
+    },
+    {
+      "id": 8,
+      "startMs": 27340,
+      "endMs": 30220,
+      "sceneIds": ["S01"],
+      "text": "பதில் letter எப்படா வருனு காத்திருந்தது"
+    },
+    {
+      "id": 9,
+      "startMs": 30220,
+      "endMs": 31120,
+      "sceneIds": ["S01"],
+      "text": "அந்த காலங்க"
+    },
+    {
+      "id": 10,
+      "startMs": 31120,
+      "endMs": 33700,
+      "sceneIds": ["S01"],
+      "text": "whatsappல message அனிப்பிட்டு"
+    },
+    {
+      "id": 11,
+      "startMs": 33700,
+      "endMs": 36400,
+      "sceneIds": ["S01"],
+      "text": "அடுத்த நொடியே யா இன்னு blue tick வரல"
+    },
+    {
+      "id": 12,
+      "startMs": 36400,
+      "endMs": 38160,
+      "sceneIds": ["S01"],
+      "text": "அப்படினு கவலை படுறது"
+    },
+    {
+      "id": 13,
+      "startMs": 38160,
+      "endMs": 39400,
+      "sceneIds": ["S01"],
+      "text": "இந்த காலம்"
+    },
+    {
+      "id": 14,
+      "startMs": 39400,
+      "endMs": 41840,
+      "sceneIds": ["S01"],
+      "text": "அதை பற்றிதாங்க நாம பேசப் போறோம்"
+    },
+    {
+      "id": 15,
+      "startMs": 41840,
+      "endMs": 44340,
+      "sceneIds": ["S01"],
+      "text": "so நாம பேசப் போற topic"
+    },
+    {
+      "id": 16,
+      "startMs": 44340,
+      "endMs": 45560,
+      "sceneIds": ["S01"],
+      "text": "generations"
+    },
+    {
+      "id": 17,
+      "startMs": 45560,
+      "endMs": 51160,
+      "sceneIds": ["S01"],
+      "text": "அதான் தலமுறைகளைப் பற்றி தகவல்களை நாம் இன்னைக்கு பேசப் போறோங்க."
+    },
+    {
+      "id": 18,
+      "startMs": 51520,
+      "endMs": 60780,
+      "sceneIds": ["S01"],
+      "text": "generation ஒரு பேர் என்ன, time period என்ன, technology, tradition, culture எல்லாம் எப்படி மாறிட்டே வருது,"
+    },
+    {
+      "id": 19,
+      "startMs": 61300,
+      "endMs": 66540,
+      "sceneIds": ["S01"],
+      "text": "நாம் ஊர் துறும் எந்த generation தெரிஞ்சக்கு ஆசையா இருக்குல, பாக்கலாமா?"
+    },
+    {
+      "id": 20,
+      "startMs": 66540,
+      "endMs": 86240,
+      "sceneIds": ["S02"],
+      "text": "time machineல போய் land ஆகப் போறது silent generationங்க, இதோட time period 1928 to 1945, வெவசாயத்தையும் குடும்பத் தொழிலையையும் அதிகமா செஞ்சிட்டிருந்து technologyன் எதும்வே பெரிசா இல்லாத கால கட்டங்க,"
+    },
+    {
+      "id": 21,
+      "startMs": 86240,
+      "endMs": 92680,
+      "sceneIds": ["S02"],
+      "text": "news paper, radio, letter, பக்கம், கலால், இதுலான் தாங்க communication modes அர்ந்தது"
+    },
+    {
+      "id": 22,
+      "startMs": 92680,
+      "endMs": 98740,
+      "sceneIds": ["S02"],
+      "text": "பெரியவருக்கு சார்ந்துையா, கூட்டு குடும்மாமா வாழ்ந்த காலங்க அது"
+    },
+    {
+      "id": 23,
+      "startMs": 98740,
+      "endMs": 117268,
+      "sceneIds": ["S03"],
+      "text": "baby boomers 1946 1964 baby boomers old style boomer uncle"
+    },
+    {
+      "id": 24,
+      "startMs": 117268,
+      "endMs": 139848,
+      "sceneIds": ["S03"],
+      "text": "இந்த generationல, குடும்ப தொழில விட்டுட்டு, வெளியில போயி, government job, bank, teacherனு, அதிகமா வேலைக்கு போக ஆரம்ச்சாங்கங்க, letter தாண்டி, telegram, radio தாண்டி, television, அப்படினு, மெதுவா காலடி எடுத்து வச்ச காலங்க, ரும்ப கடினமா உளைச்சு முன்னுக்கு வந்தாங்கங்க,"
+    },
+    {
+      "id": 25,
+      "startMs": 139848,
+      "endMs": 158188,
+      "sceneIds": ["S04"],
+      "text": "இதுது generation X, 1965 to 80 periodல பிறந்தவங்க, எல்லா விதமான மாற்த்தையும் பார்த்து அனுபவிச்ச, அனுபவிச்சுக்கிட்டி இருக்குற generation இதுதாங்க, நான்கூட இந்த generationதாங்க,"
+    },
+    {
+      "id": 26,
+      "startMs": 158188,
+      "endMs": 164688,
+      "sceneIds": ["S04"],
+      "text": "Color Television, Landline Telephone, VCR, VCD என்று ஆரம்ச்சு"
+    },
+    {
+      "id": 27,
+      "startMs": 164688,
+      "endMs": 170708,
+      "sceneIds": ["S04"],
+      "text": "இன்னைக்கு இருக்குற latest technology வரை தெரிந்திருக்குற ஒரே generation இவர்கள்தான்க."
+    },
+    {
+      "id": 28,
+      "startMs": 171028,
+      "endMs": 177348,
+      "sceneIds": ["S04"],
+      "text": "School Education தாண்டி almost எல்லாரும்மே College, Higher Education,"
+    },
+    {
+      "id": 29,
+      "startMs": 177748,
+      "endMs": 181488,
+      "sceneIds": ["S04"],
+      "text": "நல்ல வேலை, நல்ல சம்பளம், பெரிய அளவில் business,"
+    },
+    {
+      "id": 30,
+      "startMs": 182108,
+      "endMs": 187188,
+      "sceneIds": ["S04"],
+      "text": "அளவான குடும்பம், traditionalயும் technologyயை ஒன்னு சேர்த்து பார்த்த generationனு"
+    },
+    {
+      "id": 31,
+      "startMs": 187188,
+      "endMs": 190188,
+      "sceneIds": ["S04"],
+      "text": "நாம் கொஞ்சம் பெருமையாவே சொல்லிக்கலாங்க."
+    },
+    {
+      "id": 32,
+      "startMs": 190188,
+      "endMs": 193188,
+      "sceneIds": ["S05"],
+      "text": "next நாம் பார்க்கப்போறது millennials."
+    },
+    {
+      "id": 33,
+      "startMs": 193188,
+      "endMs": 196188,
+      "sceneIds": ["S05"],
+      "text": "millennials 1981 to 1996."
+    },
+    {
+      "id": 34,
+      "startMs": 196188,
+      "endMs": 201188,
+      "sceneIds": ["S05"],
+      "text": "digital புரட்சியின் வேர்கள்."
+    },
+    {
+      "id": 35,
+      "startMs": 201188,
+      "endMs": 208688,
+      "sceneIds": ["S05"],
+      "text": "computer, internet, mobile, satellite,"
+    },
+    {
+      "id": 36,
+      "startMs": 208688,
+      "endMs": 216416,
+      "sceneIds": ["S05"],
+      "text": "technology தான் இனி எல்லாமேனு புரிய வைச்சவங்க."
+    },
+    {
+      "id": 37,
+      "startMs": 216416,
+      "endMs": 220216,
+      "sceneIds": ["S05"],
+      "text": "வந்து,"
+    },
+    {
+      "id": 38,
+      "startMs": 220836,
+      "endMs": 228336,
+      "sceneIds": ["S05"],
+      "text": "பணம் சம்பாதிக்கிறது கஷ்டம் இல்ல. புத்தி மட்டும் இருந்தா,"
+    },
+    {
+      "id": 39,
+      "startMs": 228336,
+      "endMs": 234316,
+      "sceneIds": ["S05"],
+      "text": "computer உலகம், startup pick up."
+    },
+    {
+      "id": 40,
+      "startMs": 234316,
+      "endMs": 242476,
+      "sceneIds": ["S06"],
+      "text": "Now the most spoken generation, Gen Z, 1997-2012."
+    },
+    {
+      "id": 41,
+      "startMs": 242476,
+      "endMs": 249976,
+      "sceneIds": ["S06"],
+      "text": "internet inside, smartphone, WhatsApp, YouTube, Instagram."
+    },
+    {
+      "id": 42,
+      "startMs": 249976,
+      "endMs": 256236,
+      "sceneIds": ["S06"],
+      "text": "உலகம் ரொம்ப பெரிசுங்க,"
+    },
+    {
+      "id": 43,
+      "startMs": 256236,
+      "endMs": 256636,
+      "sceneIds": ["S06"],
+      "text": "but எல்லாமே இவர்கள் கைக்குள்ள,"
+    },
+    {
+      "id": 44,
+      "startMs": 256636,
+      "endMs": 258875,
+      "sceneIds": ["S06"],
+      "text": "விரல் அசைவுல,"
+    },
+    {
+      "id": 45,
+      "startMs": 258875,
+      "endMs": 259296,
+      "sceneIds": ["S06"],
+      "text": "படிக்கிறதுகுட,"
+    },
+    {
+      "id": 46,
+      "startMs": 259296,
+      "endMs": 260416,
+      "sceneIds": ["S06"],
+      "text": "இந்த generation onlineலதாங்க,"
+    },
+    {
+      "id": 47,
+      "startMs": 260416,
+      "endMs": 264016,
+      "sceneIds": ["S06"],
+      "text": "பணம் போட,"
+    },
+    {
+      "id": 48,
+      "startMs": 264016,
+      "endMs": 264516,
+      "sceneIds": ["S06"],
+      "text": "இவர்களாலாம் bank பக்கம் போகமாட்டாங்க,"
+    },
+    {
+      "id": 49,
+      "startMs": 264516,
+      "endMs": 268516,
+      "sceneIds": ["S06"],
+      "text": "UPI,"
+    },
+    {
+      "id": 50,
+      "startMs": 268516,
+      "endMs": 269036,
+      "sceneIds": ["S06"],
+      "text": "digital banking,"
+    },
+    {
+      "id": 51,
+      "startMs": 269036,
+      "endMs": 270796,
+      "sceneIds": ["S06"],
+      "text": "internet banking,"
+    },
+    {
+      "id": 52,
+      "startMs": 270796,
+      "endMs": 271156,
+      "sceneIds": ["S06"],
+      "text": "mobile banking,"
+    },
+    {
+      "id": 53,
+      "startMs": 271156,
+      "endMs": 273236,
+      "sceneIds": ["S06"],
+      "text": "இன்னும் நரையா,"
+    },
+    {
+      "id": 54,
+      "startMs": 273236,
+      "endMs": 273656,
+      "sceneIds": ["S06"],
+      "text": "ஆனா இந்த generation எதிர்பார்க்குறது,"
+    },
+    {
+      "id": 55,
+      "startMs": 273656,
+      "endMs": 277696,
+      "sceneIds": ["S06"],
+      "text": "individuality,"
+    },
+    {
+      "id": 56,
+      "startMs": 277696,
+      "endMs": 278116,
+      "sceneIds": ["S06"],
+      "text": "சுதந்திரம்,"
+    },
+    {
+      "id": 57,
+      "startMs": 278116,
+      "endMs": 291896,
+      "sceneIds": ["S06"],
+      "text": "abroad, crores."
+    },
+    {
+      "id": 58,
+      "startMs": 291896,
+      "endMs": 301556,
+      "sceneIds": ["S07"],
+      "text": "Gen Alpha 2013-2024; பிறக்கும்போதே smartphone, tablet, OTT."
+    },
+    {
+      "id": 59,
+      "startMs": 301556,
+      "endMs": 317324,
+      "sceneIds": ["S07"],
+      "text": "AI, virtual reality, robotics; machine importance."
+    },
+    {
+      "id": 60,
+      "startMs": 317324,
+      "endMs": 327424,
+      "sceneIds": ["S07"],
+      "text": "ஒரே challenge - machine எப்படி control பண்றதுனு கத்துகிறது."
+    },
+    {
+      "id": 61,
+      "startMs": 327424,
+      "endMs": 328204,
+      "sceneIds": ["S07"],
+      "text": "நிகழ்காலம் 2026;"
+    },
+    {
+      "id": 62,
+      "startMs": 328204,
+      "endMs": 335524,
+      "sceneIds": ["S07"],
+      "text": "போன வருடம் 2025 முதல் 2039 வரை."
+    },
+    {
+      "id": 63,
+      "startMs": 335524,
+      "endMs": 345564,
+      "sceneIds": ["S08"],
+      "text": "Gen Beta என்ன செய்யப் போறாங்க தெரியல்ல; பொறுத்திருந்து பாக்கணும்."
+    },
+    {
+      "id": 64,
+      "startMs": 345564,
+      "endMs": 346804,
+      "sceneIds": ["S08"],
+      "text": "ஒவ்வொரு தலைமுறைக்கும் speciality;"
+    },
+    {
+      "id": 65,
+      "startMs": 346804,
+      "endMs": 354564,
+      "sceneIds": ["S08"],
+      "text": "past அனுபவம், இந்த தலைமுறை technology."
+    },
+    {
+      "id": 66,
+      "startMs": 354564,
+      "endMs": 366164,
+      "sceneIds": ["S09"],
+      "text": "நல்லதை தெரிஞ்சுக்குவோம், கெட்டதை விட்டுடுவோம்."
+    },
+    {
+      "id": 67,
+      "startMs": 366164,
+      "endMs": 374124,
+      "sceneIds": ["S09"],
+      "text": "Advanced technology; கலாச்சாரம், நல்ல பழக்கம், மனித உறவுகளை பாதுகாக்க."
+    },
+    {
+      "id": 68,
+      "startMs": 374124,
+      "endMs": 384444,
+      "sceneIds": ["S09"],
+      "text": "நாம் பாதுகாத்து வசுக்கொண்டுங்க."
+    },
+    {
+      "id": 69,
+      "startMs": 384444,
+      "endMs": 384904,
+      "sceneIds": ["S09"],
+      "text": "ஆமாம் நீங்க எந்த"
+    },
+    {
+      "id": 70,
+      "startMs": 384904,
+      "endMs": 390344,
+      "sceneIds": ["S10"],
+      "text": "generation? அடுத்த generation கு advice?"
+    },
+    {
+      "id": 71,
+      "startMs": 390344,
+      "endMs": 390764,
+      "sceneIds": ["S10"],
+      "text": "Commentsல் சொல்லுங்க."
+    },
+    {
+      "id": 72,
+      "startMs": 390764,
+      "endMs": 391864,
+      "sceneIds": ["S10"],
+      "text": "episode பிடிச்சிருந்தா like, subscribe."
+    },
+    {
+      "id": 73,
+      "startMs": 391864,
+      "endMs": 398564,
+      "sceneIds": ["S10"],
+      "text": "அடுத்த episode புது விஷயம்;"
+    },
+    {
+      "id": 74,
+      "startMs": 398564,
+      "endMs": 401044,
+      "sceneIds": ["S10"],
+      "text": "bye,"
+    },
+    {
+      "id": 75,
+      "startMs": 401044,
+      "endMs": 407224,
+      "sceneIds": ["S10"],
+      "text": "மீண்டும் மீண்டும் சந்திப்போம்."
+    }
+  ],
+  "scenes": [
+    {"id": "S01", "narrationStartMs": 0, "narrationEndMs": 66540},
+    {"id": "S02", "narrationStartMs": 66540, "narrationEndMs": 98740},
+    {"id": "S03", "narrationStartMs": 98740, "narrationEndMs": 139848},
+    {"id": "S04", "narrationStartMs": 139848, "narrationEndMs": 190188},
+    {"id": "S05", "narrationStartMs": 190188, "narrationEndMs": 234316},
+    {"id": "S06", "narrationStartMs": 234316, "narrationEndMs": 291896},
+    {"id": "S07", "narrationStartMs": 291896, "narrationEndMs": 335524},
+    {"id": "S08", "narrationStartMs": 335524, "narrationEndMs": 354564},
+    {"id": "S09", "narrationStartMs": 354564, "narrationEndMs": 384904},
+    {"id": "S10", "narrationStartMs": 384904, "narrationEndMs": 407224}
+  ],
+  "timelineProposal": {
+    "fps": 30,
+    "narrationContentEndMs": 407224
+  }
+}
