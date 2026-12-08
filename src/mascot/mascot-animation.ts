@@ -147,7 +147,7 @@ const EXPRESSIONS: Record<MascotExpressionName, MascotExpressionParams> = {
     cheek: 0.12, headTilt: 0, headNod: 0, headLift: 0,
   },
   happy: {
-    eyeOpen: 0.55, lowerLid: 0.72, pupilX: 0, pupilY: -0.05, pupilScale: 1.02,
+    eyeOpen: 0.76, lowerLid: 0.58, pupilX: 0, pupilY: -0.05, pupilScale: 1.02,
     browLiftL: 0.24, browLiftR: 0.24, browTiltL: 3, browTiltR: -3,
     mouthOpen: 0.26, mouthWidth: 1.12, mouthCurve: 0.2, mouthX: 0, mouthY: 1,
     cheek: 0.46, headTilt: -1.6, headNod: 0, headLift: 2,
@@ -165,13 +165,13 @@ const EXPRESSIONS: Record<MascotExpressionName, MascotExpressionParams> = {
     cheek: 0.06, headTilt: 0, headNod: -2, headLift: 6,
   },
   thinking: {
-    eyeOpen: 0.8, lowerLid: 0.22, pupilX: -0.55, pupilY: -0.45, pupilScale: 1,
+    eyeOpen: 0.88, lowerLid: 0.28, pupilX: -0.55, pupilY: -0.45, pupilScale: 1,
     browLiftL: 0.08, browLiftR: -0.26, browTiltL: 2, browTiltR: 12,
     mouthOpen: 0.05, mouthWidth: 0.9, mouthCurve: -0.55, mouthX: -0.22, mouthY: 1,
     cheek: 0.08, headTilt: -5.5, headNod: 1, headLift: 1,
   },
   excited: {
-    eyeOpen: 0.72, lowerLid: 0.52, pupilX: 0, pupilY: -0.1, pupilScale: 0.94,
+    eyeOpen: 0.84, lowerLid: 0.38, pupilX: 0, pupilY: -0.1, pupilScale: 0.94,
     browLiftL: 0.58, browLiftR: 0.58, browTiltL: 4, browTiltR: -4,
     mouthOpen: 0.62, mouthWidth: 1.18, mouthCurve: 0.3, mouthX: 0, mouthY: 2,
     cheek: 0.62, headTilt: 2, headNod: -1, headLift: 4,
@@ -214,6 +214,28 @@ export type MascotArmRig = {
 
 export type MascotRig = { armL: MascotArmRig; armR: MascotArmRig };
 
+export function rotateAround(point: Vec2, pivot: Vec2, degrees: number): Vec2 {
+  const angle = degrees * DEG;
+  const x = point.x - pivot.x;
+  const y = point.y - pivot.y;
+  return {
+    x: pivot.x + x * Math.cos(angle) - y * Math.sin(angle),
+    y: pivot.y + x * Math.sin(angle) + y * Math.cos(angle),
+  };
+}
+
+/** Shared by the textured mesh and prop grips. The shoulder rotates as one
+ * section around its socket, avoiding a crease at the top of a high reach. */
+export function deformArmPoint(point: Vec2, rig: MascotArmRig, angles: Pick<MascotArmSolution, "shoulder" | "elbow" | "wrist">): Vec2 {
+  const wrist = angles.wrist * smoothstep(rig.hand.y - 24, rig.hand.y + 35, point.y);
+  const elbow = angles.elbow * smoothstep(rig.elbow.y - 44, rig.elbow.y + 37, point.y);
+  const bent = rotateAround(rotateAround(point, rig.hand, wrist), rig.elbow, elbow);
+  const rotated = rotateAround(bent, rig.shoulder, angles.shoulder);
+  const rootWeight = 1 - smoothstep(rig.shoulder.y + 28, rig.shoulder.y + 96, point.y);
+  const recess = Math.sign(rig.shoulder.x - rig.elbow.x) * 19 * smoothstep(46, 76, Math.abs(angles.shoulder));
+  return { x: rotated.x + recess * rootWeight, y: rotated.y };
+}
+
 export type MascotArmSolution = {
   shoulder: number;
   elbow: number;
@@ -242,11 +264,12 @@ export function solveArmIK(rig: MascotArmRig, target: Vec2, bend: 1 | -1 = 1, wr
   const upperWorld = base + bend * a;
   const cosB = clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1);
   const b = Math.acos(cosB);
-  const foreWorld = upperWorld + bend * (Math.PI - b);
+  const foreWorld = upperWorld - bend * (Math.PI - b);
   const a0 = Math.atan2(u0.y, u0.x);
   const b0 = Math.atan2(v0.y, v0.x);
-  const shoulder = (upperWorld - a0) / DEG;
-  const elbow = (foreWorld - b0) / DEG - shoulder;
+  const shortest = (radians: number) => Math.atan2(Math.sin(radians), Math.cos(radians)) / DEG;
+  const shoulder = shortest(upperWorld - a0);
+  const elbow = shortest(foreWorld - upperWorld - (b0 - a0));
   const wrist = wristAim - elbow * 0.35;
   return { shoulder, elbow, wrist, reach: d, clamped: raw > d + 1e-6 };
 }
@@ -285,24 +308,23 @@ export function gesturePose(
   strength: number,
   rig?: MascotRig,
   seed = 11,
+  pointTarget?: Vec2,
 ): GesturePose {
   const pose = emptyPose();
   const k = clamp(strength, 0, 1);
   if (gesture === "none" || k <= 0) return pose;
   const s = Math.max(0, t);
-  const cycle = 2.6;
-  const phase = (s % cycle) / cycle;
-  const envelope = pulse(phase, 0.16, 0.2);
+  const envelope = k;
   const jitter = seededUnit(seed, 3) - 0.5;
 
   if (gesture === "wave") {
     const up = rig?.armR.shoulder ?? { x: 700, y: 572 };
-    const wiggle = Math.sin(TAU * s * 1.35);
+    const wiggle = Math.sin(TAU * s * 1.1);
     pose.targetR = {
-      x: up.x + 108 + 12 * wiggle,
-      y: up.y - 142 - 8 * Math.cos(TAU * s * 1.35),
+      x: up.x + 107 + 10 * wiggle,
+      y: up.y - 68 - 5 * Math.cos(TAU * s * 1.1),
     };
-    pose.wristAimR = 16 * wiggle;
+    pose.wristAimR = 24 * wiggle;
     pose.bendR = 1;
     pose.bodySway = -1.4 * envelope;
     pose.bodyTilt = -1.8 * envelope;
@@ -314,46 +336,58 @@ export function gesturePose(
     pose.bendR = 1;
     pose.bodyTilt = -3.2 * envelope;
     pose.bodySway = 2.2 * envelope;
+    if (pointTarget) {
+      // Use the outward-facing arm nearest the target. Reserve the inner
+      // cone so targets behind the vessel never fold the arm into the face.
+      const side = pointTarget.x < (rig?.armL.shoulder.x ?? 320) / 2 + up.x / 2 ? -1 : 1;
+      const shoulder = side === -1 ? rig?.armL.shoulder ?? { x: 320, y: 573 } : up;
+      const rise = Math.atan2(pointTarget.y - shoulder.y, Math.max(36, side * (pointTarget.x - shoulder.x)));
+      const angle = clamp(rise, -1.16, 1.16);
+      const target = { x: shoulder.x + side * 170 * Math.cos(angle), y: shoulder.y + 170 * Math.sin(angle) };
+      pose.targetR = side === 1 ? target : null;
+      pose.targetL = side === -1 ? target : null;
+      pose.bendL = -1;
+      pose.wristAimL = 8;
+      pose.bodyTilt *= side;
+      pose.bodySway *= side;
+    }
   } else if (gesture === "nod") {
     pose.bodyBob = -5 * Math.sin(TAU * s * 1.15) * envelope;
     pose.bodyTilt = 1.4 * Math.sin(TAU * s * 1.15 + 0.6) * envelope;
     pose.squash = 0.018 * Math.sin(TAU * s * 1.15) * envelope;
   } else if (gesture === "think") {
-    const cheekR = rig?.armR.shoulder ?? { x: 700, y: 572 };
-    pose.targetR = { x: 604 + 4 * Math.sin(TAU * s * 0.35), y: 566 + 3 * Math.sin(TAU * s * 0.5) };
-    pose.wristAimR = -28;
+    pose.targetR = { x: 616 + 4 * Math.sin(TAU * s * 0.35), y: 588 + 5 * Math.sin(TAU * s * 0.65) };
+    pose.wristAimR = -12;
     pose.bendR = 1;
     pose.bodyTilt = -3.5 * envelope;
     pose.bodySway = -0.8 * envelope;
-    // Keep the left arm relaxed but alive.
-    if (cheekR.x < 0) pose.targetL = null;
   } else if (gesture === "peekaboo") {
-    const p = (s % 3.6) / 3.6;
+    const p = clamp(s / 3.6, 0, 1);
     // Duck into the davara, hold with a tiny peek, then pop back up.
     const hide = smoothstep(0, 0.16, p) * (1 - smoothstep(0.5, 0.64, p));
     const pop = smoothstep(0.54, 0.66, p) * (1 - smoothstep(0.8, 0.95, p));
     const peekWiggle = Math.sin(TAU * (p - 0.25) * 6) * smoothstep(0.2, 0.3, p) * (1 - smoothstep(0.45, 0.55, p));
-    pose.peek = 196 * hide - 20 * pop + 5 * peekWiggle * hide;
-    pose.bodyBob = -10 * pop + 4 * hide;
-    pose.squash = 0.045 * pop - 0.035 * hide;
-    pose.bodySway = 1.8 * Math.sin(TAU * p * 2) * hide;
+    pose.peek = (79 + 3 * peekWiggle) * hide * k;
+    pose.bodyBob = (-8 * pop + 3 * hide) * k;
+    pose.squash = (0.035 * pop - 0.022 * hide) * k;
+    pose.bodySway = 1.8 * Math.sin(TAU * p * 2) * hide * k;
     // Hands hold the rim while hiding, then fly out on the pop.
-    pose.targetR = { x: 636, y: 742 - 8 * hide + 24 * pop };
-    pose.targetL = { x: 388, y: 742 - 8 * hide + 24 * pop };
+    pose.targetR = { x: 760 - 12 * hide + 18 * pop, y: 697 - 52 * hide + 8 * pop };
+    pose.targetL = { x: 261 + 12 * hide - 18 * pop, y: 697 - 52 * hide + 8 * pop };
     pose.bendR = 1;
     pose.bendL = -1;
-    pose.davaraLift = -12 * pop + 4 * hide;
+    pose.davaraLift = (-4 * pop + 2 * hide) * k;
   } else if (gesture === "bounce") {
-    const hop = Math.abs(Math.sin(TAU * s * 1.25));
+    const hop = (1 - Math.cos(TAU * s * 1.35)) / 2;
     pose.bodyBob = -14 * hop * envelope;
-    pose.squash = 0.03 * Math.sin(TAU * s * 2.5) * envelope;
+    pose.squash = 0.03 * Math.sin(TAU * s * 1.35 - 0.6) * envelope;
     pose.bodySway = 1.2 * jitter * envelope;
     const shL = rig?.armL.shoulder ?? { x: 320, y: 573 };
     const shR = rig?.armR.shoulder ?? { x: 700, y: 572 };
-    pose.targetL = { x: shL.x - 54, y: shL.y - 34 - 12 * hop };
-    pose.targetR = { x: shR.x + 54, y: shR.y - 34 - 12 * hop };
-    pose.bendL = 1;
-    pose.bendR = -1;
+    pose.targetL = { x: shL.x - 103, y: shL.y + 46 - 16 * hop };
+    pose.targetR = { x: shR.x + 103, y: shR.y + 46 - 16 * hop };
+    pose.bendL = -1;
+    pose.bendR = 1;
   }
   return pose;
 }
@@ -382,6 +416,12 @@ export type MascotPlacement = {
   scale?: number;
   /** Normalized point of the design space kept at the centre of the frame. */
   focus?: Vec2;
+  /** Ground anchor in normalized composition coordinates. */
+  position?: Vec2;
+  orientation?: "normal" | "mirrored";
+  opacity?: number;
+  /** Insets as fractions of composition dimensions. Applies to ground placement. */
+  safeMargins?: { horizontal: number; vertical: number } | false;
 };
 
 export type MascotPerformanceApi = {
@@ -389,9 +429,15 @@ export type MascotPerformanceApi = {
   gesture?: MascotGestureName;
   /** Gesture envelope 0..1, useful for cross-fades. */
   gestureStrength?: number;
+  /** Seconds since the active cue for gesture choreography. */
+  gestureTime?: number;
   gaze?: MascotGaze;
+  /** Direction target in character reference coordinates. */
+  pointTarget?: Vec2;
   /** Overall performance intensity, 0..1. */
   intensity?: number;
+  /** Independent idle motion strength. Defaults to overall intensity. */
+  idleIntensity?: number;
   placement?: MascotPlacement;
   timing?: MascotTiming;
   /** Steam intensity, 0 disables the steam layer. */
@@ -452,6 +498,7 @@ export function resolvePerformance(
     gesture = "none",
     gestureStrength = 1,
   } = api;
+  const idle = api.idleIntensity ?? intensity;
   const timing = api.timing ?? {};
   const speed = timing.speed ?? 1;
   const overlap = timing.overlap ?? 0.6;
@@ -470,36 +517,38 @@ export function resolvePerformance(
   };
 
   const breath = Math.sin((TAU * t) / 3.4);
-  const bob = intensity * 5 * Math.sin((TAU * t) / 2.7);
-  const sway = intensity * 0.8 * Math.sin((TAU * t) / 5.1 + 0.6);
-  const squashY = 1 + intensity * 0.012 * breath;
-  const squashX = 1 - intensity * 0.009 * breath;
+  const bob = idle * 5 * Math.sin((TAU * t) / 2.7);
+  const sway = idle * 0.8 * Math.sin((TAU * t) / 5.1 + 0.6);
+  const squashY = 1 + idle * 0.012 * breath;
+  const squashX = 1 - idle * 0.009 * breath;
 
-  const pose = gesturePose(gesture, t + (timing.anticipation ?? 0) / fps, gestureStrength * intensity, rig, seed);
+  const gestureTime = (api.gestureTime ?? frame / fps) * speed + (timing.anticipation ?? 0) / fps;
+  const weight = clamp(gestureStrength * intensity, 0, 1);
+  const pose = gesturePose(gesture, gestureTime, weight, rig, seed, api.pointTarget);
   // Overlapping motion: the forearm follows the shoulder with a small lag.
-  const lagPose = gesturePose(gesture, t - 0.06 * overlap + (timing.anticipation ?? 0) / fps, gestureStrength * intensity, rig, seed);
+  const lagPose = gesturePose(gesture, gestureTime - 0.085 * overlap, weight, rig, seed, api.pointTarget);
 
   const solve = (arm: MascotArmRig, target: Vec2 | null, bend: 1 | -1, aim: number, lagTarget: Vec2 | null) => {
     if (!target) return { shoulder: 0, elbow: 0, wrist: 0 };
     const main = solveArmIK(arm, target, bend, aim);
     const lag = lagTarget ? solveArmIK(arm, lagTarget, bend, aim * 0.6) : main;
     return {
-      shoulder: main.shoulder,
-      elbow: lerp(main.elbow, lag.elbow, 0.35 * overlap),
-      wrist: lerp(main.wrist, lag.wrist, 0.5 * overlap),
+      shoulder: main.shoulder * weight,
+      elbow: clamp(lerp(main.elbow, lag.elbow, 0.35 * overlap), -64, 64) * weight,
+      wrist: clamp(lerp(main.wrist, lag.wrist, 0.5 * overlap), -25, 25) * weight,
     };
   };
 
   const armL = solve(rig.armL, pose.targetL, pose.bendL, pose.wristAimL, lagPose.targetL);
   const armR = solve(rig.armR, pose.targetR, pose.bendR, pose.wristAimR, lagPose.targetR);
 
-  const restArmL = intensity * 3 * Math.sin((TAU * t) / 3.1 + 1.4);
-  const restArmR = intensity * 2 * Math.sin((TAU * t) / 3.1);
-  const restHandL = intensity * 2 * Math.sin((TAU * t) / 3.6);
-  const restHandR = intensity * 2 * Math.sin((TAU * t) / 3.6 + 0.8);
+  const restArmL = idle * 3 * Math.sin((TAU * t) / 3.1 + 1.4);
+  const restArmR = idle * 2 * Math.sin((TAU * t) / 3.1);
+  const restHandL = idle * 2 * Math.sin((TAU * t) / 3.6);
+  const restHandR = idle * 2 * Math.sin((TAU * t) / 3.6 + 0.8);
 
-  const legL = intensity * 1.6 * Math.sin((TAU * t) / 2.7 + Math.PI);
-  const legR = intensity * 1.6 * Math.sin((TAU * t) / 2.7);
+  const legL = idle * 1.6 * Math.sin((TAU * t) / 2.7 + Math.PI);
+  const legR = idle * 1.6 * Math.sin((TAU * t) / 2.7);
 
   const davaraIdle = davara * (0.6 + 0.6 * Math.sin((TAU * t) / 2.7 + 0.9));
   const bounceSquash = pose.squash;
@@ -533,7 +582,7 @@ export function resolvePerformance(
     peek: pose.peek,
     blinkOpen: blink ? blinkOpenness(frame, fps, seed) : 1,
     expression,
-    steamIntensity: 0.75 + 0.25 * Math.sin((TAU * t) / 4.3),
+    steamIntensity: steam * (0.88 + 0.12 * Math.sin((TAU * t) / 4.3)) * (1 - 0.55 * smoothstep(0, 79, pose.peek)),
     entrance,
     exit,
     gesture,
@@ -565,6 +614,7 @@ export type MascotTimelineFrame = {
   previous: MascotCue | null;
   expression: MascotExpressionParams;
   localFrame: number;
+  gaze: MascotGaze;
 };
 
 export function cueAt(cues: MascotCue[], timeSeconds: number, fps = 30): MascotTimelineFrame {
@@ -579,11 +629,16 @@ export function cueAt(cues: MascotCue[], timeSeconds: number, fps = 30): MascotT
   const localFrame = Math.max(0, (timeSeconds - cue.at) * fps);
   const transition = cue.transition ?? 0.5;
   let expression = expressionPreset(cue.expression ?? "warm");
-  if (previous && transition > 0) {
-    const k = smoothstep(0, transition * fps, localFrame);
+  const targetGaze = cue.gaze ?? { x: 0, y: 0 };
+  const priorGaze = previous?.gaze ?? { x: 0, y: 0 };
+  const k = previous && transition > 0 ? smoothstep(0, transition * fps, localFrame) : 1;
+  if (previous) {
     expression = blendExpressionParams(expressionPreset(previous.expression ?? "warm"), expression, k);
   }
-  return { cueIndex: index, cue, previous, expression, localFrame };
+  return {
+    cueIndex: index, cue, previous, expression, localFrame,
+    gaze: { x: lerp(priorGaze.x, targetGaze.x, k), y: lerp(priorGaze.y, targetGaze.y, k) },
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -668,31 +723,21 @@ export function steamRibbons(frame: number, fps: number, options: SteamRibbonOpt
     const p1 = seededUnit(seed, i + 10);
     const p2 = seededUnit(seed, i + 20);
     const p3 = seededUnit(seed, i + 30);
-    const lifeSpeed = 0.22 + 0.1 * p1;
-    const life = ((t * lifeSpeed + p0 + i / count) % 1 + 1) % 1;
-    const fadeIn = smoothstep(0, 0.2, life);
-    const fadeOut = 1 - smoothstep(0.62, 1, life);
-    const env = fadeIn * fadeOut;
-    const height = 190 + 70 * p2;
-    const baseX = origin.x + (i - (count - 1) / 2) * 22 + 7 * Math.sin(t * 0.45 + p0 * TAU);
-    const baseY = origin.y + 4 * Math.sin(t * 0.6 + p1 * TAU);
-    const amp = 14 + 10 * p3;
-    const speed = 0.45 + 0.25 * p2;
-    const phase = p0 * TAU;
-    const baseWidth = (17 + 8 * p1) * (0.65 + 0.35 * intensity);
-    const steps = 26;
+    const life = ((t * (0.29 + 0.12 * p1) + (i + p0 * 0.4) / count) % 1 + 1) % 1;
+    const env = smoothstep(0, 0.19, life) * (1 - smoothstep(0.57, 1, life));
+    const height = 105 + 57 * p2;
+    const baseX = origin.x + (p3 - 0.5) * 29;
+    const baseWidth = 12 + 8 * p1 + life * 22;
+    const steps = 30;
     const left: string[] = [];
     const right: string[] = [];
-    for (let s = 0; s <= steps; s += 1) {
-      const u = s / steps;
-      const y = baseY - u * height;
-      const turbulence =
-        0.65 * Math.sin(u * 4.6 + phase + t * speed) +
-        0.35 * Math.sin(u * 8.3 - phase * 1.7 + t * speed * 0.73);
-      const x = baseX + amp * (0.22 + 0.78 * u) * turbulence * (0.3 + 0.7 * u);
-      const swell = Math.pow(Math.sin(Math.PI * clamp(u * 0.94 + 0.03, 0, 1)), 0.55);
-      const taper = (1 - u) * 0.55 + swell * 0.45;
-      const w = Math.max(0.35, baseWidth * (0.28 + 0.72 * taper) * env);
+    for (let step = 0; step <= steps; step += 1) {
+      const u = step / steps;
+      const age = life * 0.76 + u * 0.82;
+      const y = origin.y - height * age;
+      const curl = Math.sin(age * (6.4 + 4.4 * p2) + p0 * TAU) + 0.28 * Math.sin(age * 17 - p1 * 5 + life * 2);
+      const x = baseX + (p0 - 0.42) * age * 73 + (10 + 28 * age) * age * curl;
+      const w = 0.35 + baseWidth * Math.pow(Math.sin(Math.PI * u), 0.65) * (0.58 + 0.7 * u);
       left.push(`${(x - w / 2).toFixed(1)} ${y.toFixed(1)}`);
       right.push(`${(x + w / 2).toFixed(1)} ${y.toFixed(1)}`);
     }
@@ -700,9 +745,9 @@ export function steamRibbons(frame: number, fps: number, options: SteamRibbonOpt
     strands.push({
       id: `steam-${i + 1}`,
       d,
-      opacity: (0.3 + 0.18 * p3) * Math.min(1, intensity + 0.1) * env,
+      opacity: (0.2 + 0.17 * p3) * clamp(intensity, 0, 1.5) * env,
       width: baseWidth,
-      blur: 3 + 2.5 * p2,
+      blur: 4 + 4 * life,
     });
   }
   return strands;

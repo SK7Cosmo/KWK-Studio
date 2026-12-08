@@ -1,5 +1,12 @@
 import { Composition } from "remotion";
-import { MascotAnimationShowcase, MascotNeutral, MascotRigDemo } from "./mascot/MascotPreviews";
+import { MascotAnimationShowcase, MascotNeutral, MascotRigDemo, SHOWCASE_DURATION_SECONDS } from "./mascot/MascotPreviews";
+import {
+  CINEMATIC_SECONDS, HELD_PROP_REVIEW_SECONDS, MascotCinematicShowcase, MascotHeldPropPreview,
+  MascotPortraitPreview, PORTRAIT_SECONDS,
+} from "./mascot/MascotCinematicPreviews";
+import { MascotProductionRehearsal } from "./mascot/MascotProductionRehearsal";
+import { MASTER_SHOWCASE_SECONDS, MascotMasterShowcase } from "./mascot/MascotMasterShowcase";
+import { MASCOT_REHEARSAL_SECONDS } from "./mascot/mascot-rehearsal";
 import { FormatPreview } from "./compositions/FormatPreview";
 import { TamilTypographyPreview } from "./compositions/TamilTypographyPreview";
 import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
@@ -46,8 +53,20 @@ export function Root() {
         id="KWK-Mascot-AnimationShowcase"
         component={MascotAnimationShowcase}
         defaultProps={{ background: "auto" }}
-        {...videoConfig("landscape", 36)}
+        {...videoConfig("landscape", SHOWCASE_DURATION_SECONDS)}
       />
+      <Composition id="KWK-Mascot-CinematicShowcase" component={MascotCinematicShowcase}
+        {...videoConfig("landscape", CINEMATIC_SECONDS)} />
+      <Composition id="KWK-Mascot-PortraitPreview" component={MascotPortraitPreview}
+        {...videoConfig("portrait", PORTRAIT_SECONDS)} />
+      <Composition id="KWK-Mascot-HeldPropPreview" component={MascotHeldPropPreview}
+        {...videoConfig("landscape", HELD_PROP_REVIEW_SECONDS)} />
+      <Composition id="KWK-Mascot-RehearsalLandscape" component={MascotProductionRehearsal}
+        {...videoConfig("landscape", MASCOT_REHEARSAL_SECONDS)} />
+      <Composition id="KWK-Mascot-RehearsalPortrait" component={MascotProductionRehearsal}
+        {...videoConfig("portrait", MASCOT_REHEARSAL_SECONDS)} />
+      <Composition id="KWK-Mascot-MasterShowcase" component={MascotMasterShowcase}
+        {...videoConfig("landscape", MASTER_SHOWCASE_SECONDS)} />
       <Composition
         id="AnimationTimingPreview"
         component={AnimationTimingPreview}

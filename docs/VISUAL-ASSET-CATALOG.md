@@ -219,6 +219,104 @@ Known limitations for G2: the tone-matched fill behind the davara front differs 
 
 Review media (Git-ignored): `renders/kwk10c3/KWK-Mascot-Neutral-light.png`, `KWK-Mascot-Neutral-dark.png`, `KWK-Mascot-RigDemo-wave.png`, `KWK-Mascot-RigDemo-wave-light.png`, `KWK-Mascot-RigDemo-blink.png`, `KWK-Mascot-RigDemo-davara.png`, `KWK-Mascot-RigDemo-540p.mp4` (12 s, 960 × 540) and `compare-reference.png` (reference | reconstruction | error panel). Reproduce the derivation with `python renders/kwk10c3/derive.py`; render with `npx remotion still src/index.ts KWK-Mascot-Neutral renders/kwk10c3/KWK-Mascot-Neutral-light.png --frame=30` and `npx remotion render src/index.ts KWK-Mascot-RigDemo renders/kwk10c3/KWK-Mascot-RigDemo-540p.mp4 --scale=0.5`. The derivation pipeline is local Pillow/NumPy, not a repository dependency; its hash is recorded in the registry.
 
+### Animation showcase (KWK-10D)
+
+**Verified implementation · review-only · pending human G3/G4 review.** [MascotPreviews.tsx](../src/mascot/MascotPreviews.tsx) owns the duration and cue list for `KWK-Mascot-AnimationShowcase` at 1920 × 1080, 30 FPS. The `background` prop accepts `auto` (default, light and dark cues), `light` or `dark`.
+
+[The registry](../src/mascot/mascot-registry.json) records the animation API and derivatives under [v01/animation/](../public/shared/mascot/characters/KWK-CH-001/v01/animation/): two brows, mouth, repaired face cover and a registered vessel composite. [The runtime](../src/mascot/KWKCh001Mascot.tsx) preserves the existing brass pixels, omits the hidden clean-body fill, masks the sinking tumbler at the curved davara lip, and deforms the existing arm and hand plates on a shared mesh. [The performance helpers](../src/mascot/mascot-animation.ts) ease six expressions, gaze and six gestures and drive the curling steam and entrance/exit.
+
+Review files are in `renders/kwk10d/`: `KWK-Mascot-AnimationShowcase-540p.mp4`, `KWK-Mascot-AnimationShowcase-contact.png` and full-resolution PNGs in `review-stills/`. Render with `npm run render -- KWK-Mascot-AnimationShowcase renders/kwk10d/KWK-Mascot-AnimationShowcase-540p.mp4 --scale=0.5 --muted`. Example still: `npx remotion still src/index.ts KWK-Mascot-AnimationShowcase renders/kwk10d/wave-dark.png --frame=816`.
+
+### Cinematic integration (KWK-10E)
+
+**G5 approved with the handheld book deferred.** [`MascotCinematicPreviews.tsx`](../src/mascot/MascotCinematicPreviews.tsx) owns shot timing, palette, foreground art and cue examples for the silent compositions. Production readiness is tracked at G6.
+
+| Studio ID | Format | Review media |
+| --- | --- | --- |
+| `KWK-Mascot-CinematicShowcase` | 1920 × 1080 at 30 FPS | Blue curiosity and realization, teal filter-coffee explanation with a [held magnifier](../renders/kwk10e/KWK-Mascot-CinematicLesson-G5.mp4), and plum celebration with a foreground tray. |
+| `KWK-Mascot-PortraitPreview` | 1080 × 1920 at 30 FPS | [Full-resolution portrait preview](../renders/kwk10e/KWK-Mascot-PortraitPreview-1080x1920.mp4). Curiosity and realization adapted to the portrait safe area. |
+| `KWK-Mascot-HeldPropPreview` | 1920 × 1080 at 30 FPS | Mirrored lesson grip followed by the approved magnifier interaction with rotation, scale and independent pointing. |
+
+The [earlier landscape reel](../renders/kwk10e/KWK-Mascot-CinematicShowcase-540p.mp4) and [contact sheet](../renders/kwk10e/KWK-Mascot-G5-contact.png) document the pre-correction showcase. The [final lesson excerpt](../renders/kwk10e/KWK-Mascot-CinematicLesson-G5.mp4) contains the replacement. Earlier grip experiments in `renders/kwk10e1/` are historical review evidence.
+
+```powershell
+npm run render -- KWK-Mascot-CinematicShowcase renders/kwk10e/KWK-Mascot-CinematicShowcase-G5-540p.mp4 --scale=0.5 --muted
+npm run render -- KWK-Mascot-CinematicShowcase renders/kwk10e/KWK-Mascot-CinematicLesson-G5.mp4 --frames=165-344 --scale=0.5 --muted
+npm run render -- KWK-Mascot-PortraitPreview renders/kwk10e/KWK-Mascot-PortraitPreview-1080x1920.mp4 --muted
+npx remotion still src/index.ts KWK-Mascot-AnimationShowcase renders/kwk10e/wave-dark.png --frame=816
+npm run render -- KWK-Mascot-HeldPropPreview renders/kwk10e/KWK-Mascot-Magnifier-G5.mp4 --muted
+```
+
+The [scene API](../src/mascot/mascot-scene.ts) accepts a normalized ground position, reference display scale, orientation, opacity and optional safe margins. Set `appearance` to control the time window and entrance/exit offsets, `lighting` for grade and shadow, and `foreground`, `background` or `zIndex` for occlusion. A point cue aims the outward-facing arm within its reach. A scene-relative effect uses composition pixels for size and normalized composition coordinates for position. Mascot-relative and hand-anchored effects use reference pixels.
+
+The [accessory library](../src/mascot/MascotAccessoryView.tsx) includes the glowing bulb, question mark, sparkles, thought bubble, book, magnifying glass, heart, exclamation mark and confetti. Each accessory has an ID, anchor, color, opacity, size, layer and appearance window. For the approved magnifier grip, use a `hand` anchor with no layer override. Its artwork pivots at the palm contact, with fingers drawn over the handle. Optional hand offsets are relative to the palm in reference pixels. [The cue examples](../src/mascot/MascotCinematicPreviews.tsx) show time-based expression, gesture, target, placement and intensity controls. For example:
+
+```tsx
+<KWKCh001Mascot
+  placement={{ position: { x: 0.34, y: 0.86 }, scale: 0.76 }}
+  appearance={{ duration: 4, enter: { duration: 0.4 }, exit: { duration: 0.35 } }}
+  cues={[{ at: 0.65, expression: "happy", gesture: "point", gestureDuration: 1.6,
+    gazeTarget: { x: 0.68, y: 0.46 }, pointTarget: { x: 0.68, y: 0.58 }, intensity: 0.85 }]}
+  accessories={[{ id: "magnifier", kind: "magnifier", at: 0.3, duration: 3, size: 205,
+    anchor: { space: "hand", side: "L" } }]}
+/>
+```
+
+The handheld book is **deferred and unapproved**. Use `kind: "book"` with a `scene` anchor for the retained standalone illustration. Old hand-anchored book cues are skipped by the accessory runtime.
+
+The eight [edge-corrected PNGs](../public/shared/mascot/characters/KWK-CH-001/v01/edge-corrected/) are full-canvas variants of their corresponding registered asset IDs. Correction keeps the original alpha and interior brass. Candidate edge pixels use the nearest solid interior within 12 reference pixels, sampled from a 3-pixel erosion of the opaque mask. RGB replacement is weighted by coverage and by reduced warm chroma plus excess brightness. The [registry](../src/mascot/mascot-registry.json) records the source asset IDs by filename and the variant hashes.
+
+### Production rehearsal (KWK-10F)
+
+**Technical rehearsal complete. G6 human approval pending.** Both silent review compositions use synthetic phrase timing, the existing mascot rig, programmatic accessories and the shared `FilterCoffeeSet` illustration. Curiosity and realization use a question mark and bulb. Investigation progresses from a passive magnifier hold to opposite-hand pointing. The final appearance uses the prop-free explanation fallback after technical validation rejects the deferred book request.
+
+| Studio ID | Format | Local review evidence |
+| --- | --- | --- |
+| `KWK-Mascot-RehearsalLandscape` | 1920 × 1080 at 30 FPS | [Contact sheet](../renders/kwk10f/Landscape-contact.png) · [Magnifier motion](../renders/kwk10f/Landscape-magnifier.mp4) |
+| `KWK-Mascot-RehearsalPortrait` | 1080 × 1920 at 30 FPS | [Contact sheet](../renders/kwk10f/Portrait-contact.png) · [Magnifier motion](../renders/kwk10f/Portrait-magnifier.mp4) |
+
+[The rehearsal plan](../src/mascot/mascot-rehearsal.ts) owns timing and layout. [The capability registry](../src/mascot/mascot-registry.json) records compatible gestures and accessories, placement limits and approval status. [The presets](../src/mascot/mascot-presets.ts) provide recommended appearance and gesture durations. [The cue layer](../src/mascot/MascotCueLayer.tsx) supports scene-local timing, normalized position and gaze, optional point target, orientation, scale, intensity, delayed gesture and compatible accessory overrides. Use the [cue example](PRODUCTION_PLAYBOOK.md#from-narration-to-a-mascot-cue) for protected rectangles, format and theme insets.
+
+```powershell
+npm run mascot:qa -- --rehearsal
+npm exec -- remotion still src/index.ts KWK-Mascot-RehearsalLandscape renders/kwk10f/Landscape-137.png --frame=137 --scale=0.5
+npm run render -- KWK-Mascot-RehearsalLandscape renders/kwk10f/Landscape-magnifier.mp4 --frames=97-203 --scale=0.5 --muted
+npm run render -- KWK-Mascot-RehearsalPortrait renders/kwk10f/Portrait-magnifier.mp4 --frames=97-203 --scale=0.5 --muted
+```
+
+For the two contact sheets, sample composition frames 20, 62, 111, 137, 193 and 247 and pass the stills in that order to [mascot-contact-sheet.py](../scripts/mascot-contact-sheet.py). The sampled poses cover the question, realization, magnifier contact before, during and after the point, and the prop-free fallback.
+
+Technical verification covered both frame plans, 85 tests and 56 registered compositions. Both motion excerpts are silent, 107 frames at 30 FPS. The agent inspected the contact sheets and sampled motion in both formats. The portrait artwork was moved closer to the pointing pose in one targeted correction. The handle maintained visible hand contact in the sampled motion, and neither the mascot nor the accessories covered the caption or artwork. Cultural sign-off and human G6 review remain pending. [Technical QA report](../renders/kwk10f/technical-qa.json)
+
+### Master mascot reference showcase (KWK-10R)
+
+**Internal reference · review only.** [MascotMasterShowcase.tsx](../src/mascot/MascotMasterShowcase.tsx) owns the sequence, chapter timing and cue layout for `KWK-Mascot-MasterShowcase`. It plays the official KWK intro and outro silently and uses the current brass rig, registered presets, existing accessory renderer and shared filter-coffee illustration. Extend the chapter beats when a capability is accepted.
+
+| Chapter | Demonstrated coverage |
+| --- | --- |
+| Character & presence | Canonical neutral appearance under light; **Observation** and **Greeting** presets; warm and happy expressions; idle sway, procedural steam, seeded blink and wave. |
+| Expression & gaze | **Curiosity**, **Thinking**, **Realization** and **Surprise** presets. Curious, thinking, happy and surprised expressions; think and nod; question mark, thought bubble, bulb and exclamation mark. Eyes track upper-left, upper-right and lower-right scene targets, then release. |
+| Scene interaction | **Investigation** and **Explanation** presets; passive magnifier hold, then targeted pointing with the opposite hand. Targets move between the tumbler and davara. Mirrored placement, position and scale changes, grip contact and finger occlusion, graded lighting and a contact shadow. |
+| Movement & depth | Offset entrance, peekaboo with davara-lip masking, **Discovery** and **Celebration** presets, sparkles, excited expression, bounce, rear confetti and foreground tray occlusion. |
+| Closing performance | **Farewell** preset, warm wave with heart, davara settle and offset/scale/fade exit against a dark stage. |
+
+Compared with the [capability registry](../src/mascot/mascot-registry.json) and [preset definitions](../src/mascot/mascot-presets.ts), the reel covers all 6 expressions, all 7 gesture states including rest, all 7 approved floating effects, the held magnifier and all 11 presets. It uses normal and mirrored orientation, multiple ground positions and scales, light and dark stages and three cinematic palettes. The handheld book and experimental grips remain deferred. The standalone book is available as scene illustration and is omitted here. Look-through-lens poses, optical magnification, regripping and object manipulation are unsupported. G1–G4 records, human G6 review and rights clearance remain open.
+
+**Reproduce in PowerShell** from the repository root. The workspace-local temporary directory supports a clean checkout on Windows. Remotion needs local Chromium loopback access.
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10r | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm run render -- KWK-Mascot-MasterShowcase renders/kwk10r/KWK-Mascot-MasterShowcase-1080p.mp4 --codec=h264 --crf=17 --scale=1 --muted --concurrency=4
+```
+
+**Verified master.** FFprobe decoded 2,100 H.264 frames at 1920 × 1080 and 30 FPS, for 70.000 seconds with a single video stream. [Master MP4](../renders/kwk10r/KWK-Mascot-MasterShowcase-1080p.mp4) · [SHA-256 sidecar](../renders/kwk10r/KWK-Mascot-MasterShowcase-1080p.mp4.sha256) · [Metadata and contact frames](../renders/kwk10r/KWK-Mascot-MasterShowcase-verification.json)
+
+One targeted layout pass cleared the thought bubble from the rim, aligned the pointing targets with the illustration, and made foreground and background occlusion visible. Visual review of the rendered master confirmed the held lens follows the palm through the two point targets and the placement change. The davara lip masks the peek, the tray overlaps the feet, and confetti passes behind the mascot. [19-frame contact sheet](../renders/kwk10r/KWK-Mascot-MasterShowcase-contact.png) · [Magnifier motion](../renders/kwk10r/KWK-Mascot-MasterShowcase-magnifier-review.mp4) · [Movement and depth](../renders/kwk10r/KWK-Mascot-MasterShowcase-movement-review.mp4) · [Farewell and exit](../renders/kwk10r/KWK-Mascot-MasterShowcase-farewell-exit-review.mp4)
+
+Typecheck, all 85 regression tests and `git diff --check` passed. Studio enumerated 57 compositions. `PillayarSuzhiEpisode` stayed at 6,677 frames, `Generations-Content` at 12,455 and `Generations-Episode` at 12,536.
+
 ### Artwork generation policy and prompts
 
 The identity is locked; no redesign is authorized. Future identity generation is manual and provider-independent, following the [KWK-09A policy](PRODUCTION_PLAYBOOK.md#7-artwork-production-and-provenance). A canonical prompt object holds subject, period, composition, camera, lighting, palette, style, realism, required detail IDs, reference roles, avoid list, text policy and aspect ratio. Adapters are pure text renderers; provider data belongs on the generation record.
@@ -286,6 +384,9 @@ These are all **50 registered compositions**. The main registry is [Root.tsx](..
 | Format previews | `LandscapePreview`, `PortraitPreview` | Same orbit illustration in two layouts. |
 | Creative approval previews | `PillayarSuzhiStrokeApproval`, `PillayarSuzhiTransitionPreview` | Handwriting/staged reveals and the silent KWK-04 transition reel. |
 | Mascot | `KWK-Mascot-Neutral`, `KWK-Mascot-RigDemo` | Review-only KWK-CH-001 reconstruction; 1920 × 1080 at 30 FPS. `background` accepts `light` or `dark`. See [runtime reconstruction](#runtime-reconstruction-kwk-10c3). |
+| Mascot animation | `KWK-Mascot-AnimationShowcase` | Review-only expression and gesture reel at 1920 × 1080, 30 FPS. `background` accepts `auto`, `light` or `dark`. See [animation showcase](#animation-showcase-kwk-10d). |
+| Mascot scene integration | `KWK-Mascot-CinematicShowcase`, `KWK-Mascot-PortraitPreview`, `KWK-Mascot-HeldPropPreview` | Silent landscape showcase, portrait compatibility preview and held-prop review. See [cinematic integration](#cinematic-integration-kwk-10e). |
+| Mascot master reference | `KWK-Mascot-MasterShowcase` | Silent, review-only landscape reel at 1920 × 1080 and 30 FPS. [Coverage and local render](#master-mascot-reference-showcase-kwk-10r). |
 | Other | `AnimationShowcase`, `TamilTypographyPreview`, `AnimationTimingPreview` | Combined engine demos, font legibility, deterministic movement. |
 
 ### Canonical Pillayar Suzhi episode

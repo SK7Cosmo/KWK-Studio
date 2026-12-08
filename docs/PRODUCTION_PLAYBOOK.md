@@ -151,10 +151,51 @@ Mascot work follows the KWK-10 roadmap and its approval gates. It does not touch
 1. **Concept and identity (KWK-10B, G1).** Collect references with recorded rights, write the canonical prompt, generate candidates manually, score with the ten-criterion rubric (cuteness weight 30, hard floor 4; pass total ≥ 80 with no critical defect; Tamil cultural note or written `needs-review` acceptance), and sign G1. Current state: visual identity approved; G1 administration open.
 2. **Component reconstruction (KWK-10C, G2).** Build the reference-aligned component set, anchors, registry and validator. Compare against the reference with the acceptance checks in [Architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001). Current state: KWK-10C.2 preparation complete pending human review; KWK-10C.3 review-only runtime reconstruction implemented with `KWK-Mascot-Neutral` and `KWK-Mascot-RigDemo`, pending human G2 review. Render review stills with `npx remotion still src/index.ts KWK-Mascot-Neutral renders/kwk10c3/KWK-Mascot-Neutral-light.png --frame=30` and the demo with `npx remotion render src/index.ts KWK-Mascot-RigDemo renders/kwk10c3/KWK-Mascot-RigDemo-540p.mp4 --scale=0.5`.
 3. **Expression and animation (KWK-10D, G3/G4).** Parameterized expressions, blink, look, gestures, idle, entrance/exit; deterministic frame tests; 540p and 1080p readability.
-4. **Cinematic demos (KWK-10E, G5).** Two or three shots in real KWK environments with grade, shadow, occlusion and safe-area checks.
-5. **Production integration and handoff (KWK-10F, G6).** Optional episode usage, usage guide, registry/master pack, documentation, regression evidence.
+4. **Cinematic demos (KWK-10E, G5).** Review the three landscape shots and portrait technical preview at the [catalog paths](VISUAL-ASSET-CATALOG.md#cinematic-integration-kwk-10e). Check raised shoulders on dark backgrounds, gaze and pointing through both filter cues, magnifier contact, foreground overlap, and safe-area spacing in both formats. Record the reviewer, date and decision before production integration. The [G5 decision](KWK_HANDOFF.md#mascot-kwk-ch-001) defers the handheld book and retains the artwork for standalone scenes.
+5. **Production integration and handoff (KWK-10F, G6).** The shared cue layer and both rehearsal formats are ready for human G6 review. Use the [approval and provenance checklist](KWK_HANDOFF.md#kwk-10f-approval-and-provenance) before authorizing production or release.
+
+### From narration to a mascot cue
+
+1. Transcribe and listen for scene and phrase boundaries. In visual planning, choose where the silent mascot adds to the narration and leave the remaining scenes without appearances. Start from the approved cue export. Pass the matching `scenes` entry directly as `plan.scene`. If the episode owns millisecond cues, map `sceneId` to `id` and divide `startMs` and `endMs` by 1,000.
+2. Read the [capability registry](../src/mascot/mascot-registry.json) and [presets](../src/mascot/mascot-presets.ts). Choose an expression and gesture by preset, align `at` to the spoken phrase, then shorten or extend `duration` for the beat. `gestureAt` delays motion within the appearance. In `investigation`, the magnifier rests in a hand. Supply `pointAt` for an active indication with the other hand. Keep any book artwork in the scene itself.
+3. Add a format-specific `protectedAreas` rectangle for each essential illustration, caption or overlay, including its full movement range during the cue. Use normalized ground position and gaze/point coordinates in the final video and reference-space scale. Set `safeMargins` to theme or platform insets if they exceed the registry defaults. Author separate placements for landscape and portrait. Mount `<MascotCueLayer plan={plan} />` between artwork and captions inside the narration-aligned scene sequence. For a picture scene with overlaps or holds, give the layer a nested sequence that starts at the narration boundary and spans its exact frame window.
+4. Run technical QA at the target format and FPS. Fix reported timing, unsupported capability, gesture compatibility, or placement errors. Review the actual image and motion, then consolidate technical results, representative stills, the shortest useful motion excerpt, visual findings and any fallback for human review before the final render.
+
+This scene plan uses recording-relative scene seconds and a local appearance start. The point targets the protected artwork. The mascot and its prop stay outside the reserved rectangles.
+
+```json
+{
+  "scene": { "id": "S02", "startSeconds": 12.4, "endSeconds": 18.3 },
+  "protectedAreas": [
+    { "id": "artwork", "x": 0.56, "y": 0.15, "width": 0.35, "height": 0.58 },
+    { "id": "captions", "x": 0.08, "y": 0.87, "width": 0.84, "height": 0.05 }
+  ],
+  "cues": [
+    {
+      "id": "indicate-filter", "preset": "investigation", "at": 0.8, "duration": 3.2,
+      "position": { "x": 0.29, "y": 0.78 }, "scale": 0.64,
+      "pointAt": { "x": 0.6, "y": 0.46 }, "gestureAt": 0.5, "intensity": 0.8
+    }
+  ]
+}
+```
+
+```powershell
+npm run mascot:qa -- path/to/scene-plan.json landscape 30
+npm run mascot:qa -- --rehearsal
+```
+
+### Visual self-review and corrections
+
+Render one still for each distinct performance and sample prop contact before, during and after the gesture. Start at half scale. Use a full-scale still or a crop when a hand, text or edge needs closer inspection. Render only the affected frame range for motion. Use the [catalog commands](VISUAL-ASSET-CATALOG.md#production-rehearsal-kwk-10f) and combine the stills with `python scripts/mascot-contact-sheet.py <output.png> <still1.png> <still2.png> ...` when Pillow is available. Save review outputs under `renders/`.
+
+Visually check whether the hand grips the prop throughout motion, layers cross naturally, anatomy and character identity stay consistent, gaze and gestures support the spoken beat, and captions and important artwork remain clear. Check Tamil text in the actual frame when used. Check whether the treatment fits the cultural context and the episode's art direction. Record frame or time references for issues. Technical QA covers the declared bounds and parameters. Report visual QA as pending when the reviewer cannot inspect the images or motion.
+
+Implement and self-review. Make one targeted correction when needed, then one alternative correction if the issue persists. If both attempts fail, explicitly choose a registered fallback, validate it and review it, or defer the interaction. A held-book request falls back to a prop-free explanation when there is a point target, or quiet observation when there is none. Escalate an essential storytelling defect, a missing approved fallback, a significant identity change, unresolved cultural or rights questions, or an agreed resource budget overrun. Retain validated additions with evidence and the relevant approval record before making them selectable. Use the [handoff checklist](KWK_HANDOFF.md#kwk-10f-approval-and-provenance) for gate decisions.
 
 Rules: the mascot is silent and never replaces Mother's narration; keep it optional and context-sensitive; no new dependency, image generation per expression or 3D path without explicit approval; each gate needs a named human reviewer, date and recorded decision; a permanent-anchor change creates a new identity version.
+
+The future **KWK-10S** 20–25 second introduction can sequence expressions, props and transitions with the same cue and accessory tracks at portrait dimensions. Author its official branding and any audience naming prompt with the short's own production decisions.
 
 ## 9. Documentation and context policy
 

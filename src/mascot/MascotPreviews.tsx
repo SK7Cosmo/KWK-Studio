@@ -245,14 +245,14 @@ export function MascotAnimationShowcase({ background = "auto" }: MascotShowcaseP
   const duration = cueDuration(SHOWCASE_CUES, timeline.cueIndex);
   const localSeconds = Math.max(0, time - cue.at);
   const gestureStrength =
-    smoothstep(0, 0.55, localSeconds) * (1 - smoothstep(duration - 0.55, duration, localSeconds));
+    smoothstep(0, 0.68, localSeconds) * (1 - smoothstep(duration - 0.7, duration, localSeconds));
 
   const targetTone: MascotBackground = background === "auto" ? cue.background ?? "light" : background;
   const previousTone: MascotBackground = background === "auto" ? timeline.previous?.background ?? targetTone : targetTone;
   const darkMix = targetTone === "dark" ? 1 : 0;
   const previousDark = previousTone === "dark" ? 1 : 0;
   const darkAmount = interpolate(
-    smoothstep(0, 18, timeline.localFrame),
+    smoothstep(0, 0.6 * fps, timeline.localFrame),
     [0, 1],
     [previousDark, darkMix],
   );
@@ -269,7 +269,8 @@ export function MascotAnimationShowcase({ background = "auto" }: MascotShowcaseP
         expression={timeline.expression}
         gesture={cue.gesture}
         gestureStrength={gestureStrength}
-        gaze={cue.gaze}
+        gaze={timeline.gaze}
+        gestureTime={localSeconds}
         intensity={cue.intensity ?? 1}
         steam={cue.steam ?? 1}
         timing={{ speed: 1, overlap: 0.7, entrance: 0.8, exit: 0.8 }}

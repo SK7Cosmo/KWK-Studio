@@ -124,6 +124,18 @@ The planned component hierarchy is `Mascot` (registry lookup and placement) → 
 
 **Implemented in KWK-10C.3 (review-only, G2 not opened):** [`KWKCh001Mascot`](../src/mascot/KWKCh001Mascot.tsx) composes nine derived plates from [`mascot-registry.json`](../src/mascot/mascot-registry.json) in the reference's native 1024 × 1024 space, with pivots for shoulders, hands, hips, davara and ground. [`mascot-animation.ts`](../src/mascot/mascot-animation.ts) supplies pure frame-driven performance helpers (idle, blink, wave, davara offset, tapered steam); `MascotPreviews.tsx` registers `KWK-Mascot-Neutral` and `KWK-Mascot-RigDemo` at 1920 × 1080, 30 FPS. The davara front and back share canvas and anchor, hands are separate from arms, and the rest pose recomposes to the prepared neutral plate (mean alpha difference 0.005). This is a rig-feasibility reconstruction, not the complete expression engine of KWK-10D.
 
+**Implemented in KWK-10D (review-only):** [`resolvePerformance`](../src/mascot/mascot-animation.ts) samples expression, gaze, gesture, timing and steam at the requested frame. The showcase eases cue-local gestures separately from the global blink and idle clocks. The runtime deforms the original arm and hand textures together through a shoulder-anchored mesh, translates the eye interiors under feathered masks and existing eyelids, and occludes the sliding tumbler at the davara's curved lip. The reunited vessel composite preserves the visible brass textures. [The catalog](VISUAL-ASSET-CATALOG.md#animation-showcase-kwk-10d) links the review media and commands.
+
+### Scene integration and choreography
+
+**Implemented and visually approved in KWK-10E; handheld book deferred.** [`KWKCh001Mascot`](../src/mascot/KWKCh001Mascot.tsx) accepts a composition-normalized ground position, reference-space display scale, mirror orientation, opacity and optional safe margins. The ground layout reserves space for the moving silhouette and can reduce scale to fit either canvas. Scene-relative targets use normalized composition coordinates. Pointing selects the outward arm on the target side and limits its reach and elevation. Scene-relative effects and authored foreground layers have their own layout.
+
+- The scene owns background and foreground slots, overall `zIndex`, lighting and the contact shadow. Grade and side light are applied to the mascot and held props. Scene-space effects are composited around that group. The front slot can cover the mascot and its shadow.
+- [`mascot-scene.ts`](../src/mascot/mascot-scene.ts) samples scene-local appearance windows and declarative cue channels for expression, bounded gesture, gaze, point target, position, scale, speed and intensity. Cue time is relative to appearance start. Interrupted transitions sample from the last visible value. Unspecified expression, target and placement channels hold. A gesture releases before the next gesture cue, and authored performances default to restrained idle.
+- [`mascot-accessories.ts`](../src/mascot/mascot-accessories.ts) defines the accessory track, envelope, palm contacts and finger masks. [`MascotAccessoryView.tsx`](../src/mascot/MascotAccessoryView.tsx) maps each kind to SVG art, color defaults and optional grip points. The prop's grip pivot follows the deformed palm contact and tangent, and the existing hand plate is composited above the prop through a finger mask using the same mesh. The grip follows the character transform when mirrored or scaled. Scene- and mascot-relative effects keep their own anchors.
+- The book supports a scene anchor. The accessory type and runtime enforce that scope. The magnifier uses the shared grip and finger mask.
+- Shoulder cross-sections rotate together around the socket, and raised shoulders tuck under a small area of the existing vessel. The [edge-corrected plate variants](VISUAL-ASSET-CATALOG.md#cinematic-integration-kwk-10e) preserve alpha and opaque interior color. The original plates retain their reconstruction provenance.
+
 ### Design space, anchors and layer order
 
 - Proposed design-space viewBox `0 0 400 400`, ground anchor `(200, 360)`, inherited from KWK-10A because the reference is square. Master raster layers use the reference's native 1024 × 1024 canvas or 2× design space; never mix scales in one manifest. The KWK-10C.3 runtime registry uses the native 1024 × 1024 reference space only; the 400 × 400 space remains a proposal.
@@ -151,12 +163,20 @@ The watermarked reference is never a runtime layer. Every derivative records `so
 | --- | --- | --- |
 | G1 | Canonical character concept | Visual approval recorded; **administrative record open**. |
 | G2 | Reconstruction fidelity | Not opened. |
-| G3 | Expression and gesture quality | Not started. |
-| G4 | Animation and personality | Not started. |
-| G5 | Cinematic integration | Not started. |
-| G6 | Production readiness | Not started. |
+| G3 | Expression and gesture quality | KWK-10D visually accepted for progression. Formal sign-off unrecorded. |
+| G4 | Animation and personality | KWK-10D visually accepted for progression. Formal sign-off unrecorded. |
+| G5 | Cinematic integration | Developer approved KWK-10E visuals on 8 December 2026 with the handheld book deferred. |
+| G6 | Production readiness | KWK-10F implementation and rehearsal ready for human review. Decision pending. |
 
 KWK-10A design and the KWK-10B.1 brief/rubric are complete. KWK-10B.3 locked the identity visually. KWK-10C.2 preparation is complete pending human review. KWK-10C.3 produced a review-only reconstruction with neutral and rig-demo previews; G2 has not been opened and no approval is claimed. A gate passes only with a named human reviewer, date and recorded decision; a waiver needs a written reason and approver. See the [handoff](KWK_HANDOFF.md#mascot-kwk-ch-001) for current blockers.
+
+### Narration-aligned mascot cue layer
+
+The production capability record lives under `production` in [mascot-registry.json](../src/mascot/mascot-registry.json). It records the G5 visual scope, formal gate state, compatibility rules, placement limits and fallbacks. [mascot-presets.ts](../src/mascot/mascot-presets.ts) supplies 11 named performances and suggested durations through the existing expression and gesture API. The shared rig and original asset registry retain their review-only status.
+
+[mascot-production.ts](../src/mascot/mascot-production.ts) compiles a scene plan to frame windows shared by the CLI and [MascotCueLayer](../src/mascot/MascotCueLayer.tsx). The plan uses the narration reviewer's `{id, startSeconds, endSeconds}` scene boundaries. The compiler adds each local cue offset to the recording-relative scene start, rounds each absolute boundary once at the composition FPS, then rebases to scene frames. Mount the layer in a sequence with the same scene time span. Intro and picture overlap offsets belong to the episode timeline. Empty plans omit the mascot. Each visible cue gets its own sequence and local animation clock.
+
+Normalized protected rectangles reserve artwork and caption space in each format. The compiler checks a conservative character and accessory envelope, including scene-effect motion. It rejects placements that would require automatic fitting. Theme insets can increase the registry margins, and the layer accepts a scene lighting grade. Authors review changing art, caption bounds, depth and reach in actual renders. The layer contributes only visuals. [Production playbook](PRODUCTION_PLAYBOOK.md#8-mascot-production-workflow)
 
 ## Verification boundaries
 

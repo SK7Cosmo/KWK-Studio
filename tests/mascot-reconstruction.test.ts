@@ -6,6 +6,9 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   blinkOpenness,
+  cueAt,
+  resolvePerformance,
+  solveArmIK,
   mascotPerformance,
   seededUnit,
   steamStrands,
@@ -36,7 +39,7 @@ function pngHeader(path: string) {
   return { width: data.readUInt32BE(16), height: data.readUInt32BE(20), bitDepth: data[24], colorType: data[25] };
 }
 
-test("mascot registry is review-only and claims no gate approval", () => {
+test("reconstruction stays review-only and records the scoped G5 approval", () => {
   assert.equal(registry.schema, "kwk-mascot-registry/1");
   assert.equal(registry.characterId, "KWK-CH-001");
   assert.equal(registry.displayName, null);
@@ -44,8 +47,23 @@ test("mascot registry is review-only and claims no gate approval", () => {
   assert.equal(registry.status, "review-only");
   assert.equal(registry.approval.decision, "not-opened");
   assert.equal(registry.gates.g2, "not-opened");
+  assert.equal(registry.gates.g5, "approved-with-handheld-book-deferred");
+  assert.equal(registry.cinematicReview.handheldBook, "deferred-not-approved");
   assert.equal(registry.g1 ?? registry.gates.g1, "open-administrative");
   assert.deepEqual(registry.canvas, { width: 1024, height: 1024 });
+});
+
+test("edge-corrected plates preserve the source canvas and have registered hashes", () => {
+  const { files, root } = registry.edgeCorrection;
+  assert.equal(Object.keys(files).length, 8);
+  for (const [assetId, hash] of Object.entries(files)) {
+    const source = (registry.layers as Json[]).find((layer) => layer.assetId === assetId);
+    assert.ok(source, assetId);
+    const variant = join(repo, root, `${assetId}.png`);
+    assert.deepEqual(pngHeader(variant), pngHeader(join(repo, source.file.path)));
+    assert.equal(sha256(variant), hash);
+    assert.notEqual(hash, source.file.sha256);
+  }
 });
 
 test("anchors are complete, normalized consistently and inside the canvas", () => {
@@ -188,4 +206,44 @@ test("wave raises the right arm and steam stays procedural and tapered", () => {
     assert.ok(strand.d.endsWith(" Z"));
     assert.ok(strand.opacity > 0 && strand.opacity <= 1);
   }
+});
+
+
+test("mascot arm IK reaches the target with either elbow bend", () => {
+  const arm = registry.rig.arms.R;
+  const target = { x: 806, y: 526 };
+  for (const bend of [-1, 1] as const) {
+    const pose = solveArmIK(arm, target, bend);
+    const rotate = (x: number, y: number, degrees: number) => {
+      const angle = degrees * Math.PI / 180;
+      return { x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle) };
+    };
+    const upper = rotate(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y, pose.shoulder);
+    const lower = rotate(arm.wrist.x - arm.elbow.x, arm.wrist.y - arm.elbow.y, pose.shoulder + pose.elbow);
+    assert.ok(!pose.clamped);
+    assert.ok(Math.hypot(
+      arm.shoulder.x + upper.x + lower.x - target.x,
+      arm.shoulder.y + upper.y + lower.y - target.y,
+    ) < 0.0001);
+  }
+});
+
+test("showcase cues blend gaze and expressions, and gestures start from a planted pose", () => {
+  const cues = [
+    { at: 0, expression: "warm", gaze: { x: -1, y: 0 } },
+    { at: 2, expression: "curious", gaze: { x: 1, y: 0.5 }, transition: 0.5 },
+  ] as const;
+  const sample = (seconds: number) => cueAt([...cues], seconds, 30);
+  assert.deepEqual(sample(2).expression, sample(1.99).expression);
+  assert.deepEqual(sample(2).gaze, { x: -1, y: 0 });
+  assert.deepEqual(sample(2.25).gaze, { x: 0, y: 0.25 });
+  assert.deepEqual(sample(2.5).gaze, { x: 1, y: 0.5 });
+
+  const pose = (fps: number, seconds: number, strength: number) => resolvePerformance(seconds * fps, fps, {
+    gesture: "peekaboo", gestureTime: 1, gestureStrength: strength, blink: false,
+  });
+  assert.deepEqual(pose(30, 11, 0), pose(60, 11, 0));
+  assert.equal(pose(30, 11, 0).peek, 0);
+  assert.ok(pose(30, 11, 1).peek > 70);
+  assert.equal(pose(30, 11, 1).peek, pose(30, 29, 1).peek);
 });

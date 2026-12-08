@@ -18,7 +18,13 @@
     "g1": "open-administrative",
     "g2": "not-opened",
     "g3": "not-opened",
-    "g4": "not-opened"
+    "g4": "not-opened",
+    "g5": "approved-with-handheld-book-deferred"
+  },
+  "cinematicReview": {
+    "reviewer": "developer",
+    "reviewedAt": "2026-12-08",
+    "handheldBook": "deferred-not-approved"
   },
   "canvas": {
     "width": 1024,
@@ -354,8 +360,8 @@
       "assetId": "CC01-RECON-FACE-COVER-01",
       "file": {
         "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-FACE-COVER-01.png",
-        "sha256": "3075f77968537cf653b79fe39affa008a94f10c416d1841bbc5db36289349951",
-        "bytes": 11195,
+        "sha256": "3259a7a88acb99d83a3ca4a99d0ddb1ae4df3ab2aee7c43cab864be2ce684e5c",
+        "bytes": 23347,
         "width": 1024,
         "height": 1024,
         "mode": "RGBA"
@@ -364,8 +370,8 @@
         0,
         255
       ],
-      "zeroAlphaPercent": 98.3562,
-      "nonzeroPercent": 1.6438,
+      "zeroAlphaPercent": 98.6008,
+      "nonzeroPercent": 1.3992,
       "role": "face-cover",
       "anchorId": "faceCenter",
       "pivot": {
@@ -390,8 +396,8 @@
       "assetId": "CC01-RECON-BROW-L-01",
       "file": {
         "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-BROW-L-01.png",
-        "sha256": "a9b154e727836de6470d7e05af890de4f3846ae17cb76840998f2592179a6e28",
-        "bytes": 15994,
+        "sha256": "0c53a61afd40270eaa6baf3651dab30d16d427c841c6e863e0e2af8e265904b1",
+        "bytes": 15195,
         "width": 1024,
         "height": 1024,
         "mode": "RGBA"
@@ -400,8 +406,8 @@
         0,
         255
       ],
-      "zeroAlphaPercent": 99.4965,
-      "nonzeroPercent": 0.5035,
+      "zeroAlphaPercent": 99.5176,
+      "nonzeroPercent": 0.4824,
       "role": "brow",
       "anchorId": "browL",
       "pivot": {
@@ -426,8 +432,8 @@
       "assetId": "CC01-RECON-BROW-R-01",
       "file": {
         "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-BROW-R-01.png",
-        "sha256": "7707611d5e3dbc9853d5098c559cd4715b32e945990cc163b5f7901128ea374e",
-        "bytes": 16805,
+        "sha256": "3692dc0bf852ee45d100834ba201b8233a934a669267d1797b2e58d0e1e1907e",
+        "bytes": 15947,
         "width": 1024,
         "height": 1024,
         "mode": "RGBA"
@@ -436,8 +442,8 @@
         0,
         255
       ],
-      "zeroAlphaPercent": 99.5044,
-      "nonzeroPercent": 0.4956,
+      "zeroAlphaPercent": 99.508,
+      "nonzeroPercent": 0.492,
       "role": "brow",
       "anchorId": "browR",
       "pivot": {
@@ -462,8 +468,8 @@
       "assetId": "CC01-RECON-MOUTH-01",
       "file": {
         "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-MOUTH-01.png",
-        "sha256": "5d681dd279052d4d2ce9bc091c6620ae71a92173c24e2cdf88cd5b8eed47bca1",
-        "bytes": 19501,
+        "sha256": "8f34c669e7f9c6a3bae5f9abbad812cc802fc3de3a1a8657f9f106099423c9d1",
+        "bytes": 15693,
         "width": 1024,
         "height": 1024,
         "mode": "RGBA"
@@ -472,8 +478,8 @@
         0,
         255
       ],
-      "zeroAlphaPercent": 99.3553,
-      "nonzeroPercent": 0.6447,
+      "zeroAlphaPercent": 99.5751,
+      "nonzeroPercent": 0.4249,
       "role": "mouth",
       "anchorId": "mouthAnchor",
       "pivot": {
@@ -673,6 +679,42 @@
       },
       "reconstructionFlag": true,
       "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-VESSEL-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-VESSEL-01.png",
+        "sha256": "97d659de49f7b893c104a1425d9fca63a492f31591da5b877ed2affcbef62c32",
+        "bytes": 290183,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 83.7634,
+      "nonzeroPercent": 16.2366,
+      "role": "vessel-composite",
+      "anchorId": "bodyCenter",
+      "pivot": {
+        "x": 512,
+        "y": 520
+      },
+      "zOrder": 30,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-composite",
+        "canvas": "1024x1024",
+        "description": "The original visible brass vessel pixels are reunited on one canvas. Hidden clean-body fill is excluded below the old horizontal partition."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
     }
   ],
   "procedural": [
@@ -786,13 +828,7 @@
         "hand": {
           "x": 284,
           "y": 715
-        },
-        "bend": 1,
-        "upperHalfWidth": 48,
-        "lowerHalfWidth": 46,
-        "jointRadius": 30,
-        "shoulderCapRadius": 34,
-        "shoulderCapShare": 0.35
+        }
       },
       "R": {
         "shoulder": {
@@ -810,17 +846,74 @@
         "hand": {
           "x": 742,
           "y": 706
-        },
-        "bend": -1,
-        "upperHalfWidth": 48,
-        "lowerHalfWidth": 46,
-        "jointRadius": 30,
-        "shoulderCapRadius": 34,
-        "shoulderCapShare": 0.35
+        }
       }
     },
-    "elbowSource": "Centreline extremum of each arm plate alpha, measured in KWK-10D. Segments are clipped from the existing approved arm plate with a shared joint disc so the rest pose is unchanged.",
-    "jointStrategy": "Upper arm, elbow disc and forearm overlap; a shoulder cap rotates at shoulderCapShare of the shoulder angle to keep the shoulder attached."
+    "elbowSource": "Centreline of each existing arm plate in reference space.",
+    "jointStrategy": "Each shoulder is a fixed pivot. Contiguous textured triangles span the upper arm, elbow and wrist. The original arm and hand textures meet on the same mesh."
+  },
+  "edgeCorrection": {
+    "root": "public/shared/mascot/characters/KWK-CH-001/v01/edge-corrected",
+    "files": {
+      "CC01-RECON-ARM-L-01": "484dac288d715442f0293e8a11ac9fb296f97b9b5cf5948bd6386b60ce0e36f9",
+      "CC01-RECON-ARM-R-01": "7eb8e4083dec426bacae37ce413e10b0007c3de62ab065a84c4b33ca0488676c",
+      "CC01-RECON-BASE-01": "21d159d9b703bdf0c239d6c520e658f70ad869a042d2f17b61fac06d268ce056",
+      "CC01-RECON-HAND-L-01": "948732d10f202175c5386a7fa01984b44c423dacf19c4d4b544f3e19b8497176",
+      "CC01-RECON-HAND-R-01": "240e470ce8234a6810914b18468422f059e11efd301b43b33a08c2e319a17444",
+      "CC01-RECON-LEG-L-01": "c4a44db39210fc79807bf09ff9b7cea6e55766b853ffccb9e6694b386d1597fd",
+      "CC01-RECON-LEG-R-01": "c2a669db95325ade0897f4d9ad8c2ffbb72f1fa8fd687d422508d5ed14b5462c",
+      "CC01-RECON-VESSEL-01": "d2daad2ab8a315051645670908a8e1b1a7d1dae56729e20606ebefae75d9f622"
+    }
+  },
+  "production": {
+    "schema": "kwk-mascot-capabilities/1",
+    "approval": {
+      "visualScope": "G5-approved-with-held-book-deferred",
+      "release": "review-only",
+      "g1": "administratively-open",
+      "g2": "not-opened",
+      "g3": "formal-signoff-pending",
+      "g4": "formal-signoff-pending",
+      "g5": "approved-with-held-book-deferred",
+      "g6": "pending-human-review",
+      "rights": "unresolved"
+    },
+    "expressions": ["warm", "happy", "curious", "surprised", "thinking", "excited"],
+    "gestures": ["none", "wave", "point", "nod", "think", "peekaboo", "bounce"],
+    "accessories": {
+      "bulb": { "mode": "scene-effect", "gestures": ["none", "nod", "think"] },
+      "question": { "mode": "scene-effect", "gestures": ["none", "think"] },
+      "sparkles": { "mode": "scene-effect", "gestures": ["none", "nod", "bounce"] },
+      "thought": { "mode": "scene-effect", "gestures": ["none", "think"] },
+      "heart": { "mode": "scene-effect", "gestures": ["none", "nod", "wave"] },
+      "exclamation": { "mode": "scene-effect", "gestures": ["none", "nod", "bounce"] },
+      "confetti": { "mode": "scene-effect", "gestures": ["none", "bounce"] },
+      "magnifier": { "mode": "held", "gestures": ["none", "point"], "size": 205 },
+      "book": { "mode": "standalone-artwork", "gestures": [], "heldApproval": "deferred", "fallback": "explanation" }
+    },
+    "interactions": {
+      "point": "Point toward a scene target with the outward-facing arm.",
+      "hold": "Passively attach the magnifier to a resting hand.",
+      "hold-and-point": "Hold the magnifier while the opposite hand points at a scene target.",
+      "scene-effect": "Show an illustration alongside the performance."
+    },
+    "placement": {
+      "horizontalMargin": 0.07,
+      "verticalMargin": 0.08,
+      "defaultScale": 0.58,
+      "minimumScale": 0.15,
+      "maximumScale": 1.1,
+      "defaultGround": { "x": 0.5, "y": 0.8 },
+      "minimumCueSeconds": 0.6,
+      "intensityRange": [0, 1]
+    },
+    "limitations": [
+      "The rehearsal layer is silent. It adds no voice or music.",
+      "No look-through-lens pose, optical magnification, regripping or object manipulation.",
+      "Held book and experimental grips are deferred. Book artwork remains available as a standalone scene illustration.",
+      "Placement bounds are conservative. Inspect actual silhouettes, hands, occlusion and changing art or captions visually."
+    ],
+    "fallback": "observation"
   },
   "animation": {
     "schema": "kwk-mascot-animation/1",
@@ -838,6 +931,7 @@
         "expression",
         "gesture",
         "gestureStrength",
+        "gestureTime",
         "gaze",
         "intensity",
         "placement",
@@ -847,7 +941,7 @@
         "blink",
         "seed"
       ],
-      "timeline": "cueAt(cues, seconds) blends expression presets between cues"
+      "timeline": "cueAt blends expression presets and gaze offsets between cues"
     },
     "expressions": [
       "warm",
@@ -867,18 +961,18 @@
       "bounce"
     ],
     "faceArticulation": {
-      "strategy": "Baked neutral eyes are preserved. Brows and mouth are independent stickers over a locally diffused cover derived from the same neutral plate; eyelids, lower lids and a soft pupil overlay are procedural.",
+      "strategy": "Brows and mouth are independent textured plates with a repaired local diffusion cover. Gaze moves the textured eye interior under feathered masks and beneath the eyelids.",
       "derivation": "renders/kwk10d/derive-face.py",
       "restRecomposition": {
-        "meanRgbDiffHole": 0.057,
-        "p99RgbDiffHole": 1.075,
-        "maxRgbDiffHole": 6.06,
-        "meanRgbDiffCanvas": 0.0008
+        "meanRgbDiffHole": 0.028,
+        "p99RgbDiffHole": 0.634,
+        "maxRgbDiffHole": 5.55,
+        "meanRgbDiffCanvas": 0.0003
       },
-      "knownLimitation": "The iris is baked into the approved plate, so gaze moves the pupil overlay, catchlight and lids rather than the whole iris. Full iris translation would require reconstructing the eye interior and is not claimed."
+      "knownLimitation": "Gaze uses a local texture warp within each eye opening. It retains the baked reflections and does not synthesize newly uncovered sclera."
     },
     "steam": {
-      "model": "Layered tapered ribbons with per-strand lifecycle, varying thickness, turbulence and gradual fade; rendered with SVG Gaussian blur.",
+      "model": "Seeded advancing wisps with independent curl and lifetimes, a soft mixed-density bloom and gradual dissipation.",
       "deterministic": true
     },
     "showcase": {

@@ -17,6 +17,7 @@
     "scaffold:episode": "node scripts/scaffold-episode.mjs",
     "transcribe": "node scripts/transcribe.mjs",
     "delivery:timing": "node scripts/delivery-timing.mjs",
+    "mascot:qa": "node scripts/mascot-qa.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts"
   },
