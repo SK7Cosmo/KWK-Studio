@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "0.1.0-draft",
+  "registryId": "kwk-mascot-identity-metadata",
+  "updatedAt": "2026-12-08",
+  "characterId": "KWK-CH-001",
+  "prefix": "CC01",
+  "displayName": "TBD-APPROVAL",
+  "identityVersion": "1.0.0",
+  "status": "draft",
+  "approval": {
+    "gate": "G1",
+    "visualDecision": "approved-by-developer",
+    "gateDecision": "pending-administrative-closure",
+    "reviewer": null,
+    "reviewedAt": null,
+    "approvalId": null,
+    "record": "docs/KWK-10B3-G1-approval-record.md"
+  },
+  "identitySpec": "docs/KWK-10B3-canonical-mascot-identity.md",
+  "componentPlan": "docs/KWK-10C-component-asset-plan.md",
+  "canonicalReference": {
+    "referenceId": "REF-CC01-MASTER-01",
+    "role": "approved-master-reference",
+    "path": "public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png",
+    "sourcePath": "public/branding/KWK Mascot Reference.png",
+    "sourcePreserved": true,
+    "sha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+    "bytes": 1457446,
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "bitDepth": 8,
+    "colorType": "RGBA",
+    "colorTypeCode": 6,
+    "interlaced": false,
+    "provider": "Gemini",
+    "providerNote": "Provider is developer-stated. The embedded C2PA manifest names Google C2PA Media Services and Google Generative AI; it does not name a model.",
+    "generationHistory": "Embedded C2PA action chain only: created by Google Generative AI; added imperceptible SynthID watermark; created by Google Generative AI (ingredient); added visible watermark; converted to .png. No prompt, seed, model version or generation date was supplied.",
+    "visibleWatermark": "present-per-c2pa",
+    "watermarkPolicy": "Preserved. The original reference is never altered, cropped to hide provenance, or stripped of its C2PA manifest.",
+    "transparency": "none",
+    "alphaExtrema": [255, 255],
+    "zeroAlphaPercent": 0,
+    "background": "Opaque baked neutral studio backdrop.",
+    "characterBBox": {
+      "method": "saturation threshold 0.32 on the HSV saturation channel; provisional",
+      "x": 243,
+      "y": 312,
+      "width": 544,
+      "height": 575,
+      "normalized": {
+        "x": 0.2373,
+        "y": 0.3047,
+        "width": 0.5313,
+        "height": 0.5615
+      },
+      "silhouetteAspectWidthOverHeight": 0.946,
+      "provisional": true,
+      "note": "Estimated, not approved. The opaque backdrop and pale steam make the exact silhouette ambiguous. Excludes low-saturation steam and foam edges."
+    },
+    "groundLineEstimate": {
+      "canvasY": 886,
+      "normalizedY": 0.8652,
+      "provisional": true
+    },
+    "rightsStatus": "unresolved",
+    "creator": "not recorded",
+    "license": "not recorded",
+    "approvalStatus": "visually approved by the developer; G1 administrative record pending"
+  },
+  "notes": "No mascot runtime is implemented. Legacy v1-v3 prototypes are unchanged. Character name remains deferred."
+}

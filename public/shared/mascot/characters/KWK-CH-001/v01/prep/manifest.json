@@ -1,0 +1,1611 @@
+{
+  "schema": "kwk-mascot-component-prep/1",
+  "phase": "KWK-10C.2",
+  "status": "preparation-complete-pending-human-review",
+  "generatedAt": "2026-12-08T04:49:39+00:00",
+  "character": {
+    "id": "KWK-CH-001",
+    "version": "v01",
+    "name": null
+  },
+  "gates": {
+    "g1": "open-administrative",
+    "g2": "not-opened"
+  },
+  "approvalStatement": "Preparation record only. No semantic role, anchor, expression, gesture, G2 or production approval is claimed.",
+  "canonicalReference": {
+    "path": "public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png",
+    "sha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA",
+    "provisionalSubjectBbox": [
+      243,
+      312,
+      545,
+      575
+    ],
+    "subjectBboxMethod": "saturation > 0.30; reproduces the KWK-10B.3 handoff estimate 544 x 575 at (243, 312) within 1 px",
+    "identityStatus": "G1 visual approval recorded; administrative record open"
+  },
+  "designSpace": {
+    "viewBox": "0 0 400 400",
+    "status": "proposed-not-approved"
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "matte": {
+    "method": "Lab distance from a fitted quadratic background plus saturation boost",
+    "thresholds": {
+      "lo": 3.0,
+      "hi": 10.0,
+      "satBoost": 0.15,
+      "close": 2,
+      "feather": 0.5
+    },
+    "componentThreshold": 0.02,
+    "coreThreshold": 0.5,
+    "knownLimitations": [
+      "No colour decontamination at part edges.",
+      "Soft source shadows are retained inside each part's alpha and are not separated.",
+      "The reference itself is not matted in this phase."
+    ]
+  },
+  "provenanceNote": "Source sheets are developer-supplied component sheets. Their origin, prompt, provider, model and rights are not recorded. They are not the canonical reference and have not been approved as identity or runtime artwork.",
+  "sources": [
+    {
+      "sheetId": "body-clean",
+      "path": "public/branding/mascot_assets/mascot-v1-body-clean.png",
+      "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-body-clean.png",
+      "copyMatches": true,
+      "sha256": "1bc2a0d204c363a5d39b4c2ddbed9859c98870129eb88c22471d954e75a820bc",
+      "bytes": 1207440,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "note": "Opaque component sheet supplied by the developer; origin, prompt, provider and rights are not recorded."
+    },
+    {
+      "sheetId": "vessel-components",
+      "path": "public/branding/mascot_assets/mascot-v1-vessel-components.png",
+      "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-vessel-components.png",
+      "copyMatches": true,
+      "sha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
+      "bytes": 951094,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "note": "Opaque component sheet supplied by the developer; origin, prompt, provider and rights are not recorded."
+    },
+    {
+      "sheetId": "rig-details",
+      "path": "public/branding/mascot_assets/mascot-v1-rig-details.png",
+      "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-rig-details.png",
+      "copyMatches": true,
+      "sha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "bytes": 1333799,
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "zeroAlphaPercent": 0.0,
+      "note": "Opaque component sheet supplied by the developer; origin, prompt, provider and rights are not recorded."
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "CC01-PREP-BODY-01",
+      "sequence": 1,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "body-clean",
+      "sourceComponentIndex": 0,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        275,
+        307,
+        475,
+        471
+      ],
+      "fullBbox": [
+        273,
+        305,
+        478,
+        475
+      ],
+      "bboxAspect": 1.0063,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 83.7684,
+        "nonzeroPercent": 16.2316,
+        "meanInFullBbox": 0.7403,
+        "pixelsGtHalf": 168049,
+        "componentPixels": 170201
+      },
+      "color": {
+        "meanLab": [
+          66.35,
+          6.42,
+          23.63
+        ],
+        "meanRgb": [
+          187,
+          157,
+          120
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-BODY-01.png",
+        "sha256": "25339623c8936071620cc0cace8331c6ec3a6825cb32201165bce5a16bc3578f",
+        "bytes": 285275,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "1bc2a0d204c363a5d39b4c2ddbed9859c98870129eb88c22471d954e75a820bc",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-VESSEL-01",
+          "ncc": 0.803,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-02",
+          "ncc": 0.716,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-04",
+          "ncc": 0.62,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-VESSEL-01",
+      "sequence": 1,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "vessel-components",
+      "sourceComponentIndex": 0,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        106,
+        104,
+        299,
+        312
+      ],
+      "fullBbox": [
+        104,
+        103,
+        303,
+        315
+      ],
+      "bboxAspect": 0.9619,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 93.1785,
+        "nonzeroPercent": 6.8215,
+        "meanInFullBbox": 0.7344,
+        "pixelsGtHalf": 70036,
+        "componentPixels": 71529
+      },
+      "color": {
+        "meanLab": [
+          59.51,
+          6.22,
+          22.3
+        ],
+        "meanRgb": [
+          168,
+          139,
+          105
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-VESSEL-01.png",
+        "sha256": "907fc9f67342b6c523f4b268a4d095e2c9d666eefed15c7e93d29f006a09131c",
+        "bytes": 124377,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-VESSEL-02",
+          "ncc": 0.873,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.803,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-03",
+          "ncc": 0.631,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-VESSEL-02",
+      "sequence": 2,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "vessel-components",
+      "sourceComponentIndex": 1,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        590,
+        171,
+        355,
+        226
+      ],
+      "fullBbox": [
+        588,
+        169,
+        359,
+        230
+      ],
+      "bboxAspect": 1.5609,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 94.2066,
+        "nonzeroPercent": 5.7934,
+        "meanInFullBbox": 0.7189,
+        "pixelsGtHalf": 59281,
+        "componentPixels": 60748
+      },
+      "color": {
+        "meanLab": [
+          58.96,
+          7.31,
+          22.98
+        ],
+        "meanRgb": [
+          168,
+          137,
+          103
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-VESSEL-02.png",
+        "sha256": "bda4c600a180a792f07ba615a784953d9351948c5a0e86a59da182b1b280bf65",
+        "bytes": 108636,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-VESSEL-01",
+          "ncc": 0.873,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.716,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-03",
+          "ncc": 0.67,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-VESSEL-03",
+      "sequence": 3,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "vessel-components",
+      "sourceComponentIndex": 2,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        74,
+        690,
+        364,
+        229
+      ],
+      "fullBbox": [
+        72,
+        689,
+        368,
+        231
+      ],
+      "bboxAspect": 1.5931,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 95.0945,
+        "nonzeroPercent": 4.9055,
+        "meanInFullBbox": 0.5859,
+        "pixelsGtHalf": 49706,
+        "componentPixels": 51438
+      },
+      "color": {
+        "meanLab": [
+          57.67,
+          6.77,
+          21.1
+        ],
+        "meanRgb": [
+          163,
+          134,
+          103
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-VESSEL-03.png",
+        "sha256": "40838900449b3bb3cafda5a2ee36fa98ce5dba2a43c64db7c297e6ec5dc9d880",
+        "bytes": 95777,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-VESSEL-02",
+          "ncc": 0.67,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-01",
+          "ncc": 0.631,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.475,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-VESSEL-04",
+      "sequence": 4,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "vessel-components",
+      "sourceComponentIndex": 3,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        597,
+        689,
+        342,
+        153
+      ],
+      "fullBbox": [
+        596,
+        688,
+        344,
+        155
+      ],
+      "bboxAspect": 2.2194,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 95.9517,
+        "nonzeroPercent": 4.0483,
+        "meanInFullBbox": 0.7735,
+        "pixelsGtHalf": 41203,
+        "componentPixels": 42450
+      },
+      "color": {
+        "meanLab": [
+          70.86,
+          4.72,
+          23.34
+        ],
+        "meanRgb": [
+          197,
+          170,
+          132
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-VESSEL-04.png",
+        "sha256": "c4133cf2440232cd4f707ab6980ebdf423c6df3a7e8630dfc1529e0cfa1eea3a",
+        "bytes": 102866,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.62,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-02",
+          "ncc": 0.61,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-01",
+          "ncc": 0.54,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-01",
+      "sequence": 1,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 0,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        242,
+        306,
+        547,
+        581
+      ],
+      "fullBbox": [
+        241,
+        304,
+        549,
+        585
+      ],
+      "bboxAspect": 0.9385,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 80.3962,
+        "nonzeroPercent": 19.6038,
+        "meanInFullBbox": 0.6857,
+        "pixelsGtHalf": 200466,
+        "componentPixels": 205561
+      },
+      "color": {
+        "meanLab": [
+          48.04,
+          9.58,
+          22.71
+        ],
+        "meanRgb": [
+          142,
+          109,
+          78
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-01.png",
+        "sha256": "c215515e27fbb2c4bf74da168fdbe3aae8fa1196f6d63cc2a63719d49aa1d1cc",
+        "bytes": 372477,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.5,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-01",
+          "ncc": 0.492,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-VESSEL-02",
+          "ncc": 0.468,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-02",
+      "sequence": 2,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 1,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        65,
+        311,
+        219,
+        179
+      ],
+      "fullBbox": [
+        64,
+        310,
+        221,
+        181
+      ],
+      "bboxAspect": 1.221,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 96.2103,
+        "nonzeroPercent": 3.7897,
+        "meanInFullBbox": 0.9659,
+        "pixelsGtHalf": 38731,
+        "componentPixels": 39738
+      },
+      "color": {
+        "meanLab": [
+          52.48,
+          8.02,
+          22.39
+        ],
+        "meanRgb": [
+          152,
+          122,
+          90
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-02.png",
+        "sha256": "14b5fc93ba66533099af961873e7d8077cbb46e7afc7171a69025dbe0cfb3680",
+        "bytes": 78894,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-03",
+          "ncc": 0.957,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-RIG-04",
+          "ncc": 0.955,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-RIG-05",
+          "ncc": 0.862,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-03",
+      "sequence": 3,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 2,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        309,
+        92,
+        201,
+        173
+      ],
+      "fullBbox": [
+        307,
+        90,
+        205,
+        176
+      ],
+      "bboxAspect": 1.1648,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 96.5955,
+        "nonzeroPercent": 3.4045,
+        "meanInFullBbox": 0.9581,
+        "pixelsGtHalf": 34560,
+        "componentPixels": 35699
+      },
+      "color": {
+        "meanLab": [
+          62.58,
+          6.16,
+          20.4
+        ],
+        "meanRgb": [
+          176,
+          148,
+          118
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-03.png",
+        "sha256": "0cdc8dd3f4ea4cd77621b5c815a44cdd93c631ff605c87821203ce93475e6637",
+        "bytes": 75772,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-04",
+          "ncc": 0.982,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-02",
+          "ncc": 0.957,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-RIG-05",
+          "ncc": 0.913,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-04",
+      "sequence": 4,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 3,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        65,
+        92,
+        201,
+        173
+      ],
+      "fullBbox": [
+        64,
+        90,
+        203,
+        176
+      ],
+      "bboxAspect": 1.1534,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 96.6203,
+        "nonzeroPercent": 3.3797,
+        "meanInFullBbox": 0.9634,
+        "pixelsGtHalf": 34512,
+        "componentPixels": 35439
+      },
+      "color": {
+        "meanLab": [
+          34.41,
+          8.59,
+          17.2
+        ],
+        "meanRgb": [
+          103,
+          77,
+          55
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-04.png",
+        "sha256": "81a7e37cee811622202ff9b1f225c1f3d371085992e0130b87287f250784bb92",
+        "bytes": 72742,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-03",
+          "ncc": 0.982,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-02",
+          "ncc": 0.955,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-RIG-05",
+          "ncc": 0.892,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-05",
+      "sequence": 5,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 4,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        734,
+        341,
+        241,
+        132
+      ],
+      "fullBbox": [
+        729,
+        340,
+        248,
+        134
+      ],
+      "bboxAspect": 1.8507,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 96.9061,
+        "nonzeroPercent": 3.0939,
+        "meanInFullBbox": 0.9435,
+        "pixelsGtHalf": 31320,
+        "componentPixels": 32442
+      },
+      "color": {
+        "meanLab": [
+          44.14,
+          11.21,
+          24.26
+        ],
+        "meanRgb": [
+          135,
+          98,
+          66
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-05.png",
+        "sha256": "3b532eda3bc7180a6188651e5399b3538320136a845bc04a594a0fc62ae3c020",
+        "bytes": 66442,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-03",
+          "ncc": 0.913,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-RIG-04",
+          "ncc": 0.892,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-02",
+          "ncc": 0.862,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-06",
+      "sequence": 6,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 5,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        84,
+        556,
+        142,
+        373
+      ],
+      "fullBbox": [
+        82,
+        555,
+        145,
+        375
+      ],
+      "bboxAspect": 0.3867,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 97.2935,
+        "nonzeroPercent": 2.7065,
+        "meanInFullBbox": 0.4971,
+        "pixelsGtHalf": 27052,
+        "componentPixels": 28380
+      },
+      "color": {
+        "meanLab": [
+          44.16,
+          8.09,
+          19.56
+        ],
+        "meanRgb": [
+          129,
+          100,
+          74
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-06.png",
+        "sha256": "71fe2fc4cbdacb01c119d9808bb96938af0741e7346bec3e42a4496610412689",
+        "bytes": 72896,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-08",
+          "ncc": 0.49,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-07",
+          "ncc": 0.471,
+          "mirrored": false
+        },
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.337,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-07",
+      "sequence": 7,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 6,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        829,
+        792,
+        147,
+        172
+      ],
+      "fullBbox": [
+        827,
+        791,
+        151,
+        174
+      ],
+      "bboxAspect": 0.8678,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 98.6411,
+        "nonzeroPercent": 1.3589,
+        "meanInFullBbox": 0.5113,
+        "pixelsGtHalf": 13450,
+        "componentPixels": 14249
+      },
+      "color": {
+        "meanLab": [
+          50.4,
+          8.92,
+          21.12
+        ],
+        "meanRgb": [
+          146,
+          115,
+          86
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-07.png",
+        "sha256": "7e97da3b7d341ebbdba60858f77ac4a82c3d737e8f8654b4d9a561f0980de7fd",
+        "bytes": 37912,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-08",
+          "ncc": 0.874,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-06",
+          "ncc": 0.471,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-08",
+      "sequence": 8,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 7,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        633,
+        792,
+        128,
+        179
+      ],
+      "fullBbox": [
+        632,
+        791,
+        130,
+        182
+      ],
+      "bboxAspect": 0.7143,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 98.6897,
+        "nonzeroPercent": 1.3103,
+        "meanInFullBbox": 0.5574,
+        "pixelsGtHalf": 12957,
+        "componentPixels": 13739
+      },
+      "color": {
+        "meanLab": [
+          45.65,
+          9.51,
+          20.48
+        ],
+        "meanRgb": [
+          134,
+          103,
+          76
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-08.png",
+        "sha256": "91ce7a41d72bef79e17893427046023be82e38ec505ff7db2fb9ca64a778ecef",
+        "bytes": 36143,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-07",
+          "ncc": 0.874,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-RIG-06",
+          "ncc": 0.49,
+          "mirrored": true
+        },
+        {
+          "assetId": "CC01-PREP-BODY-01",
+          "ncc": 0.379,
+          "mirrored": false
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-09",
+      "sequence": 9,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 8,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        815,
+        131,
+        145,
+        66
+      ],
+      "fullBbox": [
+        813,
+        129,
+        149,
+        69
+      ],
+      "bboxAspect": 2.1594,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 99.532,
+        "nonzeroPercent": 0.468,
+        "meanInFullBbox": 0.4272,
+        "pixelsGtHalf": 4357,
+        "componentPixels": 4907
+      },
+      "color": {
+        "meanLab": [
+          53.42,
+          7.51,
+          10.92
+        ],
+        "meanRgb": [
+          148,
+          124,
+          111
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-09.png",
+        "sha256": "3a9cc091cbc9291176b0d5cecc07aa5579ea03cbe7dac5975b49e1da35c39488",
+        "bytes": 16405,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-10",
+          "ncc": 0.991,
+          "mirrored": true
+        }
+      ]
+    },
+    {
+      "assetId": "CC01-PREP-RIG-10",
+      "sequence": 10,
+      "status": "prepared-unreviewed",
+      "kind": "raster-plate-candidate",
+      "sourceSheetId": "rig-details",
+      "sourceComponentIndex": 9,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "coreBbox": [
+        586,
+        131,
+        146,
+        66
+      ],
+      "fullBbox": [
+        585,
+        129,
+        148,
+        70
+      ],
+      "bboxAspect": 2.1143,
+      "anchorId": null,
+      "anchorStatus": "unassigned",
+      "zOrder": null,
+      "semanticRole": {
+        "value": null,
+        "status": "pending-human-review"
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPercent": 99.5348,
+        "nonzeroPercent": 0.4652,
+        "meanInFullBbox": 0.422,
+        "pixelsGtHalf": 4336,
+        "componentPixels": 4878
+      },
+      "color": {
+        "meanLab": [
+          42.55,
+          8.52,
+          10.24
+        ],
+        "meanRgb": [
+          121,
+          96,
+          86
+        ]
+      },
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/CC01-PREP-RIG-10.png",
+        "sha256": "c2124c945f4e4b99887946b42e31fe39341e499b6324fb8bdf5d041a0b661649",
+        "bytes": 16008,
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1024,
+        "bitDepth": 8,
+        "colorType": 6
+      },
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "sourceSheetSha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",
+      "extractionTransform": {
+        "type": "identity",
+        "description": "Source-sheet pixel coordinates. No scale, rotation or translation."
+      },
+      "reconstructionFlag": false,
+      "shadowTreatment": "Source soft edge/shadow is retained in the part alpha and documented; no separate shadow layer is authored in this phase.",
+      "reviewStatus": "pending-human-review",
+      "shapeNeighbours": [
+        {
+          "assetId": "CC01-PREP-RIG-09",
+          "ncc": 0.991,
+          "mirrored": true
+        }
+      ]
+    }
+  ],
+  "residualMarks": [
+    {
+      "sourceSheetId": "vessel-components",
+      "bbox": [
+        880,
+        880,
+        48,
+        48
+      ],
+      "pixels": 818,
+      "maxAlpha": 0.1333,
+      "meanAlpha": 0.1216,
+      "meanRgb": [
+        226,
+        226,
+        226
+      ],
+      "classification": "faint non-text mark; not assigned to a component and not used as a runtime layer"
+    }
+  ],
+  "recomposition": [
+    {
+      "sheetId": "body-clean",
+      "assetIds": [
+        "CC01-PREP-BODY-01"
+      ],
+      "corePixels": 164754,
+      "coveredCorePixels": 164754,
+      "uncoveredCorePixels": 0,
+      "overlapPixels": 0,
+      "coreMaxChannelDiff": 0,
+      "edgePixels": 5447,
+      "edgeMeanChannelDiff": 2.7338,
+      "edgeMaxChannelDiff": 11,
+      "backgroundMeanChannelDiff": 1.4927,
+      "backgroundMaxChannelDiff": 11,
+      "backgroundPixelsDiffGt1Percent": 90.351,
+      "preview": "renders/kwk10c2/prepare/recomposed-body-clean.png",
+      "diffPreview": "renders/kwk10c2/prepare/recomposed-diff-body-clean.png"
+    },
+    {
+      "sheetId": "vessel-components",
+      "assetIds": [
+        "CC01-PREP-VESSEL-01",
+        "CC01-PREP-VESSEL-02",
+        "CC01-PREP-VESSEL-03",
+        "CC01-PREP-VESSEL-04"
+      ],
+      "corePixels": 212848,
+      "coveredCorePixels": 212848,
+      "uncoveredCorePixels": 0,
+      "overlapPixels": 0,
+      "coreMaxChannelDiff": 0,
+      "edgePixels": 13317,
+      "edgeMeanChannelDiff": 2.5076,
+      "edgeMaxChannelDiff": 16,
+      "backgroundMeanChannelDiff": 0.2979,
+      "backgroundMaxChannelDiff": 12,
+      "backgroundPixelsDiffGt1Percent": 17.2442,
+      "preview": "renders/kwk10c2/prepare/recomposed-vessel-components.png",
+      "diffPreview": "renders/kwk10c2/prepare/recomposed-diff-vessel-components.png"
+    },
+    {
+      "sheetId": "rig-details",
+      "assetIds": [
+        "CC01-PREP-RIG-01",
+        "CC01-PREP-RIG-02",
+        "CC01-PREP-RIG-03",
+        "CC01-PREP-RIG-04",
+        "CC01-PREP-RIG-05",
+        "CC01-PREP-RIG-06",
+        "CC01-PREP-RIG-07",
+        "CC01-PREP-RIG-08",
+        "CC01-PREP-RIG-09",
+        "CC01-PREP-RIG-10"
+      ],
+      "corePixels": 384686,
+      "coveredCorePixels": 384686,
+      "uncoveredCorePixels": 0,
+      "overlapPixels": 0,
+      "coreMaxChannelDiff": 0,
+      "edgePixels": 30346,
+      "edgeMeanChannelDiff": 2.1965,
+      "edgeMaxChannelDiff": 16,
+      "backgroundMeanChannelDiff": 0.661,
+      "backgroundMaxChannelDiff": 8,
+      "backgroundPixelsDiffGt1Percent": 43.5144,
+      "preview": "renders/kwk10c2/prepare/recomposed-rig-details.png",
+      "diffPreview": "renders/kwk10c2/prepare/recomposed-diff-rig-details.png"
+    }
+  ],
+  "referenceComparison": [
+    {
+      "sheetId": "body-clean",
+      "silhouetteIou": 0.6611,
+      "method": "Both silhouettes resized to a 340 x 340 box; reference mask is saturation > 0.30. Indicative only: the vessel and rig sheets are parts layouts, not whole-character silhouettes."
+    },
+    {
+      "sheetId": "vessel-components",
+      "silhouetteIou": 0.1801,
+      "method": "Both silhouettes resized to a 340 x 340 box; reference mask is saturation > 0.30. Indicative only: the vessel and rig sheets are parts layouts, not whole-character silhouettes."
+    },
+    {
+      "sheetId": "rig-details",
+      "silhouetteIou": 0.4393,
+      "method": "Both silhouettes resized to a 340 x 340 box; reference mask is saturation > 0.30. Indicative only: the vessel and rig sheets are parts layouts, not whole-character silhouettes."
+    }
+  ],
+  "summary": {
+    "sourceSheets": 3,
+    "preparedAssets": 15,
+    "assetsBySheet": {
+      "body-clean": 1,
+      "vessel-components": 4,
+      "rig-details": 10
+    },
+    "assignedAnchors": 0,
+    "assignedRoles": 0,
+    "residualMarks": 1,
+    "totalPartBytes": 1562622
+  },
+  "reviewArtifacts": {
+    "directory": "renders/kwk10c2/prepare/",
+    "note": "Git-ignored review media. Not production output.",
+    "files": [
+      "parts-board-body-clean.png",
+      "parts-board-rig-details.png",
+      "parts-board-vessel-components.png",
+      "recomposed-body-clean.png",
+      "recomposed-diff-body-clean.png",
+      "recomposed-diff-rig-details.png",
+      "recomposed-diff-vessel-components.png",
+      "recomposed-rig-details.png",
+      "recomposed-vessel-components.png",
+      "reference-comparison.png"
+    ]
+  },
+  "localPipeline": {
+    "scripts": [
+      {
+        "path": "renders/kwk10c2/prep.py",
+        "sha256": "45e8b1740bd8cace68460eba552f9348f790bf888e17cb6fc8a15b565bb9f745"
+      },
+      {
+        "path": "renders/kwk10c2/prepare.py",
+        "sha256": "026a1580d191efd43dfddc4f5b7da73fb4a488718bb72e8b8efc89c44164a07f"
+      },
+      {
+        "path": "renders/kwk10c2/intake.py",
+        "sha256": "fb5a5534ed04b6a4a4174e20e702e959c1906f595d5e70de47adb95ab9695320"
+      },
+      {
+        "path": "renders/kwk10c2/survey.py",
+        "sha256": "329bd4c1ce34e024d15b3b96073f052a27f6fdc2c3dc7e10341a13331baaf015"
+      }
+    ],
+    "command": "python renders/kwk10c2/prepare.py",
+    "externalRequirement": "Local Pillow + NumPy; no repository dependency is added."
+  }
+}

@@ -2,7 +2,8 @@
 
 ## Start here
 
-- Read the [handoff](docs/KWK_HANDOFF.md), [engine architecture](docs/ENGINE_ARCHITECTURE.md), [production playbook](docs/PRODUCTION_PLAYBOOK.md), [engine roadmap](docs/ENGINE_ROADMAP.md), [visual asset catalog](docs/VISUAL-ASSET-CATALOG.md) and [episode registry](docs/EPISODE_REGISTRY.md) before editing. Read the affected episode's guide, storyboard and approval records before changing any episode or shared dependency it uses.
+- Read the [handoff](docs/KWK_HANDOFF.md) first, then the relevant sections of the [architecture](docs/ARCHITECTURE.md), [production playbook](docs/PRODUCTION_PLAYBOOK.md), [visual asset catalog](docs/VISUAL-ASSET-CATALOG.md) and [episode registry](docs/EPISODE_REGISTRY.md) before editing. Read the affected episode's guide, storyboard and approval records before changing any episode or shared dependency it uses.
+- Keep context lean: do not auto-load every document or dump large manifests, binary data or unnecessary tool output. Update an existing living document instead of creating a new phase-specific file; Git history retains superseded records.
 - Check the current branch, status and user changes. Follow the [workstream rules](docs/KWK_HANDOFF.md#parallel-workstreams). Use `KWK-ENG` for shared infrastructure and `KWK-EP` for episode production. Keep work in the selected scope, coordinate changes to shared files, and leave unrelated improvements to their own workstream.
 
 ## Production and implementation

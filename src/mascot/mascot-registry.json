@@ -1,0 +1,1007 @@
+{
+  "schema": "kwk-mascot-registry/1",
+  "registryId": "kwk-mascot-runtime-registry",
+  "updatedAt": "2026-12-08",
+  "characterId": "KWK-CH-001",
+  "prefix": "CC01",
+  "displayName": null,
+  "identityVersion": "1.0.0",
+  "status": "review-only",
+  "approval": {
+    "gate": "G2",
+    "decision": "not-opened",
+    "reviewer": null,
+    "reviewedAt": null,
+    "note": "Review-only reconstruction for human G2 review. No approval is claimed."
+  },
+  "gates": {
+    "g1": "open-administrative",
+    "g2": "not-opened",
+    "g3": "not-opened",
+    "g4": "not-opened",
+    "g5": "approved-with-handheld-book-deferred"
+  },
+  "cinematicReview": {
+    "reviewer": "developer",
+    "reviewedAt": "2026-12-08",
+    "handheldBook": "deferred-not-approved"
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "designSpace": {
+    "viewBox": "0 0 1024 1024",
+    "unit": "reference pixel",
+    "note": "Canonical reference coordinates. The 400x400 KWK-10A design space remains a proposal and is not mixed into this registry."
+  },
+  "sourceReference": {
+    "path": "public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png",
+    "sha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+    "role": "approval-reference-not-runtime"
+  },
+  "sourcePlates": {
+    "neutralComplete": {
+      "assetId": "CC01-PREP-RIG-01",
+      "note": "Neutral-pose benchmark and appearance authority for the layered reconstruction."
+    },
+    "cleanBody": {
+      "assetId": "CC01-PREP-BODY-01",
+      "note": "Clean brass body, accepted primary source. Tone-matched fill only where the davara front hides the tumbler."
+    }
+  },
+  "anchors": {
+    "ground": {
+      "x": 512,
+      "y": 886,
+      "nx": 0.5,
+      "ny": 0.865234
+    },
+    "bodyCenter": {
+      "x": 512,
+      "y": 520,
+      "nx": 0.5,
+      "ny": 0.507812
+    },
+    "rimCenter": {
+      "x": 512,
+      "y": 332,
+      "nx": 0.5,
+      "ny": 0.324219
+    },
+    "faceCenter": {
+      "x": 509,
+      "y": 480,
+      "nx": 0.49707,
+      "ny": 0.46875
+    },
+    "eyeL": {
+      "x": 441,
+      "y": 472,
+      "nx": 0.430664,
+      "ny": 0.460938
+    },
+    "eyeR": {
+      "x": 577,
+      "y": 470,
+      "nx": 0.563477,
+      "ny": 0.458984
+    },
+    "browL": {
+      "x": 437,
+      "y": 417,
+      "nx": 0.426758,
+      "ny": 0.407227
+    },
+    "browR": {
+      "x": 579,
+      "y": 419,
+      "nx": 0.56543,
+      "ny": 0.40918
+    },
+    "mouthAnchor": {
+      "x": 512,
+      "y": 548,
+      "nx": 0.5,
+      "ny": 0.535156
+    },
+    "shoulderL": {
+      "x": 320,
+      "y": 573,
+      "nx": 0.3125,
+      "ny": 0.55957
+    },
+    "shoulderR": {
+      "x": 700,
+      "y": 572,
+      "nx": 0.683594,
+      "ny": 0.558594
+    },
+    "handL": {
+      "x": 284,
+      "y": 715,
+      "nx": 0.277344,
+      "ny": 0.698242
+    },
+    "handR": {
+      "x": 742,
+      "y": 706,
+      "nx": 0.724609,
+      "ny": 0.689453
+    },
+    "hipL": {
+      "x": 439,
+      "y": 777,
+      "nx": 0.428711,
+      "ny": 0.758789
+    },
+    "hipR": {
+      "x": 565,
+      "y": 776,
+      "nx": 0.551758,
+      "ny": 0.757812
+    },
+    "footL": {
+      "x": 439,
+      "y": 886,
+      "nx": 0.428711,
+      "ny": 0.865234
+    },
+    "footR": {
+      "x": 565,
+      "y": 882,
+      "nx": 0.551758,
+      "ny": 0.861328
+    },
+    "davaraCenter": {
+      "x": 512,
+      "y": 721,
+      "nx": 0.5,
+      "ny": 0.704102
+    },
+    "accessoryNeck": {
+      "x": 512,
+      "y": 350,
+      "nx": 0.5,
+      "ny": 0.341797
+    }
+  },
+  "face": {
+    "eyeL": {
+      "center": {
+        "x": 441,
+        "y": 472
+      },
+      "radius": {
+        "x": 38,
+        "y": 30
+      },
+      "lidTone": [
+        116,
+        76,
+        44
+      ],
+      "lashTone": [
+        5,
+        5,
+        2
+      ],
+      "tilt": -4
+    },
+    "eyeR": {
+      "center": {
+        "x": 577,
+        "y": 470
+      },
+      "radius": {
+        "x": 38,
+        "y": 30
+      },
+      "lidTone": [
+        168,
+        124,
+        79
+      ],
+      "lashTone": [
+        16,
+        14,
+        8
+      ],
+      "tilt": 4
+    }
+  },
+  "layers": [
+    {
+      "assetId": "CC01-RECON-DAVARA-BACK-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-DAVARA-BACK-01.png",
+        "sha256": "237792d4807244669076053b92cd17fe62783e3be388eb0ce839fcf38743e738",
+        "bytes": 5217,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        249
+      ],
+      "zeroAlphaPercent": 99.981,
+      "nonzeroPercent": 0.019,
+      "role": "davara-back",
+      "anchorId": "davaraCenter",
+      "pivot": {
+        "x": 512,
+        "y": 721
+      },
+      "zOrder": 10,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-BASE-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-BASE-01.png",
+        "sha256": "60db9f05ea29236b1668c96d1806d4047dea93523df95ed923b7f93f5043e6cf",
+        "bytes": 292175,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 83.7354,
+      "nonzeroPercent": 16.2646,
+      "role": "tumbler-body",
+      "anchorId": "bodyCenter",
+      "pivot": {
+        "x": 512,
+        "y": 520
+      },
+      "zOrder": 30,
+      "parent": null,
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01",
+        "CC01-PREP-BODY-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-LEG-L-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-LEG-L-01.png",
+        "sha256": "1835c6324f0c45d87f6910b504ef5a578b1d95786771af5054a8a6c9a9d42d7c",
+        "bytes": 20707,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.3817,
+      "nonzeroPercent": 0.6183,
+      "role": "leg",
+      "anchorId": "hipL",
+      "pivot": {
+        "x": 439,
+        "y": 777
+      },
+      "zOrder": 55,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-LEG-R-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-LEG-R-01.png",
+        "sha256": "56dfb4ab2e22551878f77fd25d61edff3398f1b03994543d70f3025ecd327754",
+        "bytes": 22819,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.318,
+      "nonzeroPercent": 0.682,
+      "role": "leg",
+      "anchorId": "hipR",
+      "pivot": {
+        "x": 565,
+        "y": 776
+      },
+      "zOrder": 55,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-FACE-COVER-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-FACE-COVER-01.png",
+        "sha256": "3259a7a88acb99d83a3ca4a99d0ddb1ae4df3ab2aee7c43cab864be2ce684e5c",
+        "bytes": 23347,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 98.6008,
+      "nonzeroPercent": 1.3992,
+      "role": "face-cover",
+      "anchorId": "faceCenter",
+      "pivot": {
+        "x": 509,
+        "y": 480
+      },
+      "zOrder": 62,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "local-diffusion-feature-split",
+        "canvas": "1024x1024",
+        "description": "Brow and mouth pixels lifted from the prepared neutral plate; the cover is a local Laplace fill of the same plate. No external image generation, scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the sticker and cover; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-BROW-L-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-BROW-L-01.png",
+        "sha256": "0c53a61afd40270eaa6baf3651dab30d16d427c841c6e863e0e2af8e265904b1",
+        "bytes": 15195,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.5176,
+      "nonzeroPercent": 0.4824,
+      "role": "brow",
+      "anchorId": "browL",
+      "pivot": {
+        "x": 437,
+        "y": 417
+      },
+      "zOrder": 63,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "local-diffusion-feature-split",
+        "canvas": "1024x1024",
+        "description": "Brow and mouth pixels lifted from the prepared neutral plate; the cover is a local Laplace fill of the same plate. No external image generation, scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the sticker and cover; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-BROW-R-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-BROW-R-01.png",
+        "sha256": "3692dc0bf852ee45d100834ba201b8233a934a669267d1797b2e58d0e1e1907e",
+        "bytes": 15947,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.508,
+      "nonzeroPercent": 0.492,
+      "role": "brow",
+      "anchorId": "browR",
+      "pivot": {
+        "x": 579,
+        "y": 419
+      },
+      "zOrder": 63,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "local-diffusion-feature-split",
+        "canvas": "1024x1024",
+        "description": "Brow and mouth pixels lifted from the prepared neutral plate; the cover is a local Laplace fill of the same plate. No external image generation, scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the sticker and cover; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-MOUTH-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-MOUTH-01.png",
+        "sha256": "8f34c669e7f9c6a3bae5f9abbad812cc802fc3de3a1a8657f9f106099423c9d1",
+        "bytes": 15693,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.5751,
+      "nonzeroPercent": 0.4249,
+      "role": "mouth",
+      "anchorId": "mouthAnchor",
+      "pivot": {
+        "x": 512,
+        "y": 548
+      },
+      "zOrder": 64,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "local-diffusion-feature-split",
+        "canvas": "1024x1024",
+        "description": "Brow and mouth pixels lifted from the prepared neutral plate; the cover is a local Laplace fill of the same plate. No external image generation, scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the sticker and cover; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-DAVARA-FRONT-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-DAVARA-FRONT-01.png",
+        "sha256": "8e0747027f99581e4598ca649a1741903a236a6f5854d937877c2877664fe532",
+        "bytes": 29051,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 98.5852,
+      "nonzeroPercent": 1.4148,
+      "role": "davara-front",
+      "anchorId": "davaraCenter",
+      "pivot": {
+        "x": 512,
+        "y": 721
+      },
+      "zOrder": 70,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-ARM-L-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-ARM-L-01.png",
+        "sha256": "ec9ea633cfbe4c7ba8d3c0255ff5d421674a0c2df07c62447a68c90d516cf56f",
+        "bytes": 21742,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.4518,
+      "nonzeroPercent": 0.5482,
+      "role": "arm",
+      "anchorId": "shoulderL",
+      "pivot": {
+        "x": 320,
+        "y": 573
+      },
+      "zOrder": 80,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-ARM-R-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-ARM-R-01.png",
+        "sha256": "a6aab94e58b44d682452ac7e3952a85ef14c69428a045c08a38f2c8d095b4906",
+        "bytes": 23192,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.4279,
+      "nonzeroPercent": 0.5721,
+      "role": "arm",
+      "anchorId": "shoulderR",
+      "pivot": {
+        "x": 700,
+        "y": 572
+      },
+      "zOrder": 80,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-HAND-L-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-HAND-L-01.png",
+        "sha256": "c207a0730512abda6de01d403e4462821dbe1e07ceba5a28d63af238cd2cd901",
+        "bytes": 18102,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.4966,
+      "nonzeroPercent": 0.5034,
+      "role": "hand",
+      "anchorId": "handL",
+      "pivot": {
+        "x": 284,
+        "y": 715
+      },
+      "zOrder": 81,
+      "parent": "CC01-RECON-ARM-L-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-HAND-R-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/CC01-RECON-HAND-R-01.png",
+        "sha256": "ab2879608b8338e5538458d6036824d009fb9985a7b2a6e8bfa4d847184fed30",
+        "bytes": 16472,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 99.5567,
+      "nonzeroPercent": 0.4433,
+      "role": "hand",
+      "anchorId": "handR",
+      "pivot": {
+        "x": 742,
+        "y": 706
+      },
+      "zOrder": 81,
+      "parent": "CC01-RECON-ARM-R-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-mask",
+        "canvas": "1024x1024",
+        "description": "Binary mask partition of the prepared neutral plate in canonical reference coordinates; no scale, rotation or translation."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    },
+    {
+      "assetId": "CC01-RECON-VESSEL-01",
+      "file": {
+        "path": "public/shared/mascot/characters/KWK-CH-001/v01/animation/CC01-RECON-VESSEL-01.png",
+        "sha256": "97d659de49f7b893c104a1425d9fca63a492f31591da5b877ed2affcbef62c32",
+        "bytes": 290183,
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "zeroAlphaPercent": 83.7634,
+      "nonzeroPercent": 16.2366,
+      "role": "vessel-composite",
+      "anchorId": "bodyCenter",
+      "pivot": {
+        "x": 512,
+        "y": 520
+      },
+      "zOrder": 30,
+      "parent": "CC01-RECON-BASE-01",
+      "sourceAssetIds": [
+        "CC01-PREP-RIG-01"
+      ],
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "extractionTransform": {
+        "type": "reference-space-composite",
+        "canvas": "1024x1024",
+        "description": "The original visible brass vessel pixels are reunited on one canvas. Hidden clean-body fill is excluded below the old horizontal partition."
+      },
+      "reconstructionFlag": true,
+      "shadowTreatment": "Baked source shading retained in the plate; no separate shadow layer is authored here."
+    }
+  ],
+  "procedural": [
+    {
+      "id": "MASCOT-STEAM-01",
+      "role": "steam",
+      "anchorId": "rimCenter",
+      "zOrder": 90
+    },
+    {
+      "id": "MASCOT-SHADOW-01",
+      "role": "contact-shadow",
+      "anchorId": "ground",
+      "zOrder": 0
+    },
+    {
+      "id": "MASCOT-FACE-01",
+      "role": "face-group",
+      "anchorId": "faceCenter",
+      "zOrder": 61,
+      "note": "Integrated from the neutral plate; eyelids are procedural for blink."
+    }
+  ],
+  "reviews": {
+    "g2": {
+      "status": "not-opened",
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    "rights": "unresolved"
+  },
+  "reconstruction": {
+    "pipeline": "renders/kwk10c3/derive.py",
+    "pipelineSha256": "f539315cbe02f37d63786c9903d33d93591b7f86411e5bb5dfd20d5f2d14815a",
+    "toneMatch": {
+      "gains": [
+        1.00503,
+        0.92897,
+        0.85554
+      ],
+      "offsets": [
+        -39.173,
+        -29.827,
+        -18.611
+      ],
+      "meanDeltaE2000ProxyBefore": 18.25,
+      "after": 13.04,
+      "note": "Approximate Lab distance; not a certified CIEDE2000 measurement. The fill is hidden at rest."
+    },
+    "davaraRimY": 721,
+    "limbComponents": {
+      "arms": [
+        [
+          242,
+          563,
+          84,
+          231
+        ],
+        [
+          694,
+          562,
+          95,
+          218
+        ]
+      ],
+      "legs": [
+        [
+          395,
+          771,
+          88,
+          116
+        ],
+        [
+          489,
+          770,
+          153,
+          111
+        ]
+      ]
+    },
+    "restPoseRecomposition": {
+      "meanChannelDiff": 0.687,
+      "maxChannelDiff": 194.51,
+      "meanRgbDiffOpaque": 0.107,
+      "p99RgbDiffOpaque": 3.779,
+      "meanAlphaDiff": 0.005,
+      "maxAlphaDiff": 33.88
+    },
+    "knownLimitations": [
+      "Tone-matched clean-body fill behind the davara front differs from the neutral plate (DeltaE proxy ~13); only visible during davara offsets.",
+      "Facial contours, eyes, brows and mouth are integrated from the neutral plate; the rectangular eye/nose/mouth crops are not used.",
+      "Vessel plates 01-04 remain unassigned pending human review; the davara split is a horizontal rim partition of the neutral plate.",
+      "Rig plates 02-10 remain unassigned; limb layers are mask partitions of the neutral plate, not independently authored artwork."
+    ]
+  },
+  "rig": {
+    "arms": {
+      "L": {
+        "shoulder": {
+          "x": 320,
+          "y": 573
+        },
+        "elbow": {
+          "x": 260,
+          "y": 681
+        },
+        "wrist": {
+          "x": 284,
+          "y": 713
+        },
+        "hand": {
+          "x": 284,
+          "y": 715
+        }
+      },
+      "R": {
+        "shoulder": {
+          "x": 700,
+          "y": 572
+        },
+        "elbow": {
+          "x": 765,
+          "y": 675
+        },
+        "wrist": {
+          "x": 742,
+          "y": 703
+        },
+        "hand": {
+          "x": 742,
+          "y": 706
+        }
+      }
+    },
+    "elbowSource": "Centreline of each existing arm plate in reference space.",
+    "jointStrategy": "Each shoulder is a fixed pivot. Contiguous textured triangles span the upper arm, elbow and wrist. The original arm and hand textures meet on the same mesh."
+  },
+  "edgeCorrection": {
+    "root": "public/shared/mascot/characters/KWK-CH-001/v01/edge-corrected",
+    "files": {
+      "CC01-RECON-ARM-L-01": "484dac288d715442f0293e8a11ac9fb296f97b9b5cf5948bd6386b60ce0e36f9",
+      "CC01-RECON-ARM-R-01": "7eb8e4083dec426bacae37ce413e10b0007c3de62ab065a84c4b33ca0488676c",
+      "CC01-RECON-BASE-01": "21d159d9b703bdf0c239d6c520e658f70ad869a042d2f17b61fac06d268ce056",
+      "CC01-RECON-HAND-L-01": "948732d10f202175c5386a7fa01984b44c423dacf19c4d4b544f3e19b8497176",
+      "CC01-RECON-HAND-R-01": "240e470ce8234a6810914b18468422f059e11efd301b43b33a08c2e319a17444",
+      "CC01-RECON-LEG-L-01": "c4a44db39210fc79807bf09ff9b7cea6e55766b853ffccb9e6694b386d1597fd",
+      "CC01-RECON-LEG-R-01": "c2a669db95325ade0897f4d9ad8c2ffbb72f1fa8fd687d422508d5ed14b5462c",
+      "CC01-RECON-VESSEL-01": "d2daad2ab8a315051645670908a8e1b1a7d1dae56729e20606ebefae75d9f622"
+    }
+  },
+  "production": {
+    "schema": "kwk-mascot-capabilities/1",
+    "approval": {
+      "visualScope": "G5-approved-with-held-book-deferred",
+      "release": "review-only",
+      "g1": "administratively-open",
+      "g2": "not-opened",
+      "g3": "formal-signoff-pending",
+      "g4": "formal-signoff-pending",
+      "g5": "approved-with-held-book-deferred",
+      "g6": "pending-human-review",
+      "rights": "unresolved"
+    },
+    "expressions": ["warm", "happy", "curious", "surprised", "thinking", "excited"],
+    "gestures": ["none", "wave", "point", "nod", "think", "peekaboo", "bounce"],
+    "accessories": {
+      "bulb": { "mode": "scene-effect", "gestures": ["none", "nod", "think"] },
+      "question": { "mode": "scene-effect", "gestures": ["none", "think"] },
+      "sparkles": { "mode": "scene-effect", "gestures": ["none", "nod", "bounce"] },
+      "thought": { "mode": "scene-effect", "gestures": ["none", "think"] },
+      "heart": { "mode": "scene-effect", "gestures": ["none", "nod", "wave"] },
+      "exclamation": { "mode": "scene-effect", "gestures": ["none", "nod", "bounce"] },
+      "confetti": { "mode": "scene-effect", "gestures": ["none", "bounce"] },
+      "magnifier": { "mode": "held", "gestures": ["none", "point"], "size": 205 },
+      "book": { "mode": "standalone-artwork", "gestures": [], "heldApproval": "deferred", "fallback": "explanation" }
+    },
+    "interactions": {
+      "point": "Point toward a scene target with the outward-facing arm.",
+      "hold": "Passively attach the magnifier to a resting hand.",
+      "hold-and-point": "Hold the magnifier while the opposite hand points at a scene target.",
+      "scene-effect": "Show an illustration alongside the performance."
+    },
+    "placement": {
+      "horizontalMargin": 0.07,
+      "verticalMargin": 0.08,
+      "defaultScale": 0.58,
+      "minimumScale": 0.15,
+      "maximumScale": 1.1,
+      "defaultGround": { "x": 0.5, "y": 0.8 },
+      "minimumCueSeconds": 0.6,
+      "intensityRange": [0, 1]
+    },
+    "limitations": [
+      "The rehearsal layer is silent. It adds no voice or music.",
+      "No look-through-lens pose, optical magnification, regripping or object manipulation.",
+      "Held book and experimental grips are deferred. Book artwork remains available as a standalone scene illustration.",
+      "Placement bounds are conservative. Inspect actual silhouettes, hands, occlusion and changing art or captions visually."
+    ],
+    "fallback": "observation"
+  },
+  "animation": {
+    "schema": "kwk-mascot-animation/1",
+    "phase": "KWK-10D",
+    "status": "review-only",
+    "review": {
+      "g3": "not-opened",
+      "g4": "not-opened",
+      "note": "Animation showcase prepared for human G3/G4 review. No approval is claimed."
+    },
+    "api": {
+      "module": "src/mascot/mascot-animation.ts",
+      "entry": "resolvePerformance(frame, fps, MascotPerformanceApi, { rig, durationInFrames })",
+      "fields": [
+        "expression",
+        "gesture",
+        "gestureStrength",
+        "gestureTime",
+        "gaze",
+        "intensity",
+        "placement",
+        "timing",
+        "steam",
+        "davara",
+        "blink",
+        "seed"
+      ],
+      "timeline": "cueAt blends expression presets and gaze offsets between cues"
+    },
+    "expressions": [
+      "warm",
+      "happy",
+      "curious",
+      "surprised",
+      "thinking",
+      "excited"
+    ],
+    "gestures": [
+      "none",
+      "wave",
+      "point",
+      "nod",
+      "think",
+      "peekaboo",
+      "bounce"
+    ],
+    "faceArticulation": {
+      "strategy": "Brows and mouth are independent textured plates with a repaired local diffusion cover. Gaze moves the textured eye interior under feathered masks and beneath the eyelids.",
+      "derivation": "renders/kwk10d/derive-face.py",
+      "restRecomposition": {
+        "meanRgbDiffHole": 0.028,
+        "p99RgbDiffHole": 0.634,
+        "maxRgbDiffHole": 5.55,
+        "meanRgbDiffCanvas": 0.0003
+      },
+      "knownLimitation": "Gaze uses a local texture warp within each eye opening. It retains the baked reflections and does not synthesize newly uncovered sclera."
+    },
+    "steam": {
+      "model": "Seeded advancing wisps with independent curl and lifetimes, a soft mixed-density bloom and gradual dissipation.",
+      "deterministic": true
+    },
+    "showcase": {
+      "compositionId": "KWK-Mascot-AnimationShowcase",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1080,
+      "backgrounds": [
+        "light",
+        "dark"
+      ],
+      "covers": [
+        "six expressions",
+        "wave",
+        "point",
+        "nod",
+        "think",
+        "peekaboo",
+        "bounce",
+        "idle breathing and sway",
+        "steam",
+        "entrance and exit"
+      ]
+    },
+    "verification": {
+      "sourceReferenceSha256": "eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4",
+      "approvedRuntimeLayerHashesPreserved": true,
+      "episodeCompositionsModified": false
+    }
+  }
+}
