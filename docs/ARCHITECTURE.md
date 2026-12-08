@@ -1,3 +1,163 @@
-# Architecture guide
+# Architecture
 
-The current guide is [Engine architecture](ENGINE_ARCHITECTURE.md). Use the [production playbook](PRODUCTION_PLAYBOOK.md) to add a scene or episode and run QA.
+KWK Studio is a local Remotion video application plus a separate local narration review app. Both use React and TypeScript. Video graphics use React, SVG and CSS, with Canvas available for effects that benefit from it. The project uses npm and a committed lockfile. See the [production playbook](PRODUCTION_PLAYBOOK.md#local-setup) for the required runtime and setup, and the [visual asset catalog](VISUAL-ASSET-CATALOG.md) for concrete assets, scene usage and Studio IDs.
+
+## Source boundaries
+
+| Path | Responsibility |
+| --- | --- |
+| [src/index.ts](../src/index.ts), [src/Root.tsx](../src/Root.tsx) | Remotion entry and explicit composition registration. |
+| [src/compositions/](../src/compositions/) | Shared format, timing, typography and animation previews. |
+| [src/components/](../src/components/), [src/utils/](../src/utils/) | Stage, optional branding, format configuration, frame interpolation, Tamil text helpers, branded assembly, delivery timing and transcription normalization. |
+| [src/engines/](../src/engines/), [src/illustrations/](../src/illustrations/) | Reusable animation engines and shared programmatic assets. |
+| [src/theme/](../src/theme/) | Layout and colour presets, animation styles and local Tamil fonts. |
+| [src/scenes/](../src/scenes/) | Reserved for reusable scene components. Currently a placeholder. |
+| [src/episodes/](../src/episodes/) | Episode-specific compositions, scenes, artwork, storyboard, transcript, review config, timing and approval records. New episodes start from the scaffold initializer. |
+| [src/utils/episode-scaffold.ts](../src/utils/episode-scaffold.ts), [scripts/scaffold-episode.mjs](../scripts/scaffold-episode.mjs), [templates/episode-scaffold/](../templates/episode-scaffold/) | Portable episode scaffold, identifier validation, the `npm run scaffold:episode` initializer and the tokenized template. Node-only; never imported by compositions. |
+| [scripts/review-narration.mjs](../scripts/review-narration.mjs), [src/narration-review/](../src/narration-review/) | Local Node HTTP server and browser cue editor, validation and export. |
+| [src/utils/episode-assembly.ts](../src/utils/episode-assembly.ts), [src/utils/delivery-timing.ts](../src/utils/delivery-timing.ts), [src/utils/transcription.ts](../src/utils/transcription.ts) | Frame-exact branded assembly, body-to-delivery timestamp conversion with chapter candidates and provider-response normalization. [scripts/transcribe.mjs](../scripts/transcribe.mjs) and [scripts/delivery-timing.mjs](../scripts/delivery-timing.mjs) are the Node entry points. |
+| [public/](../public/) | Tracked local media: shared branding and fonts, shared asset placeholders and per-episode media. Reference it with Remotion's `staticFile()` using paths relative to `public/`. |
+| [tests/](../tests/), [remotion.config.ts](../remotion.config.ts), [tsconfig.json](../tsconfig.json) | Node regression suite, render defaults and TypeScript compiler settings. |
+| [renders/](../renders/), `exports/`, `.cache/`, `out/` | Local review media, delivery media, tool and renderer data, and Remotion's default output. See [storage and troubleshooting](PRODUCTION_PLAYBOOK.md#storage-and-troubleshooting). |
+
+## Composition hierarchy
+
+- `src/index.ts` calls `registerRoot(Root)`. `Root` registers four foundation previews, eight engine previews, one combined engine showcase, and the Pillayar Suzhi and Generations groups. The [catalog](VISUAL-ASSET-CATALOG.md#remotion-studio-and-local-rendering) lists the 48 renderable IDs.
+- [video.ts](../src/utils/video.ts) owns the format dimensions and default FPS. Compositions use explicit registration and calculate metadata where input props affect the cut. `Sequence` establishes a scene's frame zero. Read `useCurrentFrame()` within that scope and use `useVideoConfig().fps` with the [timing utilities](../src/utils/timing.ts). Use seeded variation when a visual needs variation.
+- [Pillayar Suzhi's registration](../src/episodes/001-pillayar-suzhi/Episode.tsx) renders the production `PillayarSuzhiEpisode` through [NarratedCut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx). The [narrated previews](../src/episodes/001-pillayar-suzhi/visual-previews.tsx) reuse the cut and expanded scenes for review. The independent scene previews and silent transition reel preserve the KWK-04 visual review baseline.
+- [visual-timing.ts](../src/episodes/001-pillayar-suzhi/visual-timing.ts) converts approved source ticks into frame bounds, floors speech starts, ceils speech ends and fits visual overlaps into the inter-scene pauses. It converts authored phrase cues to scene-local timing and sets the post-narration picture hold and outro dissolve. [timing.ts](../src/episodes/001-pillayar-suzhi/timing.ts) supplies branding files and durations, transition choices and legacy scene timing. The transition lookup still relies on matching cue and scene array order.
+- The cut mounts one continuous `Html5Audio` sequence for the original narration. Official intro/outro use separate `OffthreadVideo` sequences with embedded audio. Production enables both clips and the corner marks by default. Missing or disabled clips adjust composition duration and can trigger S01/S12 logo fallbacks. [Branding.tsx](../src/components/Branding.tsx) renders optional files, while asset detection, placement, fallback and timing belong to the episode.
+- New long-form production compositions use [BrandedEpisode](../src/components/BrandedEpisode.tsx), which wraps a complete content cut and its silent closing picture. [Production branding timing](../src/utils/production-branding.ts) supplies the official clips, closing hold and dissolve used by both episodes. Its frame arithmetic delegates to [episode assembly](../src/utils/episode-assembly.ts), which delivery timing also uses. `Generations-Episode` uses the wrapper by default. `Generations-Content` retains the source-relative review timeline.
+
+## Configuration and reuse
+
+- [theme.ts](../src/theme/theme.ts) defines `parchment`, `neutral` and `cinematic`. `resolveTheme(preset, episodeOverrides)` returns a new theme with merged fractional safe area. Call it again with the resolved theme for scene overrides. [Stage.tsx](../src/components/Stage.tsx) applies the background, foreground and symmetric margins. [animationStyles.ts](../src/theme/animationStyles.ts) defines named style combinations and stroke/paper styles.
+- [expanded-scenes.tsx](../src/episodes/001-pillayar-suzhi/expanded-scenes.tsx) owns the Pillayar Suzhi expansion palette. Its optional `theme` props reach the expanded scenes, the cut background and related preview inputs. The original scenes and royal artwork retain their authored treatments. Consult the [catalog](VISUAL-ASSET-CATALOG.md#canonical-pillayar-suzhi-episode) for supported keys and the [episode registry](EPISODE_REGISTRY.md#001-pillayar-suzhi) for preserved creative decisions.
+- [tamilFonts.ts](../src/theme/tamilFonts.ts) loads the bundled Noto Sans and Serif Tamil fonts with `@remotion/fonts`. Use `lang="ta"` and inspect actual output for shaping and legibility. Leave the font notices with the fonts.
+- For a new episode, add separate source/public directories and register its own composition group in `Root.tsx`. Use `npm run scaffold:episode -- <episode-id> <title> [--register]` to create the directories, reviewer config and a minimal `<Prefix>-S01` preview composition with a validated, collision-checked prefix. Start with shared engines, `Stage`, the branding component and format configuration. Keep source narration, storyboard, scene IDs, transition choices and visual accents in that episode. Extract whole scenes or shared timeline utilities when another episode demonstrates the interface.
+
+## Reusable animation engines
+
+The eight engines live in [src/engines/](../src/engines/). Import each component and its exported `*Props` type from the matching file. Durations, delays, staggers and reveal times are **seconds**, converted with the current composition FPS. Inside a `Sequence`, engine time starts at that sequence's local frame zero. The [catalog](VISUAL-ASSET-CATALOG.md#reusable-animation-engines) links scene usage and previews.
+
+| Engine | Inputs and controls | Studio composition |
+| --- | --- | --- |
+| `StrokeDrawing` | `artwork` as `{viewBox, paths}` or compatible SVG markup. Paths accept `d`, `stroke`, `width`, `fill`. Set `mode`, `duration`, `delay`, `easing`, `preset`, `stroke`, `strokeWidth`, `fillDuration`, `tipColor`, `variation`, `seed`, `background`. | `StrokeDrawingPreview` |
+| `KineticTypography` | `text` and `lang` (`ta`/`en`). Set `font`, `reveal` (`word`/`line`), `delay`, `duration`, `stagger`, `slide`, `emphasis`, `keywords`, `highlight`, `underline`, `questionMark`. Newlines define lines. | `TypographyPreview` |
+| `ConceptDiagram` | `viewBox` and `nodes` with IDs, centre coordinates, text, optional sizes, language, reveal time or highlight. Add `links`, `groups` and independent `labels`. Set `duration`, `stagger`, `colors`. | `ConceptDiagramPreview` |
+| `LayeredIllustration` | `width`, `height`, `layers` with IDs and SVG JSX `content`. Set each layer's `plane`, `origin`, `parallax`, `motion`, `reveal`. `motion`/`camera` take `{from, to, at, duration, easing}`. | `LayeredIllustrationPreview` |
+| `AmbientEffects` | `viewBox` and `effects`. Each has `kind`, `x`, `y`, `color`, `duration` and optional `delay`, `size`, `intensity` (0–1), `seed`. Kinds: `steam`, `flame`, `glow`, `particles`, `drift`. | `AmbientEffectsPreview` |
+| `ShapeAnimation` | `viewBox` and `shapes` (`circle`, `line`, connected `path`). Per shape: `motion` (`draw`/`expand`), `origin`, `at`, `duration`, `stroke`, `width`, `fill`, `highlightAt`. Shared `stagger`, `duration`, `stroke`, `highlight`. | `ShapeAnimationPreview` |
+| `PaperAnimation` | `children`, `duration`, optional `delay`, `effect` (`notebook`, `pageTurn`, `scroll`), `preset`, `texture`, `colors`. Give the parent an explicit height. | `PaperAnimationPreview` |
+| `Transition` | `from` and `to` as full-size scene content, `duration`, optional `delay`, `effect` (`crossfade`, `wipe`, `paper`, `ink`, `scale`, `slide`). Set `direction`, `easing`, `paperColor`, `seed`. | `TransitionPreview` |
+
+The shared helpers in [timing.ts](../src/utils/timing.ts) use frames. Combine `progressAtFrame` with `secondsToFrames(seconds, fps)`. Use `staggerTiming` for overlapping entrances or `sequenceTiming` for back-to-back animations; each sequence item can set a pre-delay and a post-animation `hold`. `fadeAtFrame` takes entrance and optional exit timing. `mixTransform` interpolates x, y, rotation in degrees and uniform scale. `seededUnit(seed, index)` returns stable variation independent of sampling order.
+
+### Styles
+
+Use `resolveAnimationStyle(name, themeOverrides)` from [animationStyles.ts](../src/theme/animationStyles.ts) for a `{theme, stroke, paper}` combination. Pass `theme` to `Stage` and choose which engine defaults to carry into the scene. Each call resolves a fresh theme.
+
+| Name | Treatment |
+| --- | --- |
+| `traditionalInk` | Warm parchment and dark ink |
+| `pencilSketch` | Soft graphite and ruled sketchbook paper |
+| `chalkboard` | Deep green and pale chalk |
+| `goldenDevotional` | Plum and golden outlines |
+| `parchment` | Warm manuscript surface |
+| `layeredPaperCut` | Muted warm paper and green accents |
+| `modernInfographic` | Cool neutrals and teal accents |
+
+Stroke presets are `ink`, `pencil`, `chalk` and `gold`. Paper presets are `clean`, `parchment` and `sketchbook`. Stroke widths use SVG viewBox units. Pass CSS `style` for placement and sizing. Tamil uses the bundled Noto Sans Tamil and Noto Serif Tamil faces. Stage padding controls safe margins; keep important artwork within them.
+
+### Preparing an SVG drawing
+
+1. Give the artwork a `viewBox` with margin for the widest stroke and tip. Flatten transforms into path coordinates. Convert geometric shapes and text to paths when needed.
+2. Put each continuous pen stroke in its own `<path>` with one move command, arranged in drawing order. Sequential paths share the draw duration equally regardless of geometric length. Reverse path direction in the editor when a stroke starts at the wrong end.
+3. For markup input, use a flat `<svg>` with direct `<path>` children. The importer reads `viewBox`, `d` and optional per-path `stroke`, unitless `stroke-width` and `fill`. Groups, transforms, gradients, masks, inherited styles, filters and CSS are outside the contract. Convert compound outlines or cutouts to separate strokes, or use a static illustration layer for the complex fill.
+4. Import a trusted local asset as markup or copy its path data into a typed module. Engine-level `stroke` and `strokeWidth` override per-path values and presets. Use closed paths with explicit fill colours for `fillDuration`, and leave time after drawing for the reveal.
+
+### Combining engines
+
+Mount a transition within a sequence covering the overlap. For scene lengths `a` and `b` frames and overlap `t`, the overlap starts at `a - t` and the combined length is `a + b - t`. Reserve enough local frames for the transition endpoint and any hold. The `Transition` component paints both children in the same timeline slot. For animated footage, preserve each child's intended local frame with a nested `Sequence` and `trimBefore` or an explicit source offset. Keep narration and audio crossfades on the episode timeline. For a transition with `from={null}`, the outgoing scene sits underneath.
+
+### Limitations
+
+- Connectors are straight and use axis-aligned node bounds. Leave space for links, and use separate labels on separate baselines for multiline copy.
+- Paper turn is a CSS perspective approximation. Illustration masks are directional rectangles, and the camera uses uniform zoom with per-plane pan factors. Add bleed near viewport edges.
+- Amber light and ambient drift use SVG gradients. Particle effects use 14 dots per emitter. Ink reveal uses a seeded irregular edge. Transitions assume opaque scene backgrounds.
+- Typography reveals whole whitespace-delimited words or authored lines, with optional final `?` animation. Tamil shaping is handled by the font and browser.
+- Previews use generic sample artwork authored for landscape. Episode scenes can place the same engines in portrait-safe layouts.
+
+## Input and output flow
+
+1. **Script and unchanged recording → transcript proposals.** The checked-in transcript is structured data. `npm run transcribe` normalizes Groq Whisper Large V3 output, preserves the raw response and provenance, and validates ordering, coverage and gaps; whisper.cpp is an explicit offline fallback. Keep recording time relative to the decoded source start. [Production playbook](PRODUCTION_PLAYBOOK.md#2-transcription-and-cue-proposals)
+2. **Transcript, script cues and original audio → approved cue JSON.** The reviewer reads a supplied config, hashes the audio and validates scene IDs, duration and bounds with [cues.ts](../src/narration-review/cues.ts). An esbuild bundle runs the UI on localhost. Progress is browser-local and revision-keyed. A completed export records source SHA-256, approval timestamps, FPS and integer ticks per cue. Store the approved export with the episode.
+3. **Approved cues and scene code → Remotion composition.** The episode consumes the cue JSON, chooses visuals from the storyboard, converts timing to frames and layers branding, scene transitions and narration. The reviewer and Studio are separate applications.
+4. **Studio or CLI → rendered output and QA.** [remotion.config.ts](../remotion.config.ts) sets H.264, CRF 17, scale 1, AAC and one worker by default. `npm run delivery:timing` converts body timestamps into final-video timestamps and writes a report plus chapter candidates. Keep release encoder flags and evidence with the owning episode.
+
+## Mascot system (KWK-CH-001)
+
+The mascot is the silent animated co-host of Koffee with Kamala: an original anthropomorphic South Indian filter-coffee tumbler nested with a davara. Its appearance is locked at identity version **1.0.0**; the character name is deferred. Visual identity is developer-approved, but **G1 is not administratively closed**. A review-only hybrid 2.5D reconstruction now exists in `src/mascot/`; G2 is not opened. The [catalog](VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001) owns the canonical identity, reference provenance and prepared asset inventory. This section owns the system architecture.
+
+### Boundaries
+
+| Path | Owns | Does not own |
+| --- | --- | --- |
+| `src/mascot/` | Shared components, expression/pose records, performance helpers, registry resolver and previews. | Episode placement or narration timing. |
+| `src/mascot/characters/<characterId>/` | Identity records and character-specific expression/pose defaults (future). | Binary assets. |
+| `public/shared/mascot/characters/<characterId>/` | Approved binary assets and reference images. | Metadata or approval state. |
+| `public/shared/mascot/v1`, `v2`, `v3` | Legacy prototype material, preserved unchanged. | Runtime use or canonical status. |
+| `src/episodes/<episodeId>/` | Scene usage, cue mapping, episode costume accents and local approvals. | Character identity or reusable rig definitions. |
+| `src/engines/` | Generic animation engines only. | Mascot-specific character logic. |
+
+The mascot is a shared system, like `FilterCoffeeSet`, not an episode-local asset. A scene that uses a mascot records the mascot asset IDs; it does not copy mascot dimensions, hashes or approval state into the episode registry.
+
+### Rendering and component architecture
+
+The approved target is **hybrid 2.5D, vector-first and deterministic**:
+
+- Raster PNG plates for brushed-brass body, davara, rim and base; independent SVG geometry for morphing facial features (raster iris/catchlight where it helps); raster/SVG hybrid limbs with separately swappable hands; davara front and back as separate layers on the same canvas; coffee and foam raster textures clipped to the rim ellipse; procedural seeded SVG steam, contact shadow, highlights and rim light.
+- No 3D reconstruction, no per-expression image generation, no separate image per gesture and no new dependency in KWK-10C.
+- All motion derives from `useCurrentFrame()`, `useVideoConfig().fps` and seeds. The scene owns camera motion; the mascot owns local placement and performance.
+
+The planned component hierarchy is `Mascot` (registry lookup and placement) → `MascotAnchor` (ground/body transform hierarchy) → shadow, back layer, body (rim, coffee surface, face group, arms), legs, steam, accessories. Face parts (`Eyes`, `Eyelids`, `Eyebrows`, `Mouth`, `Cheeks`) are independently controlled. Expressions are parameter records (`eyeOpen`, `eyeSquint`, `pupilScale`, `browLift`, `browTilt`, `mouthOpen`, `mouthWidth`, `mouthCurve`, `cheekBlush`, optional tilt/stretch), interpolated between named presets rather than swapped images.
+
+**Implemented in KWK-10C.3 (review-only, G2 not opened):** [`KWKCh001Mascot`](../src/mascot/KWKCh001Mascot.tsx) composes nine derived plates from [`mascot-registry.json`](../src/mascot/mascot-registry.json) in the reference's native 1024 × 1024 space, with pivots for shoulders, hands, hips, davara and ground. [`mascot-animation.ts`](../src/mascot/mascot-animation.ts) supplies pure frame-driven performance helpers (idle, blink, wave, davara offset, tapered steam); `MascotPreviews.tsx` registers `KWK-Mascot-Neutral` and `KWK-Mascot-RigDemo` at 1920 × 1080, 30 FPS. The davara front and back share canvas and anchor, hands are separate from arms, and the rest pose recomposes to the prepared neutral plate (mean alpha difference 0.005). This is a rig-feasibility reconstruction, not the complete expression engine of KWK-10D.
+
+### Design space, anchors and layer order
+
+- Proposed design-space viewBox `0 0 400 400`, ground anchor `(200, 360)`, inherited from KWK-10A because the reference is square. Master raster layers use the reference's native 1024 × 1024 canvas or 2× design space; never mix scales in one manifest. The KWK-10C.3 runtime registry uses the native 1024 × 1024 reference space only; the 400 × 400 space remains a proposal.
+- Required anchors: `ground`, `bodyCenter`, `rimCenter`, `faceCenter`, `eyeL`, `eyeR`, `browL`, `browR`, `mouthAnchor`, `shoulderL`, `shoulderR`, `handL`, `handR`, `hipL`, `hipR`, `footL`, `footR`, `davaraCenter`, `accessoryNeck`.
+- Every asset declares `canvas`, `anchorId`, `pivot`, `zOrder`, `sourceReferenceSha256` and `extractionTransform`. Davara front and back share canvas, anchor and transform. Hands are separate from arms. An asset without an anchor is not registered. Swapping a part must not move the face.
+- Proposed layer order: shadow 0; davara back 10; back arm 20; tumbler body 30; rim 32; body highlight 34; base 40; body/davara occlusion shadow 44; coffee 50; foam 52; legs 55; feet 56; face shadow 60; face group 61–69; davara front 70; davara highlight 72; front arm 80; hand 81; steam 90; accessories 100. Legs sit behind the davara front so feet emerge below its rim; any different reference occlusion is a G2 decision.
+
+### Mascot asset contract
+
+- Component IDs follow `CC01-<CATEGORY>-<SLUG>-<NN>`; character ID `KWK-CH-001`, prefix `CC01`.
+- The MVP inventory is 35 image assets (8 body/davara/coffee raster plates, 17 face assets, 10 limb/hand assets), plus 4 optional overlays and procedural steam, shadow and highlight.
+- Raster parts are straight-alpha RGBA PNGs with recorded alpha extrema and zero-alpha percentage, no baked background/checkerboard/halo/fringe, shadow either separate or intentionally baked and documented, edges inspected at 200% on dark and light backgrounds, no text/logo/signature/provider watermark, and a shared canvas/anchor with recorded crop offsets.
+- Resolution budgets: full-body raster 1024 × 1024; iris 128 × 128 (ceiling 192); hands 256 × 256; arms/legs 384 × 384; feet 256 × 192; coffee/foam 512 × 512; runtime PNG budget ≤ 12 MB (ceiling 16 MB). Avoid many blurred filters per frame and measure render time in KWK-10D.
+- The future `src/mascot/mascot-registry.json` records identity, asset sets, assets, anchors, hashes, dimensions, alpha statistics, source reference, extraction transforms and G2 reviews. It must not duplicate episode metadata. Tests validate unique IDs/paths, hash and dimension matches, anchor and z-order presence, davara registration, hand/arm separation, deterministic rest pose and clear failures for broken links or duplicate paths.
+
+### Reference-aligned extraction fallback
+
+Independently produced parts may not align with the approved reference. The mandatory primary path registers the reference once with a recorded similarity transform, builds a reviewed alpha matte, authors part masks, extracts and in-paints hidden areas (marked `reconstructed`), registers every part to shared anchors and compares the recomposition with the reference. Acceptance: silhouette within the KWK-10A ±5% ratio tolerance, face-feature centres within ±2% of body height, identity colour ΔE2000 ≤ 5 under neutral light, no visible rest-pose seam and a human side-by-side at 540p and 1080p. Fallbacks: re-register from at least three landmarks; manual vector trace or repaint; rebuild a face part as SVG over the visible reference shape; re-render a low-resolution limb. If the davara front/back cannot be split, stop: the nesting is an identity anchor. A part that cannot be registered is a G2 failure, never "close enough".
+
+The watermarked reference is never a runtime layer. Every derivative records `sourceReferenceSha256`, extraction transform, mask ID, reconstruction flag and its own hash. Do not feed the reference back into an external image generator; KWK-10C reconstructs locally.
+
+### Approval gates and status
+
+| Gate | Scope | Status |
+| --- | --- | --- |
+| G1 | Canonical character concept | Visual approval recorded; **administrative record open**. |
+| G2 | Reconstruction fidelity | Not opened. |
+| G3 | Expression and gesture quality | Not started. |
+| G4 | Animation and personality | Not started. |
+| G5 | Cinematic integration | Not started. |
+| G6 | Production readiness | Not started. |
+
+KWK-10A design and the KWK-10B.1 brief/rubric are complete. KWK-10B.3 locked the identity visually. KWK-10C.2 preparation is complete pending human review. KWK-10C.3 produced a review-only reconstruction with neutral and rig-demo previews; G2 has not been opened and no approval is claimed. A gate passes only with a named human reviewer, date and recorded decision; a waiver needs a written reason and approver. See the [handoff](KWK_HANDOFF.md#mascot-kwk-ch-001) for current blockers.
+
+## Verification boundaries
+
+`npm run typecheck`, `npm test` and `git diff --check` are the common checks; `npm run compositions` is required when registration or metadata changes. The [suite](../tests/) covers format and theme behaviour, deterministic animation and Tamil tokens, cue validation/editing/export, source audio checksum, 12 scenes and 29 nested beats, all four Pillayar Suzhi branding combinations, branded assembly compatibility, delivery timestamp conversion and chapter rules, mocked Groq/whisper.cpp normalization, and mascot preparation manifest integrity. At the 8 December 2026 baseline it runs 69 tests in 12 files and enumerates 50 compositions. Scene-level and release visual QA still relies on Studio, focused rendered frames and human review. Historical media QA helpers and raw transcript artifacts live in ignored directories and may need restoration in a fresh checkout.

@@ -1,6 +1,6 @@
 # Production playbook
 
-Use this workflow for each Koffee with Kamala episode. The developer approves the recording and creative decisions and performs the publication. [Episode registry](EPISODE_REGISTRY.md)
+Use this workflow for each Koffee with Kamala episode. The developer approves the recording and creative decisions and performs publication. [Episode registry](EPISODE_REGISTRY.md) records the per-episode state. [Architecture](ARCHITECTURE.md) covers source boundaries and engine contracts.
 
 ## Local setup
 
@@ -14,7 +14,9 @@ npm test
 npm run compositions
 ```
 
-Run from the repository root. Keep a working existing install for routine work. Use `npm.cmd` when Windows PowerShell blocks `npm.ps1`. Separate Windows FFmpeg/FFprobe, whisper.cpp and model files are optional tools for transcription and media analysis. Python, NumPy and Pillow were used for historical media audits and are only needed to rerun those helpers. See the [archival recipe](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md#kwk-05b-transcript-provenance-and-reviewer) for the versions and local tool layout. [Node.js release lines](https://nodejs.org/en/about/previous-releases)
+Run from the repository root. Keep a working existing install for routine work. Use `npm.cmd` when Windows PowerShell blocks `npm.ps1`. Separate Windows FFmpeg/FFprobe, whisper.cpp and model files are optional tools for transcription and media analysis. Python, NumPy and Pillow were used for historical media audits and the mascot preparation pipeline; they are only needed to rerun those helpers. See the [archival recipe](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md#kwk-05b-transcript-provenance-and-reviewer) for versions and the local tool layout. [Node.js release lines](https://nodejs.org/en/about/previous-releases)
+
+Essential commands: `npm run studio`, `npm run compositions`, `npm run render -- <ID> <path>`, `npm run render:test`, `npm run review:narration`, `npm run scaffold:episode`, `npm run transcribe`, `npm run delivery:timing`, `npm run typecheck` and `npm test`.
 
 ## 1. Episode intake
 
@@ -52,7 +54,7 @@ npm run transcribe -- --audio public/episodes/<episode-id>/<original-audio>.mp3 
 npm run transcribe -- --validate path/to/transcript.raw.json --raw-format groq --duration-ms <decoded-ms> --out renders/<episode-id>/transcription
 ```
 
-The command validates segment ordering, malformed or reversed segments, narration coverage, leading and trailing silence and gaps. Tamil text is preserved verbatim; minor spelling variations are not corrected. Validation errors leave the raw and normalized output in place for review and exit non-zero. There is no automatic fallback: a failed Groq request is preserved under `transcript.error.json` and reported. Pass `--ffprobe <exe>` or set `FFPROBE_PATH` when ffprobe is not on `PATH`; the normalized output and provenance label whether duration was independently measured, supplied, or taken from provider metadata. Store approved raw, normalized and provenance files with the episode when they become production evidence. [Episode 02 transcription provenance](../src/episodes/002-generations/audio-sync/KWK-02A-audio-sync.md)
+The command validates segment ordering, malformed or reversed segments, narration coverage, leading and trailing silence and gaps. Tamil text is preserved verbatim; minor spelling variations are not corrected. Validation errors leave the raw and normalized output in place for review and exit non-zero. There is no automatic fallback: a failed Groq request is preserved under `transcript.error.json` and reported. Pass `--ffprobe <exe>` or set `FFPROBE_PATH` when ffprobe is not on `PATH`; normalized output and provenance label whether duration was independently measured, supplied or taken from provider metadata. Store approved raw, normalized and provenance files with the episode when they become production evidence. [Episode 02 transcription provenance](../src/episodes/002-generations/audio-sync/KWK-02A-audio-sync.md)
 
 Use the decoded recording's start as zero and measure its decoded duration. For MP3, check delay and decoded sample count when container metadata disagrees. Use the source recording to establish duration and compare unclear phrases against the source and script, especially Tamil and English code-switching.
 
@@ -104,7 +106,7 @@ npm test
 git diff --check
 ```
 
-- If registration or metadata changed, run `npm run compositions`. If visuals changed, inspect a local sample render of the affected compositions. `npm run render:test` provides a small default smoke test at `renders/timing-test.mp4`. Use a fresh path for checks when retaining existing evidence.
+- If registration or metadata changed, run `npm run compositions`. If visuals changed, inspect a local sample render of the affected compositions. `npm run render:test` provides a small default smoke test at `renders/timing-test.mp4`. Use a fresh path when retaining existing evidence.
 - Review Tamil glyphs, safe areas, motion and held frames. Check the first and last words, scene and phrase alignment, muted and branded preview behavior as applicable, and transitions and logo fallbacks. Audition the narration and branding junctions at normal speed.
 - Check that the preview actually comes from the approved input hashes, that the full narration and last picture remain present, and that a shared change preserves the approved episode. Record approval, app versions, changed props and exact commands with the episode.
 
@@ -124,19 +126,55 @@ npm run delivery:timing -- --input renders/<episode-id>/delivery-timing/input.js
 
 The JSON records intro, content, hold, picture handoff and outro frames, narration offsets, scene and subscene boundaries and the frame-rounding rules. The Markdown list is a candidate set only: it starts at 00:00, is chronological, and enforces YouTube's ten-second minimum by skipping boundaries. Titles come from the manifest and require editorial approval. Keep generated timing outside Git unless the episode adopts it as approved evidence.
 
-Probe the export with local FFprobe and check duration, dimensions, FPS, frame count and audio stream. Decode with FFmpeg and investigate gaps, unexpected black frames, clipping or lost first/last words. Confirm Tamil captions, approved artwork and branding in encoded frames. Record SHA-256, file size, media facts and the output used for developer approval. Checksums identify exact bytes. Different browser or encoder builds can produce different files from the same project.
+Probe the export with local FFprobe and check duration, dimensions, FPS, frame count and audio stream. Decode with FFmpeg and investigate gaps, unexpected black frames, clipping or lost first/last words. Confirm Tamil captions, approved artwork and branding in encoded frames. Record SHA-256, file size, media facts and the output used for developer approval. Checksums identify exact bytes; different browser or encoder builds can produce different files from the same project.
 
 Prepare the title, description, source credits and any requested thumbnail or timestamp metadata for the developer to review. The user publishes after approving the master and handles portrait teasers and reels manually. When the user confirms the publication link/date, record them in the registry. Keep platform credentials outside the repository.
+
+## 7. Artwork production and provenance
+
+The KWK-09A design is the artwork policy. It is **design-only**: no benchmark has run and no manifest extension is implemented. The existing Episode 02 registry (`episodeId`, `archives`, `sets`, `assets`) remains the implemented schema.
+
+- **Workflow:** narration and visual cues → scene-level visual requirements → cultural/factual reference research → reference provenance and usage rights → episode art direction → provider-independent prompt → provider-specific text adaptation → image generation or manual artwork import → reference-accuracy validation → visual-diversity validation → human approval → master-pack assembly → Remotion integration.
+- **Benchmark first.** Before building manifest infrastructure, run the six benchmark cases (B01–B06) and the three-composition diversity test (D1–D3) manually on at least one provider, three attempts per case, and score them with the recorded rubric. Keep runs under the Git-ignored `renders/kwk09a-benchmark/`. A result is valid only with provider, model, version, date, settings, attempts, candidate hashes and a human score. Never fabricate an unrun cell.
+- **Manifest extension (proposed, not implemented):** add only `schemaVersion` and the optional top-level `prompts`, `references`, `reviews` and `generations` sections to `artwork-registry.json`. Keep existing readers and tests working. Do not add a scene-spec or cue-snapshot layer in this phase.
+- **Provenance rules:** a canonical prompt is provider-independent; adapters are pure text renderers, not SDK clients. Record provider data on the generation, never on the prompt. Reference records carry creator, source, date, licence and `rightsStatus` (`cleared`, `reference-only`, `public-domain`, `licensed`, `unresolved`). An approved master cannot carry an unresolved reference without a named written waiver. No credentials, account IDs or billing data in the repository.
+- **Human approval is separate from technical status.** A review names the exact SHA-256, reviewer, date, checks, decision, reason code and any waiver. A byte change invalidates the approval. `production-ready` is a technical label, not picture approval.
+- **Hybrid artwork rule.** Use approved SVG/TSX or programmatic overlays for the Pillayar Suzhi mark, Om glyph, KWK mark, Tamil lettering, diagrams, device controls and year digits. Use generation or manual artwork for environments, light, materials, people and period props. Compose both in Remotion and review each layer separately. A generative model never supplies a precise religious symbol; composite the approved trace instead.
+- **Text and marks.** Tamil copy is never generated inside an image; it is an editable Remotion layer with `lang="ta"`. Runtime artwork must not contain baked text, logos, signatures or provider watermarks unless a written waiver exists.
+- **Deferred:** backfilling Episode 01/02 prompts or approvals, automated semantic image analysis, provider API integrations, a reviewer dashboard, video generation, fine-tuning and a cross-episode asset index. Legacy assets stay as they are; do not invent provenance.
+- **Blocked on:** provider access, paid-usage approval, cleared reference material and at least one recorded benchmark round. The full KWK-09A audit, production design, benchmark specification, rubric anchors and lean plan remain recoverable from Git history at commit `4d57655`; the living documents keep the decisions and the working policy.
+
+## 8. Mascot production workflow
+
+Mascot work follows the KWK-10 roadmap and its approval gates. It does not touch an approved episode until the standalone gates pass. See [Architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001) for the system design and the [catalog](VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001) for identity and assets.
+
+1. **Concept and identity (KWK-10B, G1).** Collect references with recorded rights, write the canonical prompt, generate candidates manually, score with the ten-criterion rubric (cuteness weight 30, hard floor 4; pass total ≥ 80 with no critical defect; Tamil cultural note or written `needs-review` acceptance), and sign G1. Current state: visual identity approved; G1 administration open.
+2. **Component reconstruction (KWK-10C, G2).** Build the reference-aligned component set, anchors, registry and validator. Compare against the reference with the acceptance checks in [Architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001). Current state: KWK-10C.2 preparation complete pending human review; KWK-10C.3 review-only runtime reconstruction implemented with `KWK-Mascot-Neutral` and `KWK-Mascot-RigDemo`, pending human G2 review. Render review stills with `npx remotion still src/index.ts KWK-Mascot-Neutral renders/kwk10c3/KWK-Mascot-Neutral-light.png --frame=30` and the demo with `npx remotion render src/index.ts KWK-Mascot-RigDemo renders/kwk10c3/KWK-Mascot-RigDemo-540p.mp4 --scale=0.5`.
+3. **Expression and animation (KWK-10D, G3/G4).** Parameterized expressions, blink, look, gestures, idle, entrance/exit; deterministic frame tests; 540p and 1080p readability.
+4. **Cinematic demos (KWK-10E, G5).** Two or three shots in real KWK environments with grade, shadow, occlusion and safe-area checks.
+5. **Production integration and handoff (KWK-10F, G6).** Optional episode usage, usage guide, registry/master pack, documentation, regression evidence.
+
+Rules: the mascot is silent and never replaces Mother's narration; keep it optional and context-sensitive; no new dependency, image generation per expression or 3D path without explicit approval; each gate needs a named human reviewer, date and recorded decision; a permanent-anchor change creates a new identity version.
+
+## 9. Documentation and context policy
+
+The living documentation set is the root [README](../README.md), [ARCHITECTURE](ARCHITECTURE.md), this playbook, the [VISUAL-ASSET-CATALOG](VISUAL-ASSET-CATALOG.md) and [KWK_HANDOFF](KWK_HANDOFF.md). The [episode registry](EPISODE_REGISTRY.md) is an exempt registry; [AGENTS.md](../AGENTS.md) is the required agent instruction file. Episode-owned guides, storyboards, approval records and machine-readable manifests stay with their episode.
+
+- Read `KWK_HANDOFF.md` first for current state and blockers. Then read only the sections of other documents relevant to the task.
+- Do not load every document automatically, and do not dump large manifests, binary data or unnecessary tool output into context.
+- Source code and tests are the authority for implemented behaviour; documentation records contracts, decisions and state.
+- Update an existing living document instead of creating a new milestone file. Keep handoffs concise and actionable, and preserve decisions without repeating whole specifications.
+- Historical phase documents are recoverable from Git history. Do not create archive directories containing copies of them.
 
 ## Storage and troubleshooting
 
 | Symptom or storage question | Action |
 | --- | --- |
-| Webpack rejects a Windows temp path containing `!` | Use a writable workspace-local temp folder. In PowerShell run `New-Item -ItemType Directory -Force .cache/kwk-remotion-temp`, set `$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path` and `$env:TMP = $env:TEMP` in that shell, then retry. The path itself must be free of `!`. [Bundle fallback](ANIMATION-ENGINES.md#render-locally) |
+| Webpack rejects a Windows temp path containing `!` | Use a writable workspace-local temp folder. In PowerShell run `New-Item -ItemType Directory -Force .cache/kwk-remotion-temp`, set `$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path` and `$env:TMP = $env:TEMP` in that shell, then retry. The path itself must be free of `!`. If it still fails, bundle with `npm exec -- remotion bundle src/index.ts --out-dir=.cache/remotion-bundle` and pass the bundle's absolute path as the entry to `remotion compositions`, `render` or `still`. |
 | Remotion bundles but cannot connect to Chromium | Check that the installed local browser starts and the execution environment permits localhost loopback. `EACCES` on a Chromium WebSocket in a sandbox indicates a local access issue. Run in a shell with loopback permission. |
 | Media probe fails, or CLI cannot find a tool | Check `npm exec -- remotion ffmpeg -version`. Use an installed standalone FFmpeg and FFprobe for media analysis if the bundled command fails. Use `npm exec -- remotion browser ensure` when Chromium is missing. |
 | Reviewer shows the wrong episode, lost progress, or a busy port | Pass the correct repo-relative config and reopen the same browser profile, input revision and port. Pass `--port <number>` for another concurrent session. Keep completed approvals in the exported JSON. |
-| Audio mismatch or cue drift | Compare the audio hash to the transcript and cue export, verify decoded duration and time origin, then re-audition transitions. Update the dependent artifacts and obtain fresh approval when inputs change. |
+| Audio mismatch or cue drift | Compare the audio hash to the transcript and cue export, verify decoded duration and time origin, then re-audition transitions. Update dependent artifacts and obtain fresh approval when inputs change. |
 | Render exhausts memory | Start with the configured single worker and crop the frame range or reduce preview scale. Raise concurrency only when local memory supports it and the episode render needs it. |
 | Fresh checkout lacks the master, review evidence or tools | Tracked source and fixtures live in `src/` and `public/`. `renders/`, `exports/`, `out/`, `.cache/` and `node_modules/` are ignored, with `renders/.gitkeep` retained. Restore required approved files and local helpers from the archive, verify backup checksums and use the documented setup to recreate regenerable artifacts. |
 | Cache or review data needs cleanup | Close active media jobs, inspect exact candidate paths and dependencies, verify the master backup and obtain approval before removing files. Preserve source media, approval JSON, the exact approved master and selected evidence. [KWK-07 cleanup plan](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md) |

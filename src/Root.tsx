@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { MascotAnimationShowcase, MascotNeutral, MascotRigDemo } from "./mascot/MascotPreviews";
 import { FormatPreview } from "./compositions/FormatPreview";
 import { TamilTypographyPreview } from "./compositions/TamilTypographyPreview";
 import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
@@ -28,6 +29,24 @@ export function Root() {
         id="TamilTypographyPreview"
         component={TamilTypographyPreview}
         {...videoConfig("landscape", 3)}
+      />
+      <Composition
+        id="KWK-Mascot-Neutral"
+        component={MascotNeutral}
+        defaultProps={{ background: "light" }}
+        {...videoConfig("landscape", 6)}
+      />
+      <Composition
+        id="KWK-Mascot-RigDemo"
+        component={MascotRigDemo}
+        defaultProps={{ background: "dark" }}
+        {...videoConfig("landscape", 12)}
+      />
+      <Composition
+        id="KWK-Mascot-AnimationShowcase"
+        component={MascotAnimationShowcase}
+        defaultProps={{ background: "auto" }}
+        {...videoConfig("landscape", 36)}
       />
       <Composition
         id="AnimationTimingPreview"

@@ -16,17 +16,31 @@ npm run studio
 
 Studio prints a local preview URL. In Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`. See the [production playbook](docs/PRODUCTION_PLAYBOOK.md#local-setup) for environment details and troubleshooting.
 
-## Review narration cues
+## Essential commands
 
-Run `npm run review:narration` to start the local reviewer for the original Pillayar Suzhi recording. See the [listening and export workflow](docs/PRODUCTION_PLAYBOOK.md#3-listening-approval-and-storyboard-timing) to review the cues or supply another episode's config.
+```sh
+npm run studio          # Remotion Studio preview
+npm run compositions    # list registered compositions
+npm run render -- <ID> <output>
+npm run typecheck
+npm test
+npm run review:narration   # local narration cue reviewer
+npm run transcribe         # transcription (offline prep by default; --execute for Groq)
+npm run delivery:timing    # delivery timestamps and chapter candidates
+npm run scaffold:episode -- <episode-id> "<title>" [--register]
+```
 
-## Development and production
+## Documentation
 
-- [Repository handoff](docs/KWK_HANDOFF.md) for the current baseline, verification status and workstreams.
-- [Production playbook](docs/PRODUCTION_PLAYBOOK.md) for episode intake, preview, QA and release preparation.
-- [Visual asset catalog](docs/VISUAL-ASSET-CATALOG.md) for Studio composition IDs, reusable artwork and render examples.
-- [Episode registry](docs/EPISODE_REGISTRY.md) for Pillayar Suzhi, the channel introduction and publication status.
-- [Agent conventions](AGENTS.md) for development and approved artifact preservation.
+Start with the [handoff](docs/KWK_HANDOFF.md) for current state, blockers and next steps. Read only the sections you need.
+
+- [Architecture](docs/ARCHITECTURE.md) for source boundaries, engines, composition structure and mascot system design.
+- [Production playbook](docs/PRODUCTION_PLAYBOOK.md) for episode intake, transcription, listening approval, artwork policy, mascot workflow, QA and publishing preparation.
+- [Visual asset catalog](docs/VISUAL-ASSET-CATALOG.md) for Studio IDs, scenes, branding, mascot identity/provenance and asset attribution.
+- [Episode registry](docs/EPISODE_REGISTRY.md) for per-episode approval, delivery and publication state.
+- [Agent conventions](AGENTS.md) for development rules and approved artifact preservation.
+
+The mascot is KWK-CH-001, a silent animated co-host. Its identity is visually approved at version 1.0.0, but the G1 approval record is still open. A review-only hybrid 2.5D reconstruction now exists with neutral and rig-demo previews, pending G2. See the [catalog](docs/VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001).
 
 ## Remotion license
 

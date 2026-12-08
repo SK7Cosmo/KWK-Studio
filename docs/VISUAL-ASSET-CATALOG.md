@@ -1,625 +1,326 @@
 # KWK Studio visual asset catalog
 
-Use this catalog to choose an engine, find a scene to adapt, or render a local clip. The source TypeScript defines the APIs. See the [animation engine guide](ANIMATION-ENGINES.md) for SVG preparation and timing fundamentals and the [engine architecture](ENGINE_ARCHITECTURE.md) for extension points. The [episode registry](EPISODE_REGISTRY.md) records creative approvals.
+Use this catalog to choose an engine, find a scene to adapt, render a local clip or check an asset's provenance. Source TypeScript defines the APIs; the [architecture guide](ARCHITECTURE.md) covers engine prop contracts, timing, SVG preparation and extension points. The [episode registry](EPISODE_REGISTRY.md) records creative approvals and publication state.
 
 ## Contents
 
 - [Reusable animation engines](#reusable-animation-engines)
-  - [SVG stroke drawing](#svg-stroke-drawing)
-  - [Handwriting and kinetic typography](#handwriting-and-kinetic-typography)
-  - [Concept diagrams](#concept-diagrams)
-  - [Layered illustrations](#layered-illustrations)
-  - [Ambient effects](#ambient-effects)
-  - [Shape animations](#shape-animations)
-  - [Paper animations](#paper-animations)
-  - [Scene transitions](#scene-transitions)
 - [Choose assets for a new episode](#choose-assets-for-a-new-episode)
 - [Start a new episode](#start-a-new-episode)
-- [Pillayar Suzhi scene catalog](#pillayar-suzhi-scene-catalog)
-- [Generations scene catalog](#generations-scene-catalog)
+- [Episode scene index](#episode-scene-index)
 - [Reusable filter coffee artwork](#reusable-filter-coffee-artwork)
+- [Branding and visual styles](#branding-and-visual-styles)
+- [Mascot (KWK-CH-001)](#mascot-kwk-ch-001)
 - [Asset directory inventory and attribution](#asset-directory-inventory-and-attribution)
+- [Local narration cue review](#local-narration-cue-review)
 - [Remotion Studio and local rendering](#remotion-studio-and-local-rendering)
-- [Manual reuse examples](#manual-reuse-examples)
 - [Maintain the catalog](#maintain-the-catalog)
 
 ## Reusable animation engines
 
-All examples are self-contained components for a file directly under `src/`. Mount an example within a Remotion composition with a sized canvas. Times are in seconds and start at the containing `Sequence`'s local frame zero. Each engine with a `style` prop accepts React CSS properties for sizing and placement. SVG coordinates and stroke widths use the engine's viewBox units. For named styles and safe margins, use [animationStyles.ts](../src/theme/animationStyles.ts), [theme.ts](../src/theme/theme.ts) and [Stage.tsx](../src/components/Stage.tsx).
+All eight engines live in [src/engines/](../src/engines/) and are frame-driven. Times are seconds from the containing `Sequence`'s local frame zero. Previews are 1920 × 1080 at 30 FPS and 3.6 seconds; `AnimationShowcase` plays all eight in 28.8 seconds. See [Architecture](ARCHITECTURE.md#reusable-animation-engines) for every prop, default and limitation.
 
-### SVG stroke drawing
+| Engine | Use | Required inputs | Studio ID |
+| --- | --- | --- | --- |
+| `StrokeDrawing` | Progressive path drawing | `artwork`, `duration` | `StrokeDrawingPreview` |
+| `KineticTypography` | Word/line reveals with emphasis | `text`, `lang` | `TypographyPreview` |
+| `ConceptDiagram` | Data-driven cards, links, groups, labels | `viewBox`, `nodes` | `ConceptDiagramPreview` |
+| `LayeredIllustration` | Parallax layers, reveals, camera | `width`, `height`, `layers` | `LayeredIllustrationPreview` |
+| `AmbientEffects` | Steam, flame, glow, particles, drift | `viewBox`, `effects` | `AmbientEffectsPreview` |
+| `ShapeAnimation` | Draw/expand circles, lines, paths | `viewBox`, `shapes` | `ShapeAnimationPreview` |
+| `PaperAnimation` | Notebook, page-turn, scroll surfaces | `children`, `duration` | `PaperAnimationPreview` |
+| `Transition` | Crossfade, wipe, paper, ink, scale, slide | `from`, `to`, `duration`, `effect` | `TransitionPreview` |
 
-[src/engines/StrokeDrawing.tsx](../src/engines/StrokeDrawing.tsx) progressively draws open or closed paths. It accepts `artwork` as `{ viewBox, paths }` or flat SVG markup. Typed paths take a required `d` plus optional `stroke`, `width` and `fill`. The markup importer reads `d`, `stroke`, unitless `stroke-width` and `fill` from direct path children.
-
-- **Required** `artwork` and `duration`.
-- **Defaults** `delay=0`, `mode="sequential"`, `preset="ink"`, `easing="linear"`, `variation=false` and `seed=1`. The other mode is `simultaneous`. Presets are `ink`, `pencil`, `chalk` and `gold`. Easing can be `linear`, `outCubic`, `inOutCubic` or a function.
-- **Optional controls** `stroke` and `strokeWidth` override path and preset values. `fillDuration` starts a fill after drawing, using the path's explicit `fill`. `tipColor` adds a moving dot. `background` sets the SVG background.
-- **Reuse** Draw a route, underline a title, or reveal a line study. Try `preset="chalk"` on dark green, or `mode="simultaneous"` for multiple decorative contours.
-- **Limits** Sequential mode allocates equal time per path. Flatten transforms and use one move command per path for markup. Importing nested groups, text, CSS styles, filters, gradients or masks is outside the importer contract. The scene supplies any pen order.
-
-```tsx
-import { StrokeDrawing } from "./engines/StrokeDrawing";
-
-export function Example() {
-  return <StrokeDrawing artwork={{ viewBox: "0 0 240 120", paths: [{ d: "M20 85Q84 10 210 50" }] }}
-    duration={1.4} preset="ink" />;
-}
-```
-
-Studio **StrokeDrawingPreview** · `npm run render -- StrokeDrawingPreview renders/stroke-drawing.mp4`
-
-### Handwriting and kinetic typography
-
-[src/engines/KineticTypography.tsx](../src/engines/KineticTypography.tsx) reveals whole words or lines, with optional keyword emphasis and a separately animated final question mark. Input is a plain string, with newline breaks. Use [SVG stroke drawing](#svg-stroke-drawing) for traced pen paths and the [Pillayar Suzhi mark](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) for that episode's filled handwriting silhouette.
-
-- **Required** `text` and `lang` (`ta` or `en`).
-- **Defaults** `font="sans"`, `reveal="word"`, `delay=0`, `duration=0.45` per reveal, `stagger=0.2`, `slide=25` CSS pixels, `emphasis=1.1` initial scale for keywords, `keywords=[]`, `highlight="#A34F35"`, underline off and `questionMark=false`. `font="serif"` selects the bundled serif face for Tamil. English uses Arial. Base text size is 64 px with line-height 1.5, overridable via `style`.
-- **Reuse** Swap `text` to change greetings or quotes. For a question, try `keywords={["ஏன்"]}`, `underline`, and `questionMark` with the trailing `?` in the string.
-- **Limits** Word mode works on whitespace-delimited runs. The browser shapes Tamil. Reveals operate on displayed text runs, while writing individual glyph strokes requires authored paths.
-
-```tsx
-import { KineticTypography } from "./engines/KineticTypography";
-
-export function Example() {
-  return <KineticTypography lang="ta" text="நல்ல தொடக்கம்" font="serif" reveal="line"
-    duration={0.65} style={{ fontSize: 52 }} />;
-}
-```
-
-Studio **TypographyPreview** · `npm run render -- TypographyPreview renders/kinetic-typography.mp4`
-
-### Concept diagrams
-
-[src/engines/ConceptDiagram.tsx](../src/engines/ConceptDiagram.tsx) renders data-driven SVG cards, straight links, groups and unboxed labels. Labels and cards accept Tamil or English.
-
-- **Required** `viewBox` and `nodes`, which can be empty for a label-only layout. Each node needs `id`, center `x` and `y`, and `text`. Optional fields are `lang`, `width=170`, `height=88`, `size=32`, `at` (array index × stagger by default) and `highlight` (off by default).
-- **Defaults** `links=[]`, `groups=[]`, `labels=[]`, `stagger=0.22` and `duration=0.45`. Links use node IDs `from` and `to`, optional `arrow`, and `at` defaulting to the later linked node's reveal. Groups take `id`, top-left `x` and `y`, `width`, `height`, optional `label`, `lang`, and `at=0`. Independent labels use `id`, `x`, `y`, `text`, optional `lang`, `size=24`, and `at=0`.
-- **Palette** `colors` partially overrides `text="#142D39"`, `fill="#FFF"`, `line="#597D89"`, `accent="#116A70"` and `group="#DCEBEE"`.
-- **Reuse** Build a word breakdown or compare two explanations. Adjust node coordinates and `highlight` to guide attention. S06 uses unboxed labels and adds its emphasis ring in the scene.
-- **Limits** Layout is authored by coordinate. Links are straight, use rectangular node edges and skip missing or coincident nodes. Plan line breaks as separate labels.
-
-```tsx
-import { ConceptDiagram } from "./engines/ConceptDiagram";
-
-export function Example() {
-  return <ConceptDiagram viewBox="0 0 560 180" nodes={[
-    { id: "start", x: 140, y: 90, text: "தொடக்கம்", lang: "ta" },
-    { id: "grow", x: 420, y: 90, text: "வளர்ச்சி", lang: "ta", highlight: true },
-  ]} links={[{ from: "start", to: "grow", arrow: true }]} colors={{ accent: "#7D4A2D" }} />;
-}
-```
-
-Studio **ConceptDiagramPreview** · `npm run render -- ConceptDiagramPreview renders/concept-diagram.mp4`
-
-### Layered illustrations
-
-[src/engines/LayeredIllustration.tsx](../src/engines/LayeredIllustration.tsx) sorts layered SVG JSX and animates transforms, reveals and camera parallax.
-
-- **Required** SVG canvas `width` and `height`, and `layers` with an `id` and SVG-compatible React `content` per layer.
-- **Layer defaults** `plane="middle"`, `origin` at canvas center, and `parallax` of 0.55, 1 or 1.25 for background, middle or foreground. Without `motion`, the layer stays at its initial transform. Optional `reveal` requires `duration`. It defaults to `at=0`, `fromOpacity=0`, `toOpacity=1`, and can clip in the `up`, `down`, `left` or `right` direction.
-- **Motion** Layer `motion` and optional `camera` accept required `duration`, optional `from` and `to` transforms, `at=0` and `easing="inOutCubic"`. Each transform has optional `x`, `y`, `rotation` in degrees (all default to 0), and uniform `scale` (defaults to 1). Without `camera`, the camera stays fixed.
-- **Reuse** Arrange skies, furniture and foreground props in separate planes. Try a slow zoom from `scale: 1` to `1.08`, or use a layer `reveal` to introduce a paper-cut leaf.
-- **Limits** Depth changes camera pan. Camera zoom and rotation apply uniformly. Directional masks are rectangles. Give artwork bleed when it moves beyond the canvas edge.
-
-```tsx
-import { LayeredIllustration } from "./engines/LayeredIllustration";
-
-export function Example() {
-  return <LayeredIllustration width={480} height={270} layers={[
-    { id: "wall", plane: "background", content: <rect width={480} height={270} fill="#e3c59b" /> },
-    { id: "sun", plane: "foreground", content: <circle cx={310} cy={105} r={40} fill="#f8df92" />,
-      reveal: { duration: 0.7 } },
-  ]} camera={{ to: { x: 12, scale: 1.04 }, duration: 2 }} />;
-}
-```
-
-Studio **LayeredIllustrationPreview** · `npm run render -- LayeredIllustrationPreview renders/layered-illustration.mp4`
-
-### Ambient effects
-
-[src/engines/AmbientEffects.tsx](../src/engines/AmbientEffects.tsx) draws deterministic SVG emitters in five styles. `steam` curls three strands, `flame` flickers a filled flame, `glow` pulses a radial gradient, `particles` drifts specks, and `drift` moves an elliptical glow.
-
-- **Required** `viewBox` and an `effects` array. Each emitter takes `kind`, `x`, `y`, `color` and `duration`.
-- **Defaults per emitter** `delay=0`, `intensity=1` (clamped to 0–1), `size=80`, and `seed=1`. Intensity has a built-in fade envelope. Use distinct seeds for independent motion.
-- **Reuse** Add steam to a cup, warm a lamp, or make gold dust subtle with a low particle intensity. Change `color` and `size` to match the local art.
-- **Limits** Particle emitters use 14 dots each. Emission geometry and motion are built in. Use matching viewBoxes when registering an effect over artwork.
-
-```tsx
-import { AmbientEffects } from "./engines/AmbientEffects";
-
-export function Example() {
-  return <AmbientEffects viewBox="0 0 480 270" effects={[
-    { kind: "steam", x: 340, y: 175, color: "#fff4ce", duration: 3, size: 95, intensity: 0.65, seed: 7 },
-  ]} />;
-}
-```
-
-Studio **AmbientEffectsPreview** · `npm run render -- AmbientEffectsPreview renders/ambient-effects.mp4`
-
-### Shape animations
-
-[src/engines/ShapeAnimation.tsx](../src/engines/ShapeAnimation.tsx) draws or expands typed SVG shapes. Use `circle` with `cx/cy/r`, `line` with `x1/y1/x2/y2`, or `path` with an SVG `d`. Each shape needs a stable `id`.
-
-- **Required** `viewBox` and `shapes`.
-- **Defaults** `stagger=0.45`, `duration=0.75`, `stroke="#38251D"` and `highlight="#A34F35"`.
-- **Per shape** `motion="draw"` by default or `"expand"`, `at` defaults to index × stagger, `duration` and `stroke` inherit, `width=5`, and `fill="none"`. `origin` for expansion defaults to the center for circles or `[0, 0]` otherwise. `highlightAt` switches color and increases width by 35% at the cue. Easing is built in.
-- **Reuse** Trace roots, build a simple diagram in stages, or reveal a circular emphasis. Use `motion="expand"` and a custom `origin` for an expanding outline.
-- **Limits** Draw mode introduces fill at the end. Expansion uses scale and opacity. The S08–S10 trace uses its own filled outline masks to preserve the reference geometry.
-
-```tsx
-import { ShapeAnimation } from "./engines/ShapeAnimation";
-
-export function Example() {
-  return <ShapeAnimation viewBox="0 0 480 270" shapes={[
-    { id: "ring", kind: "circle", cx: 150, cy: 135, r: 45, motion: "expand" },
-    { id: "branch", kind: "path", d: "M210 150Q275 94 410 113", highlightAt: 1.3 },
-  ]} />;
-}
-```
-
-Studio **ShapeAnimationPreview** · `npm run render -- ShapeAnimationPreview renders/shape-animation.mp4`
-
-### Paper animations
-
-[src/engines/PaperAnimation.tsx](../src/engines/PaperAnimation.tsx) wraps React children in an animated paper surface. Effects are the lateral `notebook`, perspective `pageTurn`, and vertical `scroll`.
-
-- **Required** `children` and `duration`.
-- **Defaults** `delay=0`, `preset="clean"`, `effect="notebook"`, `texture=true`. `colors` can override `surface`, `ink`, `edge` and `ruling`. Each defaults to its selected palette in the [source](../src/engines/PaperAnimation.tsx). The other presets are `parchment` and `sketchbook`. The sketchbook has visible ruling.
-- **Reuse** Set `preset="sketchbook"` for a handwritten quote, `effect="pageTurn"` for a chapter change, or `effect="scroll"` for a vertical opening.
-- **Limits** Give the wrapper and children a sized layout. The perspective turn rotates one flat surface. Grain and ruling are CSS backgrounds and are disabled together with `texture={false}`.
-
-```tsx
-import { PaperAnimation } from "./engines/PaperAnimation";
-import { tamilFonts } from "./theme/tamilFonts";
-
-export function Example() {
-  return <PaperAnimation preset="parchment" effect="pageTurn" duration={0.8}
-    colors={{ surface: "#f5dfb8" }} style={{ width: 640, height: 340 }}>
-    <p lang="ta" style={{ padding: 48, fontSize: 42, fontFamily: tamilFonts.serif }}>இன்னொரு விளக்கம்</p>
-  </PaperAnimation>;
-}
-```
-
-Studio **PaperAnimationPreview** · `npm run render -- PaperAnimationPreview renders/paper-animation.mp4`
-
-### Scene transitions
-
-[src/engines/Transition.tsx](../src/engines/Transition.tsx) composites two full-size React nodes. It implements `crossfade`, `wipe`, `paper`, `ink`, `scale` and `slide`.
-
-- **Required** `from`, `to`, `duration` and `effect`. As in the main episode, pass `from={null}` when the outgoing scene already sits underneath.
-- **Defaults** `delay=0`, `direction="right"` (also `left`, `up`, `down`), `easing="inOutCubic"`, `paperColor="#D5AB78"`, `seed=1`, and `inkRoughness=34`. `crossfade` ignores direction. `seed` and `inkRoughness` control the irregular ink edge.
-- **Reuse** Crossfade between scenes with related framing, use `paper` between notebook sections, or set `inkRoughness={8}` for a subtle ink edge.
-- **Limits** The caller owns the sequence overlap, child local frames, and audio. Use opaque scene backgrounds for the layered visual effects. The endpoint needs a frame within the overlap.
-
-```tsx
-import { AbsoluteFill } from "remotion";
-import { Transition } from "./engines/Transition";
-
-export function Example() {
-  return <Transition effect="ink" duration={0.65} inkRoughness={8}
-    from={<AbsoluteFill style={{ background: "#f3ddaf" }} />}
-    to={<AbsoluteFill style={{ background: "#422c26" }} />} />;
-}
-```
-
-Studio **TransitionPreview** · `npm run render -- TransitionPreview renders/transition.mp4`
+Named styles: `traditionalInk`, `pencilSketch`, `chalkboard`, `goldenDevotional`, `parchment`, `layeredPaperCut`, `modernInfographic`. Stroke presets `ink`/`pencil`/`chalk`/`gold`; paper presets `clean`/`parchment`/`sketchbook`.
 
 ## Choose assets for a new episode
 
 | Need | Reuse | Episode-owned inputs |
 | --- | --- | --- |
-| Layout and typography | [Stage](../src/components/Stage.tsx), [theme presets](../src/theme/theme.ts), [Tamil fonts](../src/theme/tamilFonts.ts), `KineticTypography` | Palette, language-marked copy, framing and type scale. The brown-and-gold Pillayar Suzhi expansion treatment stays in its episode. |
-| Animated illustration | `StrokeDrawing`, `LayeredIllustration`, `ShapeAnimation`, `PaperAnimation`, `AmbientEffects` and the shared SVGs in [src/illustrations/](../src/illustrations/) | Authored or approved artwork, paths and cues. The S04 portrait, S05 reference and S02/S08–S10 mark trace are Pillayar Suzhi dependencies. |
-| Concept sequence and handoffs | `ConceptDiagram` and `Transition` | Text, scene order, overlap and reveal timing. Use the new episode's approved narration cues. |
-| Channel identity | [Branding](../src/components/Branding.tsx) and the supplied [marks and clips](../public/branding/) | Which assets appear, cue timing and safe placement. Use the approved channel identity consistently. |
-| Long-form production branding | [BrandedEpisode](../src/components/BrandedEpisode.tsx) and [shared branding timing](../src/utils/production-branding.ts) | Supply `contentFrames`, the episode as `children`, and a silent `closingPicture`. Registers both official clips on the production timeline with their embedded audio. |
+| Layout and typography | [Stage](../src/components/Stage.tsx), [theme presets](../src/theme/theme.ts), [Tamil fonts](../src/theme/tamilFonts.ts), `KineticTypography` | Palette, language-marked copy, framing, type scale. The Pillayar Suzhi brown-and-gold treatment stays in its episode. |
+| Animated illustration | `StrokeDrawing`, `LayeredIllustration`, `ShapeAnimation`, `PaperAnimation`, `AmbientEffects`, shared SVGs in [src/illustrations/](../src/illustrations/) | Authored/approved artwork, paths and cues. Episode 01's portrait, reference and mark trace are its dependencies. |
+| Concept sequence and handoffs | `ConceptDiagram`, `Transition` | Text, scene order, overlap and reveal timing from approved cues. |
+| Channel identity | [Branding](../src/components/Branding.tsx), supplied [marks and clips](../public/branding/) | Which assets appear, cue timing, safe placement. |
+| Long-form production branding | [BrandedEpisode](../src/components/BrandedEpisode.tsx), [production branding timing](../src/utils/production-branding.ts) | `contentFrames`, the episode as `children`, a silent `closingPicture`. |
 
-Start with the shared components and confirm the relevant prop examples against source. Treat Pillayar Suzhi compositions as production references. Use a separate episode folder and composition ID for a new cut.
+Start with shared components and confirm props against source. Treat Pillayar Suzhi compositions as production references. Use a separate episode folder and composition ID for a new cut.
 
 ## Start a new episode
-
-Use the scaffold initializer for a new episode folder with a validated, collision-checked composition ID.
 
 ```powershell
 npm run scaffold:episode -- 002-generations "Generations"
 npm run scaffold:episode -- 002-generations "Generations" --register
 ```
 
-The command creates `src/episodes/002-generations/` (reviewer config, storyboard, timing, `EPISODE.md` and a placeholder scene) and `public/episodes/002-generations/`. The registered preview composition is `Generations-S01`, an independently adjustable 1920 × 1080, 30 FPS placeholder that reuses `Stage` and the shared `parchment` preset.
+Creates `src/episodes/002-generations/` (reviewer config, storyboard, timing, `EPISODE.md`, placeholder scene) and `public/episodes/002-generations/`. The registered preview is `Generations-S01`, an adjustable 1920 × 1080, 30 FPS placeholder using `Stage` and the shared `parchment` preset. Existing IDs, reused episode numbers and registered prefixes are refused; `--composition-prefix <Prefix>` overrides the title-derived prefix. [Full intake workflow](PRODUCTION_PLAYBOOK.md#1-episode-intake)
 
 ```powershell
 npm run render -- Generations-S01 renders/002-generations/Generations-S01-540p.mp4 --scale=0.5
 ```
 
-The scaffold refuses existing episode IDs, reused episode numbers and composition prefixes already registered under `src/`. Pass `--composition-prefix <Prefix>` to override the title-derived prefix. The [production playbook](PRODUCTION_PLAYBOOK.md#1-episode-intake) records the full intake workflow and the `--register` boundary.
+## Episode scene index
 
-## Pillayar Suzhi scene catalog
+The episode guides and storyboards own full scene prose, timing and approval records. This index is for finding the source and the renderable ID.
 
-The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps the original preview IDs to components. Each individual preview is unbranded and accepts a `seconds` input. The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) adds the approved expansions and uses [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) for picture overlaps and phrase cues. The render commands below identify the independent scene previews by their exact Studio IDs.
+### Pillayar Suzhi scene catalog
 
-### S01 · Welcome over coffee
+The [scene registry](../src/episodes/001-pillayar-suzhi/previews.tsx) maps preview IDs to components. Individual previews are unbranded and take `seconds`. The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) adds approved expansions and uses [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts). Render commands use exact Studio IDs.
 
-- **Implementation and art** `Welcome` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx) supplies the room and table. [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) supplies the brass tumbler, davara and steam.
-- **Visual and engines** `LayeredIllustration` pans the morning room and the new coffee set. The cup uses tapered brass profiles, reflected light, froth and frame-driven SVG vapor. `KineticTypography` introduces the greeting and thanks.
-- **Transitions and reuse** In the narrated cut, S01 begins on a cut after the intro and exits via paper to S02. Adjust the [coffee set options](#reusable-filter-coffee-artwork) or replace the Tamil greeting for another opener. For a preparation shot, author the pouring motion around the reusable cup.
-- **Studio/render** `npm run render -- PillayarSuzhi-S01 renders/S01.mp4`
+| Scene | Source and artwork | Engines / reuse | Studio ID |
+| --- | --- | --- | --- |
+| S01 Welcome over coffee | `Welcome` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx); [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx); [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) | `LayeredIllustration`, `KineticTypography`. Morning room; paper exit to S02. Replace greeting or coffee options for another opener. | `PillayarSuzhi-S01` |
+| S02 Notebook and handwriting | `Notebook`; [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx); [PillayarSuzhiMark.tsx](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) | `PaperAnimation`, `StrokeDrawing`. Accepted artistic stroke order; reuse page with new paths. | `PillayarSuzhi-S02` |
+| S03 The two questions | `Questions` in scenes.tsx; SVG guide arcs and `questionInk` | `KineticTypography`, `StrokeDrawing`. Change text, keywords, highlight or underline for a hook. | `PillayarSuzhi-S03` |
+| S04 Royal Golden Ganesha | [RoyalGoldenBlessings.tsx](../src/episodes/001-pillayar-suzhi/RoyalGoldenBlessings.tsx); masks in [RoyalGoldenGanesha.tsx](../src/episodes/001-pillayar-suzhi/artwork/RoyalGoldenGanesha.tsx); [ganesha-golden.jpg](../public/episodes/001-pillayar-suzhi/ganesha-golden.jpg) | Masked raster reveal, `AmbientEffects`, `KineticTypography`. Masks are aligned to this JPEG; redraw for another image. | `PillayarSuzhi-S04` |
+| S05 Ganesha and Om | `Resemblance`; [Ganesha.tsx](../src/episodes/001-pillayar-suzhi/artwork/Ganesha.tsx); [ganesha-om-reference.png](../public/episodes/001-pillayar-suzhi/ganesha-om-reference.png) | `StrokeDrawing` with trunk curling to viewer's left; Om is the font's `ௐ` (U+0BD0). | `PillayarSuzhi-S05` |
+| S06 A-U-M diagram | `Aum` in scenes.tsx; inline SVG tracks/ring | `ConceptDiagram`; separate emphasis ring and Om caption. Change labels/colors for another sequence. | `PillayarSuzhi-S06` |
+| S07 Another interpretation | `PageTurn` in scenes.tsx; inline SVG rules/ornament | `PaperAnimation` parchment turn; change colors, duration, border, caption. | `PillayarSuzhi-S07` |
+| S08 The circle | `Forms step={0}`; shared mark trace of [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg) | Drafting-field mask closes; `KineticTypography`. Crossfade into S09. | `PillayarSuzhi-S08` |
+| S09 The expanding curve | `Forms step={1}`; shared mark trace | Loop holds as outer curve grows; same coordinates. Recolor active mask for another explanation. | `PillayarSuzhi-S09` |
+| S10 Extension and completed mark | `Forms step={2}`; shared mark trace | Extension draws, lower bars complete, recap. Bars have no separate script meaning. | `PillayarSuzhi-S10` |
+| S11 From seed to plant | `Effort`; [Growth.tsx](../src/episodes/001-pillayar-suzhi/artwork/Growth.tsx) | `ShapeAnimation`, `LayeredIllustration`, `AmbientEffects`, `KineticTypography`. `Growth` takes `seconds` and `beat`. | `PillayarSuzhi-S11` |
+| S12 Farewell and engagement | `Closing`, `Engagement`; [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx); `FilterCoffeeSet`; inline icons | `LayeredIllustration`, `KineticTypography`. Evening set on the right, slower steam; adjust independently of text. | `PillayarSuzhi-S12` |
 
-### S02 · Notebook and handwriting
+Example: `npm run render -- PillayarSuzhi-S11 renders/S11.mp4`. For S04 and S05 stills, see the [episode guide](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering).
 
-- **Implementation and art** `Notebook` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx) for the pen and grain, and [PillayarSuzhiMark.tsx](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) for the SVG trace of [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
-- **Visual and engines** `PaperAnimation` opens a ruled page. `StrokeDrawing` draws the title underline. Section masks write the mark below the Tamil title in the accepted artistic order.
-- **Transitions and reuse** Enter via paper, exit via crossfade. Change page `colors`, the title, the scene's `pen` cues or the trace's `ink`. For another topic, use the notebook with new authored paths.
-- **Studio/render** `npm run render -- PillayarSuzhi-S02 renders/S02.mp4`
+### Generations scene catalog
 
-### S03 · The two questions
+Episode 02 (`002-generations`) uses the `cinematic` theme at 1920 × 1080 with [narration.mp3](../public/episodes/002-generations/narration.mp3) at source speed and zero offset. [Scene cues](../src/episodes/002-generations/audio-sync/cue-scenes.json) own FPS and approved boundaries; [visual cues](../src/episodes/002-generations/audio-sync/visual-cues.json) anchor picture beats.
 
-- **Implementation and art** `Questions` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), including the SVG guide arcs and `questionInk` path. There is no raster reference.
-- **Visual and engines** `KineticTypography` reveals and emphasizes Tamil questions and their question marks. `StrokeDrawing` adds a warm ink underline.
-- **Transitions and reuse** Enter via crossfade, exit via ink. Change `text`, `keywords`, `highlight`, stagger or the underline path for a topic hook.
-- **Studio/render** `npm run render -- PillayarSuzhi-S03 renders/S03.mp4`
-
-### S04 · Royal Golden Ganesha
-
-- **Implementation and art** [RoyalGoldenBlessings.tsx](../src/episodes/001-pillayar-suzhi/RoyalGoldenBlessings.tsx) and SVG masks in [RoyalGoldenGanesha.tsx](../src/episodes/001-pillayar-suzhi/artwork/RoyalGoldenGanesha.tsx), registered over the supplied [ganesha-golden.jpg](../public/episodes/001-pillayar-suzhi/ganesha-golden.jpg).
-- **Visual and engines** The scene starts dim, lights the outer rim and face, sweeps across ornaments and shows the full image with a gentle push-in. `AmbientEffects` adds glow and particles. `KineticTypography` introduces the Tamil caption.
-- **Transitions and reuse** Enter via ink, exit via crossfade. The scene defines fractional cues, light positions, strengths and zoom. To light another image, align new masks to that artwork and adapt the compositing and cue pattern.
-- **Studio/render** `npm run render -- PillayarSuzhi-S04 renders/kwk04/PillayarSuzhi-S04-royal-golden-1080p.mp4`
-
-### S05 · Ganesha and Om
-
-- **Implementation and art** `Resemblance` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). [Ganesha.tsx](../src/episodes/001-pillayar-suzhi/artwork/Ganesha.tsx) contains the authored SVG face line study. The [revised reference PNG](../public/episodes/001-pillayar-suzhi/ganesha-om-reference.png) guides the trunk direction and comparison curves. Om is the bundled font's Tamil `ௐ` glyph (U+0BD0).
-- **Visual and engines** `StrokeDrawing` reveals the face with its trunk curling toward the viewer's left. Animated SVG guides echo the curves of the face and Om. Captions use the local Tamil fonts.
-- **Transitions and reuse** Crossfade in and out. Adapt the path drawing, caption and guide placements to compare two forms. The episode frames the resemblance as the speaker's observation.
-- **Studio/render** `npm run render -- PillayarSuzhi-S05 renders/S05.mp4` or `npm exec -- remotion still src/index.ts PillayarSuzhi-S05 renders/kwk04/PillayarSuzhi-S05-left-trunk-1080p.png --frame=94`
-
-### S06 · A-U-M diagram
-
-- **Implementation and art** `Aum` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). The tracks and ring are inline SVG.
-- **Visual and engines** `ConceptDiagram` reveals three Tamil sound labels and plus signs. The scene animates a separate ring around the middle sound and fades in the Om caption.
-- **Transitions and reuse** Enter via crossfade, exit via paper. Change the `labels` array, colors, SVG ring and emphasis cue to explain a sequence or combination of ideas.
-- **Studio/render** `npm run render -- PillayarSuzhi-S06 renders/S06.mp4`
-
-### S07 · Another interpretation
-
-- **Implementation and art** `PageTurn` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), with inline SVG corner rules and ornament. The stock paper surface and grain are programmatic.
-- **Visual and engines** `PaperAnimation` turns a parchment page while the Tamil heading fades in.
-- **Transitions and reuse** Enter via paper, exit via crossfade. Change page `colors`, turn duration, border and caption to introduce a new chapter.
-- **Studio/render** `npm run render -- PillayarSuzhi-S07 renders/S07.mp4`
-
-### S08 · The circle
-
-- **Implementation and art** `Forms` with `step={0}` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx). It uses the shared [PillayarSuzhiMark.tsx](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) trace of [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
-- **Visual and engines** The loop's mask closes on the shared drafting field. `KineticTypography` captions the narrator's interpretation of the circle without beginning or end.
-- **Transitions and reuse** Crossfade in and out, with the same symbol placement into S09. Recolor the active portion via `emphasis` or apply the common-viewBox technique to another staged diagram.
-- **Studio/render** `npm run render -- PillayarSuzhi-S08 renders/S08.mp4`
-
-### S09 · The expanding curve
-
-- **Implementation and art** `Forms` with `step={1}` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx) and the [shared mark](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) traced from [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
-- **Visual and engines** The loop holds while the outer curve grows into its lower bend. The SVG silhouette retains the same coordinates. `KineticTypography` describes the action expanding through divine grace.
-- **Transitions and reuse** Crossfade from S08 to S09 and on to S10. Use the same layout, change the active mask, color and caption, and retain the earlier portion for continuity in another explanation.
-- **Studio/render** `npm run render -- PillayarSuzhi-S09 renders/S09.mp4`
-
-### S10 · The straight extension and completed mark
-
-- **Implementation and art** `Forms` with `step={2}` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx) and the [shared mark](../src/episodes/001-pillayar-suzhi/artwork/PillayarSuzhiMark.tsx) traced from [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg).
-- **Visual and engines** The connected horizontal extension draws out. The two lower bars then complete the silhouette. `KineticTypography` captions uninterrupted continuation and the scene recaps the three concepts. The bars carry no separate interpretation in the script.
-- **Transitions and reuse** Crossfade in and out. Tune extension, bar and recap cues in `Forms`. Future multi-part art can update an SVG mask and then recap while keeping the completed form on screen.
-- **Studio/render** `npm run render -- PillayarSuzhi-S10 renders/S10.mp4`
-
-### S11 · From seed to plant
-
-- **Implementation and art** `Effort` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), and [Growth.tsx](../src/episodes/001-pillayar-suzhi/artwork/Growth.tsx) for the programmatic landscape, seed, roots, stem and leaves.
-- **Visual and engines** `ShapeAnimation` traces roots and stem, `LayeredIllustration` reveals and scales the leaves, `AmbientEffects` lights the scene, and `KineticTypography` presents the message about continuing effort.
-- **Transitions and reuse** Crossfade in and out. `Growth` takes `seconds` for ambient duration and `beat` for root, stem and leaf cues. Adjust the path and leaf data in a new illustration variant for other growth stories.
-- **Studio/render** `npm run render -- PillayarSuzhi-S11 renders/S11.mp4`
-
-### S12 · Farewell and engagement
-
-- **Implementation and art** `Closing` and `Engagement` in [scenes.tsx](../src/episodes/001-pillayar-suzhi/scenes.tsx), the evening room and table in [Coffee.tsx](../src/episodes/001-pillayar-suzhi/artwork/Coffee.tsx), the brass cup and davara in [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx), and inline Like and Subscribe icons.
-- **Visual and engines** `LayeredIllustration` moves the evening setting and the coffee set. The set sits on the right with softened highlights and slower steam. `KineticTypography` reveals farewell text. Frame-driven opacity and translation bring in the engagement icons and labels.
-- **Transitions and reuse** Enter via crossfade, exit via crossfade to the optional branding outro. Change the farewell, call-to-action labels and their entrance cues for a future episode. Adjust the set's scale, placement and lighting independently of the text.
-- **Studio/render** `npm run render -- PillayarSuzhi-S12 renders/S12.mp4`
-
-## Generations scene catalog
-
-Episode 02 (`002-generations`) uses the shared `cinematic` theme at 1920 × 1080, with the supplied [narration.mp3](../public/episodes/002-generations/narration.mp3) at source speed and zero offset. [Scene cues](../src/episodes/002-generations/audio-sync/cue-scenes.json) own frame rate and approved scene boundaries. [Visual cues](../src/episodes/002-generations/audio-sync/visual-cues.json) anchor the picture beats.
-
-### S01 · Time Machine opening
-
-- **Implementation** [S01Opening.tsx](../src/episodes/002-generations/scenes/S01Opening.tsx) composes eight overlapping beat `Sequence`s inside one full-bleed `<svg>` and mounts the narration with `<Audio>`. A local `Beat` wrapper fades each overlay in and out inside its own window for the crossfades.
-- **Structural contract** Every visual layer is SVG, so each `Sequence` sets `layout="none"`. Otherwise Remotion wraps the children in an `AbsoluteFill` `<div>`, which invalidates the SVG subtree and leaves only the stage background.
-- **Beats** Workshop and hero reveal, the Pillayar Suzhi callback, mechanical activation over the control-panel plate, letter-writing nostalgia, the WhatsApp blue-tick exchange, the bilingual generations title, the technology/tradition/culture montage, and a departure vortex with a reverse clock and a year selector landing on 1928.
-- **Components and art** [components/](../src/episodes/002-generations/components/) holds the beat components. Raster plates come from the [time-machine artwork](../public/episodes/002-generations/artwork/time-machine/): `gen-tm-02-workshop.png` (opaque workshop), `gen-tm-03-hero.png` (RGBA hero cutout) and `gen-tm-04-control-panel.png` (opaque panel). The callback reuses the EP01 [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg). Load raster paths with `staticFile()`.
-- **Studio/render** `npm run render -- Generations-S01 renders/002-generations/Generations-S01-preview.mp4`
-
-### S02–S04 · Analog generations
-
-| Studio ID | Scene source and visuals |
-| --- | --- |
-| `Generations-S02` | [S02SilentGeneration.tsx](../src/episodes/002-generations/scenes/S02SilentGeneration.tsx) combines Tamil village, trade and courtyard plates with isolated farmer, potter, tool and elder layers, then uses editable newspaper and letter artwork with a period radio. |
-| `Generations-S03` | [S03BabyBoomers.tsx](../src/episodes/002-generations/scenes/S03BabyBoomers.tsx) stages town and family plates, three animated career cards, an editable telegram, a period radio and a CRT screen over the family television plate. |
-| `Generations-S04` | [S04GenerationX.tsx](../src/episodes/002-generations/scenes/S04GenerationX.tsx) stages the living room and editable CRT, preserves the original VCR-to-mobile technology pan, and uses campus, office and workshop artwork with animated milestone cards. |
-
-- [SceneCanvas](../src/episodes/002-generations/components/SceneCanvas.tsx) hosts the full-bleed SVG and trims narration to each isolated scene's source frame interval. The integration cut switches off scene-local audio via `withAudio`.
-- [GenerationTitle](../src/episodes/002-generations/components/GenerationTitle.tsx) supplies title and badge layouts. The title's optional `yearPlate` controls the year card background and defaults to `accentDeep`. [PeriodFigure](../src/episodes/002-generations/components/PeriodFigure.tsx) supplies posed faceless SVG figures. [TimeMachineTransition](../src/episodes/002-generations/components/TimeMachineTransition.tsx) reuses the portal and year selector for short cohort handoffs.
-- [AnalogArtwork.tsx](../src/episodes/002-generations/components/AnalogArtwork.tsx) supplies the episode’s `ArtworkShot`, `ArtworkBox` and `PlateScreen`. Select `village`, `town` or `home` grades. `ArtworkShot` takes a registered `assetId`, `camera` options from `SceneCanvas` (`seconds`, `focusX`, `focusY`, `zoomFrom`, `zoomTo`, `easing`), a `fallback` and optional SVG overlays that follow the camera. Marked plates retain their full bounds. `ArtworkBox` fits fixed SVG coordinates and supports a fallback for an absent image. `PlateScreen` clips editable SVG overlays to the specified screen polygon.
-- [Analog cue starts](../src/episodes/002-generations/audio-sync/analog-cues.ts) convert the refined editorial picture cues to local frames. The [storyboard](../src/episodes/002-generations/STORYBOARD.md#remotion-review) lists the focused analog render commands.
-
-### S05–S10 · Digital Era and conclusion
-
-| Studio ID | Scene source and visuals |
-| --- | --- |
-| `Generations-S05` | [S05Millennials.tsx](../src/episodes/002-generations/scenes/S05Millennials.tsx) stages period home, rooftop and startup plates with editable CRT, dial-up, keypad handset and satellite television. |
-| `Generations-S06` | [S06GenerationZ.tsx](../src/episodes/002-generations/scenes/S06GenerationZ.tsx) combines lifestyle, study and office plates with editable phone, social, study, banking, UPI and overseas work graphics. |
-| `Generations-S07` | [S07GenerationAlpha.tsx](../src/episodes/002-generations/scenes/S07GenerationAlpha.tsx) uses home and lab plates with touch learning, streaming, AI, an isolated VR headset and a controllable robotic arm. |
-| `Generations-S08` | [S08ReturnToPresent.tsx](../src/episodes/002-generations/scenes/S08ReturnToPresent.tsx) returns through the workshop portal and console, then holds on the Beta family with editable cohort dates and future question. |
-| `Generations-S09` | [S09Reflection.tsx](../src/episodes/002-generations/scenes/S09Reflection.tsx) keeps the courtyard family in view over notebook, tablet, choice, kolam and habit motifs. |
-| `Generations-S10` | [S10Closing.tsx](../src/episodes/002-generations/scenes/S10Closing.tsx) returns to the workshop for the Tamil prompts, engagement graphics, teaser and optional official circular mark over the farewell. |
-| `Generations-Content` | S01–S10 at their original source offsets with one continuous narration track and the approved farewell hold. [Canonical content timing](../src/episodes/002-generations/timing.ts) |
-| `Generations-Episode` | Branded production cut with the same content and both official clips. [Composition](../src/episodes/002-generations/Episode.tsx) · [Shared branding timing](../src/utils/production-branding.ts) |
-
-The [KWK-02F.1 production workflow](../src/episodes/002-generations/KWK-02F-FINAL-PRODUCTION-REPORT.md#production-workflow) records the branded render command and join checks.
-
-- [DigitalScene](../src/episodes/002-generations/components/DigitalScene.tsx) stages contained original plates and named cue sequences. The foreground graphics move independently of the plates. A registered plate that fails to load falls back to vector scenery. [Digital cue windows](../src/episodes/002-generations/audio-sync/digital-cues.ts) derive scene-local frames and primary artwork from the cue and mapping files.
-- [DigitalDevices](../src/episodes/002-generations/components/DigitalDevices.tsx) provides SVG CRT, handset, phone, tablet, laptop and TV shells that accept editable SVG screen contents. Screen tiles and tap rings are also reusable inside the episode. The return reuses the opening's workshop, control panel, portal and year selector.
-- [Artwork registry](../src/episodes/002-generations/artwork/artwork-registry.json) records source, usage, marks and limitations for all 46 master-pack originals under [Episode 02 public artwork](../public/episodes/002-generations/artwork/README.md). The 12 Digital Era plates are used with their original bounds. The [cue-to-asset map](../src/episodes/002-generations/audio-sync/cue-artwork-map.json) records the actual picture, raster assets and repository dependencies per cue.
-- The S05–S10 previews accept `withAudio: false` and a `theme` object with optional `background`, `surface`, `accent` and `foreground` colors. The full cut takes those same theme overrides keyed by scene ID. S10 and the full cut accept `showClosingMark: false`. For example, use `{"theme":{"S10":{"accent":"#91e6e1"}},"showClosingMark":false}` in the full cut's Studio inputs. [Diagnostic still command](../src/episodes/002-generations/STORYBOARD.md#remotion-review)
+- **S01 Time Machine opening:** [S01Opening.tsx](../src/episodes/002-generations/scenes/S01Opening.tsx) composes eight overlapping beat `Sequence`s inside one full-bleed `<svg>`, with narration via `<Audio>` and a local `Beat` wrapper for crossfades. Every visual layer is SVG, so each `Sequence` sets `layout="none"`; otherwise Remotion's `AbsoluteFill` wrapper invalidates the SVG subtree. Beats: workshop/hero, Pillayar Suzhi callback, mechanical activation, letter nostalgia, WhatsApp ticks, bilingual title, technology/tradition/culture montage, departure vortex with reverse clock and 1928 landing. Plates: `gen-tm-02-workshop.png`, `gen-tm-03-hero.png` (RGBA), `gen-tm-04-control-panel.png` from [time-machine artwork](../public/episodes/002-generations/artwork/time-machine/). Render `Generations-S01`.
+- **S02–S04 analog:** `Generations-S02` [S02SilentGeneration.tsx](../src/episodes/002-generations/scenes/S02SilentGeneration.tsx) village/trade/courtyard plates, isolated farmer/potter/tool/elder layers, editable newspaper, letter, radio. `Generations-S03` [S03BabyBoomers.tsx](../src/episodes/002-generations/scenes/S03BabyBoomers.tsx) town/family plates, career cards, telegram, radio, CRT. `Generations-S04` [S04GenerationX.tsx](../src/episodes/002-generations/scenes/S04GenerationX.tsx) living room, editable CRT, VCR-to-mobile pan, campus/office/workshop art, milestone cards.
+- **S05–S10 digital:** `Generations-S05` [S05Millennials.tsx](../src/episodes/002-generations/scenes/S05Millennials.tsx) home/rooftop/startup plates with CRT, dial-up, keypad, satellite TV. `Generations-S06` [S06GenerationZ.tsx](../src/episodes/002-generations/scenes/S06GenerationZ.tsx) lifestyle/study/office plates with phone, social, banking, UPI, overseas work. `Generations-S07` [S07GenerationAlpha.tsx](../src/episodes/002-generations/scenes/S07GenerationAlpha.tsx) home/lab plates, touch learning, streaming, AI, VR headset, robotic arm. `Generations-S08` [S08ReturnToPresent.tsx](../src/episodes/002-generations/scenes/S08ReturnToPresent.tsx) returns through the portal, holds on the Beta family. `Generations-S09` [S09Reflection.tsx](../src/episodes/002-generations/scenes/S09Reflection.tsx) courtyard family with notebook/tablet/kolam motifs. `Generations-S10` [S10Closing.tsx](../src/episodes/002-generations/scenes/S10Closing.tsx) workshop, Tamil prompts, engagement, teaser, optional circular mark. `Generations-Content` assembles S01–S10 with continuous narration and the farewell hold ([timing](../src/episodes/002-generations/timing.ts)); `Generations-Episode` is the branded cut ([composition](../src/episodes/002-generations/Episode.tsx)).
+- **Shared components:** [SceneCanvas](../src/episodes/002-generations/components/SceneCanvas.tsx) hosts full-bleed SVG and trims narration per scene; the integration cut disables scene audio via `withAudio`. [GenerationTitle](../src/episodes/002-generations/components/GenerationTitle.tsx) (optional `yearPlate`, default `accentDeep`), [PeriodFigure](../src/episodes/002-generations/components/PeriodFigure.tsx) and [TimeMachineTransition](../src/episodes/002-generations/components/TimeMachineTransition.tsx) provide titles, figures and cohort handoffs. [AnalogArtwork.tsx](../src/episodes/002-generations/components/AnalogArtwork.tsx) supplies `ArtworkShot` (registered `assetId`, camera options, fallback, camera-following overlays), `ArtworkBox` and `PlateScreen` with `village`/`town`/`home` grades. [DigitalScene](../src/episodes/002-generations/components/DigitalScene.tsx) stages plates and cue sequences with vector fallbacks; [DigitalDevices.tsx](../src/episodes/002-generations/components/DigitalDevices.tsx) provides CRT, handset, phone, tablet, laptop and TV shells with editable screens.
+- **Cue and artwork sources:** [Analog cue starts](../src/episodes/002-generations/audio-sync/analog-cues.ts), [digital cue windows](../src/episodes/002-generations/audio-sync/digital-cues.ts), [visual cues](../src/episodes/002-generations/audio-sync/visual-cues.json), [artwork registry](../src/episodes/002-generations/artwork/artwork-registry.json) (46 master-pack originals), [cue-to-asset map](../src/episodes/002-generations/audio-sync/cue-artwork-map.json). The [storyboard](../src/episodes/002-generations/STORYBOARD.md#remotion-review) lists focused render commands.
+- **Props:** S05–S10 previews accept `withAudio: false` and a `theme` with optional `background`, `surface`, `accent`, `foreground`; the full cut takes theme overrides by scene ID. S10 and the full cut accept `showClosingMark: false`. Example: `{"theme":{"S10":{"accent":"#91e6e1"}},"showClosingMark":false}`.
 
 ## Reusable filter coffee artwork
 
-[src/illustrations/FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) exports `FilterCoffeeSet`, `FilterCoffeeSetProps` and `FilterCoffeePalette`. The component is a native SVG group. Mount it inside an SVG or as SVG content in `LayeredIllustration`. The position anchors the underside of the davara. Leave vertical space above the tumbler for steam and horizontal space for the soft tabletop shadow. At scale 1 the davara is about 300 SVG units wide.
+[src/illustrations/FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) exports `FilterCoffeeSet`, `FilterCoffeeSetProps` and `FilterCoffeePalette`. It is a native SVG group; mount it inside an SVG or as SVG content in `LayeredIllustration`. Position anchors the davara underside. Leave vertical space for steam and horizontal space for the tabletop shadow. At scale 1 the davara is about 300 SVG units wide.
 
-| Property | Default | How to use it |
+| Property | Default | Use |
 | --- | --- | --- |
-| `material` | `"polishedBrass"` | Use `"agedBrass"` for muted golden tones or `"copper"` for a warmer reddish finish. |
-| `palette` | Material palette | Supply any subset of `darkMetal`, `midMetal`, `gold`, `lightMetal`, `specular`, `coffee`, `crema`, `foam`, `steam` and `shadow`. |
-| `coffeeLevel`, `froth` | `0.83`, `0.5` | Values from 0 to 1. A level of 0 leaves the tumbler empty and suppresses steam. Froth controls the foam ribbons and bubble density. |
-| `steamIntensity`, `steamOpacity`, `steamSpeed` | `0.75`, `0.66`, `1` | Intensity controls visible strands. Opacity controls their transparency. Speed is a nonnegative multiplier for their frame-driven motion. |
-| `highlightIntensity`, `shadowIntensity` | `0.78`, `0.76` | Values from 0 to 1. Tune the specular accents and the contact shadows for the scene lighting. |
-| `position`, `scale` | `[0, 0]`, `1` | Set the anchor in parent SVG units and apply uniform scaling to the artwork, steam and shadow. |
-| `duration` | `4` seconds | Sets the steam lifetime and caps the reveal duration. The coffee set holds after its reveal. |
-| `reveal`, `revealDuration` | `"none"`, `0.65` seconds | Use `"fade"` for opacity only or `"settle"` for a fade and slight downward motion. Timing starts at the local frame zero. |
+| `material` | `"polishedBrass"` | `"agedBrass"` muted gold, `"copper"` warm red. |
+| `palette` | Material palette | Any subset of `darkMetal`, `midMetal`, `gold`, `lightMetal`, `specular`, `coffee`, `crema`, `foam`, `steam`, `shadow`. |
+| `coffeeLevel`, `froth` | `0.83`, `0.5` | 0–1. Level 0 empties the tumbler and suppresses steam; froth controls foam ribbons/bubbles. |
+| `steamIntensity`, `steamOpacity`, `steamSpeed` | `0.75`, `0.66`, `1` | Strand visibility, transparency, nonnegative motion multiplier. |
+| `highlightIntensity`, `shadowIntensity` | `0.78`, `0.76` | 0–1 specular accents and contact shadows. |
+| `position`, `scale` | `[0, 0]`, `1` | Anchor in parent SVG units; uniform scale for art, steam, shadow. |
+| `duration` | `4` seconds | Steam lifetime and reveal cap; the set holds after reveal. |
+| `reveal`, `revealDuration` | `"none"`, `0.65` seconds | `"fade"` or `"settle"` from local frame zero. |
 
 ```tsx
-import { FilterCoffeeSet } from "./illustrations/FilterCoffeeSet";
-
-export function Example() {
-  return <svg viewBox="0 0 960 540" width="100%" height="100%">
-    <FilterCoffeeSet position={[620, 425]} />
-  </svg>;
-}
+<svg viewBox="0 0 960 540" width="100%" height="100%">
+  <FilterCoffeeSet position={[620, 425]} material="agedBrass" coffeeLevel={0.7} froth={0.35}
+    steamIntensity={0.5} duration={6} reveal="settle" revealDuration={0.9} />
+</svg>
 ```
 
-For a long, quiet entrance on muted brass, pass these props inside the same SVG.
+In Studio, `PillayarSuzhi-S01` shows the morning table and `PillayarSuzhi-S12` the evening sign-off. In a new episode, add the group to the scene SVG and tune position/scale for the safe area; the scene owns layout and narration.
 
-```tsx
-import { FilterCoffeeSet } from "./illustrations/FilterCoffeeSet";
+## Branding and visual styles
 
-export function Example() {
-  return <svg viewBox="0 0 960 540" width="100%" height="100%">
-    <FilterCoffeeSet position={[620, 425]} material="agedBrass" palette={{ steam: "#fff5de" }}
-      coffeeLevel={0.7} froth={0.35} highlightIntensity={0.6} steamIntensity={0.5}
-      steamOpacity={0.48} steamSpeed={0.7} duration={6} reveal="settle" revealDuration={0.9} />
-  </svg>;
-}
-```
+- **Channel branding:** [public/branding/](../public/branding/) holds `logo.png`, `logo-circular.png`, `watermark.png`, `intro.mp4`, `outro.mp4`, supplied by the developer. [Branding.tsx](../src/components/Branding.tsx) renders optional images/video; the episode owns placement, fallback and timing. No separate licence record exists for this media or its embedded audio.
+- **Theme presets:** `parchment`, `neutral`, `cinematic` in [theme.ts](../src/theme/theme.ts); `resolveTheme(preset, overrides)` merges without mutating. Pillayar Suzhi's brown-and-gold expansion palette is episode-local. A whole-episode palette contract is a P1 engine proposal.
+- **Animation styles:** the seven named styles above, plus stroke and paper presets.
+- **Tamil type:** bundled Noto Sans/Serif Tamil with OFL notices. Tag DOM text `lang="ta"`, inspect real renders, and never bake Tamil into generated artwork.
 
-In Studio choose **PillayarSuzhi-S01** for the morning table or **PillayarSuzhi-S12** for the evening sign-off. For a future episode, add the group to your own scene's SVG and adjust its position and scale for the composition's safe area. Leave the surrounding layout and narration to the scene.
+## Mascot (KWK-CH-001)
 
-```sh
-npm exec -- remotion still src/index.ts PillayarSuzhi-S01 renders/kwk04a/PillayarSuzhi-S01-filter-coffee-1080p.png --frame=90
-npm exec -- remotion still src/index.ts PillayarSuzhi-S12 renders/kwk04a/PillayarSuzhi-S12-filter-coffee-1080p.png --frame=90
-```
+The silent animated co-host of Koffee with Kamala. The name is deferred; `KWK-CH-001` and `CC01` are working identifiers. [Architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001) owns the component, registry and extraction design. Full evidence: [identity record](KWK-10B3-canonical-mascot-identity.md), [G1 approval record](KWK-10B3-G1-approval-record.md), [component plan](KWK-10C-component-asset-plan.md).
+
+### Canonical identity 1.0.0
+
+**Visual identity approved by the developer; G1 administrative record NOT closed; review-only runtime reconstruction implemented (KWK-10C.3), G2 not opened.**
+
+An original anthropomorphic **South Indian filter-coffee tumbler nested with a davara**, warm golden brushed brass, expressive brown eyes, gentle smile, two curved arms with rounded hands, two short legs with rounded metallic feet, visible coffee and foam, elegant curling steam. The developer selected **Filter Coffee Classic**, then **Faithful Recreation**, then accepted the standalone master reference. No further redesign is authorized.
+
+Permanent anchors (a change creates a new identity version and needs new approval): (1) object metaphor, not a Western mug/paper cup/tea cup/chai glass; (2) compact rounded silhouette with wide davara base and taller face-bearing tumbler; (3) exactly two large eyes, two upper and two lower lids, two brows, one flexible mouth, soft cheeks; (4) two arms with hands and two short legs with feet, no extra/missing limbs; (5) warm brushed brass, cream, coffee brown material family, not ceramic/glass/terracotta/plastic; (6) brass-gold/amber/cream/coffee palette family that episode accents surround but never replace; (7) two or three tapered curling steam strands clearing the face; (8) warm, curious, attentive, gently playful, encouraging, silent personality.
+
+The davara is an identity companion, separately layered front and back; merging it into the tumbler or replacing the nesting with a handle is a permanent-anchor change. Performance may squash/stretch around the ground anchor (rest silhouette ±5%), tilt, sway, bounce, breathe, rotate arms, swap hand shapes, rotate legs, blink and morph expressions, vary steam, and offset the davara slightly.
+
+Prohibited: different object metaphor/beverage, eye/face/limb count, material family, face structure, steam signature, age drift, baked text/logo/watermark, unapproved religious or caste markers, copying a real person or copyrighted character. An episode may change lighting/grade/vignette/contact shadow, costume or approved prop, placement/scale/camera/depth/background/occlusion, approved pose/gesture/expression and steam intensity, but not the identity anchors. `identityVersion` is `1.0.0`; the `v01` reference directory is the asset generation. Permanent-anchor changes increment MAJOR, compatible refinements MINOR, corrected drawings PATCH.
+
+Provisional measurements (not approved anchors): saturation subject bbox 544 × 575 at `(243, 312)`, silhouette aspect ≈ 0.946, horizontal centre ≈ `x=0.503`, ground line ≈ `y=886` (0.865 normalized), body height ≈ 56% of canvas. The 10C.2 remeasurement at saturation > 0.30 gave 545 × 575 at `(243, 312)`, within 1 px. Proposed design space `0 0 400 400`, ground anchor near `(200, 360)`; exact anchors are authored in KWK-10C and approved at G2.
+
+### Reference provenance and approval
+
+| Field | Record |
+| --- | --- |
+| Original / canonical copy | `public/branding/KWK Mascot Reference.png` (unchanged) / `public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png` |
+| Metadata | `KWK-CH-001-master-reference-v01.json` beside the copy |
+| Format / size | 1024 × 1024 PNG, 8-bit RGBA, fully opaque, 1,457,446 bytes |
+| SHA-256 | `eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4` |
+| Provider / history | Gemini (developer-stated). C2PA action chain only: Google Generative AI → SynthID → ingredient → visible watermark → PNG. No prompt, seed, model version, settings or date. |
+| Watermark | Present per C2PA, preserved, never removed/cropped/concealed. Runtime derivatives must not contain it. |
+| Rights | **Unresolved.** Creator, owner, licence and permitted uses unrecorded. Do not assume the developer owns the generated image. |
+| Approval | Visual identity approved; G1 record unsigned. Evidence is the developer's KWK-10B.3 instruction; no signed score sheet or approval artifact was supplied. Reviewer name and date are unrecorded. |
+
+**G1 closure checklist:** 1 of 10 satisfied. Open: named reviewer; date; completed rubric or signed rationale; visual-appeal floor or written override; Tamil cultural note or written `needs-review`; rights/provenance (creator, owner, licence, permitted uses); watermark disposition; no unresolved critical defect; signed `approved` decision. Selected concept and reference hash are recorded. The rubric treats a watermark as an automatic fail unless the developer determines a provider mark on a reference-only master is not a concept defect or supplies another master. No scores, cultural clearance or licensing were invented. G1 allows reference intake, identity documentation, provenance, preparation planning and review; it does not allow a production-readiness claim, runtime assets depending on unresolved rights, or KWK-10C implementation. The 10C.2 preparation proceeded on the developer's explicit instruction; no approval is implied.
+
+**Legacy prototypes:** all 22 files under [public/shared/mascot/](../public/shared/mascot/) remain byte-identical `legacy-prototype` material (V1 sprites and sheets, V2 pose pack, V3 partial layers). Not a rig, not canonical, not wired into a composition. The KWK-10B.1 hash ledger is in Git history. Useful ideas: exact-canvas davara front layer, separate hand, bottom-centre anchor, manifest flags, version isolation.
+
+### Component preparation (KWK-10C.2)
+
+**Preparation complete, pending human review; G1 open; G2 not opened.** No semantic role, anchor or z-order is assigned to these candidate plates. KWK-10C.3 has since produced a review-only runtime reconstruction from the neutral plate and the clean body (below); no G2 approval is implied.
+
+Three developer-supplied 1024 × 1024 opaque RGBA sheets were prepared: [`mascot-v1-body-clean.png`](../public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-body-clean.png) `1bc2a0d2…`, [`mascot-v1-vessel-components.png`](../public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-vessel-components.png) `938857ec…`, [`mascot-v1-rig-details.png`](../public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-rig-details.png) `219ce548…` (full hashes in the manifest). Origin, prompt, provider, model and rights are unrecorded. They are not the canonical reference and this was not reference-aligned extraction. No image generation ran. Byte-identical copies are in `v01/source/`; originals remain in [public/branding/mascot_assets/](../public/branding/mascot_assets/).
+
+Method: Lab-distance matte from a quadratic 24 px-border background with saturation boost (`lo=3.0`, `hi=10.0`, `satBoost=0.15`, `close=2`, `feather=0.5`); 8-connected regions at alpha > 0.02 seeded by core boxes at alpha > 0.5; full 1024 × 1024 RGBA plates in source coordinates, source RGB preserved; no colour decontamination; source soft edge/shadow stay in the plate alpha. Faint regions outside surveyed parts are residual marks. IDs are provisional `CC01-PREP-<SHEET>-<NN>`.
+
+**Prepared inventory:** 15 plates under [`v01/prep/parts/`](../public/shared/mascot/characters/KWK-CH-001/v01/prep/parts/) (1 body, 4 vessel, 10 rig), **1,562,622 bytes**. Core bbox is `[x, y, width, height]` at alpha > 0.5.
+
+| Asset ID | Sheet | Core bbox | Core px | Bytes |
+| --- | --- | --- | ---: | ---: |
+| `CC01-PREP-BODY-01` | body-clean | 275, 307, 475, 471 | 168,049 | 285,275 |
+| `CC01-PREP-VESSEL-01` | vessel-components | 106, 104, 299, 312 | 70,036 | 124,377 |
+| `CC01-PREP-VESSEL-02` | vessel-components | 590, 171, 355, 226 | 59,281 | 108,636 |
+| `CC01-PREP-VESSEL-03` | vessel-components | 74, 690, 364, 229 | 49,706 | 95,777 |
+| `CC01-PREP-VESSEL-04` | vessel-components | 597, 689, 342, 153 | 41,203 | 102,866 |
+| `CC01-PREP-RIG-01` | rig-details | 242, 306, 547, 581 | 200,466 | 372,477 |
+| `CC01-PREP-RIG-02` | rig-details | 65, 311, 219, 179 | 38,731 | 78,894 |
+| `CC01-PREP-RIG-03` | rig-details | 309, 92, 201, 173 | 34,560 | 75,772 |
+| `CC01-PREP-RIG-04` | rig-details | 65, 92, 201, 173 | 34,512 | 72,742 |
+| `CC01-PREP-RIG-05` | rig-details | 734, 341, 241, 132 | 31,320 | 66,442 |
+| `CC01-PREP-RIG-06` | rig-details | 84, 556, 142, 373 | 27,052 | 72,896 |
+| `CC01-PREP-RIG-07` | rig-details | 829, 792, 147, 172 | 13,450 | 37,912 |
+| `CC01-PREP-RIG-08` | rig-details | 633, 792, 128, 179 | 12,957 | 36,143 |
+| `CC01-PREP-RIG-09` | rig-details | 815, 131, 145, 66 | 4,357 | 16,405 |
+| `CC01-PREP-RIG-10` | rig-details | 586, 131, 146, 66 | 4,336 | 16,008 |
+
+Full hashes, full/soft bboxes, alpha statistics, colour means, shape neighbours and residual marks are in the manifest. Shape-similarity hints (normalized alpha NCC, not semantic): RIG-09/10 0.991 mirrored, RIG-03/04 0.982 mirrored, RIG-07/08 0.874 mirrored, BODY-01/VESSEL-01 0.803.
+
+**Recomposition:** all 762,288 core pixels covered exactly once (body 164,754; vessel 212,848; rig 384,686); uncovered 0, overlap 0, core max channel difference 0. Edge max difference 11/16/16 (body/vessel/rig); background mean difference 1.493/0.298/0.661 from the fitted background versus the sheet's subtle gradient, not part errors. Indicative silhouette IoU after box normalization: 0.661 body, 0.180 vessel, 0.439 rig; the last two are parts layouts, not identity scores. Previews are Git-ignored under `renders/kwk10c2/prepare/`.
+
+**Manifest/validation:** [`v01/prep/manifest.json`](../public/shared/mascot/characters/KWK-CH-001/v01/prep/manifest.json), schema `kwk-mascot-component-prep/1`, records reference/source hashes, matte parameters, per-part hashes/dimensions/alpha/colour/shape neighbours, residual marks, recomposition metrics and pipeline hashes. [`tests/mascot-components.test.ts`](../tests/mascot-components.test.ts) has six tests for IDs/paths/containment, PNG IHDR (1024 × 1024, 8-bit RGBA), hashes/sizes/source hashes, anchor/z-order fields, per-sheet sequence, exact coverage/zero overlap/residual marks, and davara/hand invariants. `npm run typecheck` passed; `npm test` passed 60 tests in 11 files; `git diff --check` passed. Reproduce with `python renders/kwk10c2/prepare.py` and `node --test tests/mascot-components.test.ts`; Pillow and NumPy are local, not repository dependencies. Scripts stay in Git-ignored `renders/kwk10c2/` and their hashes are in the manifest.
+
+**Open reconstruction tasks:** G1 closure; human review of all 15 plates (assign roles, then anchors and z-order); decide whether RIG-02–05 are rig parts or detail panels; separate/accept baked shadows and decontaminate edge colour if needed; confirm davara front/back split and occlusion; decide whether to continue with these sheets or use reference-aligned extraction. KWK-10C.3 implemented the runtime reconstruction below; G2 remains the decision point.
+
+### Runtime reconstruction (KWK-10C.3)
+
+**Implemented · review-only · G2 not opened.** The first working Remotion implementation of KWK-CH-001 lives in [src/mascot/](../src/mascot/) and is registered as **KWK-Mascot-Neutral** and **KWK-Mascot-RigDemo** (1920 × 1080, 30 FPS; 6 s and 12 s). It is a hybrid 2.5D component: layered raster plates at reference-space anchors plus procedural eyelids, steam and contact shadow.
+
+| Item | Record |
+| --- | --- |
+| Registry | [`src/mascot/mascot-registry.json`](../src/mascot/mascot-registry.json), schema `kwk-mascot-registry/1`, status `review-only`, G2 `not-opened` |
+| Design space | 1024 × 1024 canonical-reference pixels; the 400 × 400 KWK-10A space stays a proposal and is not mixed in |
+| Anchors | 19 required anchors, pixel + normalized (`ground` 512,886 · `rimCenter` 512,332 · `faceCenter` 509,480 · `eyeL` 441,472 · `eyeR` 577,470 · `davaraCenter` 512,721) |
+| Runtime layers | 9 derived RGBA plates, 449,492 bytes total, under [`v01/reconstruction/`](../public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/): base/tumbler, davara back, davara front, two arms, two hands, two legs |
+| Layer order | davara back 10 → tumbler base 30 → legs 55 → davara front 70 → arms 80 → hands 81 → steam 90; shadow 0 |
+| Source authority | `CC01-PREP-RIG-01` neutral complete plate (measured ΔE ≈ 2.8 against the reference); `CC01-PREP-BODY-01` tone-matched fill only where the davara front hides the tumbler |
+| Rest-pose recomposition | mean alpha difference 0.005; mean RGB difference 0.107/255; p99 RGB difference 3.78 on opaque pixels |
+| Rendered check | Neutral still mapped back to reference space: mean ΔE 1.57/1.59, median 0.64, p95 8.13/8.23 on the subject (light/dark backgrounds) |
+| Facial integration | Eyes, brows, mouth and contours come from the neutral plate; the rectangular RIG-02–05 crops are not used. Procedural eyelids blink over the eyes; no rectangular texture seam is introduced |
+| Davara | Front/back are a horizontal rim partition of the neutral plate at y=721 sharing canvas and `davaraCenter`; the front layer can offset during the bounce |
+| Limbs | Arms, hands and legs are binary mask partitions of the neutral plate with shoulder/hand/hip pivots; independently rotatable, no new artwork required |
+| Motion | Frame-driven idle bob/sway/squash, seeded blink schedule, right-arm wave with hand wiggle, davara settle and procedural tapered steam; no wall clock, CSS animation or unseeded randomness |
+
+Known limitations for G2: the tone-matched fill behind the davara front differs from the neutral plate by a ΔE proxy of ~13 and is only visible during a davara offset; the davara split is a horizontal rim partition rather than an independently authored front/back drawing; vessel plates 01–04 and rig plates 02–10 remain semantically unassigned; eyelid anchors are authored estimates from the neutral plate's eye and brow positions; rights remain unresolved.
+
+Review media (Git-ignored): `renders/kwk10c3/KWK-Mascot-Neutral-light.png`, `KWK-Mascot-Neutral-dark.png`, `KWK-Mascot-RigDemo-wave.png`, `KWK-Mascot-RigDemo-wave-light.png`, `KWK-Mascot-RigDemo-blink.png`, `KWK-Mascot-RigDemo-davara.png`, `KWK-Mascot-RigDemo-540p.mp4` (12 s, 960 × 540) and `compare-reference.png` (reference | reconstruction | error panel). Reproduce the derivation with `python renders/kwk10c3/derive.py`; render with `npx remotion still src/index.ts KWK-Mascot-Neutral renders/kwk10c3/KWK-Mascot-Neutral-light.png --frame=30` and `npx remotion render src/index.ts KWK-Mascot-RigDemo renders/kwk10c3/KWK-Mascot-RigDemo-540p.mp4 --scale=0.5`. The derivation pipeline is local Pillow/NumPy, not a repository dependency; its hash is recorded in the registry.
+
+### Artwork generation policy and prompts
+
+The identity is locked; no redesign is authorized. Future identity generation is manual and provider-independent, following the [KWK-09A policy](PRODUCTION_PLAYBOOK.md#7-artwork-production-and-provenance). A canonical prompt object holds subject, period, composition, camera, lighting, palette, style, realism, required detail IDs, reference roles, avoid list, text policy and aspect ratio. Adapters are pure text renderers; provider data belongs on the generation record.
+
+Concept prompt skeleton (fill only approved values): *"An original cute anthropomorphic South Indian filter-coffee tumbler-and-davara character for a Tamil YouTube channel, designed as a silent animated co-host. [CUP FORM], [MATERIAL], [PALETTE], a warm expressive face with two large eyes, soft eyelids, gentle brows, a flexible mouth and subtle cheek blush. [LIMB CONFIGURATION]. A thin curl of steam rises from the coffee surface. KWK Cinematic Semi-Realism v1.0: believable material response, consistent soft studio lighting, contact shadow and cinematic composition, with expressive stylization. Premium animated-film character design, distinctive silhouette, readable at thumbnail size, appealing to adults and children without looking like a children's cartoon. Neutral background, full body, front three-quarter view, generous margin. No text, letters, Tamil script, logo, watermark or signature."*
+
+Avoid list: generated text/Tamil script, logo, watermark, provider mark, emoji/flat clipart, geometric smiley, Western mug, paper cup, tea cup, chai glass, human child, photoreal human skin, robot, puppet, plastic toy, glossy chrome, extra/missing eyes or limbs, melted geometry, duplicated face, inconsistent palette/proportions, busy background, horror, romance, political symbol, unapproved religious symbol, caste marker, stereotypical "exotic India" decoration. Precise religious symbols are composited from approved SVG/TSX in Remotion, never trusted to generative geometry.
 
 ## Asset directory inventory and attribution
 
 | Location | Contents and format | Reuse and attribution |
 | --- | --- | --- |
-| [public/branding/](../public/branding/) | `logo.png`, `logo-circular.png`, `watermark.png`, `intro.mp4`, `outro.mp4`. PNG branding and MP4 clips. | Shared channel branding supplied by the developer. [Branding.tsx](../src/components/Branding.tsx) handles optional images and video. The repository has no separate license record for the branding media or any embedded audio. |
-| [public/fonts/](../public/fonts/) | `NotoSansTamil.ttf` and `NotoSerifTamil.ttf`, with `OFL-NotoSansTamil.txt` and `OFL-NotoSerifTamil.txt`. | Shared Tamil fonts. The [Sans notice](../public/fonts/OFL-NotoSansTamil.txt) and [Serif notice](../public/fonts/OFL-NotoSerifTamil.txt) credit The Noto Project Authors and specify SIL Open Font License 1.1. Load them via [tamilFonts.ts](../src/theme/tamilFonts.ts). |
-| [public/episodes/001-pillayar-suzhi/](../public/episodes/001-pillayar-suzhi/) | [ganesha-golden.jpg](../public/episodes/001-pillayar-suzhi/ganesha-golden.jpg) is the S04 raster source. [pillayar-suzhi-reference.jpg](../public/episodes/001-pillayar-suzhi/pillayar-suzhi-reference.jpg) is the raster reference for the traced mark. [ganesha-om-reference.png](../public/episodes/001-pillayar-suzhi/ganesha-om-reference.png) is S05 visual guidance only. The [narration script PDF](../public/episodes/001-pillayar-suzhi/Koffee%20with%20Kamala%20-%20Pillaiyar%20Suzhi%20Script.pdf) is episode copy. | Episode-specific, developer-supplied. The repository records no creator credit or license grant for the reference images. The Pillayar Suzhi trace reproduces the reference geometry and inherits that attribution and publication-rights question. |
-| [src/episodes/001-pillayar-suzhi/artwork/](../src/episodes/001-pillayar-suzhi/artwork/) | TSX-authored SVG. The Ganesha face is a line study, the Pillayar Suzhi mark is a trace, and `Coffee`, `Growth`, the pen and `PaperGrain` are programmatically authored illustrations. The royal artwork component overlays SVG masks on the JPEG. | Episode-owned implementations that can serve as templates. The Ganesha line study's contextual credit is recorded in the [storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md). Check the underlying reference rights before repurposing source-based artwork. |
-| [public/episodes/002-generations/](../public/episodes/002-generations/) | `narration.mp3` and `artwork/time-machine/` with `gen-tm-02-workshop.png` (opaque 1672 × 941), `gen-tm-03-hero.png` (RGBA 1536 × 1024 hero cutout) and `gen-tm-04-control-panel.png` (opaque 1672 × 941), plus `manifest.json` and a references folder. | Episode-specific, developer-supplied. No creator credit or license record is stored; confirm rights before reuse. The [manifest](../public/episodes/002-generations/artwork/time-machine/manifest.json) records intended usage. |
-| [Episode 02 master-pack artwork](../public/episodes/002-generations/artwork/master-packs/) | 46 original PNGs under `S02` through `S09`, including setting plates, isolated layers and technical references. | Episode-specific, developer-supplied. The [registry](../src/episodes/002-generations/artwork/artwork-registry.json) records reported provenance and the 18 visibly marked Gemini files. Production acceptance is pending. |
-| [src/episodes/002-generations/components/](../src/episodes/002-generations/components/) | TSX/SVG beat components plus `CinematicBackdrop`, which pans and zooms a raster plate full bleed. | Episode-owned implementations. `CinematicBackdrop` is generic enough to promote to `src/components/` if another episode needs it. |
-| [public/assets/illustrations/](../public/assets/illustrations/) and [src/illustrations/](../src/illustrations/) | The shared public illustration directory is empty except for its placeholder. [OrbitStudy.tsx](../src/illustrations/OrbitStudy.tsx) and [FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) draw shared SVG illustrations in code. | Reusable. The current visual SVGs live in TSX paths and primitives. |
-| [public/assets/textures/](../public/assets/textures/) | Empty except for its placeholder. Episode grain comes from [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx), with CSS paper textures in [PaperAnimation.tsx](../src/engines/PaperAnimation.tsx). | The directory is for future reusable texture files. |
-| [public/assets/audio/](../public/assets/audio/) and the [episode media directory](../public/episodes/001-pillayar-suzhi/) | The shared audio directory contains its placeholder. The episode directory contains the supplied [narration MP3](../public/episodes/001-pillayar-suzhi/Pillayar%20Suzhi%20Voice.mp3). The intro and outro MP4s supply their own audio. | The original recording is the source for [KWK-05B transcription and timing review](../src/episodes/001-pillayar-suzhi/KWK-05B.md). See [episode audio setup](../src/episodes/001-pillayar-suzhi/EPISODE.md#narration-and-artwork-review) for the composition inputs. |
-| [renders/](../renders/) | Git-ignored generated output. The local KWK-04 set under `renders/kwk04/` contains `PillayarSuzhi-S04-royal-golden-1080p.mp4`, `PillayarSuzhi-S04-royal-golden-midway-1080p.png`, `PillayarSuzhi-S04-royal-golden-complete-1080p.png` and `PillayarSuzhi-StrokeApproval-1080p.mp4`. | Review artifacts. They can be absent in a fresh checkout. Keep the working images and scenes in the source directories. |
-| [src/components/](../src/components/) and [src/utils/](../src/utils/) | Shared stage, branding, frame timing, Tamil text helpers and video-format configuration. | Reusable in future episodes. |
-| [src/engines/](../src/engines/) | Eight reusable frame-driven engines, including [Transition.tsx](../src/engines/Transition.tsx). | Engine-level controls are shared. The episode [selects the effects](../src/episodes/001-pillayar-suzhi/timing.ts) and [fits the overlaps to the approved pauses](../src/episodes/001-pillayar-suzhi/visual-timing.ts). |
-| [src/theme/](../src/theme/) | Shared [theme presets](../src/theme/theme.ts), [animation palettes](../src/theme/animationStyles.ts) and font loader. | Shared defaults with per-scene overrides. |
+| [public/branding/](../public/branding/) | Channel marks, intro/outro MP4s, mascot master reference. | Developer-supplied branding. [Branding.tsx](../src/components/Branding.tsx) handles optional media. No separate licence record. |
+| [public/shared/mascot/](../public/shared/mascot/) | 22 legacy prototype files (V1 sprites/sheets, V2 poses, V3 parts). | `legacy-prototype`, faces baked in, not a rig. Preserved byte-for-byte, no runtime use. |
+| [v01/reference/](../public/shared/mascot/characters/KWK-CH-001/v01/reference/) | Canonical master reference and metadata. | Approved identity reference, not runtime. Gemini; C2PA and watermark preserved; rights unresolved. |
+| [public/branding/mascot_assets/](../public/branding/mascot_assets/) | Three 1024 × 1024 opaque component sheets. | 10C.2 inputs; origin/prompt/provider/model/rights unrecorded; not canonical. |
+| [v01/source/](../public/shared/mascot/characters/KWK-CH-001/v01/source/) | Byte-identical copies of the three sheets. | Same provenance and rights status. |
+| [v01/prep/](../public/shared/mascot/characters/KWK-CH-001/v01/prep/) | 15 RGBA review plates and `manifest.json`; 1,562,622 bytes. | Unreviewed candidates, not registered runtime assets: no role, anchor or z-order. |
+| [v01/reconstruction/](../public/shared/mascot/characters/KWK-CH-001/v01/reconstruction/) | 9 derived RGBA runtime plates; 449,492 bytes. | Review-only reconstruction from the prepared neutral plate and clean body. No G2 approval; rights unresolved. |
+| [src/mascot/](../src/mascot/) | `mascot-registry.json`, `KWKCh001Mascot.tsx`, `MascotPreviews.tsx`, `mascot-animation.ts`. | Shared mascot runtime and previews. Anchors/registry are the contract; no episode metadata. |
+| [public/fonts/](../public/fonts/) | Noto Sans/Serif Tamil and OFL notices. | Noto Project Authors, SIL OFL 1.1. Load via [tamilFonts.ts](../src/theme/tamilFonts.ts). |
+| [public/episodes/001-pillayar-suzhi/](../public/episodes/001-pillayar-suzhi/) | Ganesha JPEG, mark reference JPG, Om guidance PNG, script PDF, narration MP3. | Episode-specific, developer-supplied. No creator credit or licence grant recorded; the mark trace inherits the reference's attribution/publication question. |
+| [src/episodes/001-pillayar-suzhi/artwork/](../src/episodes/001-pillayar-suzhi/artwork/) | TSX/SVG mark trace, Ganesha line study, coffee, growth, paper, royal masks. | Episode-owned templates. Check underlying reference rights before repurposing. |
+| [public/episodes/002-generations/](../public/episodes/002-generations/) | Narration MP3, Time Machine plates/references, manifest. | Episode-specific, developer-supplied. No creator credit or licence record; confirm rights before reuse. |
+| [Episode 02 master-pack artwork](../public/episodes/002-generations/artwork/master-packs/) | 46 original PNGs (setting plates, isolated layers, technical references). | Episode-specific, developer-supplied. Registry records reported provenance and 18 visibly marked Gemini files; production acceptance pending. |
+| [src/episodes/002-generations/components/](../src/episodes/002-generations/components/) | Beat components and `CinematicBackdrop`. | Episode-owned; `CinematicBackdrop` could be shared if another episode needs it. |
+| [public/assets/illustrations/](../public/assets/illustrations/), [src/illustrations/](../src/illustrations/) | Public placeholder; `OrbitStudy.tsx`, `FilterCoffeeSet.tsx`. | Reusable programmatic SVG. |
+| [public/assets/textures/](../public/assets/textures/) | Placeholder. | Future textures; current grain is in [Paper.tsx](../src/episodes/001-pillayar-suzhi/artwork/Paper.tsx) and CSS in [PaperAnimation.tsx](../src/engines/PaperAnimation.tsx). |
+| [public/assets/audio/](../public/assets/audio/) | Placeholder. | Episode audio lives with its episode. |
+| [renders/](../renders/) | Git-ignored review output. | May be absent in a fresh checkout; keep working scenes in source. |
+| [src/components/](../src/components/), [src/utils/](../src/utils/), [src/engines/](../src/engines/), [src/theme/](../src/theme/) | Shared stage, branding, timing, text, engines, presets and fonts. | Reusable in future episodes with per-scene overrides. |
 
-Creative approval records the developer's acceptance of the visual treatment. Publication clearance for the supplied raster artwork and branding media is a separate check. When adding an asset, record its provider, creator, source and known license or clearance in the owning episode's documentation.
+Creative approval records acceptance of a visual treatment. Publication clearance for supplied raster artwork and branding media is a separate check. When adding an asset, record provider, creator, source and known licence or clearance in the owning episode's documentation.
 
 ## Local narration cue review
 
-Run `npm run review:narration` for the standalone [narration reviewer](../src/narration-review/main.tsx). The [episode input](../src/episodes/001-pillayar-suzhi/narration-review.json) links the original recording, transcript and original script cues. The [KWK-05B transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) is the source for proposed speech intervals and review FPS. The reviewer uses the repository's Noto Sans Tamil font. The [playbook](PRODUCTION_PLAYBOOK.md#3-listening-approval-and-storyboard-timing) covers playback, edits, approval, JSON export and configuration for other episodes.
+Run `npm run review:narration` for the standalone [narration reviewer](../src/narration-review/main.tsx). The [episode input](../src/episodes/001-pillayar-suzhi/narration-review.json) links the original recording, transcript and script cues. The [KWK-05B transcript](../src/episodes/001-pillayar-suzhi/KWK-05B-transcript.json) supplies proposed intervals and review FPS. The reviewer uses the repository Noto Sans Tamil font. See the [playbook](PRODUCTION_PLAYBOOK.md#3-listening-approval-and-storyboard-timing) for playback, edits, approvals, export and other episode configs.
 
 ## Remotion Studio and local rendering
 
-Run from the repository root. The [playbook](PRODUCTION_PLAYBOOK.md#local-setup) covers setup. The [render config](../remotion.config.ts) sets H.264, CRF 17, native scale, one worker and AAC when there is audio. Worked examples use historical paths. Use a fresh filename to preserve approved renders or retained evidence.
+Run from the repository root. [Local setup](PRODUCTION_PLAYBOOK.md#local-setup) covers environment. [remotion.config.ts](../remotion.config.ts) sets H.264, CRF 17, native scale, one worker and AAC when audio exists. Use fresh filenames to preserve approved renders.
 
 ```sh
 npm run studio
 npm run compositions
 npm run render -- StrokeDrawingPreview renders/stroke-drawing.mp4
 npm run render -- PillayarSuzhi-S11 renders/S11.mp4
-```
-
-1. Open the local URL printed by Studio. Select a composition in the left sidebar and scrub the timeline to inspect animation.
-2. Expand **PillayarSuzhi** for S01–S12 and the stroke approval preview. In the composition inputs, adjust `seconds` on individual scene previews. Select **PillayarSuzhiEpisode** for the full narrated cut and its branding inputs. The format previews take `preset` and an optional `theme` override.
-3. Edit component props and cue data in source for engine previews and artwork. The previews use the shared engine APIs directly. The episode cut uses [visual-timing.ts](../src/episodes/001-pillayar-suzhi/visual-timing.ts) and the [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json). See the [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md).
-4. Render an animation with the exact composition ID and an output path. The examples write into `renders/`. Add `--scale=0.5` for a smaller preview, or `--frames=0-59` to sample the first sixty frames of a sufficiently long composition.
-
-These are all **48 registered compositions**. The main registry is [Root.tsx](../src/Root.tsx).
-
-| Group | Registered composition IDs | Use |
-| --- | --- | --- |
-| Reusable engine previews | `StrokeDrawingPreview`, `TypographyPreview`, `ConceptDiagramPreview`, `LayeredIllustrationPreview`, `AmbientEffectsPreview`, `ShapeAnimationPreview`, `PaperAnimationPreview`, `TransitionPreview` | Individual engine demos. Edit [EnginePreviews.tsx](../src/compositions/EnginePreviews.tsx) or [EffectsPreviews.tsx](../src/compositions/EffectsPreviews.tsx) for sample data. |
-| Episode scene previews | `PillayarSuzhi-S01`, `PillayarSuzhi-S02`, `PillayarSuzhi-S03`, `PillayarSuzhi-S04`, `PillayarSuzhi-S05`, `PillayarSuzhi-S06`, `PillayarSuzhi-S07`, `PillayarSuzhi-S08`, `PillayarSuzhi-S09`, `PillayarSuzhi-S10`, `PillayarSuzhi-S11`, `PillayarSuzhi-S12` | Independent scene renders. Use the per-scene commands above. |
-| Generations episode | `Generations-S01`, `Generations-S02`, `Generations-S03`, `Generations-S04`, `Generations-S05`, `Generations-S06`, `Generations-S07`, `Generations-S08`, `Generations-S09`, `Generations-S10`, `Generations-Content`, `Generations-Episode` | Episode 02's ten individual scenes, complete content review and branded production cut. See the [Generations scene catalog](#generations-scene-catalog). |
-| Narrated expansion previews | `PillayarSuzhiExpanded-S01`, `PillayarSuzhiExpanded-S05`, `PillayarSuzhiExpanded-S06`, `PillayarSuzhiExpanded-S08`, `PillayarSuzhiExpanded-S09`, `PillayarSuzhiExpanded-S10`, `PillayarSuzhiExpanded-S12`, `PillayarSuzhiExpansionShowcase` | Seven independent scenes and a continuous 12-scene review showcase. Open **PillayarSuzhiNarrationReview** in Studio. |
-| Complete episode | `PillayarSuzhiEpisode` | Canonical narrated cut with the twelve approved scenes, 29 named nested sequences, and independently optional branding clips. The [episode editing guide](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering) lists the full and focused preview commands. |
-| Landscape and portrait previews | `LandscapePreview`, `PortraitPreview` | The same orbit illustration in two layouts. See [FormatPreview.tsx](../src/compositions/FormatPreview.tsx) and [video.ts](../src/utils/video.ts). |
-| Creative approval previews | `PillayarSuzhiStrokeApproval`, `PillayarSuzhiTransitionPreview` | Handwriting and staged reveals, and the silent KWK-04 transition reel. Use the commands below. |
-| Other Studio compositions | `AnimationShowcase`, `TamilTypographyPreview`, `AnimationTimingPreview` | Combined engine demos, font legibility and deterministic movement. |
-
-```sh
 npm run render -- PillayarSuzhiStrokeApproval renders/kwk04/PillayarSuzhi-StrokeApproval-1080p.mp4
 npm run render:pillayar-preview
 npm run render -- AnimationShowcase renders/animation-showcase.mp4
+npm run render:test
 ```
 
-Use `npm run render:test` for the timing smoke-test clip. For the Windows temporary-directory workaround when the path contains `!`, see [Render locally](ANIMATION-ENGINES.md#render-locally).
+Open the printed URL, select a composition and scrub. **PillayarSuzhi** contains S01–S12 and the stroke approval preview; scene previews take `seconds`. **PillayarSuzhiEpisode** is the full narrated cut with branding inputs. Format previews take `preset` and an optional `theme`. Edit props and cue data in source; previews use shared engine APIs, while the cut uses [visual-timing.ts](../src/episodes/001-pillayar-suzhi/visual-timing.ts) and the [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json). Add `--scale=0.5` for a smaller preview or `--frames=0-59` for an inclusive sample.
+
+These are all **50 registered compositions**. The main registry is [Root.tsx](../src/Root.tsx).
+
+| Group | Registered IDs | Use |
+| --- | --- | --- |
+| Reusable engine previews | `StrokeDrawingPreview`, `TypographyPreview`, `ConceptDiagramPreview`, `LayeredIllustrationPreview`, `AmbientEffectsPreview`, `ShapeAnimationPreview`, `PaperAnimationPreview`, `TransitionPreview` | Individual demos; edit [EnginePreviews.tsx](../src/compositions/EnginePreviews.tsx) or [EffectsPreviews.tsx](../src/compositions/EffectsPreviews.tsx). |
+| Episode scene previews | `PillayarSuzhi-S01` … `PillayarSuzhi-S12` | Independent scene renders. |
+| Generations episode | `Generations-S01` … `Generations-S10`, `Generations-Content`, `Generations-Episode` | Episode 02 scenes, content review, branded cut. |
+| Narrated expansion previews | `PillayarSuzhiExpanded-S01`, `-S05`, `-S06`, `-S08`, `-S09`, `-S10`, `-S12`, `PillayarSuzhiExpansionShowcase` | Seven scenes and a 12-scene showcase; open **PillayarSuzhiNarrationReview**. |
+| Complete episode | `PillayarSuzhiEpisode` | 12 approved scenes, 29 nested sequences, optional branding. |
+| Format previews | `LandscapePreview`, `PortraitPreview` | Same orbit illustration in two layouts. |
+| Creative approval previews | `PillayarSuzhiStrokeApproval`, `PillayarSuzhiTransitionPreview` | Handwriting/staged reveals and the silent KWK-04 transition reel. |
+| Mascot | `KWK-Mascot-Neutral`, `KWK-Mascot-RigDemo` | Review-only KWK-CH-001 reconstruction; 1920 × 1080 at 30 FPS. `background` accepts `light` or `dark`. See [runtime reconstruction](#runtime-reconstruction-kwk-10c3). |
+| Other | `AnimationShowcase`, `TamilTypographyPreview`, `AnimationTimingPreview` | Combined engine demos, font legibility, deterministic movement. |
 
 ### Canonical Pillayar Suzhi episode
 
-The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) serves production and the expansion showcase. The [production registration](../src/episodes/001-pillayar-suzhi/Episode.tsx) enables `includeIntro`, `includeOutro` and `includeMarks` by default. Each video switch can be turned off independently, and the cut adjusts if a clip is absent. The official videos retain their embedded audio. The production cut uses the complete original narration at source speed, with its frame range determined by [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts). The optional `theme` accepts the expansion color overrides listed below. For example, set `{"includeOutro":false,"theme":{"paper":"#f8e8ca","ink":"#613e31"}}` in the production inputs.
+The [narrated cut](../src/episodes/001-pillayar-suzhi/NarratedCut.tsx) serves production and the expansion showcase. [Production registration](../src/episodes/001-pillayar-suzhi/Episode.tsx) enables intro, outro and corner marks by default; each video switch can be turned off and the cut adjusts if a clip is absent. Official videos keep embedded audio. The cut uses the complete narration at source speed, with frames from [visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts). Optional `theme` accepts expansion overrides. Example: `{"includeOutro":false,"theme":{"paper":"#f8e8ca","ink":"#613e31"}}`.
 
-Use the [episode preview commands](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering) to render a full 540p review file or the two 1080p branding handoffs. The generated files live under `renders/kwk05d/`. The [KWK-05D report](../src/episodes/001-pillayar-suzhi/KWK-05D.md) records the verified outputs and four branding modes.
-
-The [KWK-06A production report](../src/episodes/001-pillayar-suzhi/KWK-06A.md) gives the local 1080p export command and delivery checks for the developer-approved master. The production MP4 lives under the Git-ignored `exports/` directory. The developer intentionally skipped KWK-05E and approved the narration at source speed and source gain with the two official clips retaining their embedded audio. See the [KWK-07 archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) for retained assets and the [cleanup plan](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md) for review regeneration commands.
+[Episode preview commands](../src/episodes/001-pillayar-suzhi/EPISODE.md#local-rendering) render a 540p review or the two 1080p branding handoffs under `renders/kwk05d/`. [KWK-05D](../src/episodes/001-pillayar-suzhi/KWK-05D.md) records outputs and four branding modes. [KWK-06A](../src/episodes/001-pillayar-suzhi/KWK-06A.md) gives the approved 1080p export and delivery checks; the master is in Git-ignored `exports/`. KWK-05E was intentionally skipped; narration is approved at source speed and gain with official clips' embedded audio. [KWK-07](../src/episodes/001-pillayar-suzhi/KWK-07.md) covers retained assets; [the cleanup plan](../src/episodes/001-pillayar-suzhi/KWK-07-CleanupPlan.md) covers review regeneration.
 
 ### Narration-driven expansion previews
 
-The [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json) sets the twelve scene intervals. [Visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) defines timing conversion, transitions, picture tails and editable phrase cues. [Expanded scenes](../src/episodes/001-pillayar-suzhi/expanded-scenes.tsx) use 29 named Studio sequences over the shared artwork and registered scene IDs in [visual-previews.tsx](../src/episodes/001-pillayar-suzhi/visual-previews.tsx).
+The [approved cue export](../public/episodes/001-pillayar-suzhi/narration-cues.approved.json) sets twelve scene intervals. [Visual timing](../src/episodes/001-pillayar-suzhi/visual-timing.ts) defines conversion, transitions, tails and phrase cues. [Expanded scenes](../src/episodes/001-pillayar-suzhi/expanded-scenes.tsx) use 29 named sequences over shared artwork and registered IDs in [visual-previews.tsx](../src/episodes/001-pillayar-suzhi/visual-previews.tsx).
 
-| Preview scene | Choreography and reuse |
+| Preview | Choreography |
 | --- | --- |
-| S01 | Greeting and channel, introductory video, thank-you with the existing engagement icons, and a ruled notebook edge for the topic. Uses `Coffee`, `FilterCoffeeSet`, `PaperAnimation` and Tamil typography. |
-| S05 | Single-character question, face and ௐ, viewer-right then viewer-left ears, trunk curl and the settled comparison. The same study paths drive outline and emphasis. |
-| S06 | Three named sounds, individual letters, combined sound, middle position and the Ukāram interpretation. Uses `ConceptDiagram`, the existing Tamil glyph and the shared mark on episode-brown. |
-| S08–S10 | One drafting field holds the same SVG registration. The loop closes, the curve grows from its join and the extension and lower bars complete the mark. S10 gives each recap term its own emphasis. |
-| S12 | Evening coffee returns for reflection, Like, Subscribe, the open next-topic tease and farewell. The farewell holds through the recording tail. |
-| S02, S03, S04, S07, S11 | The showcase includes the notebook, two questions, gold portrait, page turn and growth landscape in the approved cue windows. |
+| S01 | Greeting/channel, intro video, thanks with engagement icons, notebook edge: `Coffee`, `FilterCoffeeSet`, `PaperAnimation`, Tamil type. |
+| S05 | Question, face and ௐ, ears, trunk curl, settled comparison; same paths drive outline and emphasis. |
+| S06 | Three sounds, letters, combined sound, middle position, Ukāram; `ConceptDiagram`, Tamil glyph, shared mark on episode brown. |
+| S08–S10 | One drafting field holds registration: loop closes, curve grows, extension and lower bars complete; S10 emphasizes each recap term. |
+| S12 | Evening coffee, reflection, Like, Subscribe, next-topic tease, farewell through the recording tail. |
+| S02, S03, S04, S07, S11 | Notebook, two questions, gold portrait, page turn and growth landscape in approved cue windows. |
 
-The review compositions default to narration at source speed. Set `narration` to `false` to mute the voice. The showcase also takes `includeIntro`, `includeOutro` and `includeMarks`. Both video switches default to `false`, and the supplied corner marks default to `true`. The optional `theme` object overrides `brown`, `deepBrown`, `cream`, `gold`, `paper`, `paperEdge`, `ink` and `accentInk` in the expansion treatments. For example, use `{"theme":{"paper":"#f8e8ca","ink":"#613e31"}}` in the S08 preview inputs. The cue sheet fixes the durations of these narrated previews. The original scene previews still take `seconds`.
+Review previews default to source-speed narration; set `narration: false` to mute. The showcase takes `includeIntro`, `includeOutro`, `includeMarks` (video switches false, marks true). Optional `theme` overrides `brown`, `deepBrown`, `cream`, `gold`, `paper`, `paperEdge`, `ink`, `accentInk`. The cue sheet fixes durations; original scene previews take `seconds`.
 
 ```powershell
-npm run studio
 npm run render -- PillayarSuzhiExpanded-S06 renders/kwk05c2/PillayarSuzhiExpanded-S06-540p.mp4 --scale=0.5
 npm run render -- PillayarSuzhiExpansionShowcase renders/kwk05c2/PillayarSuzhiExpansionShowcase-540p.mp4 --scale=0.5
 ```
 
-See the [KWK-05C.2 review report](../src/episodes/001-pillayar-suzhi/KWK-05C.2.md) for the approved expansion's review outputs and phrase timing notes.
-
-## Manual reuse examples
-
-### Change colours, duration and Tamil text
-
-In the scene that owns the artwork, change its props and leave shared presets intact. In this example, the stroke starts at 0.35 s and draws over 1.5 s. The Tamil line appears as the drawing finishes. Allow room for longer words and keep `lang="ta"`.
-
-```tsx
-import { PaperAnimation } from "./engines/PaperAnimation";
-import { StrokeDrawing } from "./engines/StrokeDrawing";
-import { KineticTypography } from "./engines/KineticTypography";
-
-export function Example() {
-  return <PaperAnimation effect="notebook" preset="sketchbook" duration={0.35}
-    colors={{ surface: "#fff0ce", ruling: "#7f604344" }} style={{ width: 720, height: 440 }}>
-    <StrokeDrawing artwork={{ viewBox: "0 0 240 120", paths: [{ d: "M25 75Q120 24 213 58" }] }}
-      duration={1.5} delay={0.35} stroke="#7a4134" strokeWidth={4} style={{ height: "65%" }} />
-    <KineticTypography lang="ta" text="முயற்சி தொடரட்டும்" reveal="line" delay={1.25} duration={0.55}
-      font="serif" style={{ textAlign: "center", fontSize: 45 }} />
-  </PaperAnimation>;
-}
-```
-
-Use `seconds` to set a standalone scene's length and the engine's `duration`, `delay` or cue data to retime the motion within it. Change the episode duration only through its timeline entry. Keep a hold after the last cue.
-
-### Draw a new SVG and give it a golden reveal
-
-Export flat paths with a viewBox, copy their `d` values into `artwork.paths` in the intended order, and provide margin for strokes. For a fresh illustration, combine a gold stroke preset with a low-intensity glow on the same viewBox.
-
-```tsx
-import { AbsoluteFill } from "remotion";
-import { AmbientEffects } from "./engines/AmbientEffects";
-import { StrokeDrawing } from "./engines/StrokeDrawing";
-
-export function Example() {
-  const viewBox = "0 0 360 200";
-  return <AbsoluteFill style={{ background: "#24141d" }}>
-    <AmbientEffects viewBox={viewBox} effects={[
-      { kind: "glow", x: 180, y: 105, color: "#e7a663", duration: 3.5, size: 145, intensity: 0.28 },
-    ]} />
-    <StrokeDrawing artwork={{ viewBox, paths: [{ d: "M65 155Q180 24 295 155" }] }}
-      preset="gold" delay={0.3} duration={1.8} />
-  </AbsoluteFill>;
-}
-```
-
-For a raster reveal, adapt the two-part pattern in [RoyalGoldenBlessings.tsx](../src/episodes/001-pillayar-suzhi/RoyalGoldenBlessings.tsx) and [RoyalGoldenGanesha.tsx](../src/episodes/001-pillayar-suzhi/artwork/RoyalGoldenGanesha.tsx). Use an authorized image and calculate its aspect ratio. Redraw the reveal masks to match that image's contours and place glow centers in its SVG coordinate space. Set cue fractions in the scene so they scale with the shot length. The current masks are aligned specifically to the Ganesha JPEG.
-
-### Create a conceptual diagram
-
-Start with the [two-node example](#concept-diagrams). Assign stable IDs, put node centers into the viewBox, and connect them with `links`. Add `lang="ta"` to Tamil nodes and a different `colors.accent` for emphasis. For an unboxed layout like A-U-M, set `nodes={[]}` and use `labels` with explicit positions and `at` times.
-
-### Reuse the seed-growing illustration
-
-```tsx
-import { AbsoluteFill } from "remotion";
-import { Growth } from "./episodes/001-pillayar-suzhi/artwork/Growth";
-
-export function Example() {
-  return <AbsoluteFill>
-    <Growth seconds={6} beat={1.1} />
-  </AbsoluteFill>;
-}
-```
-
-Keep the positionable wrapper and frame the subject on the right, as in S11. Increase `beat` to slow the root and leaf cues, and adjust `seconds` to match the ambient hold. For a new variant, edit the root path data and leaf entries in your scene's illustration. Check the last leaf cue after changing `beat`.
-
-### Apply a transition between two scenes
-
-Place the outgoing scene underneath, start the incoming sequence at the outgoing length minus the overlap, and use the local frame of the incoming sequence for the transition. Here two three-second scenes overlap by half a second, so the composition should run 5.5 s. The last overlap frame reaches full opacity.
-
-```tsx
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
-import { Transition } from "./engines/Transition";
-import { secondsToFrames } from "./utils/video";
-
-export function Example() {
-  const { fps } = useVideoConfig();
-  const length = secondsToFrames(3, fps);
-  const overlap = Math.max(1, secondsToFrames(0.5, fps));
-  return <>
-    <Sequence from={0} durationInFrames={length}>
-      <AbsoluteFill style={{ background: "#f3ddaf" }} />
-    </Sequence>
-    <Sequence from={length - overlap} durationInFrames={length}>
-      <Transition effect="crossfade" duration={(overlap - 1) / fps} from={null}
-        to={<AbsoluteFill style={{ background: "#423329" }} />} />
-    </Sequence>
-  </>;
-}
-```
-
-Handle sound and narration on the timeline. For a transition with two animated children inside the same overlap sequence, keep the outgoing child's elapsed time with `trimBefore` as documented in [Combine engines](ANIMATION-ENGINES.md#combine-engines).
-
-### Adapt landscape artwork to portrait
-
-Use [FormatPreview.tsx](../src/compositions/FormatPreview.tsx) as a layout example. It selects a row or column from the actual canvas dimensions. This registration uses the repository's portrait configuration.
-
-```tsx
-import { Composition } from "remotion";
-import { FormatPreview } from "./compositions/FormatPreview";
-import { videoConfig } from "./utils/video";
-
-export function PortraitRegistration() {
-  return <Composition id="CatalogPortraitExample" component={FormatPreview}
-    defaultProps={{ preset: "cinematic" }} {...videoConfig("portrait", 3)} />;
-}
-```
-
-Keep the SVG viewBox and adapt the surrounding layout. Reposition text and subjects to the portrait safe area, and use letterboxing or a redrawn background as appropriate. The landscape episode scenes have authored positions and need a layout pass for portrait use.
+[KWK-05C.2](../src/episodes/001-pillayar-suzhi/KWK-05C.2.md) records review outputs and phrase timing.
 
 ## Maintain the catalog
 
-[AGENTS.md](../AGENTS.md) requires this catalog to stay current. The developer can update it directly in a text editor.
+[AGENTS.md](../AGENTS.md) requires this catalog to stay current.
 
-1. Add, update or remove the matching entry when changing an engine, scene, asset, episode, composition ID, command or supported parameter. Record the exact repository path and scope of reuse. Update examples to match the exported prop types and add any known attribution.
-2. Update the Studio inventory when a registration changes. Derive timing, transition overlap and composition lengths from the scene registry and episode configuration. Keep mutable timings in their source files and link to them here.
-3. Check that linked paths exist. Compare IDs with `npm run compositions`, commands with [package.json](../package.json), and example props with actual interfaces. Temporarily place edited examples under `src/` to type-check if needed. Remove scratch files after verifying.
-4. Before closing the change, run `npm run typecheck`, `npm test` and `git diff --check`. Confirm that the catalog matches the changed functionality. Inspect a local test render when visual behavior changes.
+1. Add, update or remove the matching entry when changing an engine, scene, asset, episode, composition ID, command or supported parameter. Record the exact path and reuse scope; keep examples matching exported prop types and add attribution.
+2. Update the Studio inventory when registration changes. Derive timing, overlap and lengths from source; keep mutable values there and link.
+3. Check linked paths exist. Compare IDs with `npm run compositions`, commands with [package.json](../package.json) and props with interfaces. Type-check edited examples under `src/`, then remove scratch files.
+4. Before closing, run `npm run typecheck`, `npm test` and `git diff --check`. Confirm the catalog matches changed functionality and inspect a local test render when visuals change.
