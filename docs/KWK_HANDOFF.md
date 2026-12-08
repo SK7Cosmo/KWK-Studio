@@ -97,6 +97,30 @@ The engine has completed one approved long-form release. It has reusable visual 
 - **Exact next steps:** (1) approve the benchmark prompts and rubric; (2) supply provider access and references; (3) run B01–B06 and D1–D3 manually, three attempts each; (4) record scores in the benchmark document; (5) only then implement the lightweight manifest and tooling.
 - **Agent continuity:** free coding agents rotate by availability; Codex is reserved for critical episode delivery and essential intervention. This handoff entry and the four KWK-09A documents are the continuation record.
 
+## KWK-10B.1 mascot identity brief · current phase
+
+**8 December 2026 · Prototype audit and identity brief complete, awaiting developer review.** No mascot runtime, production artwork, dependency or approved episode changed. The 22 existing prototype files under [public/shared/mascot/](../public/shared/mascot/) were audited read-only and remain byte-identical.
+
+- **Documents:** [prototype audit](KWK-10B1-mascot-prototype-audit.md), [canonical identity brief](KWK-10B1-canonical-identity-brief.md) and [concept evaluation rubric](KWK-10B1-concept-evaluation-rubric.md).
+- **Prototype finding:** V1 is a flat sprite set with baked faces, V2 is a complete pose pack (not a rig), and V3 is a partial layer pack with limb sprites far smaller than the bodies. None supports independent blink, eye tracking, parametric expression and limb gestures together. They remain `legacy-prototype`; no runtime use, no promotion.
+- **Creative directions:** four categories are proposed for KWK-10B.2 exploration: rounded ceramic (A), brass filter-coffee tumbler (B), ceramic-and-brass heritage hybrid (C) and terracotta/handcrafted (D). The brief recommends exploring C first, A as the clean control, B as material/cultural reference and D as texture reference. This is a recommendation, not an approval.
+- **Rubric:** ten weighted criteria, with cuteness and visual appeal at 30/100 and a hard floor of 4/5. A technically easy but unattractive concept cannot pass G1. The human reviewer retains final authority.
+- **Contact sheet:** local review artifact at `renders/kwk10b1/contact-sheet.png` (Git-ignored; regenerate with the scripts beside it). It is not production media.
+- **Blocked on:** developer review of the brief and rubric; cleared filter-coffee references or accepted study-only references with recorded rights; G1 availability. No concept generation has been performed.
+- **Exact next steps:** (1) review the three documents; (2) resolve or acknowledge the open creative decisions; (3) collect references and record provenance; (4) run KWK-10B.2 concept boards manually; (5) score with the rubric and hold G1.
+
+## KWK-10A mascot system · design reference
+
+**7 December 2026 · Design complete, awaiting developer review.** No production code, dependency, generated asset or episode changed. The mascot direction is approved: an original, cute, anthropomorphic coffee cup inspired by South Indian filter-coffee culture, serving as the silent animated co-host. Its exact cup shape, material, palette, face and name remain pending human approval.
+
+- **Documents:** [system design](KWK-10A-mascot-system-design.md), [implementation roadmap](KWK-10A-mascot-implementation-roadmap.md) and [character artwork specification](KWK-10A-character-artwork-specification.md). The existing architecture guide, playbook, catalog and registry remain the primary references for their domains.
+- **Verified baseline:** `npm run typecheck` passed; `npm test` passed 54 tests in 10 files; `npm run compositions` listed 48 compositions.
+- **Repository findings:** [public/shared/mascot/](../public/shared/mascot/) holds 22 tracked prototype files (v1 sprites, v2 complete poses, v3 layered parts) with no runtime component, registry or approval; they are preserved as legacy exploration. KWK-09A remains design-only: its benchmark has not run and its proposed registry extension is not implemented. KWK-09B transcription and delivery-timing automation is implemented separately.
+- **Proposed architecture:** a shared `src/mascot/` component system and registry, approved master assets under `public/shared/mascot/characters/`, episode-specific usage in the episode, and a hybrid 2.5D renderer (layered SVG, optional transparent PNG/WebP texture layers, procedural steam, deterministic Remotion animation).
+- **Approval gates:** G1 canonical concept, G2 reconstruction fidelity, G3 expression/gesture quality, G4 animation/personality, G5 cinematic integration, G6 production readiness. Human visual approval is mandatory.
+- **Pending:** developer review of the style definition and open decisions; G1 inputs (references with rights, brief, reviewer); no generation before that.
+- **Exact next steps:** (1) review the three documents; (2) resolve or acknowledge the open decisions; (3) collect cleared filter-coffee references; (4) start KWK-10B concept exploration only after approval.
+
 ## Resume work
 
 - **KWK-ENG:** The [second-episode scaffold and isolation contract](ENGINE_ROADMAP.md) is implemented and validated against the released baseline with a disposable example. The next engine task is [portable production QA](ENGINE_ROADMAP.md#portable-production-qa). Coordinate with the episode session only where it needs a shared contract.

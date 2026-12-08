@@ -13,9 +13,14 @@ The [handoff capability matrix](KWK_HANDOFF.md#capability-matrix) describes the 
 | P2 | Landscape and portrait thumbnails | Adds delivery formats after layout and episode palette contracts are proven. Medium. | Named still compositions or documented render tooling export both orientations with Tamil text and safe margins. Portrait teasers and reels stay in the user's manual workflow. |
 | P2 | Rendering efficiency | Optimize after measuring bundling, render time, memory and disk on real episodes. Medium. | Report representative baselines, document safe scale and worker settings, and verify focused renders and cache reuse preserve output. |
 | P2 | Publishing preparation | Streamlines the user's manual release process. Builds on portable QA and thumbnail outputs. Small to medium. | A local package records master path and checksum, title, description, credits, thumbnail variants and optional timestamps for review. The user publishes and confirms the URL and date. |
+| P2 | Mascot system (KWK-10) | Expands brand identity and reusable visual storytelling. [KWK-10A design](KWK-10A-mascot-system-design.md) is complete; implementation phases KWK-10B–KWK-10F depend on human approval of the mascot identity and align with KWK-09A provenance conventions. Medium to large. Promote to P1 when an episode schedules mascot use. | An approved canonical identity, a validated mascot registry and master pack, deterministic expression/gesture previews, a cinematic demo approved at G5, and optional episode integration that leaves approved episodes unchanged. |
 
 ## Recommended first engine task
 
 Implemented as `npm run scaffold:episode -- <episode-id> <title> [--register]`. The initializer defines the episode ID and folder layout, original-audio reference, reviewer config, storyboard and registry entry, a distinct composition ID, and per-episode output locations. Portable file and ID checks ship in [episode-scaffold.ts](../src/utils/episode-scaffold.ts) and the scaffold test suite. Proven with the disposable `999-scaffold-fixture` example (`ScaffoldFixture-S01`) and the stable Pillayar Suzhi baseline. Episode intake now starts with the [scaffold and production steps](PRODUCTION_PLAYBOOK.md#1-episode-intake).
 
 The next P0 engine task is [portable production QA](PRODUCTION_PLAYBOOK.md#5-qa-and-approval). The second episode can begin immediately with the [manual intake and production steps](PRODUCTION_PLAYBOOK.md#1-episode-intake).
+
+## Portable production QA
+
+The P0 roadmap item and the next engine task. The goal is a local check that detects scene/cue mismatches, missing assets, truncated narration and invalid render metadata, and produces a report suitable for developer review. The acceptance evidence is listed in the roadmap row above and in [QA and approval](PRODUCTION_PLAYBOOK.md#5-qa-and-approval).
