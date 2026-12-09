@@ -1,0 +1,345 @@
+{
+  "productionVersion": "1.0.0",
+  "visualApproval": {
+    "reviewer": "human developer",
+    "date": "2026-12-09",
+    "artifact": "renders/kwk10h-r2/all-15-expressions.png",
+    "sha256": "8b29aec34ce8e18ac1e68de97867be0595e85fb0e386b816fd5f1d8e45686ade",
+    "scope": "KWK-10H-R2 character and all 15 expressions"
+  },
+  "faceFinish": "r2",
+  "sourceReference": {
+    "path": "public/branding/Mascot Reference.png",
+    "sha256": "6f17a87a528750a62b2f6718ae4e9c1296e61c7e2033caaaeb0927a1b6590ef2",
+    "role": "visual-reference-only"
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "extractionTransform": {
+    "scale": 1,
+    "translate": [
+      0,
+      0
+    ],
+    "rotation": 0
+  },
+  "plates": {
+    "tumbler": {
+      "sha256": "31af0e6a8c90f040876a5bdeafba3f99abad6dff3c72b7641fcd34d31f0cb859",
+      "anchor": "rimCenter",
+      "zOrder": 30,
+      "bounds": [
+        301,
+        305,
+        723,
+        578
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.918971,
+      "maskId": "tumbler",
+      "reconstructed": true
+    },
+    "coffee": {
+      "sha256": "a56639150ec1de554e16cf1cc48aae5aa1a34037b878e964bd67d29ec60eaddf",
+      "anchor": "rimCenter",
+      "zOrder": 32,
+      "bounds": [
+        322,
+        323,
+        705,
+        360
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.990664,
+      "maskId": "coffee",
+      "reconstructed": false
+    },
+    "davara-back": {
+      "sha256": "c71926ba787d21182e9f4cc7bf804e1c99311b349a86b77c1fa22ca8771c256d",
+      "anchor": "davaraCenter",
+      "zOrder": 10,
+      "bounds": [
+        271,
+        496,
+        754,
+        585
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.964934,
+      "maskId": "davara-back",
+      "reconstructed": true
+    },
+    "davara-front": {
+      "sha256": "e3299afd2911b210d5bd73f7ad7f4bf59ff4ab4eecf7a407853af93d2decdd3a",
+      "anchor": "davaraCenter",
+      "zOrder": 70,
+      "bounds": [
+        279,
+        544,
+        742,
+        778
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.932153,
+      "maskId": "davara-front",
+      "reconstructed": false
+    },
+    "brow-left": {
+      "sha256": "1c1504228ca57d86774e6915e608c58ebf3c799f9c0665c673ce01d5df80ef10",
+      "anchor": "browL",
+      "zOrder": 67,
+      "bounds": [
+        398,
+        402,
+        482,
+        441
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.998385,
+      "maskId": "brow-left",
+      "reconstructed": false
+    },
+    "brow-right": {
+      "sha256": "5b571a30e8c3720b0af5c1d7e55be4d7f36c98a15639ae9e435a4c7828b49807",
+      "anchor": "browR",
+      "zOrder": 67,
+      "bounds": [
+        540,
+        402,
+        624,
+        440
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.998433,
+      "maskId": "brow-right",
+      "reconstructed": false
+    },
+    "nose": {
+      "sha256": "459b254d82a92c550496e29fcf6044fc2435318633047f65e9f85356763f9c8d",
+      "anchor": "nose",
+      "zOrder": 66,
+      "bounds": [
+        467,
+        439,
+        555,
+        530
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.99466,
+      "maskId": "nose",
+      "reconstructed": false
+    },
+    "pottu": {
+      "sha256": "507cc0b18d6d99c7d092d291cd64fda3f6efdf18818e0fd0c0e1beb16c177910",
+      "anchor": "pottu",
+      "zOrder": 66,
+      "bounds": [
+        496,
+        402,
+        527,
+        431
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.999346,
+      "maskId": "pottu",
+      "reconstructed": false
+    },
+    "arm-left": {
+      "sha256": "bbe80e264dffb7252afdfc6ad89c698b3fbe92203dfdd6a4cdf973b81f116b81",
+      "anchor": "shoulderL",
+      "zOrder": 80,
+      "bounds": [
+        242,
+        564,
+        327,
+        702
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.996611,
+      "maskId": "arm-left",
+      "reconstructed": false
+    },
+    "hand-left": {
+      "sha256": "41913972e48fa112779e3f96d9aa286ab9c2e9020d2110408402310ea3e1738b",
+      "anchor": "handL",
+      "zOrder": 81,
+      "bounds": [
+        241,
+        702,
+        320,
+        794
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.995,
+      "maskId": "hand-left",
+      "reconstructed": false
+    },
+    "leg-left": {
+      "sha256": "246ee73581607bbec69f4eef8f8fc47972a54ce69734f2d7fcd702266e92b138",
+      "anchor": "hipL",
+      "zOrder": 20,
+      "bounds": [
+        432,
+        767,
+        471,
+        831
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.998059,
+      "maskId": "leg-left",
+      "reconstructed": false
+    },
+    "foot-left": {
+      "sha256": "80dd3b293c5a5c004b1b21bbc3d25f9703ea7cc380a02cf0bf437d68b217416e",
+      "anchor": "footL",
+      "zOrder": 21,
+      "bounds": [
+        398,
+        828,
+        477,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.996861,
+      "maskId": "foot-left",
+      "reconstructed": false
+    },
+    "arm-right": {
+      "sha256": "ddbd0256913a3bfcfcd679c9687a503555f8038086545f402c8da2cdd7f2bbc9",
+      "anchor": "shoulderR",
+      "zOrder": 80,
+      "bounds": [
+        699,
+        563,
+        782,
+        692
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.996861,
+      "maskId": "arm-right",
+      "reconstructed": false
+    },
+    "hand-right": {
+      "sha256": "4f63d2d24d503a4a5ea60f23ef6eebe8a83af11aad1e714a4c1ad92c5f51a670",
+      "anchor": "handR",
+      "zOrder": 81,
+      "bounds": [
+        717,
+        692,
+        788,
+        778
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.995611,
+      "maskId": "hand-right",
+      "reconstructed": false
+    },
+    "leg-right": {
+      "sha256": "bf34f160e32115302170fb9bbe3a89d4bd4ef09e3ba060edef5f5b7c76110452",
+      "anchor": "hipR",
+      "zOrder": 20,
+      "bounds": [
+        544,
+        766,
+        590,
+        830
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.997866,
+      "maskId": "leg-right",
+      "reconstructed": false
+    },
+    "foot-right": {
+      "sha256": "8503523dcc132141cf2052a6cf65163794df1535004f702d545083ac63b1e558",
+      "anchor": "footR",
+      "zOrder": 21,
+      "bounds": [
+        543,
+        827,
+        640,
+        880
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.996548,
+      "maskId": "foot-right",
+      "reconstructed": false
+    }
+  },
+  "faceRealismReview": {
+    "path": "face-r1",
+    "files": {
+      "cheek-relief.png": "a92455f1f848cc78a94d4f98e08836bd8ae18b270f4459db09fa6f24e6372a68",
+      "iris-left.png": "41116dd2bd60d9c94b1aa0b396d8a81ae34659db482090211e5e707827b54c41",
+      "iris-right.png": "c5458829685599f661ac39efda991c4ac9372aa02c34db4c328ad58ce5af8f43",
+      "lip-lid-bands.png": "517d32dec62182c1e4de9c9badf892cdaf361999cfe17adabbada9c7fb78de28"
+    },
+    "bandOrder": [
+      "upper lip",
+      "lower lip",
+      "left upper lid",
+      "left lower lid",
+      "right upper lid",
+      "right lower lid"
+    ],
+    "method": "Reference-aligned resampling with reconstruction only where the source lids or pupils hide iris texture."
+  },
+  "canonicalMouthReview": {
+    "path": "face-r2/lip-bands.png",
+    "sha256": "91ccee65aaebb59ca856372f0e5b802b998a9d34af8c3684b1f4b2558f28980a",
+    "landmarks": "src/mascot/mascot-mouth-reference.json",
+    "bandOrder": [
+      "upper lip",
+      "lower lip"
+    ]
+  }
+}

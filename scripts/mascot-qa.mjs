@@ -12,6 +12,7 @@ function summary(plan, format, fps, sceneFrames) {
     scene: plan?.scene?.id, issues,
     cues: performances.map(({ id, from, durationInFrames, interaction, props }) => ({
       id, from, durationInFrames, interaction, expression: props.expression,
+      ...(props.acting && { acting: props.acting }),
       accessories: props.accessories.map(({ kind, anchor }) => ({ kind, anchor })),
     })),
   };

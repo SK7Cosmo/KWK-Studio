@@ -317,6 +317,173 @@ One targeted layout pass cleared the thought bubble from the rim, aligned the po
 
 Typecheck, all 85 regression tests and `git diff --check` passed. Studio enumerated 57 compositions. `PillayarSuzhiEpisode` stayed at 6,677 frames, `Generations-Content` at 12,455 and `Generations-Episode` at 12,536.
 
+### Facial expression review (KWK-10G)
+
+**Initial human contact-sheet review passed provisionally.** The face-only renders use the original vessel and textured brow and eye layers with the [acting sampler](../src/mascot/mascot-acting.ts) and opt-in face renderer in [KWKCh001Mascot.tsx](../src/mascot/KWKCh001Mascot.tsx). They use a fixed camera, neutral body posture and consistent lighting. [Review timing and order](../src/mascot/mascot-expression-review.ts) · [Cue options and vocabulary](PRODUCTION_PLAYBOOK.md#facial-acting-kwk-10g)
+
+| Studio ID | Format | Local review media |
+| --- | --- | --- |
+| `KWK-Mascot-ExpressionContact` | 2200 × 1300 PNG | [Labeled contact sheet](../renders/kwk10g/KWK-Mascot-ExpressionContact.png) |
+| `KWK-Mascot-ExpressionBlind` | 960 × 540, 30 FPS | [Silent unlabeled reel](../renders/kwk10g/KWK-Mascot-ExpressionBlind.mp4) · [Separate answer key](../renders/kwk10g/KWK-Mascot-ExpressionBlind-answer-key.txt) |
+| `KWK-Mascot-ExpressionComparison` | 1440 × 448, 30 FPS | [Silent synchronized comparison](../renders/kwk10g/KWK-Mascot-ExpressionComparison.mp4) |
+
+Render the current source to the R1 review folder from the repository root in PowerShell. The table above links the original renders retained as the comparison baseline.
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10g-r1 | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm exec -- remotion still src/index.ts KWK-Mascot-ExpressionContact renders/kwk10g-r1/KWK-Mascot-ExpressionContact.png --frame=0
+npm run render -- KWK-Mascot-ExpressionBlind renders/kwk10g-r1/KWK-Mascot-ExpressionBlind.mp4 --codec=h264 --crf=18 --muted --concurrency=3
+npm run render -- KWK-Mascot-ExpressionComparison renders/kwk10g-r1/KWK-Mascot-ExpressionComparison.mp4 --codec=h264 --crf=18 --muted --concurrency=3
+```
+
+The comparison synchronizes Surprise, Discovery and Realization, then Curiosity, Thinking, Investigation and Confusion. In each group, watch the onset, hold and return to neutral. For the recognition check, watch the blind reel and record guesses before opening the answer key or contact sheet. The existing Full HD master remains the approved visual reference. The next master render with acting is gated on the face-only human decision.
+
+Technical verification covered 92 tests, 60 Studio registrations, both rehearsal formats and one byte-identical legacy neutral frame before and after. FFprobe decoded 1,035 frames for the blind reel and 216 for the comparison, with one video stream per file. The contact sheet and sampled frames from both encoded clips were visually inspected.
+
+#### Targeted refinement (KWK-10G-R1)
+
+**Ready for final human expression review.** The before/after clip pairs frames at the same local times from the original and revised comparison renders. Thinking opens the eyelids and looks upward during a slower onset. Investigation keeps a moderate squint and relaxed brow angles during one small gaze scan. Realization widens its eyes and lifts both brows before the narrower, asymmetric smile appears. The other twelve contact-sheet panels are pixel-identical to the baseline.
+
+- [Updated blind reel](../renders/kwk10g-r1/KWK-Mascot-ExpressionBlind.mp4)
+- [Separate timestamped answer key](../renders/kwk10g-r1/KWK-Mascot-ExpressionBlind-answer-key.txt)
+- [Updated contact sheet](../renders/kwk10g-r1/KWK-Mascot-ExpressionContact.png)
+- [Synchronized before/after clip](../renders/kwk10g-r1/KWK-Mascot-Expression-BeforeAfter.mp4)
+
+### Final cinematic integration (KWK-10G-D2)
+
+**Pending final cinematic human review.** `KWK-Mascot-MasterShowcase-D2` retains all twelve original animation scenarios and their supporting beats, with five added narrative beats. The seven chapters stage all 15 approved facial expressions, all registered gestures and all nine accessories in their supported modes. The corrected magnifier stays fixed to the palm while the opposite hand points. The book appears as a standalone illustration. Official KWK clips bookend the silent reel.
+
+- [Full HD D2 master](../renders/kwk10g-d2/KWK-Mascot-MasterShowcase-D2-1080p.mp4)
+- [Timestamped performance, expression and accessory index](../renders/kwk10g-d2/KWK-Mascot-MasterShowcase-D2-index.md)
+- [Canonical showcase timeline](../src/mascot/mascot-master-showcase.ts)
+
+Render and build the index from the repository root in PowerShell. The original `KWK-Mascot-MasterShowcase` remains registered for the approved visual baseline and keeps its original timing and render destination.
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10g-d2 | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm run render -- KWK-Mascot-MasterShowcase-D2 renders/kwk10g-d2/KWK-Mascot-MasterShowcase-D2-1080p.mp4 --codec=h264 --crf=17 --scale=1 --muted --concurrency=4
+node scripts/mascot-master-index.mjs | Set-Content -Encoding utf8 renders/kwk10g-d2/KWK-Mascot-MasterShowcase-D2-index.md
+```
+
+Inspect the anticipation, hold and release at the indexed frames. Check the lens grip as the point target moves, the peekaboo lip and tray occlusion, and how the face reads between the brief Surprise reaction, the Discovery smile and the slower Realization. The face still uses the existing eye aperture and warped reflections. The magnifier has a translucent lens and fixed grip. Optical magnification, prop regripping and a handheld book remain outside the supported scope. [Episode cue guidance](PRODUCTION_PLAYBOOK.md#facial-acting-kwk-10g)
+
+The D2 changes passed typecheck, all 96 tests and `git diff --check`. Studio listed 61 compositions, including the original 2,100-frame master and the 2,820-frame D2 cut. Pillayar Suzhi and both approved Generations registrations kept their frame counts. A sample of the original master during the pointing sequence matched byte for byte before and after integration. The historical master MP4 was absent from this checkout, so the preservation check used its original Studio composition.
+
+FFprobe decoded all 2,820 H.264 frames at 1920 × 1080 and 30 FPS with a single video stream, for 94 seconds. Visual checks covered both bookends, every labeled beat, sampled facial onsets and releases, the two point targets, and foreground and background occlusion. SHA-256 `46d3165459726649ad7c819d4252e2c6f1eadf3c4f63364729fe01e8f4dc5589`.
+
+### Canonical redesign (KWK-10H)
+
+The developer selected [Mascot Reference.png](../public/branding/Mascot%20Reference.png) as the canonical visual reference on 9 December 2026. The source file and its provenance are retained. The [v02 asset manifest](../public/shared/mascot/characters/KWK-CH-001/v02/manifest.json) records 16 isolated RGBA plates and their placement and extraction evidence. The source floor, shadow, background and off-character watermark are outside the production layer masks. The runtime supplies steam and contact shadow.
+
+| Runtime layers | Source and motion |
+| --- | --- |
+| Tumbler and coffee | Local reference extraction with reconstructed clean facial brass on the tumbler. Coffee has its own plate. |
+| Davara front and back | Separate reference-aligned layers. The hidden centre of the back is reconstructed for the sliding peekaboo. |
+| Nose, pottu and independent brows | Reference plates. Nose and pottu follow the tumbler. Brows translate, rotate and scale with the acting pose. |
+| Eyes, eyelids, irises, pupils and lips | Reference-aligned SVG geometry controlled by the existing expression, gaze and blink samplers. |
+| Arms, hands, legs and feet | Separate reference plates, calibrated pivots and finger masks. The shared mesh deforms the arm and hand together. The original accessories remain in the [capability registry](../src/mascot/mascot-registry.json). |
+
+| Studio ID | Review artifact |
+| --- | --- |
+| `KWK-Mascot-RedesignStill` | [Canonical mascot still](../renders/kwk10h/canonical-mascot.png) |
+| `KWK-Mascot-RedesignExpressions` | [Labeled 15-expression sheet](../renders/kwk10h/expressions.png) |
+| `KWK-Mascot-RedesignScales` | [Four-scale sheet](../renders/kwk10h/expressions-by-scale.png), one row per expression at native review size |
+| `KWK-Mascot-RedesignBlind` | [Unlabeled expression preview](../renders/kwk10h/blind-expressions-360p.mp4) and [separate answer key](../renders/kwk10h/blind-answer-key.md) |
+| `KWK-Mascot-RedesignCinematic` | [Cinematic preview](../renders/kwk10h/cinematic-preview-360p.mp4) with bulb, point and magnifier, peekaboo and heart |
+| `KWK-Mascot-MasterShowcase-Redesign` | Registered for the post-approval master. The [draft timestamped capability index](../renders/kwk10h/showcase-capability-index-draft.md) is derived from the [D2 timeline](../src/mascot/mascot-master-showcase.ts). |
+
+Run the review commands from the repository root in PowerShell. Motion previews are silent at 640 × 360. The four-scale sheet preserves the approximate character heights of 540, 300 and 130 px and includes a face-focused crop.
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10h | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm exec -- remotion bundle src/index.ts --out-dir=.cache/kwk10h-review
+npm exec -- remotion still .cache/kwk10h-review KWK-Mascot-RedesignStill renders/kwk10h/canonical-mascot.png --frame=35
+npm exec -- remotion still .cache/kwk10h-review KWK-Mascot-RedesignExpressions renders/kwk10h/expressions.png
+npm run render -- KWK-Mascot-RedesignScales renders/kwk10h/scale-frames --sequence --image-format=png
+$scaleFrames = @(Get-ChildItem renders/kwk10h/scale-frames -Filter *.png | Sort-Object Name | Select-Object -ExpandProperty FullName)
+python scripts/mascot-contact-sheet.py --full-size-rows renders/kwk10h/expressions-by-scale.png @scaleFrames
+npm run render -- KWK-Mascot-RedesignBlind renders/kwk10h/blind-expressions-360p.mp4 --scale=0.6666666666666666 --codec=h264 --crf=19 --muted --concurrency=4
+npm run render -- KWK-Mascot-RedesignCinematic renders/kwk10h/cinematic-preview-360p.mp4 --scale=0.3333333333333333 --codec=h264 --crf=19 --muted --concurrency=4
+node scripts/mascot-master-index.mjs --blind-review | Set-Content -Encoding utf8 renders/kwk10h/blind-answer-key.md
+node scripts/mascot-master-index.mjs --redesign | Set-Content -Encoding utf8 renders/kwk10h/showcase-capability-index-draft.md
+```
+
+Typecheck and 100 regression tests passed. An independently rendered hero frame matched the original review frame byte for byte. The 19.3-second cinematic and 34.5-second blind previews decoded completely at 30 FPS with video-only H.264. Twenty sampled cinematic beats covered every registered accessory and the original scenarios. The magnifier grip held through both point targets, and the davara front obscured the tumbler during peekaboo. At corner size the main facial marks remain distinct. Thinking and Investigation depend more on gaze and timing at that scale.
+
+Start the human review with the blind preview. Compare the still to the supplied reference and inspect the full-size and corner panels at 100%. Use the answer key after the blind pass. [Production workflow](PRODUCTION_PLAYBOOK.md#canonical-mascot-selection-kwk-10h)
+
+### Facial realism review (KWK-10H-R1)
+
+The focused `v02` review uses the original reference for the lip color and lighting, eyelid texture, iris texture and cheek relief. The [asset manifest](../public/shared/mascot/characters/KWK-CH-001/v02/manifest.json) registers the new `face-r1` files and their source provenance. The existing [preparation command](#canonical-redesign-kwk-10h) builds the textures. The visible iris is rebuilt where the source lid and pupil hide its texture. The source contains no open-mouth texture, so the R1 mouth cavity uses layered shading.
+
+| Studio ID | Review media |
+| --- | --- |
+| `KWK-Mascot-FacialRealismContact` | [Reference and five held poses](../renders/kwk10h-r1/facial-realism-contact.png) |
+| `KWK-Mascot-FacialRealismPreview` | [Side-by-side transitions](../renders/kwk10h-r1/facial-realism-preview.mp4) |
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10h-r1 | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm exec -- remotion still src/index.ts KWK-Mascot-FacialRealismContact renders/kwk10h-r1/facial-realism-contact.png
+npm run render -- KWK-Mascot-FacialRealismPreview renders/kwk10h-r1/facial-realism-preview.mp4 --muted --codec=h264 --crf=18 --concurrency=4
+```
+
+Coverage tests sample transitions among all 15 preset pairs, six intensities and three placement offsets. The candidate lip envelope stays between the measured nose and davara boundaries for the test range. The focused review applies the same calibration to all five poses and leaves per-expression tuning for the next approval step. Typecheck, 103 tests and Studio registration passed. The 14-second preview decoded all 420 frames. The focused contact sheet reproduced byte for byte, and the previous 15-expression sheet matched its retained render byte for byte.
+
+### Canonical lip proportions (KWK-10H-R2)
+
+The [reference landmarks](../src/mascot/mascot-mouth-reference.json) are traced in the untouched 1024 × 1024 `Mascot Reference.png`. The [asset manifest](../public/shared/mascot/characters/KWK-CH-001/v02/manifest.json) registers the new lip-only `face-r2/lip-bands.png`. Use the [local preparation command](#canonical-redesign-kwk-10h) to rebuild it. The review uses the existing R1 textures for the rest of the face.
+
+| Canonical measurement | Source pixels |
+| --- | --- |
+| Mouth and nose width | 105 px and 53 px, a ratio of 1.98 |
+| Lip thickness at the center | Upper 11 px, lower 13 px |
+| Left and right lip corners | (457, 524) and (562, 523) |
+| Center of the central lip section | (509.5, 543) |
+| Smile curvature | The seam at the center sits 18.5 px below the mean corner height. The landmark file traces both outer contours and the seam. |
+| Nose and davara clearance along the centerline | 7 px between the nose tip and upper lip, 18 px between the lower lip and rim |
+
+The R2 Greeting uses the canonical width and corners. It retains about 11 px of upper and 13 px of lower lip at standard intensity. Surprise narrows to about 68 px while both lips retain volume. Geometry tests cover all ordered pairs of the 15 expressions, six intensities, three placement offsets, and extreme custom controls. The R2 preset width floor is 67.2 px against the 53 px reference nose. Typecheck, 107 tests and Studio registration passed. All 504 frames of the 16.8-second motion preview decoded. The R2 focused still reproduced byte for byte and the R1 contact sheet matched its retained render.
+
+| Studio ID | Review artifact |
+| --- | --- |
+| `KWK-Mascot-CanonicalMouthComparison` | [Reference, R1 and R2 at matched scale](../renders/kwk10h-r2/canonical-r1-r2-comparison.png) |
+| `KWK-Mascot-CanonicalMouthFocused` | [Five focused poses](../renders/kwk10h-r2/facial-realism-five-poses.png) |
+| `KWK-Mascot-CanonicalMouthExpressions` | [All 15 expressions](../renders/kwk10h-r2/all-15-expressions.png) |
+| `KWK-Mascot-CanonicalMouthPreview` | [Mouth transitions and changing intensity](../renders/kwk10h-r2/mouth-transitions-and-intensity.mp4) |
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10h-r2 | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm exec -- remotion bundle src/index.ts --out-dir=.cache/kwk10h-r2-review
+npm exec -- remotion still .cache/kwk10h-r2-review KWK-Mascot-CanonicalMouthComparison renders/kwk10h-r2/canonical-r1-r2-comparison.png
+npm exec -- remotion still .cache/kwk10h-r2-review KWK-Mascot-CanonicalMouthFocused renders/kwk10h-r2/facial-realism-five-poses.png
+npm exec -- remotion still .cache/kwk10h-r2-review KWK-Mascot-CanonicalMouthExpressions renders/kwk10h-r2/all-15-expressions.png
+npm exec -- remotion render .cache/kwk10h-r2-review KWK-Mascot-CanonicalMouthPreview renders/kwk10h-r2/mouth-transitions-and-intensity.mp4 --muted --codec=h264 --crf=18 --concurrency=4
+```
+
+### KWK Mascot V1.0 cinematic master
+
+The human developer approved the R2 15-expression sheet on 9 December 2026. Design `v02` and the R2 face are the visually approved, feature-frozen production default from Episode 03. The [registry](../src/mascot/mascot-registry.json) and [asset manifest](../public/shared/mascot/characters/KWK-CH-001/v02/manifest.json) record the source geometry, approval scope and sheet hash.
+
+The Studio ID is `KWK-Mascot-V1-MasterShowcase`. It uses all chapters and cues in the D2 timeline and inserts the requested 3.5-second title after the official intro. The [capability reference](MASCOT_CAPABILITY_REFERENCE.md) links the master, maps every beat and accessory, and includes a validated cue example. The 97.5-second master decoded all 2,925 frames at 1920 × 1080 and 30 fps. Final cinematic approval remains pending. Keep the earlier D2 master and agreed review evidence. [Verification and contact sheets](../renders/kwk10h-final/verification.md)
+
+```powershell
+New-Item -ItemType Directory -Force .cache/kwk-remotion-temp,renders/kwk10h-final | Out-Null
+$env:TEMP = (Resolve-Path .cache/kwk-remotion-temp).Path
+$env:TMP = $env:TEMP
+npm run render -- KWK-Mascot-V1-MasterShowcase renders/kwk10h-final/KWK-Mascot-V1.0-MasterShowcase-1080p.mp4 --codec=h264 --crf=17 --muted --concurrency=4
+node scripts/mascot-master-index.mjs --canonical | Set-Content -Encoding utf8 docs/MASCOT_CAPABILITY_REFERENCE.md
+```
+
 ### Artwork generation policy and prompts
 
 The identity is locked; no redesign is authorized. Future identity generation is manual and provider-independent, following the [KWK-09A policy](PRODUCTION_PLAYBOOK.md#7-artwork-production-and-provenance). A canonical prompt object holds subject, period, composition, camera, lighting, palette, style, realism, required detail IDs, reference roles, avoid list, text policy and aspect ratio. Adapters are pure text renderers; provider data belongs on the generation record.

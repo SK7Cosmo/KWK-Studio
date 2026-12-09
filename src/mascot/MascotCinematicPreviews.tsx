@@ -94,7 +94,7 @@ function Curiosity({ portrait = false }: { portrait?: boolean }) {
   return <AbsoluteFill>
     <Stage shot="curiosity" portrait={portrait} />
     <Title shot="curiosity" portrait={portrait} />
-    <KWKCh001Mascot
+    <KWKCh001Mascot design="v01"
       placement={{ position: { x, y: portrait ? 0.79 : ground }, scale: portrait ? 1.04 : 1.1 }}
       cues={curiosityCues(target)}
       accessories={effects}
@@ -160,7 +160,7 @@ function Lesson({ magnifierReview = false }: { magnifierReview?: boolean }) {
   return <AbsoluteFill>
     <Stage shot="lesson" portrait={false} />
     <Title shot="lesson" />
-    <KWKCh001Mascot placement={{ position: { x: 0.325, y: ground },
+    <KWKCh001Mascot design="v01" placement={{ position: { x: 0.325, y: ground },
         scale: magnifierReview ? 0.65 : 0.8, orientation: magnifierReview ? "normal" : "mirrored" }}
       appearance={{ enter: { duration: 0.5, offset: { x: -22, y: 8 } }, exit: { duration: 0.4 } }}
       background={<FilterDiagram />}
@@ -196,7 +196,7 @@ function Reaction() {
     <Title shot="reaction" />
     <div style={{ position: "absolute", left: "63%", top: "43%", width: "31%", height: "42%",
       background: "radial-gradient(ellipse, #ffbc8b27, transparent 68%)" }} />
-    <KWKCh001Mascot placement={{ position: { x: 0.783, y: ground }, scale: 0.52, opacity: 0.98 }}
+    <KWKCh001Mascot design="v01" placement={{ position: { x: 0.783, y: ground }, scale: 0.52, opacity: 0.98 }}
       appearance={{ at: 0.12, duration: 4.26, enter: { duration: 0.48, offset: { x: 31, y: 18 }, scale: 0.83 },
         exit: { duration: 0.52, offset: { x: 20, y: 8 }, scale: 0.96 } }}
       cues={[

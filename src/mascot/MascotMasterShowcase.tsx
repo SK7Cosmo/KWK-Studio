@@ -3,156 +3,15 @@ import { Branding } from "../components/Branding";
 import { FilterCoffeeSet } from "../illustrations/FilterCoffeeSet";
 import { officialClips } from "../utils/production-branding";
 import { secondsToFrames } from "../utils/video";
+import type { MascotDesign } from "./mascot-redesign";
 import { KWKCh001Mascot } from "./KWKCh001Mascot";
-import type { MascotAccessory } from "./mascot-accessories";
-import { smoothstep, type MascotPlacement, type Vec2 } from "./mascot-animation";
-import { mascotCapabilities, mascotPresets, type MascotPresetName } from "./mascot-presets";
-import type { MascotAppearance, MascotSceneCue } from "./mascot-scene";
-
-type Beat = {
-  at: number;
-  title?: string;
-  preset?: MascotPresetName;
-  detail?: string;
-  cue?: Omit<MascotSceneCue, "at">;
-  effect?: { position: Vec2; size: number; duration: number; layer?: "behind" | "front" };
-};
-
-type Chapter = {
-  title: string;
-  seconds: number;
-  palette: keyof typeof palettes;
-  placement: MascotPlacement;
-  beats: readonly Beat[];
-  cues?: readonly MascotSceneCue[];
-  accessories?: readonly MascotAccessory[];
-  appearance?: MascotAppearance;
-  set?: "filter" | "tray";
-};
-
-const palettes = {
-  daylight: { edge: "#b8a491", pool: "#f8ecd9", floor: "#97816c", ink: "#292018", accent: "#69462c", light: "#ffe8c9" },
-  blue: { edge: "#13262f", pool: "#57707a", floor: "#10242c", ink: "#fff2db", accent: "#edcb9b", light: "#abd6e6" },
-  green: { edge: "#152e28", pool: "#59736a", floor: "#132821", ink: "#fcf1db", accent: "#c0dccc", light: "#b7e4cd" },
-  plum: { edge: "#2f1c29", pool: "#7a4f55", floor: "#291520", ink: "#ffeadc", accent: "#f5bda8", light: "#f3adb4" },
-  dark: { edge: "#161011", pool: "#624637", floor: "#1b1211", ink: "#fff0da", accent: "#e9c093", light: "#ffd6a5" },
-} as const;
-
-const ground = 0.85;
-const filterTop = { x: 0.72, y: 0.49 };
-const filterBottom = { x: 0.72, y: 0.59 };
-const ideaMark = { x: 0.84, y: 0.36 };
-
-const chapters: readonly Chapter[] = [
-  {
-    title: "Character & presence", seconds: 11, palette: "daylight",
-    placement: { position: { x: 0.69, y: ground }, scale: 1.05 },
-    beats: [
-      { at: 0, title: "Neutral", detail: "Canonical brass appearance" },
-      { at: 3.3, preset: "observation", detail: "Idle sway, steam & seeded blink" },
-      { at: 7.2, preset: "greeting" },
-    ],
-  },
-  {
-    title: "Expression & gaze", seconds: 16, palette: "blue",
-    placement: { position: { x: 0.67, y: ground }, scale: 0.96 },
-    beats: [
-      { at: 0, preset: "curiosity", detail: "Eyes follow a scene target", cue: { gazeTarget: ideaMark },
-        effect: { position: ideaMark, size: 125, duration: 3.6 } },
-      { at: 4, preset: "thinking", cue: { gazeTarget: { x: 0.48, y: 0.34 } },
-        effect: { position: { x: 0.48, y: 0.34 }, size: 168, duration: 3.6 } },
-      { at: 8, preset: "realization", cue: { gazeTarget: ideaMark },
-        effect: { position: ideaMark, size: 154, duration: 3.65 } },
-      { at: 12, preset: "surprise", cue: { gazeTarget: { x: 0.83, y: 0.55 } },
-        effect: { position: { x: 0.83, y: 0.55 }, size: 128, duration: 2.8 } },
-    ],
-    cues: [{ at: 14.8, gazeTarget: null, transition: 0.65 }],
-  },
-  {
-    title: "Scene interaction", seconds: 14, palette: "green", set: "filter",
-    placement: { position: { x: 0.39, y: ground }, scale: 0.8, orientation: "mirrored" },
-    beats: [
-      { at: 0, preset: "investigation", detail: "Magnifier held at rest", cue: { gazeTarget: filterTop } },
-      { at: 5.2, preset: "explanation", detail: "Opposite hand points while grip holds", cue: {
-        gestureDuration: 4.1, pointTarget: filterTop, gazeTarget: filterTop, transition: 0.55,
-      } },
-      { at: 10, title: "Release to rest", detail: "Gaze returns · mirrored placement" },
-    ],
-    cues: [
-      { at: 7.05, pointTarget: filterBottom, gazeTarget: filterBottom, transition: 0.7,
-        position: { x: 0.405, y: ground }, scale: 0.87 },
-      { at: 10, gazeTarget: null, pointTarget: null, expression: "warm", transition: 0.75 },
-    ],
-    accessories: [{
-      id: "investigation-magnifier", kind: "magnifier", anchor: { space: "hand", side: "R" },
-      at: 0.5, duration: 9.6, size: mascotCapabilities.accessories.magnifier.size,
-    }],
-  },
-  {
-    title: "Movement & depth", seconds: 13, palette: "plum", set: "tray",
-    placement: { position: { x: 0.71, y: ground }, scale: 0.77 },
-    beats: [
-      { at: 0, title: "Peekaboo", detail: "Offset entrance · duck behind the davara lip",
-        cue: { expression: "curious", gesture: "peekaboo", gestureDuration: 3.8, intensity: 0.91 } },
-      { at: 4.2, preset: "discovery", effect: { position: { x: 0.85, y: 0.48 }, size: 175, duration: 3.1 } },
-      { at: 8.15, preset: "celebration", detail: "Confetti behind · tray in front",
-        effect: { position: { x: 0.76, y: 0.42 }, size: 690, duration: 3.85, layer: "behind" } },
-    ],
-    appearance: { enter: { duration: 0.58, offset: { x: 38, y: 16 }, scale: 0.93 } },
-  },
-  {
-    title: "Closing performance", seconds: 6, palette: "dark",
-    placement: { position: { x: 0.64, y: ground }, scale: 0.91 },
-    beats: [
-      { at: 0, preset: "farewell", detail: "Warm wave · floating heart",
-        cue: { gazeTarget: { x: 0.81, y: 0.42 } } },
-      { at: 3.3, title: "Settle & exit", detail: "Davara settle · offset, scale and fade",
-        cue: { gazeTarget: null, transition: 0.65 } },
-    ],
-    accessories: [
-      { id: "farewell-heart", kind: "heart", at: 0.65, duration: 2.7, size: 124,
-        anchor: { space: "scene", position: { x: 0.81, y: 0.42 } } },
-    ],
-    appearance: {
-      enter: { duration: 0.48 },
-      exit: { duration: 1.05, offset: { x: 56, y: 23 }, scale: 0.91 },
-    },
-  },
-];
-
-export const MASTER_SHOWCASE_SECONDS = officialClips.intro.seconds +
-  chapters.reduce((sum, chapter) => sum + chapter.seconds, 0) + officialClips.outro.seconds;
-
-function presetFor(beat: Beat) {
-  return beat.preset ? mascotPresets[beat.preset] : undefined;
-}
-
-function performanceCues(chapter: Chapter): MascotSceneCue[] {
-  const beats = chapter.beats.map((beat): MascotSceneCue => {
-    const preset = presetFor(beat);
-    return {
-      at: beat.at,
-      transition: beat.at === 0 ? 0 : 0.48,
-      expression: preset?.expression,
-      gesture: preset?.gesture,
-      gestureDuration: preset?.gestureSeconds,
-      intensity: preset?.intensity,
-      ...beat.cue,
-    };
-  });
-  return [...beats, ...chapter.cues ?? []];
-}
-
-function stageAccessories(chapter: Chapter): MascotAccessory[] {
-  const effects = chapter.beats.flatMap((beat): MascotAccessory[] => {
-    const preset = presetFor(beat);
-    const kind = preset && "accessory" in preset ? preset.accessory : undefined;
-    if (!beat.effect || !kind) return [];
-    const { position, ...style } = beat.effect;
-    return [{ ...style, id: kind, kind, at: beat.at + 0.22, anchor: { space: "scene", position } }];
-  });
-  return [...effects, ...chapter.accessories ?? []];
-}
+import { smoothstep } from "./mascot-animation";
+import { emotionLabel } from "./mascot-acting";
+import {
+  CANONICAL_SHOWCASE_TITLE, CANONICAL_TITLE_SECONDS, showcaseChapters, showcaseSeconds, palettes, performanceCues,
+  accessoryLabel, displayName, presetFor, scenarioLabel, stageAccessories, type Beat, type Chapter,
+} from "./mascot-master-showcase";
+export { MASTER_SHOWCASE_SECONDS } from "./mascot-master-showcase";
 
 function SetBackdrop({ chapter }: { chapter: Chapter }) {
   const palette = palettes[chapter.palette];
@@ -197,18 +56,15 @@ function Tray() {
   </svg>;
 }
 
-const displayName = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const accessoryLabel = (kind: string) => ({
-  bulb: "Light bulb", thought: "Thought bubble", question: "Question mark", exclamation: "Exclamation mark",
-}[kind] ?? displayName(kind));
-
-function ChapterTitles({ chapter, beat }: { chapter: Chapter; beat: Beat }) {
+function ChapterTitles({ chapter, beat, cinematic, canonical }: { chapter: Chapter; beat: Beat; cinematic: boolean; canonical: boolean }) {
   const palette = palettes[chapter.palette];
   const preset = presetFor(beat);
   const expression = beat.cue?.expression ?? preset?.expression;
   const gesture = beat.cue?.gesture ?? preset?.gesture;
+  const scenario = scenarioLabel(beat);
+  const title = cinematic ? emotionLabel(beat.acting.emotion) : scenario;
   const details = [
-    expression && displayName(expression),
+    cinematic ? (title !== scenario && scenario) : expression && displayName(expression),
     gesture && gesture !== "none" && displayName(gesture),
     preset && "accessory" in preset && accessoryLabel(preset.accessory),
   ].filter(Boolean).join("  ·  ");
@@ -220,12 +76,12 @@ function ChapterTitles({ chapter, beat }: { chapter: Chapter; beat: Beat }) {
     </div>
     <div style={{ position: "absolute", right: 138, top: 100, color: palette.accent,
       fontSize: 18, letterSpacing: 3, textTransform: "uppercase" }}>
-      KWK-CH-001 · Review only
+      {canonical ? "KWK Mascot V1.0" : "KWK-CH-001 · Review only"}
     </div>
     <div style={{ position: "absolute", left: 138, top: interaction ? 182 : 378, width: interaction ? 810 : 660 }}>
       <div style={{ height: 2, width: 68, background: palette.accent, marginBottom: 22 }} />
       <div style={{ font: `${interaction ? 66 : 94}px/1.05 Georgia, serif`, letterSpacing: "-0.045em" }}>
-        {beat.title ?? displayName(beat.preset ?? "")}
+        {title}
       </div>
       {details && <div style={{ fontSize: 26, marginTop: 16, fontWeight: 600 }}>{details}</div>}
       {!interaction && beat.detail && <div style={{ fontSize: 25, marginTop: 16 }}>{beat.detail}</div>}
@@ -235,7 +91,9 @@ function ChapterTitles({ chapter, beat }: { chapter: Chapter; beat: Beat }) {
   </AbsoluteFill>;
 }
 
-function ShowcaseChapter({ chapter }: { chapter: Chapter }) {
+function ShowcaseChapter({ chapter, cinematic, design, canonical = false }: {
+  chapter: Chapter; cinematic: boolean; design: MascotDesign; canonical?: boolean;
+}) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const time = frame / fps;
@@ -249,9 +107,13 @@ function ShowcaseChapter({ chapter }: { chapter: Chapter }) {
   return <AbsoluteFill style={{ opacity: fade }}>
     <SetBackdrop chapter={chapter} />
     <KWKCh001Mascot
+      design={design}
+      realismReview={canonical ? undefined : false}
       placement={chapter.placement}
-      cues={performanceCues(chapter)}
-      accessories={stageAccessories(chapter)}
+      cues={performanceCues(chapter, cinematic)}
+      accessories={stageAccessories(chapter, cinematic)}
+      acting={cinematic ? beat.acting : undefined}
+      actingAt={beat.at + (beat.reactionAt ?? 0)}
       appearance={chapter.appearance}
       background={chapter.set === "filter" ? <FilterSet /> : undefined}
       foreground={chapter.set === "tray" ? <Tray /> : undefined}
@@ -265,7 +127,7 @@ function ShowcaseChapter({ chapter }: { chapter: Chapter }) {
         shadow: { opacity: 0.72, width: 445, depth: 51, color: "#160e13d9" },
       }}
     />
-    <ChapterTitles chapter={chapter} beat={beat} />
+    <ChapterTitles chapter={chapter} beat={beat} cinematic={cinematic} canonical={canonical} />
     <div style={{ position: "absolute", bottom: 58, left: 138, right: 138, height: 2, background: `${palette.accent}45` }}>
       <div style={{ width: `${frame / Math.max(1, durationInFrames - 1) * 100}%`, height: "100%", background: palette.accent }} />
     </div>
@@ -284,21 +146,65 @@ function Bookend({ part }: { part: "intro" | "outro" }) {
   </AbsoluteFill>;
 }
 
-export function MascotMasterShowcase() {
+function CanonicalTitle() {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const opacity = smoothstep(0, 0.42, frame / fps) * (1 - smoothstep(durationInFrames / fps - 0.4, durationInFrames / fps, frame / fps));
+  return <AbsoluteFill style={{
+    background: "radial-gradient(ellipse at 50% 38%, #5d493b, #171214 73%)",
+    justifyContent: "center", alignItems: "center", textAlign: "center", color: "#f8ead5", opacity,
+    fontFamily: "Georgia, serif",
+  }}>
+    <h1 style={{ margin: 0, fontSize: 80, lineHeight: 1.16, fontWeight: 400, maxWidth: 1480 }}>{CANONICAL_SHOWCASE_TITLE}</h1>
+  </AbsoluteFill>;
+}
+
+export function MascotMasterShowcase({ cinematic = false, design = "v01", canonical = false }: {
+  cinematic?: boolean; design?: MascotDesign; canonical?: boolean;
+}) {
   const { fps } = useVideoConfig();
   const introFrames = secondsToFrames(officialClips.intro.seconds, fps);
-  const outroFrom = secondsToFrames(MASTER_SHOWCASE_SECONDS - officialClips.outro.seconds, fps);
+  const length = showcaseSeconds(cinematic, canonical);
+  const outroFrom = secondsToFrames(length - officialClips.outro.seconds, fps);
   return <AbsoluteFill style={{ backgroundColor: "#141013" }}>
     <Sequence name="Official KWK opening" durationInFrames={introFrames}><Bookend part="intro" /></Sequence>
-    {chapters.map((chapter, index) => {
-      const start = officialClips.intro.seconds + chapters.slice(0, index).reduce((sum, shot) => sum + shot.seconds, 0);
-      const from = secondsToFrames(start, fps);
+    {canonical && <Sequence name="KWK Mascot V1.0 title" from={introFrames}
+      durationInFrames={secondsToFrames(CANONICAL_TITLE_SECONDS, fps)}><CanonicalTitle /></Sequence>}
+    {showcaseChapters(cinematic, canonical).map(({ chapter, at, end }) => {
+      const from = secondsToFrames(at, fps);
       return <Sequence key={chapter.title} name={chapter.title} from={from}
-        durationInFrames={secondsToFrames(start + chapter.seconds, fps) - from}>
-        <ShowcaseChapter chapter={chapter} />
+        durationInFrames={secondsToFrames(end, fps) - from}>
+        <ShowcaseChapter chapter={chapter} cinematic={cinematic} design={design} canonical={canonical} />
       </Sequence>;
     })}
     <Sequence name="Official KWK closing" from={outroFrom}
-      durationInFrames={secondsToFrames(MASTER_SHOWCASE_SECONDS, fps) - outroFrom}><Bookend part="outro" /></Sequence>
+      durationInFrames={secondsToFrames(length, fps) - outroFrom}><Bookend part="outro" /></Sequence>
+  </AbsoluteFill>;
+}
+
+const previewExcerpts = [
+  { chapterTitle: "Expression & gaze", at: 8, seconds: 4 },
+  { chapterTitle: "Scene interaction", at: 4.9, seconds: 5.1 },
+  { chapterTitle: "Movement & depth", at: 0, seconds: 4.2 },
+  { chapterTitle: "Closing performance", at: 0, seconds: 6 },
+];
+export const REDESIGN_CINEMATIC_PREVIEW_SECONDS = previewExcerpts.reduce((sum, part) => sum + part.seconds, 0);
+
+export function MascotRedesignCinematic() {
+  const { fps } = useVideoConfig();
+  const chapters = showcaseChapters(true);
+  let start = 0;
+  return <AbsoluteFill style={{ background: "#141013" }}>
+    {previewExcerpts.map(({ chapterTitle, at, seconds }) => {
+      const { chapter } = chapters.find((entry) => entry.chapter.title === chapterTitle)!;
+      const from = secondsToFrames(start, fps);
+      start += seconds;
+      return <Sequence key={chapterTitle} name={chapterTitle} from={from}
+        durationInFrames={secondsToFrames(start, fps) - from}>
+        <Sequence from={-secondsToFrames(at, fps)} durationInFrames={secondsToFrames(chapter.seconds, fps)}>
+          <ShowcaseChapter chapter={chapter} cinematic design="v02" />
+        </Sequence>
+      </Sequence>;
+    })}
   </AbsoluteFill>;
 }

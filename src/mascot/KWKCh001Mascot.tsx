@@ -1,6 +1,9 @@
 import { useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import registry from "./mascot-registry.json";
+import { actingEyeOpenness, actingGaze, sampleMascotActing, type MascotActing, type MascotFacePose } from "./mascot-acting";
+import { MascotRedesignFace, RedesignPlate, redesignAsset } from "./MascotRedesignFace";
+import { DEFAULT_MASCOT_DESIGN, DEFAULT_MASCOT_FACE_FINISH, legacyFacePose, redesign, redesignArmRows, redesignRig, type MascotDesign } from "./mascot-redesign";
 import { MascotAccessoryView } from "./MascotAccessoryView";
 import { handGrips, resolveHandGrip, sampleAccessory, type MascotAccessory } from "./mascot-accessories";
 import {
@@ -28,11 +31,24 @@ const VESSEL = "CC01-RECON-VESSEL-01";
 
 type FaceEye = (typeof registry.face)["eyeL"];
 
+const actingApertures = [
+  "M 411 475 C 415 456 428 446 443 446 C 459 445 474 464 475 477 C 471 491 420 491 413 481 Z",
+  "M 544 475 C 547 457 560 446 577 446 C 593 446 607 461 610 476 C 612 489 561 494 548 484 Z",
+];
+
+const browContours = {
+  L: "M 405 424 C 422 408 446 404 473 405 C 484 405 478 422 470 422 C 445 419 420 426 410 435 C 403 437 401 430 405 424 Z",
+  R: "M 549 405 C 575 405 603 410 615 426 C 624 439 613 441 606 435 C 590 423 568 420 549 423 C 538 423 539 407 549 405 Z",
+};
+
 const layerById = new Map(registry.layers.map((layer) => [layer.assetId, layer]));
 
 export type MascotFocus = { x: number; y: number };
 
 export type KWKCh001MascotProps = MascotPerformanceApi & {
+  design?: MascotDesign;
+  /** Historical picture override. Omit for the approved canonical face. */
+  realismReview?: boolean | "r2";
   /** Display scale of the 1024 reference-space stage. */
   scale?: number;
   /** Normalized point of the design space kept at the centre of the frame. */
@@ -43,6 +59,10 @@ export type KWKCh001MascotProps = MascotPerformanceApi & {
   wave?: number;
   /** Contact shadow switch. */
   showShadow?: boolean;
+  /** Opt into the facial acting envelope on the appearance-local clock. */
+  acting?: MascotActing;
+  /** Start of the facial envelope, in seconds after the appearance starts. */
+  actingAt?: number;
   appearance?: MascotAppearance;
   /** Cues and accessories use seconds relative to the appearance start. */
   cues?: readonly MascotSceneCue[];
@@ -165,10 +185,12 @@ function drawArmTriangle(
   context.restore();
 }
 
-function ArmRig({ side, state, accessories, seconds }: {
-  side: "L" | "R"; state: MascotFrameState; accessories: readonly MascotAccessory[]; seconds: number;
+function ArmRig({ side, state, accessories, seconds, redesigned }: {
+  side: "L" | "R"; state: MascotFrameState; accessories: readonly MascotAccessory[]; seconds: number; redesigned: boolean;
 }) {
-  const rig = registry.rig.arms[side];
+  const rig = (redesigned ? redesign.arms : registry.rig.arms)[side];
+  const grips = redesigned ? redesign.grips : handGrips;
+  const suffix = side === "L" ? "left" : "right";
   const canvas = useRef<HTMLCanvasElement>(null);
   const fingers = useRef<HTMLCanvasElement>(null);
   const arm = useRef<HTMLImageElement | null>(null);
@@ -203,12 +225,12 @@ function ArmRig({ side, state, accessories, seconds }: {
       fingerTexture.current = document.createElement("canvas");
       fingerTexture.current.width = fingerTexture.current.height = CANVAS;
       const source = fingerTexture.current.getContext("2d")!;
-      source.clip(new Path2D(handGrips[side].fingers));
+      source.clip(new Path2D(grips[side].fingers));
       source.drawImage(hand.current, 0, 0);
     }
     context.clearRect(0, 0, CANVAS, CANVAS);
     fingerContext?.clearRect(0, 0, CANVAS, CANVAS);
-    const rows = armRows[side];
+    const rows = (redesigned ? redesignArmRows : armRows)[side];
     for (let i = 1; i < rows.length; i += 1) {
       const [y0, left0, right0] = rows[i - 1];
       const [y1, left1, right1] = rows[i];
@@ -236,7 +258,7 @@ function ArmRig({ side, state, accessories, seconds }: {
 
   const heldProps = (layer: MascotAccessory["layer"]) => held.map((accessory) => {
     if (accessory.anchor.space !== "hand" || accessory.layer !== layer) return null;
-    const grip = resolveHandGrip(side, rig, angles, accessory.anchor.offset);
+    const grip = resolveHandGrip(side, rig, angles, accessory.anchor.offset, grips);
     return <MascotAccessoryView key={accessory.id} accessory={accessory} seconds={seconds}
       position={grip.position} angle={grip.angle} flip={side === "R"} />;
   });
@@ -245,16 +267,20 @@ function ArmRig({ side, state, accessories, seconds }: {
     <div style={{ position: "absolute", inset: 0, zIndex: 80 }}>
       {heldProps("behind")}
       <canvas ref={canvas} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />
-      {socketOcclusion > 0 && <LayerImage assetId={VESSEL} style={{
-        zIndex: 0,
-        opacity: socketOcclusion,
-        clipPath: `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`,
-      }} />}
+      {socketOcclusion > 0 && (redesigned
+        ? <RedesignPlate name="davara-front" style={{
+          zIndex: 0, opacity: socketOcclusion,
+          clipPath: `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`,
+        }} />
+        : <LayerImage assetId={VESSEL} style={{
+          zIndex: 0, opacity: socketOcclusion,
+          clipPath: `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`,
+        }} />)}
       {heldProps(undefined)}
       {needsFingers && <canvas ref={fingers} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />}
       {heldProps("front")}
-      <Img src={assetUrl(armId)} style={{ display: "none" }} onLoad={(event) => { arm.current = event.currentTarget; draw(); }} />
-      <Img src={assetUrl(handId)} style={{ display: "none" }} onLoad={(event) => { hand.current = event.currentTarget; draw(); }} />
+      <Img src={redesigned ? redesignAsset(`arm-${suffix}`) : assetUrl(armId)} style={{ display: "none" }} onLoad={(event) => { arm.current = event.currentTarget; draw(); }} />
+      <Img src={redesigned ? redesignAsset(`hand-${suffix}`) : assetUrl(handId)} style={{ display: "none" }} onLoad={(event) => { hand.current = event.currentTarget; draw(); }} />
     </div>
   );
 }
@@ -263,13 +289,13 @@ function ArmRig({ side, state, accessories, seconds }: {
 /* Face                                                                       */
 /* -------------------------------------------------------------------------- */
 
-function Eyelids({ expression, blinkOpen, uid }: { expression: MascotExpressionParams; blinkOpen: number; uid: string }) {
+function Eyelids({ expression, blinkOpen, uid, acting }: {
+  expression: MascotExpressionParams; blinkOpen: number; uid: string; acting?: MascotFacePose;
+}) {
   const eyes: Array<[string, FaceEye]> = [
     ["left", registry.face.eyeL],
     ["right", registry.face.eyeR],
   ];
-  const open = clamp((expression.eyeOpen + 0.06) * blinkOpen, 0, 1);
-  const lower = clamp((expression.lowerLid - 0.08) * 0.42 + (1 - blinkOpen) * 0.13, 0, 1);
   return (
     <svg
       viewBox={`0 0 ${CANVAS} ${CANVAS}`}
@@ -279,12 +305,13 @@ function Eyelids({ expression, blinkOpen, uid }: { expression: MascotExpressionP
       aria-hidden
     >
       <defs>
-        {eyes.map(([id, eye]) => {
+        {eyes.map(([id, eye], index) => {
           const { x, y } = eye.center;
           return (
             <g key={id}>
               <clipPath id={`mascot-eye-clip-${uid}-${id}`}>
-                <ellipse cx={x} cy={y} rx={eye.radius.x} ry={eye.radius.y} transform={`rotate(${eye.tilt} ${x} ${y})`} />
+                {acting ? <path d={actingApertures[index]} /> :
+                  <ellipse cx={x} cy={y} rx={eye.radius.x} ry={eye.radius.y} transform={`rotate(${eye.tilt} ${x} ${y})`} />}
               </clipPath>
               <linearGradient id={`mascot-lid-${uid}-${id}`} x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor={shade(eye.lidTone, 1.08)} />
@@ -301,17 +328,22 @@ function Eyelids({ expression, blinkOpen, uid }: { expression: MascotExpressionP
         })}
       </defs>
       {eyes.map(([id, eye]) => {
+        const pose = id === "left" ? acting?.eyeL : acting?.eyeR;
+        const open = pose ? actingEyeOpenness(pose, blinkOpen) : clamp((expression.eyeOpen + 0.06) * blinkOpen, 0, 1);
+        const lower = clamp((pose ? pose.lower * 0.7 : (expression.lowerLid - 0.08) * 0.42) + (1 - blinkOpen) * 0.13, 0, 1);
+        const slant = (pose?.slant ?? 0) * blinkOpen * 17;
         const { x, y } = eye.center;
         const { x: rx, y: ry } = eye.radius;
-        const top = y - ry;
-        const bottom = y + ry;
-        const lashY = top + (1 - open) * (ry * 2 + 6);
+        const top = pose ? 442 : y - ry;
+        const bottom = pose ? 492 : y + ry;
+        const lashY = top + (1 - open) * (bottom - top + 6);
         const lashCurve = Math.min(10, (1 - open) * 32);
-        const lid = `M ${x - rx - 8} ${top - 12} L ${x + rx + 8} ${top - 12} L ${x + rx + 8} ${lashY} Q ${x} ${lashY + lashCurve} ${x - rx - 8} ${lashY} Z`;
-        const lash = `M ${x - rx} ${lashY} Q ${x} ${lashY + lashCurve} ${x + rx} ${lashY}`;
-        const lowerY = bottom - lower * (ry * 1.55);
-        const lowerShape = `M ${x - rx - 8} ${bottom + 12} L ${x + rx + 8} ${bottom + 12} L ${x + rx + 8} ${lowerY} Q ${x} ${lowerY - lower * 20} ${x - rx - 8} ${lowerY} Z`;
-        const lowerLash = `M ${x - rx} ${lowerY} Q ${x} ${lowerY - lower * 20} ${x + rx} ${lowerY}`;
+        const lid = `M ${x - rx - 8} ${top - 12} L ${x + rx + 8} ${top - 12} L ${x + rx + 8} ${lashY + slant} Q ${x} ${lashY + lashCurve} ${x - rx - 8} ${lashY - slant} Z`;
+        const lash = `M ${x - rx} ${lashY - slant} Q ${x} ${lashY + lashCurve} ${x + rx} ${lashY + slant}`;
+        const lowerY = bottom - lower * (ry * (pose ? 1.05 : 1.55));
+        const lowerCurve = lower * (pose ? 36 : 20);
+        const lowerShape = `M ${x - rx - 8} ${bottom + 12} L ${x + rx + 8} ${bottom + 12} L ${x + rx + 8} ${lowerY} Q ${x} ${lowerY - lowerCurve} ${x - rx - 8} ${lowerY} Z`;
+        const lowerLash = `M ${x - rx} ${lowerY} Q ${x} ${lowerY - lowerCurve} ${x + rx} ${lowerY}`;
         return (
           <g key={id} clipPath={`url(#mascot-eye-clip-${uid}-${id})`}>
             <path d={lowerShape} fill={`url(#mascot-lower-lid-${uid}-${id})`} />
@@ -326,11 +358,14 @@ function Eyelids({ expression, blinkOpen, uid }: { expression: MascotExpressionP
   );
 }
 
-function EyeTracking({ expression, uid }: { expression: MascotExpressionParams; uid: string }) {
+function EyeTracking({ expression, uid, acting, gaze }: {
+  expression: MascotExpressionParams; uid: string; acting?: MascotFacePose; gaze?: Vec2;
+}) {
   const eyes = [
     { ...registry.face.eyeL, iris: { x: 445, y: 466 } },
     { ...registry.face.eyeR, iris: { x: 570, y: 464 } },
   ];
+  const pupils = acting ? actingGaze(acting, gaze) : { x: expression.pupilX, y: expression.pupilY };
   return (
     <svg width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0, zIndex: 64 }} aria-hidden>
       <defs>
@@ -338,19 +373,21 @@ function EyeTracking({ expression, uid }: { expression: MascotExpressionParams; 
           <stop offset="62%" stopColor="white" />
           <stop offset="100%" stopColor="white" stopOpacity={0} />
         </radialGradient>
-        {eyes.map((eye, index) => (
-          <mask id={`gaze-${uid}-${index}`} key={index} maskUnits="userSpaceOnUse" x="0" y="0" width={CANVAS} height={CANVAS}>
+        {eyes.map((eye, index) => <g key={index}>
+          <clipPath id={`gaze-aperture-${uid}-${index}`}><path d={actingApertures[index]} /></clipPath>
+          <mask id={`gaze-${uid}-${index}`} maskUnits="userSpaceOnUse" x="0" y="0" width={CANVAS} height={CANVAS}>
             <ellipse cx={eye.center.x} cy={eye.center.y} rx={eye.radius.x} ry={eye.radius.y}
               fill={`url(#gaze-feather-${uid})`} />
           </mask>
-        ))}
+        </g>)}
       </defs>
       {eyes.map(({ iris }, index) => {
-        const scale = 1 + (expression.pupilScale - 1) * 0.48;
-        const x = iris.x + expression.pupilX * 11;
-        const y = iris.y + expression.pupilY * 8;
+        const scale = 1 + ((acting?.pupilScale ?? expression.pupilScale) - 1) * (acting ? 0.8 : 0.48);
+        const x = iris.x + pupils.x * (acting ? 14 : 11);
+        const y = iris.y + pupils.y * (acting ? 11 : 8);
         return (
-          <g key={index} mask={`url(#gaze-${uid}-${index})`}>
+          <g key={index} mask={`url(#gaze-${uid}-${index})`}
+            clipPath={acting ? `url(#gaze-aperture-${uid}-${index})` : undefined}>
             <image href={assetUrl(BASE, false)} width={CANVAS} height={CANVAS}
               transform={`translate(${x} ${y}) scale(${scale}) translate(${-iris.x} ${-iris.y})`} />
           </g>
@@ -430,34 +467,96 @@ function OpenMouth({ expression }: { expression: MascotExpressionParams }) {
   );
 }
 
-function MascotFace({ state, uid }: { state: MascotFrameState; uid: string }) {
+function ActingFaceCover({ uid }: { uid: string }) {
+  return <svg width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0, zIndex: 61 }} aria-hidden>
+    <defs>
+      <filter id={`cover-feather-${uid}`}><feGaussianBlur stdDeviation={2.6} /></filter>
+      <mask id={`cover-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width={CANVAS} height={CANVAS}>
+        <g fill="white" stroke="white" strokeWidth={9} filter={`url(#cover-feather-${uid})`}>
+          <path d={browContours.L} /><path d={browContours.R} />
+          <path d="M 468 524 C 487 526 517 544 550 520 L 552 532 C 530 554 494 552 473 541 Z" />
+        </g>
+      </mask>
+    </defs>
+    <image href={assetUrl("CC01-RECON-FACE-COVER-01")} width={CANVAS} height={CANVAS} mask={`url(#cover-${uid})`} />
+  </svg>;
+}
+
+function FaceBrow({ side, acting, uid }: { side: "L" | "R"; acting: boolean; uid: string }) {
+  const assetId = `CC01-RECON-BROW-${side}-01`;
+  if (!acting) return <LayerImage assetId={assetId} />;
+  const clip = `brow-contour-${uid}-${side}`;
+  return <svg width={CANVAS} height={CANVAS} aria-hidden>
+    <defs><clipPath id={clip}><path d={browContours[side]} /></clipPath></defs>
+    <image href={assetUrl(assetId)} width={CANVAS} height={CANVAS} clipPath={`url(#${clip})`} />
+  </svg>;
+}
+
+function ActingMouth({ pose, uid }: { pose: MascotFacePose["mouth"]; uid: string }) {
+  const x = ANCHORS.mouthAnchor.x;
+  const y = ANCHORS.mouthAnchor.y - 14;
+  const half = pose.width * 37;
+  const height = pose.open * 28;
+  const curve = pose.curve * 18;
+  const skew = pose.skew * 12;
+  const left = y + skew;
+  const right = y - skew;
+  const upper = y + curve - height * (0.34 + pose.round * 1.22);
+  const lower = y + curve + height * 1.62 + 4;
+  const spread = half * (0.71 + pose.round * 0.6);
+  const outline = `M ${x - half} ${left} C ${x - spread} ${upper} ${x + spread} ${upper} ${x + half} ${right}
+    C ${x + spread} ${lower} ${x - spread} ${lower} ${x - half} ${left} Z`;
+  return <svg width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0, zIndex: 65 }} aria-hidden>
+    <defs>
+      <linearGradient id={`mouth-depth-${uid}`} x2="0%" y2="100%">
+        <stop stopColor="#211009" />
+        <stop offset="0.66" stopColor="#35170e" />
+        <stop offset="1" stopColor="#713826" />
+      </linearGradient>
+    </defs>
+    <path d={outline} fill={`url(#mouth-depth-${uid})`} stroke="#381d11" strokeWidth={1.8} />
+    <path d={`M ${x + half * 0.55} ${y + (lower - y) * 0.55 - skew * 0.55}
+      Q ${x} ${y + (lower - y) * 0.92} ${x - half * 0.55} ${y + (lower - y) * 0.55 + skew * 0.55}`}
+      fill="none" stroke="#ffd398" strokeOpacity={0.36} strokeWidth={2.2} strokeLinecap="round" />
+  </svg>;
+}
+
+function MascotFace({ state, uid, acting, gaze }: {
+  state: MascotFrameState; uid: string; acting?: MascotFacePose; gaze?: Vec2;
+}) {
   const e = state.expression;
   const browScale = (lift: number) => 1 + clamp(lift, -0.5, 1) * 0.08;
   return (
     <>
-      <LayerImage assetId="CC01-RECON-FACE-COVER-01" />
-      <OpenMouth expression={e} />
-      <Pivot
-        x={ANCHORS.mouthAnchor.x}
-        zIndex={63}
-        y={ANCHORS.mouthAnchor.y - 16}
-        rotate={e.mouthCurve * 7}
-        translateX={e.mouthX * 5}
-        translateY={e.mouthY * 3}
-        scaleX={e.mouthWidth}
-        scaleY={1 + e.mouthOpen * 0.3}
-      >
-        <LayerImage assetId="CC01-RECON-MOUTH-01" style={{ opacity: 1 - smoothstep(0.05, 0.52, e.mouthOpen) }} />
+      {acting ? <ActingFaceCover uid={uid} /> : <LayerImage assetId="CC01-RECON-FACE-COVER-01" />}
+      {acting ? <ActingMouth pose={acting.mouth} uid={uid} /> : <>
+        <OpenMouth expression={e} />
+        <Pivot
+          x={ANCHORS.mouthAnchor.x}
+          zIndex={63}
+          y={ANCHORS.mouthAnchor.y - 16}
+          rotate={e.mouthCurve * 7}
+          translateX={e.mouthX * 5}
+          translateY={e.mouthY * 3}
+          scaleX={e.mouthWidth}
+          scaleY={1 + e.mouthOpen * 0.3}
+        >
+          <LayerImage assetId="CC01-RECON-MOUTH-01" style={{ opacity: 1 - smoothstep(0.05, 0.52, e.mouthOpen) }} />
+        </Pivot>
+      </>}
+      <Pivot zIndex={63} x={ANCHORS.browL.x} y={ANCHORS.browL.y}
+        rotate={acting?.browL.angle ?? e.browTiltL} translateY={-(acting?.browL.lift ?? e.browLiftL * 12)}
+        scaleX={acting ? 1 : browScale(e.browLiftL)} scaleY={acting?.browL.arch ?? browScale(e.browLiftL)}>
+        <FaceBrow side="L" acting={Boolean(acting)} uid={uid} />
       </Pivot>
-      <Pivot zIndex={63} x={ANCHORS.browL.x} y={ANCHORS.browL.y} rotate={e.browTiltL} translateY={-e.browLiftL * 12} scaleX={browScale(e.browLiftL)} scaleY={browScale(e.browLiftL)}>
-        <LayerImage assetId="CC01-RECON-BROW-L-01" />
+      <Pivot zIndex={63} x={ANCHORS.browR.x} y={ANCHORS.browR.y}
+        rotate={acting?.browR.angle ?? e.browTiltR} translateY={-(acting?.browR.lift ?? e.browLiftR * 12)}
+        scaleX={acting ? 1 : browScale(e.browLiftR)} scaleY={acting?.browR.arch ?? browScale(e.browLiftR)}>
+        <FaceBrow side="R" acting={Boolean(acting)} uid={uid} />
       </Pivot>
-      <Pivot zIndex={63} x={ANCHORS.browR.x} y={ANCHORS.browR.y} rotate={e.browTiltR} translateY={-e.browLiftR * 12} scaleX={browScale(e.browLiftR)} scaleY={browScale(e.browLiftR)}>
-        <LayerImage assetId="CC01-RECON-BROW-R-01" />
-      </Pivot>
-      <Cheeks amount={e.cheek} />
-      <Eyelids expression={e} blinkOpen={state.blinkOpen} uid={uid} />
-      <EyeTracking expression={e} uid={uid} />
+      {!acting && <Cheeks amount={e.cheek} />}
+      <Eyelids expression={e} blinkOpen={state.blinkOpen} uid={uid} acting={acting} />
+      <EyeTracking expression={e} uid={uid} acting={acting} gaze={gaze} />
     </>
   );
 }
@@ -466,10 +565,12 @@ function MascotFace({ state, uid }: { state: MascotFrameState; uid: string }) {
 /* Steam                                                                      */
 /* -------------------------------------------------------------------------- */
 
-function MascotSteam({ frame, fps, intensity, uid }: { frame: number; fps: number; intensity: number; uid: string }) {
+function MascotSteam({ frame, fps, intensity, uid, rim = ANCHORS.rimCenter }: {
+  frame: number; fps: number; intensity: number; uid: string; rim?: Vec2;
+}) {
   if (intensity <= 0) return null;
   const strands = steamRibbons(frame, fps, {
-    intensity, seed: 5, count: 6, origin: { x: ANCHORS.rimCenter.x, y: ANCHORS.rimCenter.y + 10 },
+    intensity, seed: 5, count: 6, origin: { x: rim.x, y: rim.y + 10 },
   });
   const blur = `steam-blur-${uid}`;
   const fade = `steam-fade-${uid}`;
@@ -509,8 +610,8 @@ function MascotSteam({ frame, fps, intensity, uid }: { frame: number; fps: numbe
 /* Shadow                                                                     */
 /* -------------------------------------------------------------------------- */
 
-function MascotShadow({ bob, opacity = 1, settings }: {
-  bob: number; opacity?: number; settings?: Exclude<MascotLighting["shadow"], false>;
+function MascotShadow({ bob, opacity = 1, settings, ground = ANCHORS.ground }: {
+  ground?: Vec2; bob: number; opacity?: number; settings?: Exclude<MascotLighting["shadow"], false>;
 }) {
   const width = (settings?.width ?? 470) - Math.min(0, bob) * 2;
   const depth = settings?.depth ?? 68;
@@ -520,8 +621,8 @@ function MascotShadow({ bob, opacity = 1, settings }: {
       style={{
         position: "absolute",
         zIndex: 0,
-        left: ANCHORS.ground.x - width / 2 + (settings?.offset?.x ?? 0),
-        top: ANCHORS.ground.y - depth / 2 + (settings?.offset?.y ?? 0),
+        left: ground.x - width / 2 + (settings?.offset?.x ?? 0),
+        top: ground.y - depth / 2 + (settings?.offset?.y ?? 0),
         width,
         height: depth,
         opacity: clamp(1 - Math.abs(bob) * 0.036, 0, 1) * (settings?.opacity ?? 0.55) * opacity,
@@ -536,11 +637,15 @@ function MascotShadow({ bob, opacity = 1, settings }: {
 /* -------------------------------------------------------------------------- */
 
 export function KWKCh001Mascot({
+  design = DEFAULT_MASCOT_DESIGN,
+  realismReview = DEFAULT_MASCOT_FACE_FINISH,
   scale,
   focus,
   idle,
   wave,
   showShadow = true,
+  acting,
+  actingAt = 0,
   appearance,
   cues,
   accessories = [],
@@ -552,6 +657,8 @@ export function KWKCh001Mascot({
   background,
   ...apiProps
 }: KWKCh001MascotProps) {
+  const redesigned = design === "v02";
+  const anchors = redesigned ? redesign.anchors : ANCHORS;
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const reactId = useId();
@@ -571,7 +678,7 @@ export function KWKCh001Mascot({
   });
   const ground = groundPlacement({ width, height }, {
     ...placement, position: choreography?.position ?? placement.position, scale: choreography?.scale ?? scale ?? placement.scale,
-  }, ANCHORS.ground);
+  }, anchors.ground);
   const anchored = Boolean(placement.position || choreography);
   const direction = placement.orientation === "mirrored" ? -1 : 1;
   const finalScale = scale ?? placement.scale ?? 1;
@@ -584,8 +691,8 @@ export function KWKCh001Mascot({
   const gaze = choreography ? choreography.gaze : gazeTarget && { position: gazeTarget, influence: 1 };
   const gazeReference = gaze ? unproject(gaze.position) : undefined;
   const gazeDirection = gazeReference && gaze ? {
-    x: clamp((gazeReference.x - ANCHORS.faceCenter.x) / 340, -1, 1) * gaze.influence,
-    y: clamp((gazeReference.y - ANCHORS.faceCenter.y) / 340, -1, 1) * gaze.influence,
+    x: clamp((gazeReference.x - anchors.faceCenter.x) / 340, -1, 1) * gaze.influence,
+    y: clamp((gazeReference.y - anchors.faceCenter.y) / 340, -1, 1) * gaze.influence,
   } : apiProps.gaze;
   const point = choreography ? choreography.point : pointAt;
   const gesture = choreography?.gesture ?? apiProps.gesture ?? (wave !== undefined && wave > 0 ? "wave" : "none");
@@ -602,13 +709,16 @@ export function KWKCh001Mascot({
     timing: { ...apiProps.timing, speed: choreography?.speed ?? apiProps.timing?.speed },
   };
   const state = resolvePerformance(appearanceState.localFrame, fps, api, {
-    rig: RIG, durationInFrames: appearance?.duration === undefined ? durationInFrames - frame + appearanceState.localFrame : Math.round(appearance.duration * fps),
+    rig: redesigned ? redesignRig : RIG, durationInFrames: appearance?.duration === undefined ? durationInFrames - frame + appearanceState.localFrame : Math.round(appearance.duration * fps),
   });
+  const faceFrames = appearance?.duration === undefined ? durationInFrames - Math.round((appearance?.at ?? 0) * fps)
+    : Math.round(appearance.duration * fps);
+  const face = acting && sampleMascotActing(acting, seconds - actingAt, Math.max(0, (faceFrames - 1) / fps - actingAt));
   const entranceScale = 0.965 + 0.035 * state.entrance;
   const entranceY = (1 - state.entrance) * 26 - (1 - state.exit) * 26;
   const stageScale = (anchored ? ground.scale : finalScale) * entranceScale * appearanceState.scale;
-  const stageX = (anchored ? ground.x - stageScale * ground.direction * ANCHORS.ground.x : tx) + appearanceState.offset.x;
-  const stageY = (anchored ? ground.y - stageScale * ANCHORS.ground.y : ty) + appearanceState.offset.y;
+  const stageX = (anchored ? ground.x - stageScale * ground.direction * anchors.ground.x : tx) + appearanceState.offset.x;
+  const stageY = (anchored ? ground.y - stageScale * anchors.ground.y : ty) + appearanceState.offset.y;
   const grade = lighting && [
     `brightness(${lighting.brightness ?? 1})`, `contrast(${lighting.contrast ?? 1})`,
     `saturate(${lighting.saturation ?? 1})`, `sepia(${clamp(lighting.warmth ?? 0, 0, 1)})`,
@@ -619,7 +729,7 @@ export function KWKCh001Mascot({
   const bodyStyle: CSSProperties = {
     position: "absolute",
     inset: 0,
-    transformOrigin: `${ANCHORS.ground.x}px ${ANCHORS.ground.y}px`,
+    transformOrigin: `${anchors.ground.x}px ${anchors.ground.y}px`,
     transform: bodyTransform,
     filter: grade,
   };
@@ -641,31 +751,50 @@ export function KWKCh001Mascot({
         opacity: clamp(placement.opacity ?? 1, 0, 1) * state.entrance * state.exit * appearanceState.opacity }}>
         {floatingEffects("behind")}
         <div style={{ ...stageStyle, transform: `translate(${stageX}px, ${stageY}px) scale(${stageScale * direction}, ${stageScale})` }}>
-          {showShadow && lighting?.shadow !== false ? <MascotShadow bob={state.bob} settings={lighting?.shadow} /> : null}
+          {showShadow && lighting?.shadow !== false ? <MascotShadow bob={state.bob} settings={lighting?.shadow} ground={anchors.ground} /> : null}
           <div style={bodyStyle}>
-            {/* The visible davara is registered as one shell. The nested tumbler
-                slides behind the curved front lip during the peek. */}
-            <LayerImage assetId={VESSEL} style={{
-              clipPath: state.peek === 0 ? undefined : 'path("M 0 443 H 343 L 359 543 Q 366 554 379 558 C 440 573 575 578 646 556 Q 656 553 663 542 L 679 443 H 1024 V 1024 H 0 Z")',
-            }} />
-            <div style={{
-              position: "absolute", inset: 0, zIndex: 31,
-              clipPath: state.peek === 0 ? undefined : 'path("M 0 0 H 1024 V 445 H 677 L 666 542 Q 660 556 647 560 C 575 582 440 577 377 562 Q 362 558 356 545 L 343 445 H 0 Z")',
-            }}>
-              <div style={{ position: "absolute", inset: 0, transform: `translateY(${state.peek}px)` }}>
-                {state.peek !== 0 ? <LayerImage assetId={BASE} style={{ clipPath: "inset(0 0 446px 0)" }} /> : null}
-                <MascotFace state={state} uid={uid} />
-                <MascotSteam frame={frame} fps={fps} intensity={state.steamIntensity} uid={uid} />
+            {redesigned ? <>
+              <RedesignPlate name="davara-back" style={{ zIndex: 10 }} />
+              <div style={{ position: "absolute", inset: 0, zIndex: 31, transform: `translateY(${state.peek}px)` }}>
+                <RedesignPlate name="tumbler" />
+                <RedesignPlate name="coffee" />
+                <MascotRedesignFace realismReview={realismReview} pose={face ?? legacyFacePose(state.expression)} blink={state.blinkOpen}
+                  legacy={face ? undefined : state.expression}
+                  gaze={face ? actingGaze(face, gazeDirection) : { x: state.expression.pupilX, y: state.expression.pupilY }} />
+                <MascotSteam frame={frame} fps={fps} intensity={state.steamIntensity} uid={uid} rim={anchors.rimCenter} />
               </div>
-            </div>
-            <Pivot x={ANCHORS.hipL.x} y={ANCHORS.hipL.y} rotate={state.legL} zIndex={20}>
-              <LayerImage assetId="CC01-RECON-LEG-L-01" />
+              <RedesignPlate name="davara-front" style={{ zIndex: 70 }} />
+            </> : <>
+              {/* The visible davara is registered as one shell. The nested tumbler
+                  slides behind the curved front lip during the peek. */}
+              <LayerImage assetId={VESSEL} style={{
+                clipPath: state.peek === 0 ? undefined : 'path("M 0 443 H 343 L 359 543 Q 366 554 379 558 C 440 573 575 578 646 556 Q 656 553 663 542 L 679 443 H 1024 V 1024 H 0 Z")',
+              }} />
+              <div style={{
+                position: "absolute", inset: 0, zIndex: 31,
+                clipPath: state.peek === 0 ? undefined : 'path("M 0 0 H 1024 V 445 H 677 L 666 542 Q 660 556 647 560 C 575 582 440 577 377 562 Q 362 558 356 545 L 343 445 H 0 Z")',
+              }}>
+                <div style={{ position: "absolute", inset: 0, transform: `translateY(${state.peek}px)` }}>
+                  {state.peek !== 0 ? <LayerImage assetId={BASE} style={{ clipPath: "inset(0 0 446px 0)" }} /> : null}
+                  <MascotFace state={state} uid={uid} acting={face} gaze={gazeDirection} />
+                  <MascotSteam frame={frame} fps={fps} intensity={state.steamIntensity} uid={uid} />
+                </div>
+              </div>
+            </>}
+            <Pivot x={anchors.hipL.x} y={anchors.hipL.y} rotate={state.legL} zIndex={20}>
+              {redesigned ? <>
+                <RedesignPlate name="leg-left" />
+                <RedesignPlate name="foot-left" />
+              </> : <LayerImage assetId="CC01-RECON-LEG-L-01" />}
             </Pivot>
-            <Pivot x={ANCHORS.hipR.x} y={ANCHORS.hipR.y} rotate={state.legR} zIndex={20}>
-              <LayerImage assetId="CC01-RECON-LEG-R-01" />
+            <Pivot x={anchors.hipR.x} y={anchors.hipR.y} rotate={state.legR} zIndex={20}>
+              {redesigned ? <>
+                <RedesignPlate name="leg-right" />
+                <RedesignPlate name="foot-right" />
+              </> : <LayerImage assetId="CC01-RECON-LEG-R-01" />}
             </Pivot>
-            <ArmRig side="L" state={state} accessories={accessories} seconds={seconds} />
-            <ArmRig side="R" state={state} accessories={accessories} seconds={seconds} />
+            <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds} />
+            <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds} />
           </div>
         </div>
         {floatingEffects("front")}

@@ -48,13 +48,13 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 | --- | --- | --- |
 | **KWK-ENG** | Scaffold and isolation contract implemented and validated. Portable QA not started. | Build [portable production QA](#roadmap-and-next-work). |
 | **KWK-EP** | Episode 01 released. Episode 02 content approved and branded delivery verified. | Publish/confirm Episode 02 metadata; start the next episode to test reuse. |
-| **Mascot (KWK-10)** | KWK-10F cue workflow implemented and rehearsed. G5 approved with the handheld book deferred. | Human G6 decision. G1 administration, G2–G4 records and rights clearance remain open. |
+| **Mascot (KWK-10)** | KWK-10F merged via PR #4. KWK-10G remains in the working tree over `a021988`. The developer approved the R2 facial design. The V1.0 integration uses the frozen design with the existing gesture and cinematic engine. | Review the new Full HD master. Formal G1–G4 and G6 records and rights clearance remain open. |
 | **Visual intelligence (KWK-09A)** | Design only; benchmark blocked. | Provider access, paid approval and cleared references, then run B01–B06/D1–D3. |
 | **Publication** | User publishes manually. Episode 01 watch URL/date still unverified; Episode 02 publication metadata may be pending. | Record confirmed URLs and dates in the registry. |
 
 ## Mascot KWK-CH-001
 
-Identity version **1.0.0**: an original anthropomorphic South Indian filter-coffee tumbler nested with a davara, warm brushed brass, expressive brown eyes, gentle smile, two arms with rounded hands, two short legs, coffee/foam and curling steam. Name deferred. The developer selected **Filter Coffee Classic → Faithful Recreation → the standalone master reference**; no further redesign is authorized.
+Identity version **1.0.0**: an original anthropomorphic South Indian filter-coffee tumbler nested with a davara, warm brushed brass, expressive brown eyes, gentle smile, two arms with rounded hands, two short legs, coffee/foam and curling steam. Name deferred. The developer selected **Filter Coffee Classic → Faithful Recreation → the standalone master reference** for historical design `v01`.
 
 - **G1 is NOT administratively closed.** Visual approval is recorded separately. Of 10 checklist items, 1 is satisfied. Open: named reviewer, review date, completed rubric or signed rationale, visual-appeal floor evidence or written override, Tamil cultural note or written `needs-review` acceptance, rights/provenance (creator, owner, licence, permitted uses), explicit watermark disposition, no unresolved critical defect, signed `approved` decision. Reference rights are unresolved and the C2PA-recorded visible watermark is preserved. No score, cultural clearance or licence has been invented.
 - **KWK-10C.2 preparation** remains pending human review: 15 review plates (1 body, 4 vessel, 10 rig) from three developer-supplied sheets, 1,562,622 bytes, manifest at `public/shared/mascot/characters/KWK-CH-001/v01/prep/manifest.json`, validated by six tests. The candidate plates still have no semantic role, anchor or z-order in the prep manifest.
@@ -64,10 +64,21 @@ Identity version **1.0.0**: an original anthropomorphic South Indian filter-coff
 - **KWK-10F readiness.** The shared cue layer, 11 presets, CLI validation and two-format rehearsal are implemented. The synthetic timing exercise records a deferred-book rejection and applies the prop-free explanation fallback. G6 is ready for human review and the character remains review-only. [Workflow](PRODUCTION_PLAYBOOK.md#8-mascot-production-workflow) · [Rehearsal evidence](VISUAL-ASSET-CATALOG.md#production-rehearsal-kwk-10f)
 - **Final G5 verification.** Typecheck, all 80 tests and `git diff --check` passed. The corrected cinematic lesson rendered as a 6-second silent excerpt at 960 × 540 and 30 FPS. The review frame shows the magnifier secured in one hand while the other points.
 - **KWK-10R master reference.** `KWK-Mascot-MasterShowcase` assembles the registered mascot performances and corrected magnifier in one silent Full HD composition with official KWK bookends. The [catalog](VISUAL-ASSET-CATALOG.md#master-mascot-reference-showcase-kwk-10r) records the verified render, checksum, contact sheet, coverage and PowerShell reproduction command. This is internal review material pending formal decisions and rights clearance.
+- **KWK-10G facial acting.** The developer accepted all 15 R1 facial performances for cinematic integration. D2 coordinates their onset, hold and release with the original cinematic choreography, plus five supplementary beats. The new Full HD cut and timestamped index are in the [catalog](VISUAL-ASSET-CATALOG.md#final-cinematic-integration-kwk-10g-d2). Future episodes can select the vocabulary via the existing opt-in narration cue field. Record the final human picture decision before replacing the original master.
 
 - The 22 legacy prototype files remain byte-identical `legacy-prototype` material with no runtime use.
 - Canonical reference: `public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png`, SHA-256 `eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4`.
 - Full identity, provenance, prepared inventory and open reconstruction tasks: [catalog](VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001). System design: [architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001). The detailed [canonical identity record](KWK-10B3-canonical-mascot-identity.md), [G1 approval record](KWK-10B3-G1-approval-record.md) and [KWK-10C component asset plan](KWK-10C-component-asset-plan.md) are retained as the active mascot records because they are uncommitted evidence and the reference metadata points to them.
+
+### KWK-10H canonical redesign
+
+The developer chose [the new supplied reference](../public/branding/Mascot%20Reference.png) for future episodes. `v02` is the default for new uses and `v01` reproduces historical mascot compositions. The existing 15 emotions, 12 scenarios, gesture choreography and accessory coverage feed the redesigned rig. The original story book remains a standalone illustration. **Ready for human redesign review.** Typecheck, 100 tests, Studio registration and the review-media checks passed. [Asset provenance and review package](VISUAL-ASSET-CATALOG.md#canonical-redesign-kwk-10h)
+
+**KWK-10H-R1 ready for facial realism review.** The focused `v02` candidate adds reference-derived surface texture and an anatomical limit on the lip envelope. Review the five requested poses and their transitions beside the reference before tuning the rest of the acting vocabulary. The Full HD master awaits the redesign decision. [Review package](VISUAL-ASSET-CATALOG.md#facial-realism-review-kwk-10h-r1)
+
+**KWK-10H-R2 visually approved by the developer.** The developer accepted the R1 eye realism and nose-to-mouth spacing. R2 restores the canonical width and sculpted lip thickness and applies it across all 15 expressions. The earlier R1 review stays reproducible. [R2 measurements and review package](VISUAL-ASSET-CATALOG.md#canonical-lip-proportions-kwk-10h-r2)
+
+**KWK Mascot V1.0.** The new default for Episode 03 uses `v02` with the approved R2 face. Use the [production cue workflow](PRODUCTION_PLAYBOOK.md#episode-03-cue-configuration) and the [timestamped capability reference](MASCOT_CAPABILITY_REFERENCE.md). The Full HD master is rendered and technically verified at 2,925 frames, with final cinematic approval pending. The prior masters remain available through review. Future changes to the frozen visual design and capability set should come from specific episode needs and a recorded decision.
 
 ### KWK-10F approval and provenance
 
@@ -121,9 +132,9 @@ Identity version **1.0.0**: an original anthropomorphic South Indian filter-coff
 | P1 | Voiceover-to-storyboard synchronization | Link storyboard IDs, approved cue bounds and optional phrase cues; human listening approval remains mandatory. |
 | P1 | Cache and archival tooling | Report sizes, verify backup fingerprints, dry-run cleanup with approval for deletion. |
 | P2 | Landscape/portrait thumbnails, rendering efficiency, publishing preparation | After layout/palette contracts; portrait teasers and reels stay manual. |
-| P2 | Mascot system | Promote to P1 when an episode schedules mascot use. |
+| P2 | Mascot system | V1.0 visually approved and feature-frozen. Apply it to Episode 03 with the current cue layer. Reopen development for specific episode needs. |
 
-**Mascot sequence:** G1 closure → human review of prepared parts → KWK-10C.3 reconstruction (implemented, review-only) → G2 → KWK-10D expressions/animation (G3, G4) → KWK-10E cinematic demos (G5) → KWK-10F integration and handoff (G6).
+**Mascot sequence:** G1 closure → human review of prepared parts → KWK-10C.3 reconstruction (implemented, review-only) → G2 → KWK-10D expressions/animation (G3, G4) → KWK-10E cinematic demos (G5) → KWK-10F integration and handoff (G6). KWK-10G-R1 facial vocabulary is accepted for cinematic integration. KWK-10H-Final uses the approved canonical artwork and the D2 timeline. Record the full master picture decision after review. Use the [canonical mascot workflow](PRODUCTION_PLAYBOOK.md#canonical-mascot-selection-kwk-10h) for future episode planning.
 
 **Artwork sequence:** benchmark (B01–B06, D1–D3, three attempts each) → lightweight manifest extension (`prompts`, `references`, `reviews`, `generations`) → provenance → manual intake → approval records → contact sheets/master-pack gate.
 
@@ -131,7 +142,7 @@ Identity version **1.0.0**: an original anthropomorphic South Indian filter-coff
 
 - **KWK-ENG:** implement portable production QA; keep the existing suite green; enumerate compositions if registration changes.
 - **KWK-EP:** record Episode 02 publication metadata when confirmed; start the next episode from the scaffold and test palette/reuse boundaries.
-- **Mascot session:** stop at the human G6 review. Resolve the open G1–G4 records and artwork rights before public mascot use.
+- **Mascot session:** stop at final cinematic approval. Use the V1.0 visual default and cue workflow for Episode 03 planning. Resolve the open G1–G4 and G6 records and artwork rights before public mascot use.
 - **Artwork session:** obtain provider access, paid approval and cleared references; run the benchmark before writing tooling.
 - **Every session:** update an existing living document, not a new phase file; run `npm run typecheck`, `npm test` and `git diff --check`; enumerate compositions when registration or metadata changes.
 

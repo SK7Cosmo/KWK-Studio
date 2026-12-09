@@ -1,5 +1,7 @@
 # KWK-10B.3 · Canonical mascot identity
 
+This records the historical `v01` design. The developer selected the updated artwork for future episodes in [KWK-10H](VISUAL-ASSET-CATALOG.md#canonical-redesign-kwk-10h).
+
 **8 December 2026 · Identity version 1.0.0 · Visual identity approved · G1 administrative record open · No runtime implementation**
 
 This document locks the approved visual identity of the KWK mascot after the KWK-10B.2 concept exploration. The developer selected **Filter Coffee Classic** from the initial Gemini concept board, then the **Faithful Recreation** variation from the refinement board, and subsequently accepted a standalone master reference. No further creative redesign is authorized.

@@ -1,4 +1,5 @@
 import type { MascotAccessory } from "./mascot-accessories.ts";
+import { isMascotEmotion, MAX_ACTING_INTENSITY, type MascotActing, type MascotEmotion } from "./mascot-acting.ts";
 import type { MascotGestureName, Vec2 } from "./mascot-animation.ts";
 import { mascotCapabilities, mascotPresets, type MascotPresetName } from "./mascot-presets.ts";
 import registry from "./mascot-registry.json" with { type: "json" };
@@ -22,6 +23,11 @@ export type MascotPerformanceCue = {
   pointAt?: Vec2;
   intensity?: number;
   gestureAt?: number;
+  /** Optional body gesture override. An omitted value retains preset behavior. */
+  gesture?: MascotGestureName;
+  gestureDuration?: number;
+  /** Opt into facial performance, defaulting to the preset's emotion. */
+  acting?: MascotActing;
   /** Null disables the preset's accessory. Book artwork is added outside this layer. */
   accessory?: Exclude<AccessoryName, "book"> | null;
 };
@@ -38,7 +44,7 @@ export type MascotScenePlan = {
 
 const rules = mascotCapabilities.placement;
 const defaultMargins = { horizontal: rules.horizontalMargin, vertical: rules.verticalMargin };
-const cueFields = ["id", "at", "duration", "preset", "position", "scale", "orientation", "gaze", "pointAt", "intensity", "gestureAt", "accessory"];
+const cueFields = ["id", "at", "duration", "preset", "position", "scale", "orientation", "gaze", "pointAt", "intensity", "gestureAt", "gesture", "gestureDuration", "accessory", "acting"];
 const effectSizes: Partial<Record<AccessoryName, number>> = { confetti: 295, bulb: 155, question: 140 };
 const groundAnchor = registry.anchors.ground;
 
@@ -64,6 +70,22 @@ function idOf(value: unknown): string {
 function point(value: unknown, label: string): Vec2 {
   requireValue(record(value) && Object.keys(value).length === 2, `${label} must contain x and y.`);
   return { x: fieldNumber(value.x, `${label}.x`, 0, 1), y: fieldNumber(value.y, `${label}.y`, 0, 1) };
+}
+
+function compileActing(raw: unknown, fallback: MascotEmotion, seconds: number): MascotActing {
+  requireValue(record(raw), "acting must be an object.");
+  const fields = ["emotion", "from", "intensity", "onset", "hold", "release"];
+  requireValue(Object.keys(raw).every((key) => fields.includes(key)), "Unsupported acting field.");
+  const { emotion = fallback, from, intensity, onset, hold, release } = raw;
+  requireValue(isMascotEmotion(emotion) && (from === undefined || isMascotEmotion(from)), "Unsupported acting emotion.");
+  const acting: MascotActing = { emotion, from };
+  if (intensity !== undefined) acting.intensity = fieldNumber(intensity, "acting.intensity", 0, MAX_ACTING_INTENSITY);
+  if (onset !== undefined) acting.onset = fieldNumber(onset, "acting.onset", 0, seconds);
+  if (hold !== undefined) acting.hold = fieldNumber(hold, "acting.hold", 0, seconds);
+  if (release !== undefined) acting.release = fieldNumber(release, "acting.release", 0, seconds);
+  requireValue((acting.onset ?? 0) + (acting.hold ?? 0) + (acting.release ?? 0) <= seconds + 1e-9,
+    "Explicit acting phases must fit the cue duration.");
+  return acting;
 }
 
 const right = (rect: Rect) => rect.x + rect.width;
@@ -110,7 +132,12 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   const placement = { position, scale, orientation, safeMargins } as const;
   const ground = groundPlacement(format, placement, groundAnchor);
   const target = raw.pointAt === undefined ? undefined : point(raw.pointAt, "pointAt");
-  const gesture: MascotGestureName = presetName === "investigation" && target ? "point" : preset.gesture;
+  const presetGesture = presetName === "investigation" && target ? "point" : preset.gesture;
+  const requestedGesture = raw.gesture ?? presetGesture;
+  requireValue(raw.gesture !== null && typeof requestedGesture === "string"
+    && mascotCapabilities.gestures.some((name) => name === requestedGesture),
+  `Unsupported gesture "${requestedGesture}".`);
+  const gesture = requestedGesture as MascotGestureName;
   requireValue(!target || gesture === "point", "pointAt requires a pointing performance.");
   requireValue(gesture !== "point" || target, "A pointing performance requires pointAt.");
   requireValue(!accessoryRule || accessoryRule.gestures.includes(gesture),
@@ -136,13 +163,18 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     width: 2 * halfWidth / width, height: (above + below) / height,
   }, held ? "Mascot and held magnifier" : "Mascot");
   const cueSeconds = durationInFrames / fps;
+  const acting = raw.acting === undefined ? undefined : compileActing(raw.acting, preset.emotion, duration);
   const gestureAt = fieldNumber(requestedGestureAt, "gestureAt", 0);
   const minimumGestureFrames = Math.max(3, secondsToFrames(0.2, fps));
   requireValue(gesture === "none" ? raw.gestureAt === undefined : secondsToFrames(gestureAt, fps) <= durationInFrames - minimumGestureFrames,
     "gestureAt requires an active gesture and must leave at least 0.2 seconds and three frames for it.");
   const gestureStart = secondsToFrames(gestureAt, fps) / fps;
   const fade = Math.min(0.24, Math.floor((durationInFrames - 1) / 2) / fps);
-  const gestureDuration = Math.min(preset.gestureSeconds, cueSeconds - gestureStart);
+  const availableGesture = cueSeconds - gestureStart;
+  requireValue(gesture !== "none" || raw.gestureDuration === undefined, "gestureDuration requires an active gesture.");
+  const gestureDuration = raw.gestureDuration === undefined
+    ? Math.min(gesture === presetGesture ? preset.gestureSeconds : 1.4, availableGesture)
+    : fieldNumber(raw.gestureDuration, "gestureDuration", minimumGestureFrames / fps, availableGesture);
   const cues: MascotSceneCue[] = gesture === "none" ? [] : [{
     at: gestureStart, gesture, gestureDuration, pointTarget: target,
     transition: Math.min(0.26, gestureDuration / 3),
@@ -169,6 +201,7 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     interaction: held ? (target ? "hold-and-point" : "hold") : gesture === "point" ? "point" : accessoryName ? "scene-effect" : "none",
     props: {
       placement, expression: preset.expression, intensity, idleIntensity: 0.18 * intensity,
+      ...(acting && { acting }),
       gazeTarget, cues, accessories, appearance: { enter: { duration: fade }, exit: { duration: fade } },
     },
   };
@@ -239,7 +272,7 @@ export function chooseMascotFallback(cue: Omit<MascotPerformanceCue, "accessory"
   const original = mascotPresets[cue.preset];
   const candidate = cue.accessory === "book" ? mascotCapabilities.accessories.book.fallback as MascotPresetName : original.fallback;
   const preset = candidate === "explanation" && !cue.pointAt ? "observation" : candidate;
-  const { pointAt, gestureAt: _gestureAt, ...base } = cue;
+  const { pointAt, gestureAt: _gestureAt, gesture: _gesture, gestureDuration: _gestureDuration, ...base } = cue;
   return { ...base, preset, duration: cue.duration ?? original.seconds, accessory: null,
     ...(preset === "explanation" ? { pointAt } : {}) };
 }
