@@ -89,6 +89,15 @@ test("magnifier attachment is passive unless explicitly paired with opposite-han
     assert.deepEqual(active.props.accessories[0].anchor, { space: "hand", side: orientation === "normal" ? "L" : "R" });
   }
   assert.equal(chooseMascotFallback(cue).preset, "observation");
+  const explicit = validateMascotPlan({
+    scene, cues: [{ ...cue, pointAt: { x: 0.68, y: 0.46 }, gesture: "point" }],
+  }, landscape);
+  assert.deepEqual(explicit.issues, []);
+  assert.equal(explicit.performances[0].props.cues[0].gestureDuration, cue.duration);
+  const fallback = chooseMascotFallback({ ...cue, gesture: "peekaboo", gestureAt: 0.5, gestureDuration: 1.4 });
+  assert.equal(fallback.gesture, undefined);
+  assert.equal(fallback.gestureDuration, undefined);
+  assert.deepEqual(validateMascotPlan({ scene, cues: [fallback] }, landscape).issues, []);
 });
 
 test("the rehearsal validates in both formats after explicit cue fallback", () => {

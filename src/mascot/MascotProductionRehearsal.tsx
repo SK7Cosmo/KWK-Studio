@@ -25,7 +25,7 @@ export function MascotProductionRehearsal() {
             <FilterCoffeeSet position={portrait ? [315, 255] : [250, 213]} material="polishedBrass" steamIntensity={0.3} />
           </svg>
         </div>
-        <MascotCueLayer plan={plan} lighting={{ saturation: 0.9, key: { color: "#9bd8d0", from: "left", opacity: 0.24 } }} />
+        <MascotCueLayer design="v01" plan={plan} lighting={{ saturation: 0.9, key: { color: "#9bd8d0", from: "left", opacity: 0.24 } }} />
         <div style={{
           position: "absolute", left: caption.x * width, top: caption.y * height,
           width: caption.width * width, height: caption.height * height,

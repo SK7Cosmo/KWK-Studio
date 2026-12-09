@@ -9,7 +9,23 @@ from PIL import Image, ImageDraw, ImageOps
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
 parser.add_argument("stills", type=Path, nargs="+")
+parser.add_argument("--full-size-rows", action="store_true",
+                    help="Stack already labeled rows without resampling.")
 args = parser.parse_args()
+
+if args.full_size_rows:
+    rows = []
+    for path in args.stills:
+        with Image.open(path) as still:
+            rows.append(still.convert("RGB"))
+    sheet = Image.new("RGB", (max(row.width for row in rows), sum(row.height for row in rows)), "#201915")
+    top = 0
+    for row in rows:
+        sheet.paste(row, (0, top))
+        top += row.height
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(args.output)
+    raise SystemExit(0)
 
 tiles = []
 for path in args.stills:

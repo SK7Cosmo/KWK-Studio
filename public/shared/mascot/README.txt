@@ -1,1 +1,0 @@
-Prototype sprites extracted from approved concept sheet. Low resolution; not final production assets. Faces baked in. Use procedural limbs and steam, and clip davara foreground from full sprite for nesting. References are not runtime assets. No forehead markings intended. Review visually before production.

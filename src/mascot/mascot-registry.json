@@ -1,9 +1,176 @@
 {
   "schema": "kwk-mascot-registry/1",
   "registryId": "kwk-mascot-runtime-registry",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "characterId": "KWK-CH-001",
   "prefix": "CC01",
+  "defaultDesign": "v02",
+  "designs": {
+    "v01": {
+      "role": "historical",
+      "root": "public/shared/mascot/characters/KWK-CH-001/v01"
+    },
+    "v02": {
+      "role": "canonical-for-future-episodes",
+      "status": "visually-approved-feature-frozen",
+      "productionVersion": "1.0.0",
+      "faceFinish": "r2",
+      "productionStartEpisode": "003",
+      "visualApproval": {
+        "reviewer": "human developer",
+        "date": "2026-12-09",
+        "artifact": "renders/kwk10h-r2/all-15-expressions.png",
+        "sha256": "8b29aec34ce8e18ac1e68de97867be0595e85fb0e386b816fd5f1d8e45686ade",
+        "scope": "KWK-10H-R2 character and all 15 expressions"
+      },
+      "root": "public/shared/mascot/characters/KWK-CH-001/v02",
+      "manifest": "public/shared/mascot/characters/KWK-CH-001/v02/manifest.json",
+      "anchors": {
+        "ground": {
+          "x": 512,
+          "y": 885
+        },
+        "rimCenter": {
+          "x": 511,
+          "y": 337
+        },
+        "faceCenter": {
+          "x": 511,
+          "y": 469
+        },
+        "eyeL": {
+          "x": 444,
+          "y": 477
+        },
+        "eyeR": {
+          "x": 577,
+          "y": 477
+        },
+        "browL": {
+          "x": 441,
+          "y": 421
+        },
+        "browR": {
+          "x": 580,
+          "y": 421
+        },
+        "mouthAnchor": {
+          "x": 510,
+          "y": 522
+        },
+        "nose": {
+          "x": 510,
+          "y": 492
+        },
+        "pottu": {
+          "x": 511,
+          "y": 417
+        },
+        "shoulderL": {
+          "x": 320,
+          "y": 575
+        },
+        "shoulderR": {
+          "x": 705,
+          "y": 575
+        },
+        "handL": {
+          "x": 266,
+          "y": 703
+        },
+        "handR": {
+          "x": 761,
+          "y": 692
+        },
+        "hipL": {
+          "x": 449,
+          "y": 772
+        },
+        "hipR": {
+          "x": 572,
+          "y": 772
+        },
+        "footL": {
+          "x": 441,
+          "y": 881
+        },
+        "footR": {
+          "x": 603,
+          "y": 879
+        },
+        "davaraCenter": {
+          "x": 512,
+          "y": 728
+        }
+      },
+      "arms": {
+        "L": {
+          "shoulder": {
+            "x": 320,
+            "y": 575
+          },
+          "elbow": {
+            "x": 255,
+            "y": 654
+          },
+          "wrist": {
+            "x": 264,
+            "y": 700
+          },
+          "hand": {
+            "x": 266,
+            "y": 703
+          }
+        },
+        "R": {
+          "shoulder": {
+            "x": 705,
+            "y": 575
+          },
+          "elbow": {
+            "x": 757,
+            "y": 640
+          },
+          "wrist": {
+            "x": 765,
+            "y": 690
+          },
+          "hand": {
+            "x": 761,
+            "y": 692
+          }
+        }
+      },
+      "grips": {
+        "L": {
+          "contact": {
+            "x": 283,
+            "y": 730
+          },
+          "fingers": "M 252 707 C 269 698 308 714 318 731 C 326 752 303 744 287 735 C 291 744 310 756 302 771 L 280 770 L 259 740 Z"
+        },
+        "R": {
+          "contact": {
+            "x": 745,
+            "y": 721
+          },
+          "fingers": "M 768 693 C 748 690 718 712 718 726 C 718 737 730 731 743 720 C 747 726 726 746 731 757 L 755 761 L 779 735 Z"
+        }
+      },
+      "proceduralLayers": [
+        "eyeL",
+        "eyeR",
+        "lidL",
+        "lidR",
+        "irisL",
+        "irisR",
+        "pupilL",
+        "pupilR",
+        "lips",
+        "steam"
+      ]
+    }
+  },
   "displayName": null,
   "identityVersion": "1.0.0",
   "status": "review-only",
@@ -879,6 +1046,24 @@
       "rights": "unresolved"
     },
     "expressions": ["warm", "happy", "curious", "surprised", "thinking", "excited"],
+    "acting": {
+      "status": "visually-approved-feature-frozen",
+      "cueField": "acting",
+      "emotions": ["neutral", "warm", "happy", "curious", "thinking", "confusion", "investigation", "realization", "surprised", "discovery", "concern", "sadness", "amusement", "excited", "satisfaction"],
+      "intensityRange": [0, 1.25],
+      "defaultIntensity": 1,
+      "defaultReleaseSeconds": 0.28
+    },
+    "cinematicShowcase": {
+      "id": "KWK-Mascot-MasterShowcase-D2",
+      "baselineId": "KWK-Mascot-MasterShowcase",
+      "redesignId": "KWK-Mascot-MasterShowcase-Redesign",
+      "redesignGate": "visual-design-approved",
+      "canonicalId": "KWK-Mascot-V1-MasterShowcase",
+      "canonicalTitle": "KWK Mascot V1.0 — Complete Cinematic Capability Showcase",
+      "canonicalStatus": "pending-final-cinematic-approval",
+      "status": "pending-final-human-review"
+    },
     "gestures": ["none", "wave", "point", "nod", "think", "peekaboo", "bounce"],
     "accessories": {
       "bulb": { "mode": "scene-effect", "gestures": ["none", "nod", "think"] },

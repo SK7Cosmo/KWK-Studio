@@ -111,7 +111,7 @@ export function MascotNeutral({ background = "light" }: MascotNeutralProps) {
   return (
     <AbsoluteFill>
       <Backdrop tone={background} />
-      <KWKCh001Mascot scale={1.36} focus={{ x: 0.5, y: 0.499 }} idle={0} wave={0} blink={false} steam={0.7} />
+      <KWKCh001Mascot design="v01" scale={1.36} focus={{ x: 0.5, y: 0.499 }} idle={0} wave={0} blink={false} steam={0.7} />
       <Caption tone={background} left="KWK-CH-001 · neutral" right="identity 1.0.0 · review only" />
     </AbsoluteFill>
   );
@@ -153,7 +153,7 @@ export function MascotRigDemo({ background = "dark" }: MascotRigDemoProps) {
   return (
     <AbsoluteFill>
       <Backdrop tone={background} />
-      <KWKCh001Mascot
+      <KWKCh001Mascot design="v01"
         scale={1.3}
         focus={{ x: 0.5, y: 0.499 }}
         idle={idleBoost}
@@ -263,7 +263,7 @@ export function MascotAnimationShowcase({ background = "auto" }: MascotShowcaseP
     <AbsoluteFill>
       <Backdrop tone="light" />
       <Backdrop tone="dark" opacity={darkAmount} />
-      <KWKCh001Mascot
+      <KWKCh001Mascot design="v01"
         scale={1.32}
         focus={{ x: 0.5, y: 0.5 }}
         expression={timeline.expression}

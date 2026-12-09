@@ -23,8 +23,9 @@ export function resolveHandGrip(
   rig: MascotArmRig,
   angles: Pick<MascotArmSolution, "shoulder" | "elbow" | "wrist">,
   offset: Vec2 = { x: 0, y: 0 },
+  grips: Record<keyof typeof handGrips, { contact: Vec2 }> = handGrips,
 ) {
-  const contact = handGrips[side].contact;
+  const contact = grips[side].contact;
   const rest = { x: contact.x + offset.x, y: contact.y + offset.y };
   const position = deformArmPoint(rest, rig, angles);
   const along = deformArmPoint({ x: rest.x + 1, y: rest.y }, rig, angles);

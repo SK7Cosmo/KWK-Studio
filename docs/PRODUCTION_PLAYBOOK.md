@@ -185,6 +185,54 @@ npm run mascot:qa -- path/to/scene-plan.json landscape 30
 npm run mascot:qa -- --rehearsal
 ```
 
+### Canonical mascot selection (KWK-10H)
+
+Episode 03 and later episodes get KWK Mascot V1.0 by default through `MascotCueLayer` or `KWKCh001Mascot`. The default is design `v02` with the approved R2 face. Use the narration cue schema and review placement in the episode's actual scene and format. Pin `design="v02"` when freezing an approved episode and use `design="v01"` when reproducing an earlier rig. Track final cinematic, formal production, and rights decisions in their existing records before public mascot use.
+
+The [catalog](VISUAL-ASSET-CATALOG.md#canonical-redesign-kwk-10h) links the visual evidence and commands. To rebuild the plates, run `python scripts/prepare-mascot-redesign.py` from the repository root with Pillow and NumPy. The script verifies the untouched supplied reference by SHA-256, then prepares the masks and checksummed straight-alpha layers locally. Eye, lid, iris, pupil, mouth and steam geometry live in the runtime. Use the still, four-scale sheet and silent previews to review fidelity, readability, attachment and occlusion before authorizing the Full HD showcase.
+
+For the KWK-10H-R1 gate, review the reference alongside Neutral, Greeting, Surprise, Discovery and Sadness before broad pose tuning. Check the static lip clearance and advance through the motion preview to inspect lips, eyes, and eyelids during transitions. `realismReview` is an opt-in for the `v02` component during this gate. [Review outputs and render commands](VISUAL-ASSET-CATALOG.md#facial-realism-review-kwk-10h-r1)
+
+The R1 and R2 review compositions remain available for reproducing the approval evidence. New episode work uses the frozen design and the registered capabilities. Make future mascot enhancements in response to a specific episode requirement. [R2 approval evidence](VISUAL-ASSET-CATALOG.md#canonical-lip-proportions-kwk-10h-r2)
+
+### Episode 03 cue configuration
+
+Start with the [validated example plan](MASCOT_CAPABILITY_REFERENCE.md#narration-aligned-production-cue-example). Choose a preset and a registered accessory, and supply `gesture`, `gestureAt` and `gestureDuration` when the scene needs an explicit body move such as Peekaboo or a longer point. Use normalized `position`, `scale`, `gaze` and `pointAt` for staging. Use `duration` for the cue window and `acting` for facial intensity, onset, hold and release. A scene that uses the book places it independently as illustration. Validate the plan at the episode's output size and confirm the result in a representative local render.
+
+### Facial acting (KWK-10G)
+
+Use `acting: {}` in a narration cue to select the corresponding preset emotion, or supply an emotion explicitly. This example uses observation for a face-only reaction. `gaze` is a normalized scene point and combines with the expression's own gaze. Use the existing preset, `gestureAt`, `pointAt` and `accessory` fields to coordinate body motion or props.
+
+```json
+{
+  "id": "understands-the-cue",
+  "at": 0.7,
+  "duration": 2.4,
+  "preset": "observation",
+  "gaze": { "x": 0.64, "y": 0.38 },
+  "acting": { "from": "thinking", "emotion": "realization", "intensity": 1, "onset": 0.95, "hold": 1.1, "release": 0.28 }
+}
+```
+
+| Option | Default and meaning |
+| --- | --- |
+| `emotion` | Preset emotion in a narration cue, or `neutral` in a direct mascot call. |
+| `from` | `neutral`. Use a previous pose for an authored geometry transition. |
+| `intensity` | 1. Range 0–1.25, with 0 neutral, 0.5 subtle and 1.25 exaggerated. The top-level `intensity` controls body motion separately. |
+| `onset` | Emotion-specific seconds. Surprise takes 0.13 s, Discovery 0.31 s and Realization 0.95 s by default. |
+| `hold` | Seconds at the target or settling pose. Defaults to the time between onset and release. |
+| `release` | 0.28 s to return to neutral. Set 0 to hold the target through the end of the appearance. |
+
+Explicit phases must fit the cue. The sampler proportionally shortens the envelope if the available frame window is shorter. A cue that omits `acting` uses the legacy pose.
+
+Supported emotions are Neutral (`neutral`), Greeting (`warm`), Happiness (`happy`), Curiosity (`curious`), Thinking (`thinking`), Confusion (`confusion`), Investigation (`investigation`), Realization (`realization`), Surprise (`surprised`), Discovery (`discovery`), Concern (`concern`), Sadness (`sadness`), Amusement (`amusement`), Celebration (`excited`) and Satisfaction (`satisfaction`).
+
+Choose the emotion from the narration's meaning and the mascot's role in the moment. For a question, curiosity usually follows the object of interest. Thinking can hold an upward glance while the narrator works through the answer. For an insight, begin the gradual Realization before a nod or bulb. Use Surprise for sudden shock and Discovery for the pleasure of finding something. In a quiet or sad passage, use a restrained face and a stable body to give the narration room.
+
+Start around 0.5–0.75 facial intensity for a supporting reaction or 1 for a prominent beat. Adjust after seeing the face at its actual screen size. Place `gaze` on the story object while the character examines it, or omit it when the emotion's default gaze tells the story. Set `gestureAt` where the gesture should follow the emotional onset, and reserve a release before the next appearance. Keep gestures and accessories within the registry's pairings. Review the face on the narration cue, at its hold and as it releases, with the final picture and voice timing. [D2 scenario, gesture and asset index](VISUAL-ASSET-CATALOG.md#final-cinematic-integration-kwk-10g-d2)
+
+To add an emotion, author its pose and onset in [mascot-acting.ts](../src/mascot/mascot-acting.ts), register its ID in [the capability registry](../src/mascot/mascot-registry.json), and update the blind order in [mascot-expression-review.ts](../src/mascot/mascot-expression-review.ts). Re-run checks and regenerate the focused assets. Record a viewer's guesses before consulting the separate answer key. Review the onset and settling alongside the held poses. The 15 R1 emotions are accepted for cinematic integration. The revised D2 master awaits a separate human picture decision. [Review assets and commands](VISUAL-ASSET-CATALOG.md#facial-expression-review-kwk-10g)
+
 ### Visual self-review and corrections
 
 Render one still for each distinct performance and sample prop contact before, during and after the gesture. Start at half scale. Use a full-scale still or a crop when a hand, text or edge needs closer inspection. Render only the affected frame range for motion. Use the [catalog commands](VISUAL-ASSET-CATALOG.md#production-rehearsal-kwk-10f) and combine the stills with `python scripts/mascot-contact-sheet.py <output.png> <still1.png> <still2.png> ...` when Pillow is available. Save review outputs under `renders/`.

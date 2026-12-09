@@ -1,0 +1,21 @@
+{
+  "reference": "public/branding/Mascot Reference.png",
+  "units": "pixels in the 1024 x 1024 source",
+  "nose": { "left": 485, "right": 538, "tipBottom": 524 },
+  "mouth": {
+    "centerX": 509.5,
+    "centerY": 543,
+    "landmarks": [
+      { "x": 457, "upper": 524, "seam": 524, "lower": 524 },
+      { "x": 466, "upper": 527.5, "seam": 531, "lower": 534 },
+      { "x": 478, "upper": 529, "seam": 536.5, "lower": 543 },
+      { "x": 492, "upper": 530.5, "seam": 539.5, "lower": 551 },
+      { "x": 510, "upper": 531, "seam": 542, "lower": 555 },
+      { "x": 527, "upper": 530, "seam": 540.5, "lower": 554 },
+      { "x": 541, "upper": 527.5, "seam": 536, "lower": 547.5 },
+      { "x": 553, "upper": 525.5, "seam": 529, "lower": 537 },
+      { "x": 562, "upper": 523, "seam": 523, "lower": 523 }
+    ]
+  },
+  "davara": { "rimAtMouthCenter": 573 }
+}
