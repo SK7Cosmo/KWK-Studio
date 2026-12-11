@@ -2,6 +2,68 @@
 
 Use this workflow for each Koffee with Kamala episode. The developer approves the recording and creative decisions and performs publication. [Episode registry](EPISODE_REGISTRY.md) records the per-episode state. [Architecture](ARCHITECTURE.md) covers source boundaries and engine contracts.
 
+## Episode production workflow
+
+**Story first. Artwork second. Animation third.** Give priority to the crux of the episode and sketch the overall flow before generating artwork. Environments, props, mascot performance and technical effects serve the story. Keep the initial plan brief enough to revise during review.
+
+| Stage | Work and decision |
+| --- | --- |
+| **A · Narration and episode crux** | Understand the topic and audience. Identify the central message, intended emotional or intellectual takeaway and primary engagement objective. Listen to the supplied recording when available and obtain human alignment on the crux. |
+| **B · Rough creative flow** | Sketch the opening hook, storytelling concept, progression, two or three defining visual moments, conclusion and audience interaction. Identify the beats where the mascot earns a role. A few bullets are enough. **Mandatory pre-artwork gate:** obtain and record human approval of the rough flow before generating any episode-specific artwork. |
+| **C · Narration-aligned visual screenplay** | Map meaningful visual events to spoken cues. Develop the defining moments first and keep supporting beats compact. Use listening-approved boundaries for production and mark estimated phrase timings where still uncertain. Use the mascot where it advances the beat. [Listening and storyboard timing](#3-listening-approval-and-storyboard-timing) |
+| **D · Artwork planning and approval** | Check the catalog and existing episode assets first. Specify only the gaps serving the approved flow, with the layers, aspect ratio, alpha, lighting, perspective and continuity each shot needs. Use asset-specific prompts and consistent visual references. Before integration, check dimensions, quality, artifacts, watermarks, provenance, public-use status and animation suitability. Record the human artwork decision. [Asset catalog](VISUAL-ASSET-CATALOG.md#choose-assets-for-a-new-episode) · [Artwork intake and provenance](#7-artwork-production-and-provenance) |
+| **E · Asset-based storyboard** | Block representative compositions with the approved artwork. Check scale, spatial relationships, foreground/background separation, prop placement and contact, text readability, hierarchy, safe areas, occlusion, unintended overlaps and continuity. Get human review before expensive animation work. |
+| **F · Animated pilot** | For a new or complex visual concept, preview the opening hook (about 10–30 seconds) and one defining or complex scene (about 10–15 seconds). Start with established capabilities. A simple episode using established compositions can use a lightweight preview instead of separate pilots. Resolve the human decision on the central concept before full production. |
+| **G · Full production** | Implement the approved screenplay in Remotion, React and TypeScript with existing shared components. Add capabilities when a specific episode beat requires them. Preserve the original narration and official branding. Review meaningful scene groups and seam excerpts as work progresses. [Build and preview](#4-build-and-preview-the-composition) |
+| **H · Final QA and closure** | Verify the encoded master and record the human approval and SHA-256. Reconcile active cue documentation with the final edit, retain approvals and essential assets, and verify archives before cleaning disposable artifacts. Update the episode registry, production manifests and handoff. Record publication independently. [QA](#5-qa-and-approval) · [Delivery](#6-delivery-and-publishing-preparation) |
+
+### Reusable production templates
+
+Copy the relevant fields into the episode's existing guide, storyboard and artwork manifest. Link the canonical cues and assets where they already carry a field. For straightforward episodes, combine the brief and rough flow in a few bullets, fold the screenplay and storyboard into one table and record the lightweight preview with it. For complex episodes, break defining scenes into subscenes and attach blocking stills, excerpt ranges and decisions. Keep the required approvals visible in either format.
+
+#### Creative brief and crux (A)
+
+- Episode and format · topic · intended audience · recording or script reference.
+- Central message · intended emotional or intellectual takeaway · primary audience engagement objective.
+- Human alignment · reviewer, date, decision and any requested change.
+
+#### Rough narrative flow (B)
+
+- Opening hook · storytelling concept · ordered progression in a few beats.
+- Two or three defining visual moments · conclusion and audience interaction.
+- Mascot role and purpose, where applicable.
+- **Pre-artwork approval** · reviewer, date, approved revision and decision. Start episode-specific artwork generation after approval.
+
+#### Narration-aligned visual screenplay (C)
+
+| Scene or subscene and narration anchor | Narrative purpose, visual event and emotional tone | Environment, characters, props and artwork IDs | Composition, camera, character performance, motion and transition | Visual acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Cue ID, spoken phrase or time range and timing confidence | What the viewer understands or feels | Link reusable assets or list gaps | Include focal point and movement as applicable | Describe what the reviewer should be able to see or read |
+
+#### Artwork requirements and approval (D)
+
+| Asset ID, cue and purpose | Reuse, adapt or create | Delivery and continuity | Source and public-use record | Intake and approval |
+| --- | --- | --- | --- | --- |
+| Environment, character, prop, background or foreground | Existing asset/version or asset-specific prompt and shared visual reference | Layers, dimensions, aspect ratio, alpha, perspective, lighting and continuity | Creator, source, licence, attribution, permitted uses and generation provenance as applicable | Check dimensions, edges/alpha, defects, watermark and animation fit. Record file/hash, reviewer, date, decision and any waiver |
+
+#### Storyboard and animated pilot review (E–F)
+
+- Representative frame, cue and approved asset IDs · check scale, contact, spatial relationships, layering, placement, hierarchy, Tamil text, safe area, occlusion and continuity.
+- Pilot or lightweight preview · link the opening and defining scene ranges where applicable · check the hook, timing, performance and transitions against the narration.
+- Record the storyboard and preview decisions with reviewer, date, revision, approved ranges, fixes or accepted limitations. Retain approved excerpts when they will serve as the final picture reference.
+
+#### Final production QA and closure (H)
+
+- **Encoded master** · check first/last words, narration sync and source speed/gain, visual storytelling, performance, composition, continuity, legible Tamil, artwork integrity, official marks and brand joins. Verify runtime, frame count, dimensions, FPS, codecs and stream/container duration. Record master path, SHA-256, approval reviewer/date and accepted limitations.
+- **Records and archive** · reconcile source and delivery cues with the final edit, mark superseded creative specifications and retain the historical decisions. Record composition, props and reproduction recipe. Archive the approved master, original media, reusable artwork, transcripts, approved cues and essential review evidence. Verify backup hashes and obtain approval before removing disposable artifacts.
+- **Handoff** · update episode registry, production and artwork manifests, and handoff. Record publication and public-use clearance separately using confirmed evidence.
+
+### Production and archival policies
+
+- Kamala's original narration is the primary audio for main episodes at source speed and gain. Changes to the voiceover or additions of background music or sound effects require explicit human approval. Promotional social media content may follow a separate approved audio policy. Use the official marks, intro and outro with their approved timing and embedded audio.
+- Keep source and delivery cue clocks distinct and synchronized with the final implementation. Preserve approved masters, reusable assets, provenance, approvals and reproducible source. Keep review media under `renders/` and delivery under `exports/`. [Storage and troubleshooting](#storage-and-troubleshooting)
+- Use capable free coding agents for routine implementation and documentation. Reserve premium Codex usage for critical creative implementation, difficult debugging and important delivery tasks. Reuse approved artwork, components and capabilities. Generate only after the rough-flow gate and review targeted excerpts to limit repeated rendering. Preserve portable decisions in the repository. The human owns commits, pushes, merges and publication. [Git and agent policy](KWK_HANDOFF.md#git-and-agent-policy)
+
 ## Local setup
 
 Use Git, Node.js 24 or later and the npm lockfile. Start with an LTS Node release that satisfies [package.json](../package.json). This project pins Remotion, its CLI and its font package to the same version. React, React DOM, TypeScript and esbuild are declared in npm. The first dependency and browser setup may require downloads. Production then runs locally using the installed Remotion browser and compositor.
@@ -33,11 +95,11 @@ npm run scaffold:episode -- 002-generations "Generations" --register
 - Preview independently with `npm run render -- <Prefix>-S01 renders/<episode-id>/<Prefix>-S01-540p.mp4 --scale=0.5`.
 - Rerunning for an existing ID, or with a composition prefix already registered by another episode, fails with a validation error and leaves the working tree unchanged.
 
-1. Confirm an unused episode ID and composition ID, the title, category, script, Mother's original MP3 or WAV, intended format, and the approved assets or references. Establish a visual treatment and palette for the subject. Record required acknowledgments or clearance with the supplied assets.
+1. Confirm an unused episode ID and composition ID, the title, category, script, Kamala's original MP3 or WAV, intended format and supplied assets or references. Use the creative brief and rough flow to establish direction before choosing the visual treatment and palette. Record required acknowledgments or clearance with the supplied assets.
 2. Add `src/episodes/<episode-id>/` and `public/episodes/<episode-id>/`. Keep the source recording, script and episode-specific media in the matching public directory, and the production guide, storyboard, transcript and review config in the source directory. Preserve the received original and record its SHA-256. Keep generated previews and exports outside these source directories.
 3. Register the production status in the [episode registry](EPISODE_REGISTRY.md). Use the [Pillayar Suzhi storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) as a structural example. Establish scene IDs, expected spoken beats, visual intent, transitions, approved references and decision owners.
 
-**Approval checkpoint:** confirm the script, original recording, episode scope and initial visual direction before locking timings.
+**Approval checkpoint** · Confirm the script, original recording and episode scope before locking timings. Record human approval of the rough flow before generating episode-specific artwork. [Stages A–B](#episode-production-workflow)
 
 ## 2. Transcription and cue proposals
 
@@ -87,7 +149,7 @@ Open the localhost URL printed by the command. Play each scene and listen around
 
 Pick engines and artwork from the [visual asset catalog](VISUAL-ASSET-CATALOG.md). Prefer existing SVG, CSS and programmatic visuals or appropriate supplied media. Author episode scenes and palette locally. Use the shared stage and Tamil fonts, and tag Tamil DOM text with `lang="ta"`. Add the episode registration to [Root.tsx](../src/Root.tsx) with a stable composition ID and metadata that covers the complete cut.
 
-Convert approved cue ticks using the composition FPS and translate phrase positions to the enclosing `Sequence`'s local time. Put the original voice on a continuous track at source speed and gain. Place approved branding in its own sequences with its embedded audio as applicable. Changes to the voiceover or addition of background music require explicit approval. Scrub in Studio and export focused scenes or reduced-size previews for approval.
+Convert approved cue ticks using the composition FPS and translate phrase positions to the enclosing `Sequence`'s local time. Put the original voice on a continuous track at source speed and gain. Place approved branding in its own sequences with its embedded audio as applicable. Scrub in Studio and export focused scenes or reduced-size previews for approval. [Audio policy](#production-and-archival-policies)
 
 ```powershell
 npm run studio
@@ -138,9 +200,9 @@ Prepare the title, description, source credits and any requested thumbnail or ti
 
 For the developer-supplied KWK Topic Artwork Pack V1, copy the six approved originals into the versioned shared location and verify every SHA-256 against the intake source. Keep visual padding in the manifest's presentation bounds and inspect the art against the target scene colors and at small sizes. Preserve the intake source files and keep derivatives for review under `renders/`. [Shared pack](../public/shared/artwork/topics/v1/manifest.json) · [EP03 intake evidence](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12b-artwork-intake-and-visual-staging)
 
-The KWK-09A design is the artwork policy. It is **design-only**: no benchmark has run and no manifest extension is implemented. The existing Episode 02 registry (`episodeId`, `archives`, `sets`, `assets`) remains the implemented schema.
+Use Stage D for episode artwork planning and approval. KWK-09A's benchmark and manifest extension remain design proposals. The existing Episode 02 registry (`episodeId`, `archives`, `sets`, `assets`) is the implemented schema.
 
-- **Workflow:** narration and visual cues → scene-level visual requirements → cultural/factual reference research → reference provenance and usage rights → episode art direction → provider-independent prompt → provider-specific text adaptation → image generation or manual artwork import → reference-accuracy validation → visual-diversity validation → human approval → master-pack assembly → Remotion integration.
+- **Workflow** · Approved rough flow → narration-aligned scene requirements → reuse inventory → cultural and factual references, provenance and usage rights → asset-specific prompt and provider text adaptation where needed → generation or manual intake → technical and visual validation → human artwork approval → asset-based storyboard → Remotion production. [Stages C–E](#episode-production-workflow)
 - **Benchmark first.** Before building manifest infrastructure, run the six benchmark cases (B01–B06) and the three-composition diversity test (D1–D3) manually on at least one provider, three attempts per case, and score them with the recorded rubric. Keep runs under the Git-ignored `renders/kwk09a-benchmark/`. A result is valid only with provider, model, version, date, settings, attempts, candidate hashes and a human score. Never fabricate an unrun cell.
 - **Manifest extension (proposed, not implemented):** add only `schemaVersion` and the optional top-level `prompts`, `references`, `reviews` and `generations` sections to `artwork-registry.json`. Keep existing readers and tests working. Do not add a scene-spec or cue-snapshot layer in this phase.
 - **Provenance rules:** a canonical prompt is provider-independent; adapters are pure text renderers, not SDK clients. Record provider data on the generation, never on the prompt. Reference records carry creator, source, date, licence and `rightsStatus` (`cleared`, `reference-only`, `public-domain`, `licensed`, `unresolved`). An approved master cannot carry an unresolved reference without a named written waiver. No credentials, account IDs or billing data in the repository.

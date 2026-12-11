@@ -38,7 +38,7 @@ Record the approved source, production and publication state for each channel vi
 ### Outstanding
 
 - **Pending verification:** record the confirmed YouTube watch URL and public date. The release tag date is a Git event.
-- **Blocked:** verify the separate master backup against the approved delivery checksum before any approved archive cleanup. The [archival report](../src/episodes/001-pillayar-suzhi/KWK-07.md) states that the developer confirmed backups and that master backup location/checksum verification was still pending.
+- **Archive verified during KWK-12F.** The same-named copy under `1_Pillayarsuzhi` matched the approved master SHA-256. [Closure verification](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#verification-and-repository-review)
 - **Pending verification for repurposing:** confirm clearance and attribution for supplied artwork or branding when reusing it outside the approved context. See the [attribution inventory](VISUAL-ASSET-CATALOG.md#asset-directory-inventory-and-attribution).
 
 ## 002-generations
@@ -46,6 +46,7 @@ Record the approved source, production and publication state for each channel vi
 - **Approved decision** S01 is locked and S02–S04 have picture approval. The developer accepts visible Gemini marks and waived additional analog refinement and provider-usage checks. The episode uses the original Tamil narration at zero offset, source speed and source gain. [Storyboard](../src/episodes/002-generations/STORYBOARD.md) · [Approved scene boundaries](../src/episodes/002-generations/audio-sync/cue-scenes.json)
 - **Verified implementation** `Generations-Content` assembles S01–S10, one continuous narration track and the farewell hold. `Generations-Episode` wraps that cut in the official branding by default. All ten scenes retain independent Studio previews. [Studio IDs and artwork](VISUAL-ASSET-CATALOG.md#generations-scene-catalog)
 - **Approved content and verified delivery** The user approved the complete episode content. The branded master retains all approved picture frames and the complete narration, with the official KWK intro and outro. [KWK-02F.1 production report and MP4](../src/episodes/002-generations/KWK-02F-FINAL-PRODUCTION-REPORT.md)
+- **Archive and publication** The same-named shortened branded master under `2_Generations` matched the delivery SHA-256 during KWK-12F. The earlier full-tail delivery was absent from the checked locations. Publication metadata awaits confirmation. [Current delivery](../src/episodes/002-generations/KWK-02F-FINAL-PRODUCTION-REPORT.md#current-delivery-with-shortened-closing-pause) · [Closure verification](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#verification-and-repository-review)
 
 ## 003-mascot-intro
 
@@ -70,4 +71,4 @@ Record the approved source, production and publication state for each channel vi
 | QA and reproduction | [Production report](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3c-and-kwk-12e-final-integration-and-master) · [FFprobe](../renders/kwk12e/ffprobe.json) |
 | Approval and publication | The project owner confirmed the encoded master approval in the KWK-12F task. Production is complete and publication is unconfirmed. The existing public-use clearance record remains open. |
 | Archive copy | The matching off-checkout copy is in `C:/SK7 Officials/YouTube Channel/3_Mascot_Intro/` under the same filename. Both copies matched the recorded SHA-256 during KWK-12F. |
-| Retention | Keep all three local masters, EP03 approval clips and comparison evidence. The production source and artwork belong in Git, including the pending shared artwork additions on this branch. [Closure and storage audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) |
+| Retention | Keep all three local masters, EP03 approval clips and comparison evidence. Production source and shared artwork are tracked on the production baseline. [Closure and storage audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) |
