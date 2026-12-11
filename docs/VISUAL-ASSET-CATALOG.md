@@ -47,6 +47,8 @@ Start with shared components and confirm props against source. Treat Pillayar Su
 
 ## Start a new episode
 
+Agree on the episode crux and obtain human approval of the rough narrative flow before generating episode-specific artwork. Then use the shared inventory above to plan what to reuse and source. [Pre-production workflow](PRODUCTION_PLAYBOOK.md#episode-production-workflow)
+
 ```powershell
 npm run scaffold:episode -- 002-generations "Generations"
 npm run scaffold:episode -- 002-generations "Generations" --register

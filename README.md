@@ -35,12 +35,12 @@ npm run scaffold:episode -- <episode-id> "<title>" [--register]
 Start with the [handoff](docs/KWK_HANDOFF.md) for current state, blockers and next steps. Read only the sections you need.
 
 - [Architecture](docs/ARCHITECTURE.md) for source boundaries, engines, composition structure and mascot system design.
-- [Production playbook](docs/PRODUCTION_PLAYBOOK.md) for episode intake, transcription, listening approval, artwork policy, mascot workflow, QA and publishing preparation.
+- [Production workflow](docs/PRODUCTION_PLAYBOOK.md#episode-production-workflow) and [reusable templates](docs/PRODUCTION_PLAYBOOK.md#reusable-production-templates) for story-first planning, the mandatory human pre-artwork approval, local production and closure.
 - [Visual asset catalog](docs/VISUAL-ASSET-CATALOG.md) for Studio IDs, scenes, branding, mascot identity/provenance and asset attribution.
 - [Episode registry](docs/EPISODE_REGISTRY.md) for per-episode approval, delivery and publication state.
 - [Agent conventions](AGENTS.md) for development rules and approved artifact preservation.
 
-Episode 003, Mascot Introduction, is production complete with a human-approved 1080p branded master. The episode uses canonical KWK-CH-001 v02/R2. The registry records the master checksum and publication status, and the catalog records the reusable mascot and its approval limitations. [EP03 registry](docs/EPISODE_REGISTRY.md#ep03-final-master-registry) · [Mascot catalog](docs/VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001)
+KWK Studio is production-ready and temporarily in maintenance mode. Pillayar Suzhi, Generations and Mascot Introduction have verified masters. Mascot Introduction uses the approved v02/R2 performance baseline. Resume production when the developer supplies EP04 narration or creative direction. [Episode registry](docs/EPISODE_REGISTRY.md) · [Resume production](docs/KWK_HANDOFF.md#resume-production)
 
 ## Remotion license
 
