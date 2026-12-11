@@ -1,0 +1,615 @@
+{
+  "episodeId": "003-mascot-intro",
+  "fps": 30,
+  "status": "KWK-11B.2 cinematic performance review",
+  "design": "v02",
+  "format": "landscape",
+  "notes": "Source-clock plans sampled by the continuous production cue layer. Intro seam and spoken timings await human review.",
+  "plans": [
+    {
+      "scene": {
+        "id": "S02",
+        "startSeconds": 28.8,
+        "endSeconds": 36.64
+      },
+      "protectedAreas": [
+        {
+          "id": "captions",
+          "x": 0.08,
+          "y": 0.86,
+          "width": 0.84,
+          "height": 0.055
+        }
+      ],
+      "cues": [
+        {
+          "id": "reveal-warm",
+          "at": 0,
+          "duration": 1.46,
+          "preset": "greeting",
+          "position": {
+            "x": 0.59,
+            "y": 0.805
+          },
+          "scale": 0.87,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "enter": {
+            "duration": 0.4,
+            "offset": {
+              "x": -32,
+              "y": 16
+            },
+            "scale": 0.96
+          }
+        },
+        {
+          "id": "vanakkam",
+          "at": 1.46,
+          "duration": 3.72,
+          "preset": "greeting",
+          "position": {
+            "x": 0.59,
+            "y": 0.805
+          },
+          "scale": 0.87,
+          "gesture": "vanakkam",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "continuation": true,
+          "gestureDuration": 3.7
+        },
+        {
+          "id": "two-step-walk",
+          "at": 5.18,
+          "duration": 2.66,
+          "preset": "greeting",
+          "position": {
+            "x": 0.59,
+            "y": 0.805
+          },
+          "scale": 0.87,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "continuation": true,
+          "move": {
+            "position": {
+              "x": 0.638,
+              "y": 0.805
+            },
+            "scale": 0.87,
+            "duration": 2.2,
+            "steps": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "id": "S03",
+        "startSeconds": 36.64,
+        "endSeconds": 63.76
+      },
+      "protectedAreas": [
+        {
+          "id": "captions",
+          "x": 0.08,
+          "y": 0.86,
+          "width": 0.84,
+          "height": 0.055
+        }
+      ],
+      "cues": [
+        {
+          "id": "post-walk-settle",
+          "at": 0,
+          "duration": 2.06,
+          "preset": "greeting",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.87,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "continuation": true,
+          "move": {
+            "position": {
+              "x": 0.638,
+              "y": 0.805
+            },
+            "scale": 0.78,
+            "duration": 1.15
+          }
+        },
+        {
+          "id": "coffee-warm",
+          "at": 2.06,
+          "duration": 2.3,
+          "preset": "greeting",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "continuation": true
+        },
+        {
+          "id": "eager-curiosity",
+          "at": 4.36,
+          "duration": 6,
+          "preset": "curiosity",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "lean-in",
+          "accessory": null,
+          "acting": {
+            "emotion": "curious"
+          },
+          "gaze": {
+            "x": 0.78,
+            "y": 0.5
+          },
+          "continuation": true,
+          "effect": {
+            "kind": "question",
+            "at": 0.2,
+            "duration": 2
+          },
+          "gestureAt": 0.12,
+          "gestureDuration": 1.9,
+          "intensity": 0.82
+        },
+        {
+          "id": "question-thinking",
+          "at": 10.36,
+          "duration": 4,
+          "preset": "thinking",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "ponder",
+          "accessory": null,
+          "acting": {
+            "emotion": "thinking"
+          },
+          "gestureAt": 0.16,
+          "gestureDuration": 2.36,
+          "continuation": true,
+          "effect": {
+            "kind": "thought",
+            "at": 0.2,
+            "duration": 2.42
+          },
+          "intensity": 0.92
+        },
+        {
+          "id": "answer-happiness",
+          "at": 14.36,
+          "duration": 4,
+          "preset": "discovery",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "celebrate",
+          "accessory": null,
+          "acting": {
+            "emotion": "happy"
+          },
+          "gestureAt": 0.14,
+          "gestureDuration": 1.23,
+          "continuation": true,
+          "effect": {
+            "kind": "sparkles",
+            "at": 0.18,
+            "duration": 1.65
+          },
+          "intensity": 0.81
+        },
+        {
+          "id": "story-surprise",
+          "at": 18.36,
+          "duration": 5,
+          "preset": "surprise",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "recoil",
+          "accessory": null,
+          "acting": {
+            "emotion": "surprised"
+          },
+          "continuation": true,
+          "effect": {
+            "kind": "exclamation",
+            "at": 0.12,
+            "duration": 0.75,
+            "enter": 0.12,
+            "exit": 0.23
+          },
+          "gestureAt": 0,
+          "gestureDuration": 0.78,
+          "intensity": 0.82
+        },
+        {
+          "id": "laugh-amusement",
+          "at": 23.36,
+          "duration": 2.62,
+          "preset": "observation",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "chuckle",
+          "accessory": null,
+          "acting": {
+            "emotion": "amusement"
+          },
+          "continuation": true,
+          "gestureDuration": 1.28,
+          "intensity": 0.74
+        },
+        {
+          "id": "return-to-corner",
+          "at": 25.98,
+          "duration": 1.14,
+          "preset": "observation",
+          "position": {
+            "x": 0.638,
+            "y": 0.805
+          },
+          "scale": 0.78,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "amusement"
+          },
+          "continuation": true,
+          "move": {
+            "position": {
+              "x": 0.79,
+              "y": 0.805
+            },
+            "scale": 0.42,
+            "duration": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "id": "S04",
+        "startSeconds": 63.76,
+        "endSeconds": 82.6
+      },
+      "protectedAreas": [
+        {
+          "id": "captions",
+          "x": 0.08,
+          "y": 0.86,
+          "width": 0.84,
+          "height": 0.055
+        },
+        {
+          "id": "topic-art",
+          "x": 0.08,
+          "y": 0.24,
+          "width": 0.49,
+          "height": 0.5
+        }
+      ],
+      "cues": [
+        {
+          "id": "topic-listen",
+          "at": 0,
+          "duration": 11.92,
+          "preset": "greeting",
+          "position": {
+            "x": 0.79,
+            "y": 0.805
+          },
+          "scale": 0.42,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "gaze": {
+            "x": 0.4,
+            "y": 0.47
+          },
+          "continuation": true,
+          "exit": {
+            "duration": 0.28
+          }
+        },
+        {
+          "id": "topic-return",
+          "at": 14.68,
+          "duration": 4.16,
+          "preset": "greeting",
+          "position": {
+            "x": 0.79,
+            "y": 0.805
+          },
+          "scale": 0.42,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm"
+          },
+          "enter": {
+            "duration": 0.24
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "id": "S05",
+        "startSeconds": 82.6,
+        "endSeconds": 102.64
+      },
+      "protectedAreas": [
+        {
+          "id": "captions",
+          "x": 0.08,
+          "y": 0.86,
+          "width": 0.84,
+          "height": 0.055
+        },
+        {
+          "id": "naming-copy",
+          "x": 0.08,
+          "y": 0.24,
+          "width": 0.49,
+          "height": 0.5
+        }
+      ],
+      "cues": [
+        {
+          "id": "naming-setup",
+          "at": 0,
+          "duration": 5.64,
+          "preset": "greeting",
+          "position": {
+            "x": 0.79,
+            "y": 0.805
+          },
+          "scale": 0.42,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm",
+            "audience": true
+          },
+          "continuation": true,
+          "move": {
+            "position": {
+              "x": 0.72,
+              "y": 0.805
+            },
+            "scale": 0.55,
+            "duration": 1.3
+          }
+        },
+        {
+          "id": "naming-curiosity",
+          "at": 5.64,
+          "duration": 4.22,
+          "preset": "curiosity",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "curious",
+            "audience": true
+          },
+          "continuation": true,
+          "effect": {
+            "kind": "question",
+            "at": 0.15,
+            "duration": 2.2
+          }
+        },
+        {
+          "id": "comment-invitation",
+          "at": 9.86,
+          "duration": 4.62,
+          "preset": "curiosity",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "curious",
+            "audience": true
+          },
+          "continuation": true
+        },
+        {
+          "id": "name-selection",
+          "at": 14.48,
+          "duration": 5.56,
+          "preset": "greeting",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm",
+            "audience": true
+          },
+          "continuation": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "id": "S06",
+        "startSeconds": 102.64,
+        "endSeconds": 118.5
+      },
+      "protectedAreas": [
+        {
+          "id": "captions",
+          "x": 0.08,
+          "y": 0.86,
+          "width": 0.84,
+          "height": 0.055
+        }
+      ],
+      "cues": [
+        {
+          "id": "welcome-back",
+          "at": 0,
+          "duration": 9.38,
+          "preset": "greeting",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm",
+            "audience": true
+          },
+          "continuation": true
+        },
+        {
+          "id": "closing-laugh",
+          "at": 9.38,
+          "duration": 1.42,
+          "preset": "observation",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "none",
+          "accessory": null,
+          "acting": {
+            "emotion": "amusement",
+            "audience": true
+          },
+          "continuation": true
+        },
+        {
+          "id": "closing-thought",
+          "at": 10.8,
+          "duration": 1.66,
+          "preset": "thinking",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "think",
+          "accessory": null,
+          "acting": {
+            "emotion": "thinking",
+            "audience": true
+          },
+          "continuation": true,
+          "effect": {
+            "kind": "thought",
+            "at": 0.14,
+            "duration": 1.35
+          }
+        },
+        {
+          "id": "closing-wave",
+          "at": 12.46,
+          "duration": 3.4,
+          "preset": "farewell",
+          "position": {
+            "x": 0.72,
+            "y": 0.805
+          },
+          "scale": 0.55,
+          "gesture": "wave",
+          "accessory": null,
+          "acting": {
+            "emotion": "warm",
+            "audience": true
+          },
+          "gestureAt": 1.94,
+          "gestureDuration": 1.15,
+          "continuation": true,
+          "exit": {
+            "duration": 0.28
+          }
+        }
+      ]
+    }
+  ],
+  "episodeChoreography": [
+    {
+      "cueId": "S02-01",
+      "startMs": 28800,
+      "endMs": 30260,
+      "capability": "appearance-offset",
+      "direction": "Short offset and scale settle. Face the audience and place entrance onset to the actual phrase."
+    },
+    {
+      "cueId": "S02-02",
+      "startMs": 30260,
+      "endMs": 33980,
+      "capability": "vanakkam",
+      "direction": "Relaxed → palms meet → shallow bow and hold → release. Use both arms and readable palm contact."
+    },
+    {
+      "cueId": "S02-03",
+      "startMs": 33980,
+      "endMs": 36180,
+      "capability": "travel-synchronized-walk",
+      "direction": "Two steps at a fixed scale. Anticipate, plant each foot and settle before the personality beats."
+    },
+    {
+      "cueId": "S03-02",
+      "throughCueId": "S03-06",
+      "startMs": 41000,
+      "endMs": 63760,
+      "capability": "continuous-face-performance",
+      "direction": "Settle after the fixed-scale walk and reframe for the personality sequence. Time each optional effect to its spoken beat and return to the supporting corner before S04."
+    }
+  ]
+}

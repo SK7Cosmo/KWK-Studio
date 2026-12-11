@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "kwk-transcribe",
+    "version": 1
+  },
+  "backend": "groq",
+  "provider": "groq",
+  "model": "whisper-large-v3",
+  "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+  "languageRequested": "ta",
+  "languageDetected": "ta",
+  "generatedAt": "2026-12-10T16:25:41.600Z",
+  "requestId": "req_01m9gccd27eq5at8d8f0hm59rr",
+  "audio": {
+    "path": "public/episodes/003-mascot-intro/Mascot Intro Audio.mp3",
+    "sha256": "cfd0f1c5673ece2a0d3ad9d434059f3280f934d52974792482c950657f8e0377",
+    "bytes": 4742445,
+    "durationMs": 118536,
+    "durationSource": "ffprobe"
+  },
+  "output": {
+    "durationMs": 118536,
+    "segments": 35,
+    "raw": {
+      "path": "renders/003-mascot-intro/transcription/transcript.raw.json",
+      "sha256": "59d3a02c0d531e65c68ccd343db30e9df4ecbee33b01aea1461908c5916be04f",
+      "bytes": 19262
+    },
+    "normalized": {
+      "path": "renders/003-mascot-intro/transcription/transcript.normalized.json",
+      "sha256": "965b6980c1c4673d8130af403481af52c6855b5722ed2ce1f306360199827d95",
+      "bytes": 14568
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 1,
+    "gaps": 12
+  }
+}

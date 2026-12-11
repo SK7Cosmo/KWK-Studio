@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "renders/003-mascot-intro/review/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ta",
+		"translate": false
+	},
+	"result": {
+		"language": "ta"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2640
+			},
+			"text": " போருத்தமானு பேர தேருந்துடுக்கலாம்."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:06,640"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 6640
+			},
+			"text": " உங்களுக்கும் புது நன்பர ரொம்ப புடுச்சிருக்கும் நனைக்கிறங்க,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,140",
+				"to": "00:00:09,660"
+			},
+			"offsets": {
+				"from": 7140,
+				"to": 9660
+			},
+			"text": " நீங்களும் வரவேர்க்கிறீர்கள் தான் வாங்க."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,780",
+				"to": "00:00:11,520"
+			},
+			"offsets": {
+				"from": 9780,
+				"to": 11520
+			},
+			"text": " இனிமே எல்லாரும் சேர்ந்து,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,020",
+				"to": "00:00:13,300"
+			},
+			"offsets": {
+				"from": 12020,
+				"to": 13300
+			},
+			"text": " லைட்ட சிரிப்போம்,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,440",
+				"to": "00:00:15,040"
+			},
+			"offsets": {
+				"from": 13440,
+				"to": 15040
+			},
+			"text": " ஡ீப்ப யோசிப்போம்,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,100",
+				"to": "00:00:17,040"
+			},
+			"offsets": {
+				"from": 15100,
+				"to": 17040
+			},
+			"text": " மீண்டும் மீண்டும் சந்திப்போம்,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,040",
+				"to": "00:00:18,500"
+			},
+			"offsets": {
+				"from": 17040,
+				"to": 18500
+			},
+			"text": " நன்றி வணக்கம்"
+		}
+	]
+}

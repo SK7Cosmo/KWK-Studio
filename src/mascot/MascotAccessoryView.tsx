@@ -1,10 +1,42 @@
 import { useId, type ReactNode } from "react";
-import { seededUnit, type Vec2 } from "./mascot-animation";
+import { seededUnit, smoothstep, type Vec2 } from "./mascot-animation";
 import { type AccessoryKind, type MascotAccessory, sampleAccessory } from "./mascot-accessories";
+import { CinematicFloatingArt } from "./MascotCinematicArtwork";
 
 type Art = { color: string; grip?: Vec2; draw: (id: string, progress: number) => ReactNode };
 
 const diamond = "M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z";
+
+const expressionArt: Partial<Record<AccessoryKind, Art>> = {
+  thought: {
+    color: "#365e56",
+    draw: (_id, elapsed) => [[20, 69, 8], [47, 54, 10], [77, 35, 12]].map(([x, y, r], index) =>
+      <circle key={x} cx={x} cy={y} r={r} fill="currentColor" stroke="#fff2d6" strokeWidth="2.3"
+        opacity={smoothstep(index * .15, index * .15 + .16, elapsed)} />),
+  },
+  question: {
+    color: "#754326",
+    draw: () => <g stroke="#fff2d6" strokeWidth="3" paintOrder="stroke fill">
+      <path d="M27 34C25 8 77 9 76 34c0 18-22 20-22 34H43c0-19 22-21 22-34
+        0-13-25-13-26 0Z" fill="currentColor" />
+      <circle cx="49" cy="85" r="6" fill="currentColor" />
+    </g>,
+  },
+  sparkles: {
+    color: "#ffc95f",
+    draw: (_id, elapsed) => [[50, 36, 1.9], [20, 67, .95], [81, 61, 1.1]].map(([x, y, size], index) => {
+      const open = smoothstep(index * .10, index * .10 + .20, elapsed);
+      return <path key={x} d={diamond} fill="currentColor" stroke="#805026" strokeWidth="1.1"
+        opacity={open} transform={`translate(${x} ${y}) scale(${size * (.55 + open * .45)})`} />;
+    }),
+  },
+  exclamation: {
+    color: "#a36540",
+    draw: () => <g fill="currentColor" stroke="#f9e8c5" strokeWidth="2" paintOrder="stroke fill">
+      <path d="M43 21q7-8 14 0l-3 40h-8Z" /><circle cx="50" cy="78" r="6.5" />
+    </g>,
+  },
+};
 
 const art: Record<AccessoryKind, Art> = {
   bulb: {
@@ -103,14 +135,21 @@ const art: Record<AccessoryKind, Art> = {
   },
 };
 
-export function MascotAccessoryView({ accessory, seconds, position, scale = 1, angle = 0, flip = false }: {
-  accessory: MascotAccessory; seconds: number; position: Vec2; scale?: number; angle?: number; flip?: boolean;
+export function MascotAccessoryView({ accessory, seconds, position, scale = 1, angle = 0, flip = false, cinematic = false, polish = false }: {
+  accessory: MascotAccessory; seconds: number; position: Vec2; scale?: number; angle?: number; flip?: boolean; cinematic?: boolean; polish?: boolean;
 }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const state = sampleAccessory(accessory, seconds);
   if (!state || state.opacity <= 0) return null;
-  const item = art[accessory.kind];
+  const alternate = accessory.appearance === "expression" && expressionArt[accessory.kind];
+  const item = alternate || art[accessory.kind];
   const size = Math.max(0, accessory.size ?? 100) * scale;
+  if (cinematic && accessory.kind !== "magnifier" && accessory.kind !== "sparkles") {
+    return <div aria-hidden style={{ position: "absolute", left: position.x, top: position.y + state.rise * scale,
+      opacity: state.opacity, pointerEvents: "none", transform: `scale(${state.scale})` }}>
+      <CinematicFloatingArt accessory={accessory} state={state} size={size} polish={polish} />
+    </div>;
+  }
   const pivot = accessory.anchor.space === "hand" && item.grip ? item.grip : { x: 50, y: 50 };
   return (
     <div aria-hidden style={{
@@ -122,7 +161,7 @@ export function MascotAccessoryView({ accessory, seconds, position, scale = 1, a
         position: "absolute", left: -pivot.x * size / 100, top: -pivot.y * size / 100,
         color: accessory.color ?? item.color, overflow: "visible",
       }}>
-        {item.draw(id, state.progress)}
+        {item.draw(id, alternate ? state.elapsed : state.progress)}
       </svg>
     </div>
   );

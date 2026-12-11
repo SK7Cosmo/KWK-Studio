@@ -1,0 +1,43 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "renders/003-mascot-intro/review/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ta",
+		"translate": false
+	},
+	"result": {
+		"language": "ta"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:13,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 13000
+			},
+			"text": " பரப்போராங்கள் நாம் பேசரக்கதைகள் ச்வாரசியமான தகவல்கள் ஆன்மீகம் அறிவியல் வாழ்க்கை அணுபவங்கள் எல்லாத்திய நம்ம குடசேர்ந்து ரசிக்கப் போராங்கள்"
+		}
+	]
+}

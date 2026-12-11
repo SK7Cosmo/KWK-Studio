@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
@@ -155,9 +156,18 @@ test("source reference, source sheets and legacy prototypes are intact", () => {
     assert.equal(sha256(join(repo, source.path)), source.sha256, source.path);
     assert.equal(sha256(join(repo, source.copyPath)), source.sha256, source.copyPath);
   }
-  // Legacy prototype material is tracked and untouched: the v2/v3 packs still exist.
-  for (const legacy of ["v2/manifest.json", "v3/manifest.json", "master-reference.png", "storyboard-reference.png"]) {
-    assert.ok(existsSync(join(repo, "public", "shared", "mascot", legacy)), legacy);
+  // The canonical freeze retired these review files. Their bytes survive in Git.
+  const archive = "a021988a39b5337d26bf1cb7aaad57a0701ac6d7";
+  for (const [legacy, hash] of Object.entries({
+    "v2/manifest.json": "ed1c33f5faffc326c8006cca53de903087119a92a406f38345c7d9c8b163a8e2",
+    "v3/manifest.json": "42b13c423ebdb5fac58332db7c66d65cbfe982a33fabc33e786749a6dcf30d57",
+    "master-reference.png": "d24b9890fdd90467e337f4dfc38df35bd233c466e9e5ae77e3fee8079751e5fe",
+    "storyboard-reference.png": "04e8d9f38693192d03bbae7ccbd00ac47697cc809f696cde970a2c82575c9df5",
+  })) {
+    const bytes = execFileSync("git", ["show", `${archive}:public/shared/mascot/${legacy}`], {
+      cwd: repo, maxBuffer: 16 * 1024 * 1024,
+    });
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash, legacy);
   }
 });
 

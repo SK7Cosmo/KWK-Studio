@@ -94,6 +94,65 @@ Episode 02 (`002-generations`) uses the `cinematic` theme at 1920 × 1080 with [
 - **Cue and artwork sources:** [Analog cue starts](../src/episodes/002-generations/audio-sync/analog-cues.ts), [digital cue windows](../src/episodes/002-generations/audio-sync/digital-cues.ts), [visual cues](../src/episodes/002-generations/audio-sync/visual-cues.json), [artwork registry](../src/episodes/002-generations/artwork/artwork-registry.json) (46 master-pack originals), [cue-to-asset map](../src/episodes/002-generations/audio-sync/cue-artwork-map.json). The [storyboard](../src/episodes/002-generations/STORYBOARD.md#remotion-review) lists focused render commands.
 - **Props:** S05–S10 previews accept `withAudio: false` and a `theme` with optional `background`, `surface`, `accent`, `foreground`; the full cut takes theme overrides by scene ID. S10 and the full cut accept `showClosingMark: false`. Example: `{"theme":{"S10":{"accent":"#91e6e1"}},"showClosingMark":false}`.
 
+### Mascot Introduction planning
+
+Episode 003 is in listening and creative review. The [Episode 003 artwork manifest](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md) references the canonical V1.0 character, the reusable coffee set and proposed programmatic topic motifs. [Proposed scene, branding and delivery timing](../src/episodes/003-mascot-intro/audio-sync/cue-scenes.json)
+
+**KWK-11B-CinematicReview** is the longer montage with the canonical v02 R2 performer, filter coffee set, review tabletop, and official branding clips. The Studio composition accepts an optional `introAtSourceFrame` input prop and uses the active [source-clock configuration](../src/episodes/003-mascot-intro/review-timing.ts). The original exported video retains the first hand and walk treatments. [Original review and timecodes](../src/episodes/003-mascot-intro/KWK-11B-implementation-and-review.md#cinematic-review)
+
+**KWK-11B2-CinematicReview** renders the fixed reveal and personality excerpt from the [source-clock configuration](../src/episodes/003-mascot-intro/review-timing.ts) and [active cue sheet](../src/episodes/003-mascot-intro/audio-sync/mascot-cues.json). It takes no input props. The **KWK-11B1-CinematicReview** Studio ID uses the same live excerpt, and the archived KWK-11B.1 MP4 records the previous motion. [KWK-11B.1 export and stills](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md) · [KWK-11B.2 render commands and timecodes](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md#kwk-11b2-final-performance-review)
+
+The v02 greeting uses a [dedicated bilateral pose](../src/mascot/MascotVanakkam.tsx) over the canonical plates. The user-supplied Gemini image records posture, proportions and wrist alignment as reference-only provenance. Its original watermark stays on the reference image. The greeting is drawn in the rig and the reference image is excluded from the runtime. Optional dots, question mark, sparkles and exclamation use the existing [accessory renderer](../src/mascot/MascotAccessoryView.tsx) and cue validation. [Posture reference](../public/branding/mascot_assets/mascot_vanakkam_reference.png) · [Gesture and staging options](MASCOT_CAPABILITY_REFERENCE.md#kwk-11b2-body-gestures-and-staging)
+
+### KWK-11B.3C.1 cinematic artwork pack
+
+`cinematic-v1` is registered for review under the canonical v02 design. It contains joined and independent Vanakkam hands, a question mark, exclamation mark, heart, book, 12 confetti sprites, three brass thought spheres, a magnifier frame and aperture, and three bulb layers. The glass overlay and emission mask are diagnostic. The manifest owns source hashes, alpha bounds, crop transforms, pivots, contacts and compositing order. The book has two candidate supports with held use deferred. Current Studio compositions keep their existing accessory and greeting implementations. [Shared manifest](../public/shared/mascot/characters/KWK-CH-001/v02/cinematic-v1/manifest.json) · [Artwork intake report](../src/episodes/003-mascot-intro/KWK-11B3C1-asset-intake-report.md)
+
+Use the local approved originals in `artwork-inbox/kwk11b3c/`. Regenerate stills in `renders/kwk11b3c1/` and verify the derivative pixels with Pillow and NumPy.
+
+```powershell
+python scripts/prepare-mascot-cinematic.py
+python scripts/prepare-mascot-cinematic.py --verify
+```
+
+### KWK-11B.3C.2 cinematic integration review
+
+`KWK-Mascot-CinematicV1Review` is the silent Full HD internal review. The [review composition](../src/mascot/MascotCinematicV1Review.tsx) owns its shot windows. Use `artworkPack="cinematic-v1"` on `KWKCh001Mascot` with the v02 design. The [arm rig](../src/mascot/KWKCh001Mascot.tsx) uses the canonical brass textures for the reach. [Cinematic artwork rendering](../src/mascot/MascotCinematicArtwork.tsx) uses the registered palm, lens, glass, and accessory crops. Existing composition defaults keep their established performances.
+
+| Input | Review usage |
+| --- | --- |
+| `artworkPack` | On v02, selects the opt-in greeting and cinematic accessories. |
+| `kind: "magnifier", anchor: { space: "hand", side: "L" }, inspect: true` | Raises the lens to the corresponding eye. The same geometry supports `"R"` and both stage orientations. Use the default 296 reference-pixel long axis for the authored inspection. |
+| `kind: "confetti", backdrop: "cream"` | Gold and teal on cream. Use `"teal"` for gold and cream. `"coffee"` and `"episode"` also use gold and cream. |
+| Review `backdrop` prop | `"varied"` is the default. Use `"cream"`, `"coffee"`, `"teal"` or `"episode"` for a fixed palette comparison. |
+| `kind: "book", anchor: { space: "scene", position: { x: .71, y: .62 } }` | Standalone storytelling shot. The manifest retains the two proposed support points for a future grip review. |
+
+```powershell
+npm run render -- KWK-Mascot-CinematicV1Review renders/kwk11b3c2/KWK-Mascot-CinematicV1Review.mp4 --muted
+npx remotion still src/index.ts KWK-Mascot-CinematicV1Review renders/kwk11b3c2/bulb-teal-lit.png --frame=880 --props='{"backdrop":"teal"}'
+```
+
+[Integration and rendered evidence](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md) · [Capability reference](MASCOT_CAPABILITY_REFERENCE.md#kwk-11b3c2-cinematic-v1-review)
+
+### KWK-11B.3C.3 continuous performance review
+
+`KWK-Mascot-PerformanceReview` is the canonical human-approved KWK-11B.3C.3R1 performance reference. Preserve the [approved silent MP4](../renders/kwk11b3c3r1/KWK-Mascot-PerformanceReview-R1-Final.mp4). It runs 65.000 seconds at 1920 × 1080 and 30 fps. The [capability registry](../src/mascot/mascot-registry.json) records the exact approved file and SHA-256. The [review composition](../src/mascot/MascotPerformanceReview.tsx) supplies the room, glint and educational diagram. The [review cues](../src/mascot/mascot-performance-review.ts) own duration, timing, camera and protected layout. Keep the [v02 assets and cinematic-v1 pack](../public/shared/mascot/characters/KWK-CH-001/v02/) with the shared [cue layer](../src/mascot/MascotCueLayer.tsx), [camera sampler](../src/mascot/mascot-camera.ts) and [motion audit](../src/mascot/mascot-motion-audit.ts).
+
+From the retained checkout, install dependencies with `npm ci` if needed. The verification used Node 26.3.0, npm 11.16.0 and Remotion 4.0.548 with local Chromium. On Windows, use a workspace-local temp path and allow local Chromium loopback. Write the reproduction beside the approved file.
+
+```powershell
+$out = 'renders/kwk11b3c3r1'
+New-Item -ItemType Directory -Force $out | Out-Null
+$env:TEMP = (New-Item -ItemType Directory -Force .cache/kwk-remotion-temp).FullName
+$env:TMP = $env:TEMP
+npm run render -- KWK-Mascot-PerformanceReview "$out/reproduction-check.mp4" --muted --concurrency=6
+npm run mascot:qa -- --performance-review
+```
+
+The review defaults to `cinematicPolish: true`. This opts the existing v02 cinematic pack into the refined Vanakkam handoff and coordinated discovery lighting. Pass `--props='{"cinematicPolish":false}'` to render the earlier performance for comparison. Other cue layers and mascot compositions opt in explicitly.
+
+[Modes and cue fields](MASCOT_CAPABILITY_REFERENCE.md#kwk-11b3c3-continuous-performance) · [Final polish evidence](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish)
+
 ## Reusable filter coffee artwork
 
 [src/illustrations/FilterCoffeeSet.tsx](../src/illustrations/FilterCoffeeSet.tsx) exports `FilterCoffeeSet`, `FilterCoffeeSetProps` and `FilterCoffeePalette`. It is a native SVG group; mount it inside an SVG or as SVG content in `LayeredIllustration`. Position anchors the davara underside. Leave vertical space for steam and horizontal space for the tabletop shadow. At scale 1 the davara is about 300 SVG units wide.
@@ -158,7 +217,7 @@ Provisional measurements (not approved anchors): saturation subject bbox 544 × 
 
 **G1 closure checklist:** 1 of 10 satisfied. Open: named reviewer; date; completed rubric or signed rationale; visual-appeal floor or written override; Tamil cultural note or written `needs-review`; rights/provenance (creator, owner, licence, permitted uses); watermark disposition; no unresolved critical defect; signed `approved` decision. Selected concept and reference hash are recorded. The rubric treats a watermark as an automatic fail unless the developer determines a provider mark on a reference-only master is not a concept defect or supplies another master. No scores, cultural clearance or licensing were invented. G1 allows reference intake, identity documentation, provenance, preparation planning and review; it does not allow a production-readiness claim, runtime assets depending on unresolved rights, or KWK-10C implementation. The 10C.2 preparation proceeded on the developer's explicit instruction; no approval is implied.
 
-**Legacy prototypes:** all 22 files under [public/shared/mascot/](../public/shared/mascot/) remain byte-identical `legacy-prototype` material (V1 sprites and sheets, V2 pose pack, V3 partial layers). Not a rig, not canonical, not wired into a composition. The KWK-10B.1 hash ledger is in Git history. Useful ideas: exact-canvas davara front layer, separate hand, bottom-centre anchor, manifest flags, version isolation.
+**Legacy prototypes** — The V1 sprites and sheets, V2 pose pack and V3 partial layers were retired from the runtime tree during the canonical freeze. The earlier files and the KWK-10B.1 hash ledger remain in Git history.
 
 ### Component preparation (KWK-10C.2)
 
@@ -497,7 +556,7 @@ Avoid list: generated text/Tamil script, logo, watermark, provider mark, emoji/f
 | Location | Contents and format | Reuse and attribution |
 | --- | --- | --- |
 | [public/branding/](../public/branding/) | Channel marks, intro/outro MP4s, mascot master reference. | Developer-supplied branding. [Branding.tsx](../src/components/Branding.tsx) handles optional media. No separate licence record. |
-| [public/shared/mascot/](../public/shared/mascot/) | 22 legacy prototype files (V1 sprites/sheets, V2 poses, V3 parts). | `legacy-prototype`, faces baked in, not a rig. Preserved byte-for-byte, no runtime use. |
+| `public/shared/mascot/` in pre-freeze Git history | 22 legacy prototype files, including V1 sprites and sheets, V2 poses, V3 parts. | Retired review material. |
 | [v01/reference/](../public/shared/mascot/characters/KWK-CH-001/v01/reference/) | Canonical master reference and metadata. | Approved identity reference, not runtime. Gemini; C2PA and watermark preserved; rights unresolved. |
 | [public/branding/mascot_assets/](../public/branding/mascot_assets/) | Three 1024 × 1024 opaque component sheets. | 10C.2 inputs; origin/prompt/provider/model/rights unrecorded; not canonical. |
 | [v01/source/](../public/shared/mascot/characters/KWK-CH-001/v01/source/) | Byte-identical copies of the three sheets. | Same provenance and rights status. |

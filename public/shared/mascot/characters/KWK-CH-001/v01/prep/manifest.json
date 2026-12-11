@@ -57,7 +57,8 @@
   "sources": [
     {
       "sheetId": "body-clean",
-      "path": "public/branding/mascot_assets/mascot-v1-body-clean.png",
+      "path": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-body-clean.png",
+      "originalPath": "public/branding/mascot_assets/mascot-v1-body-clean.png",
       "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-body-clean.png",
       "copyMatches": true,
       "sha256": "1bc2a0d204c363a5d39b4c2ddbed9859c98870129eb88c22471d954e75a820bc",
@@ -74,7 +75,8 @@
     },
     {
       "sheetId": "vessel-components",
-      "path": "public/branding/mascot_assets/mascot-v1-vessel-components.png",
+      "path": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-vessel-components.png",
+      "originalPath": "public/branding/mascot_assets/mascot-v1-vessel-components.png",
       "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-vessel-components.png",
       "copyMatches": true,
       "sha256": "938857ecddc34c6e41fb598066b68bbfdce80ff8c7ed47cfdc6dfd1744466567",
@@ -91,7 +93,8 @@
     },
     {
       "sheetId": "rig-details",
-      "path": "public/branding/mascot_assets/mascot-v1-rig-details.png",
+      "path": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-rig-details.png",
+      "originalPath": "public/branding/mascot_assets/mascot-v1-rig-details.png",
       "copyPath": "public/shared/mascot/characters/KWK-CH-001/v01/source/mascot-v1-rig-details.png",
       "copyMatches": true,
       "sha256": "219ce548386846871cc773059826dca67def8a5ecf0b1bfc653c2124903a8121",

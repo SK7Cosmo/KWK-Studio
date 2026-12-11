@@ -99,6 +99,8 @@ export function emotionLabel(emotion: MascotEmotion) {
 export type MascotActing = {
   emotion?: MascotEmotion;
   from?: MascotEmotion;
+  /** Keep the target expression's eyes facing the audience. */
+  audience?: boolean;
   /** 0 = neutral, 0.5 = subtle, 1 = normal, 1.25 = exaggerated. */
   intensity?: number;
   /** Seconds. By default the hold fills the available window after onset and before release. */
@@ -151,7 +153,7 @@ export function actingGaze(pose: MascotFacePose, target: Vec2 = { x: 0, y: 0 }):
   return { x: clamp(pose.gaze.x + target.x * 0.6, -1, 1), y: clamp(pose.gaze.y + target.y * 0.6, -1, 1) };
 }
 
-export function sampleMascotActing(acting: MascotActing, seconds: number, window = Infinity): MascotFacePose {
+export function sampleMascotActing(acting: MascotActing, seconds: number, window = Infinity, fromPose?: MascotFacePose): MascotFacePose {
   const emotion = isMascotEmotion(acting.emotion) ? acting.emotion : "neutral";
   const from = isMascotEmotion(acting.from) ? acting.from : "neutral";
   const intensity = clamp(duration(acting.intensity, 1), 0, MAX_ACTING_INTENSITY);
@@ -162,22 +164,23 @@ export function sampleMascotActing(acting: MascotActing, seconds: number, window
   const onset = lead * fit;
   const release = tail * fit;
   const releaseAt = onset + hold * fit;
-  const anticipation = emotion === "realization" && from === "neutral" ? onset * 0.28 : 0;
+  const anticipation = emotion === "realization" && from === "neutral" && !fromPose ? onset * 0.28 : 0;
   const enter = onset > 0 ? smoothstep(anticipation, onset, seconds) : 1;
   const leave = release > 0 && seconds > releaseAt ? smoothstep(releaseAt, releaseAt + release, seconds) : 0;
   const target = expression(emotion, intensity);
+  if (acting.audience) target.gaze = { x: 0, y: 0 };
   // A small follow-through keeps a quick reaction from stopping on the peak pose.
   const sincePeak = seconds - onset;
   const settle = (emotion === "surprised" || emotion === "discovery") && onset > 0
     ? smoothstep(0, 0.08, sincePeak) * (1 - smoothstep(0.08, 0.34, sincePeak)) : 0;
   const peak = blend(target, neutral, settle * 0.1);
-  if (emotion === "investigation" && onset > 0) {
+  if (emotion === "investigation" && onset > 0 && !acting.audience) {
     // One short scan during the hold, with the focus returning to the authored target.
     const scan = smoothstep(0.08, 0.35, sincePeak) * (1 - smoothstep(0.35, 0.72, sincePeak)) * intensity;
     peak.gaze.x += 0.34 * scan;
     peak.gaze.y -= 0.11 * scan;
   }
-  const prior = expression(from, intensity);
+  const prior = fromPose ?? expression(from, intensity);
   if (anticipation > 0) {
     const gathering = smoothstep(0, anticipation, seconds) * intensity;
     prior.eyeL.open -= 0.18 * gathering;

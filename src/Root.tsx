@@ -11,6 +11,9 @@ import {
   MascotPortraitPreview, PORTRAIT_SECONDS,
 } from "./mascot/MascotCinematicPreviews";
 import { MascotProductionRehearsal } from "./mascot/MascotProductionRehearsal";
+import { CINEMATIC_V1_SECONDS, MascotCinematicV1Review } from "./mascot/MascotCinematicV1Review";
+import { MascotPerformanceReview } from "./mascot/MascotPerformanceReview";
+import { PERFORMANCE_REVIEW_SECONDS } from "./mascot/mascot-performance-review";
 import { MASTER_SHOWCASE_SECONDS, MascotMasterShowcase, MascotRedesignCinematic, REDESIGN_CINEMATIC_PREVIEW_SECONDS } from "./mascot/MascotMasterShowcase";
 import { CANONICAL_SHOWCASE_SECONDS, CINEMATIC_MASTER_SHOWCASE_SECONDS } from "./mascot/mascot-master-showcase";
 import { MascotExpressionBlind, MascotExpressionComparison, MascotExpressionContact, MascotRedesignScales, MascotRedesignStill } from "./mascot/MascotExpressionReview";
@@ -22,6 +25,7 @@ import { AnimationTimingPreview } from "./compositions/AnimationTimingPreview";
 import { AnimationShowcase, enginePreviews, previewSeconds } from "./compositions/EnginePreviews";
 import { PillayarSuzhiPreviews } from "./episodes/001-pillayar-suzhi/previews";
 import { GenerationsPreviews } from "./episodes/002-generations/Episode";
+import { KWK11BReviewRegistration } from "./episodes/003-mascot-intro/KWK11BReview";
 import { PillayarSuzhiVisualPreviews } from "./episodes/001-pillayar-suzhi/visual-previews";
 import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
 import { videoConfig } from "./utils/video";
@@ -29,6 +33,7 @@ import { videoConfig } from "./utils/video";
 export function Root() {
   return (
     <>
+      <KWK11BReviewRegistration />
       <Composition
         id="LandscapePreview"
         component={FormatPreview}
@@ -70,6 +75,10 @@ export function Root() {
         {...videoConfig("portrait", PORTRAIT_SECONDS)} />
       <Composition id="KWK-Mascot-HeldPropPreview" component={MascotHeldPropPreview}
         {...videoConfig("landscape", HELD_PROP_REVIEW_SECONDS)} />
+      <Composition id="KWK-Mascot-CinematicV1Review" component={MascotCinematicV1Review}
+        defaultProps={{ backdrop: "varied" }} {...videoConfig("landscape", CINEMATIC_V1_SECONDS)} />
+      <Composition id="KWK-Mascot-PerformanceReview" component={MascotPerformanceReview}
+        {...videoConfig("landscape", PERFORMANCE_REVIEW_SECONDS)} />
       <Composition id="KWK-Mascot-RehearsalLandscape" component={MascotProductionRehearsal}
         {...videoConfig("landscape", MASCOT_REHEARSAL_SECONDS)} />
       <Composition id="KWK-Mascot-RehearsalPortrait" component={MascotProductionRehearsal}

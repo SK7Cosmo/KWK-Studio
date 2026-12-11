@@ -2,6 +2,8 @@
 
 Studio ID `KWK-Mascot-V1-MasterShowcase` · 1920 × 1080 · 30 fps · 00:01:37:15 · silent
 
+This showcase indexes the earlier capability vocabulary. For approved acting, accessories and choreography, use the [canonical 65-second performance reference](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review).
+
 [Local Full HD master](../renders/kwk10h-final/KWK-Mascot-V1.0-MasterShowcase-1080p.mp4) · [Verification record](../renders/kwk10h-final/verification.md) · [Production workflow](PRODUCTION_PLAYBOOK.md#canonical-mascot-selection-kwk-10h)
 
 Timecodes are hours:minutes:seconds:frames. Ranges exclude their final frame. The labels use the existing emotion names. Scenario IDs identify the original presets and Peekaboo. The remaining IDs identify supporting beats.
@@ -195,3 +197,78 @@ Replace these synthetic scene boundaries with the listening-approved boundaries 
 ```
 
 Save the JSON and validate it with `npm run mascot:qa -- path/to/scene-plan.json landscape 30`. Mount the plan using `MascotCueLayer` in the narration-aligned scene sequence.
+
+## KWK-11B.1 production motion and expression effects
+
+Select the v02 greeting with `gesture: "vanakkam"` and `gestureDuration`. Its dedicated edge-on palms and rounded forearms follow one body-local contact seam through the bow. A `move` specifies the target `position`, `scale` and `duration`. For a walk, add `steps: 2` or `3`, keep the start and target on the same ground line, and prefer a constant scale over roughly 1.5–2.5 seconds. Set `continuation: true` to link contiguous beats on one performance clock. [Cues and examples](../src/episodes/003-mascot-intro/audio-sync/mascot-cues.json)
+
+Add an optional `effect` to attach a single reaction graphic to the mascot. This is independent of facial `acting` and body `gesture`. Omission retains the existing preset and accessory defaults. `at` offsets onset within the cue. `duration` covers the complete effect including its optional `enter` and `exit` fades. The remaining time is the hold. The cue compiler checks its footprint along the visible path. [Capability registry](../src/mascot/mascot-registry.json)
+
+```json
+{
+  "effect": { "kind": "thought", "at": 0.2, "duration": 2.35, "enter": 0.24, "exit": 0.3 }
+}
+```
+
+| Kind | Visual and use |
+| --- | --- |
+| `thought` | Three dark teal dots appear in sequence after the question. |
+| `question` | A dark question mark on a curious glance or naming invitation. |
+| `sparkles` | Three outlined gold sparkles on the happy answer beat. |
+| `exclamation` | A short exclamation beside the surprised face. |
+
+[Correction review timestamps, stills and limits](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md)
+
+## KWK-11B.2 body gestures and staging
+
+Use the optional cue fields `gesture`, `gestureAt` and `gestureDuration` alongside facial `acting`. Keep the gesture within its cue and use `intensity` to tune the movement. The cue envelope eases the body back to rest while the face follows its own transition. [Authored performances](../src/episodes/003-mascot-intro/audio-sync/mascot-cues.json)
+
+| Gesture | Body performance |
+| --- | --- |
+| `lean-in` | A small inquisitive tilt and forward compression. |
+| `ponder` | A hand near the chin. Pair with `acting.emotion: "thinking"` for the raised eye line. |
+| `celebrate` | A restrained arm lift on both sides and a small rise. |
+| `recoil` | A brief backward lean with both arms opening outward. Pair with an optional `exclamation`. |
+| `chuckle` | Two light, diminishing body pulses. |
+
+Stage the same v02 design with the existing `position` and `scale` fields. Episode 003 uses the following landscape examples. Adjust the ground anchor and scale to fit each layout, then validate the swept placement and effects against the scene's protected areas. [Active placement values](../src/episodes/003-mascot-intro/audio-sync/mascot-cues.json)
+
+| Mode | Episode 003 example | Use |
+| --- | --- | --- |
+| Supporting | `topic-listen` and the `return-to-corner` endpoint | Small right-corner placement alongside featured art. |
+| Performance | `eager-curiosity` through `laugh-amusement` | Prominent framing with room for gesture and effect silhouettes. |
+| Hero | `vanakkam` | Closest framing for greetings, key reactions or an audience invitation when the layout allows it. |
+
+[Final performance review and 4K contact still](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md#kwk-11b2-final-performance-review)
+
+## KWK-11B.3C.2 cinematic-v1 review
+
+Select `artworkPack="cinematic-v1"` on the v02 mascot for the shared internal review capabilities.
+
+| Capability | Setup |
+| --- | --- |
+| Vanakkam | Use the existing `vanakkam` gesture and a warm anticipatory expression. The arms and palms share the body transform through the bow. |
+| Magnifier | Use a hand anchor. Set `inspect: true` for the authored eye pass or leave it omitted for a resting grip. |
+| Discovery | Use a scene or mascot anchor and give the bulb enough time for its first unlit second, gradual illumination and exit. |
+| Curiosity, thinking, surprise and affection | Pair the question, thought, exclamation or heart with the existing expression envelopes and a gaze target. |
+| Celebration | Set the confetti `backdrop` to the local palette and center the effect around the mascot. |
+| Storytelling | Stage the open book nearby with a scene anchor. Bilateral held support and finger occlusion are deferred. |
+
+[Runtime registry](../src/mascot/mascot-registry.json) · [Review composition and props](VISUAL-ASSET-CATALOG.md#kwk-11b3c2-cinematic-integration-review) · [Integration report](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md)
+
+## KWK-11B.3C.3 continuous performance
+
+KWK-11B.3C.3R1 is human-approved and closes dedicated mascot development. Apply the existing Rich and Supporting modes to episode cues first. Extend the baseline only for a specific need in the supplied narration and episode direction. The [registry](../src/mascot/mascot-registry.json) records the approved render identity, digest and accepted limitations.
+
+| Cue field or capability | Usage |
+| --- | --- |
+| `mode: "rich"` | Lets a character-led passage use the authored gesture, gaze, travel and prop vocabulary with broader secondary acting. |
+| `mode: "supporting"` | Uses quieter posture, gaze and hands, with optional small authored nods. Place educational content independently and reserve its screen rectangle. |
+| `continuation: true` | Carry the preceding cue's terminal placement into the next cue. Provide a mode on every cue in a directed appearance. Face transitions begin from the previous pose. Existing cues can omit `mode` to retain their established performance. |
+| `acting.emotion` | Use `warm`, `curious`, `thinking`, `surprised` and `amusement` for the Episode 003 vocabulary. Time onset, hold and release to the corresponding narrative beat. The rig morphs the existing face geometry. |
+| `move` with `steps: 2` or `3` | Motivate short grounded travel with a preparatory shift and a settle. Keep scale and orientation fixed during the steps. Travel can reverse after a settle in either stage orientation. Use a separate entrance or exit envelope at an appearance boundary. |
+| `accessory: "magnifier", inspect: "L"\|"R"` | Use a rich cue of at least 3.3 seconds with gesture `"none"` and opt into `artworkPack="cinematic-v1"` on the v02 cue layer. The existing grip supports the live aperture across the same body transform. |
+| Camera cues | Author zoom, focus, start and duration separately from character cues. Schedule camera holds through hand contact and the optical pass. Validate projected framing against overlay bounds. |
+| `cinematicPolish` | On a v02 cinematic-v1 cue layer, opts into the 3C.3R1 Vanakkam transitions and discovery lighting. The performance review enables it by default. |
+
+[Technical review and local render command](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) · [Canonical review cues](../src/mascot/mascot-performance-review.ts)

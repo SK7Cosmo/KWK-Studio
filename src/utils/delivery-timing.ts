@@ -40,6 +40,8 @@ export type BodySpan = {
 export type DeliverySpan = BodySpan & {
   startTimecode: string;
   endTimecode: string;
+  /** Source-bearing delivery spans when an official intro interrupts this range. */
+  sourceSlices?: DeliverySpan[];
 };
 
 export type DeliveryTimingScene = {
@@ -202,17 +204,27 @@ export function buildDeliveryTimingReport(input: DeliveryTimingInput): DeliveryT
   const assembly = assembleBrandedEpisode({ ...input, narrationFrames });
   const { fps } = assembly;
   const toDelivery = (bodyFrame: number) => bodyFrameToDeliveryFrame(bodyFrame, assembly);
+  const mapSpan = (startFrame: number, endFrameExclusive: number): DeliverySpan => {
+    const start = toDelivery(startFrame);
+    const end = endFrameExclusive > startFrame ? toDelivery(endFrameExclusive - 1) + 1 : start;
+    const span = deliverySpan(start, end, fps);
+    const cut = input.introAtSourceFrame;
+    if (cut !== undefined && startFrame < cut && cut < endFrameExclusive) {
+      span.sourceSlices = [deliverySpan(start, cut, fps), deliverySpan(toDelivery(cut), end, fps)];
+    }
+    return span;
+  };
 
   const scenes: DeliveryTimingScene[] = input.scenes.map((scene) => ({
     id: scene.id,
     title: scene.title,
     body: bodySpan(scene.startFrame, scene.endFrameExclusive, fps),
-    delivery: deliverySpan(toDelivery(scene.startFrame), toDelivery(scene.endFrameExclusive), fps),
+    delivery: mapSpan(scene.startFrame, scene.endFrameExclusive),
     subscenes: (scene.subscenes ?? []).map((subscene) => ({
       id: subscene.id,
       title: subscene.title,
       body: bodySpan(subscene.startFrame, subscene.endFrameExclusive, fps),
-      delivery: deliverySpan(toDelivery(subscene.startFrame), toDelivery(subscene.endFrameExclusive), fps),
+      delivery: mapSpan(subscene.startFrame, subscene.endFrameExclusive),
     })),
   }));
 
@@ -303,7 +315,8 @@ export function buildDeliveryTimingReport(input: DeliveryTimingInput): DeliveryT
     episodeTitle: input.episodeTitle,
     fps,
     frameRounding: {
-      bodyToDelivery: "deliveryFrame = contentStartFrame + bodyFrame",
+      bodyToDelivery: input.introAtSourceFrame === undefined ? "deliveryFrame = contentStartFrame + bodyFrame"
+        : "deliveryFrame = bodyFrame + (bodyFrame >= introAtSourceFrame ? introFrames : 0)",
       milliseconds: "round(frame * 1000 / fps)",
       frames: "start = floor(ms * fps / 1000); end = ceil(ms * fps / 1000)",
       youtube: "round(milliseconds / 1000) as a whole-second timestamp",
@@ -315,9 +328,7 @@ export function buildDeliveryTimingReport(input: DeliveryTimingInput): DeliveryT
     },
     narration: input.narration ? {
       body: bodySpan(input.narration.startFrame, input.narration.endFrameExclusive, fps),
-      delivery: deliverySpan(
-        toDelivery(input.narration.startFrame), toDelivery(input.narration.endFrameExclusive), fps,
-      ),
+      delivery: mapSpan(input.narration.startFrame, input.narration.endFrameExclusive),
     } : undefined,
     sceneCoverage: {
       coveredFrames,

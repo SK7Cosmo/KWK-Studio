@@ -9,15 +9,20 @@ export const officialClips = {
 export const closingHoldSeconds = 0.2;
 export const outroDissolveSeconds = 0.5;
 
-export function productionBrandingTimeline(contentFrames: number, fps: number) {
-  const assembly = assembleBrandedEpisode({
+export function productionBrandingAssembly(contentFrames: number, fps: number, introAtSourceFrame?: number) {
+  return assembleBrandedEpisode({
     fps,
     contentFrames,
+    introAtSourceFrame,
     introFrames: secondsToFrames(officialClips.intro.seconds, fps),
     holdFrames: secondsToFrames(closingHoldSeconds, fps),
     outroFrames: secondsToFrames(officialClips.outro.seconds, fps),
     dissolveFrames: secondsToFrames(outroDissolveSeconds, fps),
   });
+}
+
+export function productionBrandingTimeline(contentFrames: number, fps: number, introAtSourceFrame?: number) {
+  const assembly = productionBrandingAssembly(contentFrames, fps, introAtSourceFrame);
   return {
     introFrames: assembly.introFrames,
     contentEnd: assembly.contentEndFrame,

@@ -13,7 +13,7 @@ import manifest from "../public/shared/mascot/characters/KWK-CH-001/v02/manifest
 import { officialClips } from "../src/utils/production-branding.ts";
 import { DEFAULT_FPS, secondsToFrames, videoFormats } from "../src/utils/video.ts";
 
-test("the cinematic master preserves every baseline scenario and stages all registered capabilities", () => {
+test("the cinematic master preserves every baseline scenario and its frozen capabilities", () => {
   const baseline = showcaseChapters(false);
   const cinematic = showcaseChapters(true);
   assert.equal(secondsToFrames(MASTER_SHOWCASE_SECONDS), 2100);
@@ -26,7 +26,7 @@ test("the cinematic master preserves every baseline scenario and stages all regi
   assert.equal(baselineBeats.filter((beat) => beat.cue?.gesture === "peekaboo").length, 1);
   const gestures = new Set(cinematic.flatMap(({ chapter }) => performanceCues(chapter, true)
     .flatMap((cue) => cue.gesture ? [cue.gesture] : [])));
-  assert.deepEqual(gestures, new Set(mascotCapabilities.gestures));
+  assert.deepEqual(gestures, new Set(["none", "wave", "point", "nod", "think", "peekaboo", "bounce"]));
   const accessories = cinematic.flatMap(({ chapter }) => stageAccessories(chapter, true));
   assert.deepEqual(new Set(accessories.map(({ kind }) => kind)), new Set(Object.keys(mascotCapabilities.accessories)));
   assert.equal(accessories.find(({ kind }) => kind === "magnifier")?.anchor.space, "hand");

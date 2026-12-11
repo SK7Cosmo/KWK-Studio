@@ -25,6 +25,22 @@
       },
       "root": "public/shared/mascot/characters/KWK-CH-001/v02",
       "manifest": "public/shared/mascot/characters/KWK-CH-001/v02/manifest.json",
+      "artworkPacks": {
+        "cinematic-v1": {
+          "manifest": "public/shared/mascot/characters/KWK-CH-001/v02/cinematic-v1/manifest.json",
+          "selection": "registered-review-only",
+          "runtime": {
+            "selectionProp": "artworkPack",
+            "composition": "KWK-Mascot-CinematicV1Review",
+            "scope": "internal-integration",
+            "greeting": "textured reach, independent approach and release palms, bilateral contact plate",
+            "magnifier": "deformed grip and finger occlusion with live clipped magnification",
+            "bulb": "transmissive glass with contour reinforcement, filament and local brass light",
+            "sceneEffects": ["question", "thought", "exclamation", "confetti", "heart"],
+            "book": "standalone-artwork"
+          }
+        }
+      },
       "anchors": {
         "ground": {
           "x": 512,
@@ -1056,6 +1072,7 @@
     },
     "cinematicShowcase": {
       "id": "KWK-Mascot-MasterShowcase-D2",
+      "role": "historical-capability-showcase",
       "baselineId": "KWK-Mascot-MasterShowcase",
       "redesignId": "KWK-Mascot-MasterShowcase-Redesign",
       "redesignGate": "visual-design-approved",
@@ -1064,9 +1081,10 @@
       "canonicalStatus": "pending-final-cinematic-approval",
       "status": "pending-final-human-review"
     },
-    "gestures": ["none", "wave", "point", "nod", "think", "peekaboo", "bounce"],
+    "gestures": ["none", "wave", "point", "nod", "think", "peekaboo", "bounce", "vanakkam",
+      "lean-in", "ponder", "celebrate", "recoil", "chuckle"],
     "accessories": {
-      "bulb": { "mode": "scene-effect", "gestures": ["none", "nod", "think"] },
+      "bulb": { "mode": "scene-effect", "gestures": ["none", "nod", "think", "recoil"] },
       "question": { "mode": "scene-effect", "gestures": ["none", "think"] },
       "sparkles": { "mode": "scene-effect", "gestures": ["none", "nod", "bounce"] },
       "thought": { "mode": "scene-effect", "gestures": ["none", "think"] },
@@ -1075,6 +1093,42 @@
       "confetti": { "mode": "scene-effect", "gestures": ["none", "bounce"] },
       "magnifier": { "mode": "held", "gestures": ["none", "point"], "size": 205 },
       "book": { "mode": "standalone-artwork", "gestures": [], "heldApproval": "deferred", "fallback": "explanation" }
+    },
+    "expressionEffects": {
+      "thought": { "size": 163, "anchor": { "x": 843, "y": 416 } },
+      "question": { "size": 156, "anchor": { "x": 843, "y": 409 } },
+      "sparkles": { "size": 180, "anchor": { "x": 851, "y": 407 } },
+      "exclamation": { "size": 117, "anchor": { "x": 837, "y": 412 } }
+    },
+    "motion": {
+      "vanakkam": { "design": "v02", "handPose": "MascotVanakkam", "space": "body-local" },
+      "walk": { "design": "v02", "steps": [2, 3], "preferredSeconds": [1.5, 2.5] }
+    },
+    "continuousPerformance": {
+      "modes": ["rich", "supporting"],
+      "review": "KWK-Mascot-PerformanceReview",
+      "inspectionArtworkPack": "cinematic-v1",
+      "developmentPolicy": "episode-driven-incremental",
+      "canonicalReference": {
+        "phase": "KWK-11B.3C.3R1",
+        "status": "human-approved",
+        "approvedOn": "2026-12-11",
+        "design": "v02",
+        "artworkPack": "cinematic-v1",
+        "cinematicPolish": true,
+        "path": "renders/kwk11b3c3r1/KWK-Mascot-PerformanceReview-R1-Final.mp4",
+        "sha256": "0cd37999ebd21beee923d791e239fa4d3427f2e5868b74194514408fbfcbe03f",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30,
+        "durationInFrames": 1950,
+        "audio": false
+      },
+      "limitations": [
+        "A minor wrist crease or highlight can appear during the Vanakkam approach or release in tight crops.",
+        "Front-facing steps use planted ankles. Independent knee articulation, foot roll and body turns are deferred.",
+        "Complex two-handed prop manipulation, regripping and held-book use are deferred."
+      ]
     },
     "interactions": {
       "point": "Point toward a scene target with the outward-facing arm.",
@@ -1094,7 +1148,7 @@
     },
     "limitations": [
       "The rehearsal layer is silent. It adds no voice or music.",
-      "No look-through-lens pose, optical magnification, regripping or object manipulation.",
+      "The rehearsal uses a resting magnifier grip. The cinematic-v1 opt-in supports the live lens pass.",
       "Held book and experimental grips are deferred. Book artwork remains available as a standalone scene illustration.",
       "Placement bounds are conservative. Inspect actual silhouettes, hands, occlusion and changing art or captions visually."
     ],

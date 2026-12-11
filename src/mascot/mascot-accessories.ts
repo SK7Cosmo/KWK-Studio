@@ -1,4 +1,5 @@
 import { clamp, deformArmPoint, smoothstep, type MascotArmRig, type MascotArmSolution, type Vec2 } from "./mascot-animation.ts";
+import type { CinematicBackdrop } from "./mascot-cinematic.ts";
 
 export const accessoryKinds = [
   "bulb", "question", "sparkles", "thought", "book", "magnifier", "heart", "exclamation", "confetti",
@@ -49,6 +50,12 @@ export type MascotAccessory = {
   duration: number;
   enter?: number;
   exit?: number;
+  /** Compact cue-driven artwork for the four registered expression effects. */
+  appearance?: "expression";
+  /** Cinematic celebration palette for the local background. */
+  backdrop?: CinematicBackdrop;
+  /** Raise a cinematic hand-held magnifier to the corresponding eye. */
+  inspect?: boolean;
   /** Holding defaults to finger occlusion. Specify a layer to override depth. */
   layer?: "behind" | "front";
 } & (
@@ -75,5 +82,6 @@ export function sampleAccessory(accessory: MascotAccessory, seconds: number) {
     scale: (held ? 0.88 : 0.65) + (held ? 0.12 : 0.35) * open,
     rise: held ? 0 : 13 * (1 - open) - 9 * (1 - close),
     progress: clamp(local / life, 0, 1),
+    elapsed: local,
   };
 }
