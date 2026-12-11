@@ -7,7 +7,7 @@ Record the approved source, production and publication state for each channel vi
 | `channel-introduction` (registry label) | [Koffee with Kamala channel introduction](#channel-introduction) | Channel introduction | Earlier channel video referenced by episode 001. Release metadata pending verification. |
 | `001-pillayar-suzhi` | [Pillayar Suzhi](#001-pillayar-suzhi) | Spirituality | First published content episode. Master approved and locally verified. Public URL/date pending verification. |
 | `002-generations` | [Generations](#002-generations) | Generational history and culture | Episode content approved. Officially branded Full HD delivery verified. |
-| `003-mascot-intro` | [Mascot Introduction](#003-mascot-intro) | Channel mascot introduction | Mascot baseline approved. Episode production awaits narration and direction. |
+| `003-mascot-intro` | [Mascot Introduction](#003-mascot-intro) | Channel mascot introduction | Production complete. [Final branded master human-approved](#ep03-final-master-registry). Publication unconfirmed. |
 
 ## Channel introduction
 
@@ -51,6 +51,23 @@ Record the approved source, production and publication state for each channel vi
 
 - **Verified intake:** [Mother’s original MP3](../public/episodes/003-mascot-intro/Mascot%20Intro%20Audio.mp3), with matching archived Groq response and offline evidence for the missing closing lines. [Timestamped Tamil draft](../src/episodes/003-mascot-intro/audio-sync/transcript.ta.json)
 - **Approved decisions** The mascot leads the episode and responds to Kamala's narration. The developer visually approved 11 Gemini source images for the greeting and accessories. [Performance contract](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#approved-episode-003-performance-contract) · [Artwork manifest](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-11b3c1-approved-source-intake)
-- **Verified intake** KWK-11B.3C.1 registered the shared v02 cinematic pack for derivative review. Public-use clearance is unresolved. The bulb glass and filament layers are diagnostic candidates, and held book use remains deferred. Confirm spoken effect windows, the Tamil invitation, and original intro seam and branded close before picture lock. [Intake and diagnostics](../src/episodes/003-mascot-intro/KWK-11B3C1-asset-intake-report.md) · [Performance review](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md#kwk-11b2-final-performance-review)
+- **Verified implementation** EP03 uses the canonical v02/R2 performer and opt-in cinematic pack. The final scene map records the pre-intro reveal, physical entrance, supporting topic performance, naming and farewell. Public-use clearance remains open. The diagnostic glass and filament layers and deferred held book remain documented in their existing scopes. [Final narration map](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#story-and-performance) [Intake and diagnostics](../src/episodes/003-mascot-intro/KWK-11B3C1-asset-intake-report.md) · [Performance review](../src/episodes/003-mascot-intro/KWK-11B1-correction-report.md#kwk-11b2-final-performance-review)
 - **Internal integration** The developer approved the cinematic-v1 derivatives for internal integration on 11 December 2026, subject to the wrist, shoulder, glass and confetti corrections. The focused KWK-11B.3C.2 preview uses the opt-in pack. Public-use clearance and held-book review remain open. [Implementation and review evidence](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md)
-- **Approved mascot baseline** The silent KWK-11B.3C.3R1 reel received human cinematic approval on 11 December 2026. Episode production and integration await the supplied narration and episode direction. [Approval and canonical reference](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish)
+- **Approved mascot baseline** The silent KWK-11B.3C.3R1 reel received human cinematic approval on 11 December 2026. [Approval and canonical reference](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish)
+- **Human visual approval** The R2 Option C opening and reveal are approved as of 11 December 2026. Delivery frames 0–1248 are locked. [R2 approval and audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3a-r2-revised-opening-and-reveal)
+- **Human creative approval** The developer approved the remaining D.3B performance clippings and froze the existing room and artwork on 11 December 2026. [Approval record](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#kwk-12d3c-creative-freeze)
+
+### EP03 final master registry
+
+| Field | Record |
+| --- | --- |
+| Master file | Local, Git-ignored [`exports/003-mascot-intro/KWK-EP03-Mascot-Introduction-FullHD-Master.mp4`](../exports/003-mascot-intro/KWK-EP03-Mascot-Introduction-FullHD-Master.mp4). Restore from the local archive by checksum after a fresh checkout. |
+| Composition | `KWK-EP03-CinematicStaging`, default `grade: "cool"` |
+| Video | 1920 × 1080, constant 30 fps, 3,861 frames, 2:08.700. H.264 High at level 4.0, 8-bit full-range 4:2:0, 2,112,819 bit/s average. |
+| Audio | AAC-LC, 48 kHz stereo, 317,384 bit/s average. Presentation duration 2:08.700. |
+| File size | 39,241,275 bytes |
+| SHA-256 | `cd787543a714f8f75eb099b60cd645cd90c95fa598a9034c98de708ce203103f` |
+| QA and reproduction | [Production report](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3c-and-kwk-12e-final-integration-and-master) · [FFprobe](../renders/kwk12e/ffprobe.json) |
+| Approval and publication | The project owner confirmed the encoded master approval in the KWK-12F task. Production is complete and publication is unconfirmed. The existing public-use clearance record remains open. |
+| Archive copy | The matching off-checkout copy is in `C:/SK7 Officials/YouTube Channel/3_Mascot_Intro/` under the same filename. Both copies matched the recorded SHA-256 during KWK-12F. |
+| Retention | Keep all three local masters, EP03 approval clips and comparison evidence. The production source and artwork belong in Git, including the pending shared artwork additions on this branch. [Closure and storage audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) |

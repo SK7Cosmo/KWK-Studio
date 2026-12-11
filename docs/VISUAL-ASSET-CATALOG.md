@@ -94,9 +94,19 @@ Episode 02 (`002-generations`) uses the `cinematic` theme at 1920 × 1080 with [
 - **Cue and artwork sources:** [Analog cue starts](../src/episodes/002-generations/audio-sync/analog-cues.ts), [digital cue windows](../src/episodes/002-generations/audio-sync/digital-cues.ts), [visual cues](../src/episodes/002-generations/audio-sync/visual-cues.json), [artwork registry](../src/episodes/002-generations/artwork/artwork-registry.json) (46 master-pack originals), [cue-to-asset map](../src/episodes/002-generations/audio-sync/cue-artwork-map.json). The [storyboard](../src/episodes/002-generations/STORYBOARD.md#remotion-review) lists focused render commands.
 - **Props:** S05–S10 previews accept `withAudio: false` and a `theme` with optional `background`, `surface`, `accent`, `foreground`; the full cut takes theme overrides by scene ID. S10 and the full cut accept `showClosingMark: false`. Example: `{"theme":{"S10":{"accent":"#91e6e1"}},"showClosingMark":false}`.
 
-### Mascot Introduction planning
+### Mascot Introduction staging
 
-Episode 003 is in listening and creative review. The [Episode 003 artwork manifest](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md) references the canonical V1.0 character, the reusable coffee set and proposed programmatic topic motifs. [Proposed scene, branding and delivery timing](../src/episodes/003-mascot-intro/audio-sync/cue-scenes.json)
+**KWK-EP03-CinematicStaging** renders EP03 with the authored Tamil room dressing and the supplied E02 tabletop. The approved opening shows the peek, hospitality and face reveal before the official intro, followed by the v02/R2 walk and Vanakkam. The episode-local tabletop coordinates register the copper davara, the notebook that opens into E07 and the folded naming card. The [imagination sequence](../src/episodes/003-mascot-intro/ImaginationJourney.tsx) highlights each of the six PNGs in its own grid position and retains the Tamil labels through the accumulation. The [naming panel](../src/episodes/003-mascot-intro/NamingInvitation.tsx) and [signature slogan](../src/episodes/003-mascot-intro/CoffeeCorner.tsx) build in two spoken steps. [Composition](../src/episodes/003-mascot-intro/Episode003Staging.tsx) · [Performance cues](../src/episodes/003-mascot-intro/staging-timing.ts) · [Table coordinates](../src/episodes/003-mascot-intro/tabletop.ts) · [Branded assembly](../src/episodes/003-mascot-intro/review-timing.ts)
+
+The focused R2 opening is approved and retained in its existing review directory. [R2 approval and files](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3a-r2-revised-opening-and-reveal)
+
+Render a gathered-journey still with `npm exec -- remotion still src/index.ts KWK-EP03-CinematicStaging renders/kwk12e-repro/six-topics.png --frame=2550`. Use the [remaining-performance review command](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3b-remaining-performance-review) for the excerpt after the locked opening and reveal.
+
+Use the same composition with the default `grade: "cool"` and the complete registered range for delivery. E01 remains registered for provenance and historical comparison. [Reproduction render command](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#reproduce-the-full-hd-render)
+
+[TamilCoffeeRoom](../src/illustrations/TamilCoffeeRoom.tsx) exposes `light` for the shot's window and tabletop illumination, `quiet` for reduced room detail behind type, and `coffee` for the live prop layer. `coffeeDetail` increases coffee and steam detail for the insert, and `steamOffset` is a frame offset that preserves phase across opening cuts. Episode-local transforms own the camera.
+
+The KWK-12C review and KWK-12D.1 artwork briefs document earlier iterations. The final implementation uses the authored R2 room and approved D.3B staging. [Final artwork and capability use](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) · [Historical creative direction](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d1-creative-enhancement-direction)
 
 **KWK-11B-CinematicReview** is the longer montage with the canonical v02 R2 performer, filter coffee set, review tabletop, and official branding clips. The Studio composition accepts an optional `introAtSourceFrame` input prop and uses the active [source-clock configuration](../src/episodes/003-mascot-intro/review-timing.ts). The original exported video retains the first hand and walk treatments. [Original review and timecodes](../src/episodes/003-mascot-intro/KWK-11B-implementation-and-review.md#cinematic-review)
 
@@ -152,6 +162,20 @@ npm run mascot:qa -- --performance-review
 The review defaults to `cinematicPolish: true`. This opts the existing v02 cinematic pack into the refined Vanakkam handoff and coordinated discovery lighting. Pass `--props='{"cinematicPolish":false}'` to render the earlier performance for comparison. Other cue layers and mascot compositions opt in explicitly.
 
 [Modes and cue fields](MASCOT_CAPABILITY_REFERENCE.md#kwk-11b3c3-continuous-performance) · [Final polish evidence](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish)
+
+## KWK Topic Artwork Pack V1
+
+The [manifest](../public/shared/artwork/topics/v1/manifest.json) records six approved topic illustrations, their ChatGPT Image Generation provenance, palette, source hashes, paths and proportional display windows. The PNGs are original bytes. [TopicArtwork](../src/illustrations/TopicArtwork.tsx) accepts `asset`, `width` and `height` in pixels. Select the asset by ID in `topicArtworkPack.assets`; use its Tamil name in a separate `lang="ta"` element. The component limits scaling to native resolution.
+
+## KWK Koffee Corner Environment Pack V1
+
+The [environment manifest](../public/shared/artwork/environments/koffee-corner/v1/manifest.json) records the six PNGs, presentation windows, alpha measurements, source hashes and provenance. [CinematicEnvironment](../src/illustrations/CinematicEnvironment.tsx) accepts `grade` (`cool` or `original`), `camera` (`x`, `y`, `zoom`, optional `slide` in composition pixels where applicable), `backgroundDrift`, `tabletopOnly`, and layer content via `midground`, `performance`, `foreground` and `atmosphere`. `roomFraming` provides wide, medium and close presets. `EnvironmentArtwork` uses a proportional manifest window and `EnvironmentBackdrop` handles the E01 room and E07 imagination plates. `TableContact` adds a contact shadow anchored to the table plane. E01 retains its visible Gemini mark.
+
+[EP03 staging](../src/episodes/003-mascot-intro/Episode003Staging.tsx) uses E02, E03, E06 and E07 for the tabletop, dressing and imagination sequence. The R2 set uses authored TamilCoffeeRoom architecture with EP03 dressing. E01 remains in the source pack and the historical comparison. Render `KWK-EP03-CinematicStaging` at the registered size. Default `grade` is `cool`. For a matched original-grade still, use `--props='{ "grade": "original" }'` at the same frame. [Final artwork and capability use](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) · [Reproduction command](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#reproduce-the-full-hd-render)
+
+## Reusable Tamil coffee room
+
+[TamilCoffeeRoom](../src/illustrations/TamilCoffeeRoom.tsx) draws a 1920 × 1080 SVG room with a window, niche, textured tabletop and optional `FilterCoffeeSet` on the ground line. Set `architectureOnly` to omit the SVG table, cloth and coffee when compositing E02. Set `coffee={false}` to omit only the coffee, `quiet` to soften the architectural detail and `light` from 0 to 1 to vary the window-light pool. Camera transforms and performer placement belong to the caller.
 
 ## Reusable filter coffee artwork
 
