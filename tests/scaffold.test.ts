@@ -110,8 +110,9 @@ test("composition ID collision detection recognizes static and dynamic patterns 
 
 test("the real episodes stay reserved and a fresh fixture number stays free (read-only)", () => {
   const realSrcEpisodes = join(repo, "src", "episodes");
-  assert.deepEqual(episodeIdsIn(realSrcEpisodes), ["001-pillayar-suzhi", "002-generations"]);
+  assert.deepEqual(episodeIdsIn(realSrcEpisodes), ["001-pillayar-suzhi", "002-generations", "003-mascot-intro"]);
   assert.throws(() => assertEpisodeDirectoryAvailable(realSrcEpisodes, "001-pillayar-suzhi"), /already exists/);
+  assert.throws(() => assertEpisodeDirectoryAvailable(realSrcEpisodes, "003-mascot-intro"), /already exists/);
   assert.doesNotThrow(() => assertEpisodeDirectoryAvailable(realSrcEpisodes, "999-scaffold-fixture"));
   assert.throws(() => assertCompositionPrefixAvailable(join(repo, "src"), "PillayarSuzhi"), /conflicts with/);
   assert.doesNotThrow(() => assertCompositionPrefixAvailable(join(repo, "src"), "ScaffoldFixture"));

@@ -1,0 +1,417 @@
+{
+  "sourceSha256": "cfd0f1c5673ece2a0d3ad9d434059f3280f934d52974792482c950657f8e0377",
+  "language": "ta",
+  "decodedDurationMs": 118500,
+  "timelineProposal": {
+    "fps": 30,
+    "status": "needs-human-listening"
+  },
+  "evidence": {
+    "groq": "transcript.normalized.json",
+    "offline": "whisper-farewell-from-100000.raw.json",
+    "method": "Use Groq normalized #1–32 with #32 ending at the offline transition. Replace overlapping #33–35 with the offline sign-off. Add 100000 ms to offline excerpt timestamps."
+  },
+  "segments": [
+    {
+      "id": "G1",
+      "startMs": 0,
+      "endMs": 7340,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "வணக்கங்க, Coffee with Kamala அப்படிங்கிற YouTube Channelக்கு உங்களை வரவே இருக்கிறேங்க.",
+      "reviewNote": "Review uncertain welcome wording."
+    },
+    {
+      "id": "G2",
+      "startMs": 8100,
+      "endMs": 13000,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "பொதுவா, நம்ம வீட்டுக்கு யாராவது விருந்தாலி வந்தா, என்ன பண்ணுவோம்?"
+    },
+    {
+      "id": "G3",
+      "startMs": 13520,
+      "endMs": 18120,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "ஒரு கப் காப்பி கொடுத்து, உட்கார வச்சு, கொஞ்ச நேரம் பேசுவோம் இல்லையா."
+    },
+    {
+      "id": "G4",
+      "startMs": 18120,
+      "endMs": 23820,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "ஆனால் இன்னுக்கு நம்ம வீட்டுக்கு ஒரு வித்தியாசமான விருந்தாலி வந்திருக்காங்க",
+      "reviewNote": "Verify colloquial guest wording."
+    },
+    {
+      "id": "G5",
+      "startMs": 23820,
+      "endMs": 26200,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "என்ன வித்தியாசம் என்று கேட்கிறீங்களா"
+    },
+    {
+      "id": "G6",
+      "startMs": 26200,
+      "endMs": 27820,
+      "sceneIds": [
+        "S01"
+      ],
+      "text": "வாங்க நீங்களே பாருங்க"
+    },
+    {
+      "id": "G7",
+      "startMs": 28820,
+      "endMs": 30260,
+      "sceneIds": [
+        "S02"
+      ],
+      "text": "அடை அண்டாச்சா",
+      "reviewNote": "Groq misreads அடை அண்டாச்சா. Listen for proposed அட வந்தாச்சா."
+    },
+    {
+      "id": "G8",
+      "startMs": 30260,
+      "endMs": 33980,
+      "sceneIds": [
+        "S02"
+      ],
+      "text": "எல்லாருக்கும் ஒரு வணக்கம் சொல்ல பாக்கலாம்"
+    },
+    {
+      "id": "G9",
+      "startMs": 33980,
+      "endMs": 36640,
+      "sceneIds": [
+        "S02"
+      ],
+      "text": "என்ன அழகா வணக்கம் சொல்லது பற்றீங்கலா",
+      "reviewNote": "Verify the last words of the reaction."
+    },
+    {
+      "id": "G10",
+      "startMs": 36640,
+      "endMs": 50640,
+      "sceneIds": [
+        "S03"
+      ],
+      "text": "நம்மல மாறியே இதுக்கும் காபி நான் ரொம்ப பிடிக்கிமாங்க. அது மட்டும் இல்ல புதுசு புதுசா விஷயங்களை தெரிந்துக்கிறதுல அவ்வளவு ஆர்வங்க. ஏதாவது ஒரு கேள்வி கேட்டா உடனே யோசிக்க ஆரம்சிறும்.",
+      "reviewNote": "Coarse segment. See the offline acting excerpt."
+    },
+    {
+      "id": "G11",
+      "startMs": 50640,
+      "endMs": 63760,
+      "sceneIds": [
+        "S03"
+      ],
+      "text": "பதில் தெரிஞ்சிட்டா முகத்தில் வர சந்தோஷத்தை பாருங்களே. சில நேரம் நாம சொல்ற விஷயத்தை கேட்டு ரொம்ப ஆச்சரியப்படுங்க. சில நேரம் நம்முடன் சேர்ந்து சிறிக்கும்.",
+      "reviewNote": "Coarse segment. Last verb may be சிரிக்கும்."
+    },
+    {
+      "id": "G12",
+      "startMs": 63760,
+      "endMs": 66880,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "இனிமேல் நம்மா காபி வித் கமலா பயனத்துல,"
+    },
+    {
+      "id": "G13",
+      "startMs": 67240,
+      "endMs": 71140,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "நம்மைக்கூட இந்த செல்ல விருந்தாலையும் பரப்போறார்கள்.",
+      "reviewNote": "Uncertain final verb."
+    },
+    {
+      "id": "G14",
+      "startMs": 71560,
+      "endMs": 72740,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "நம்ம பேசு கதைகள்,"
+    },
+    {
+      "id": "G15",
+      "startMs": 73640,
+      "endMs": 74740,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "ஸ்வாரசியமான தகவல்கள்,"
+    },
+    {
+      "id": "G16",
+      "startMs": 75680,
+      "endMs": 75740,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "ஆண்மீகம்,",
+      "reviewNote": "Offline topic pass recognizes ஆன்மீகம்; timing needs review."
+    },
+    {
+      "id": "G17",
+      "startMs": 76640,
+      "endMs": 76740,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "அறிவியல்",
+      "reviewNote": "Offline topic pass recognizes அறிவியல்; timing needs review."
+    },
+    {
+      "id": "G18",
+      "startMs": 77440,
+      "endMs": 78300,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "வாழ்க்கை,"
+    },
+    {
+      "id": "G19",
+      "startMs": 78440,
+      "endMs": 79180,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "அனுபவங்கள்"
+    },
+    {
+      "id": "G20",
+      "startMs": 79180,
+      "endMs": 80640,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "எல்லாத்தையே நம்மைக் கூடசேர்ந்து"
+    },
+    {
+      "id": "G21",
+      "startMs": 81240,
+      "endMs": 82600,
+      "sceneIds": [
+        "S04"
+      ],
+      "text": "ரசிக்கப் போறார்கள்."
+    },
+    {
+      "id": "G22",
+      "startMs": 82600,
+      "endMs": 84960,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "ஆனா ஒரு சின்ன பிரச்சென்றுங்க"
+    },
+    {
+      "id": "G23",
+      "startMs": 84960,
+      "endMs": 86720,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "நம்ம புது நண்பருக்கு"
+    },
+    {
+      "id": "G24",
+      "startMs": 86720,
+      "endMs": 88240,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "இன்னும் பேர் வைக்கல"
+    },
+    {
+      "id": "G25",
+      "startMs": 88240,
+      "endMs": 90280,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "என்ன பேர் வைக்கலாம்"
+    },
+    {
+      "id": "G26",
+      "startMs": 90280,
+      "endMs": 92460,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "அதை நீங்களே முடிவு பண்ணுங்களே"
+    },
+    {
+      "id": "G27",
+      "startMs": 92460,
+      "endMs": 94160,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "நம்ம செல்ல குட்டிக்கு"
+    },
+    {
+      "id": "G28",
+      "startMs": 94160,
+      "endMs": 95860,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "ஒரு அழகான பேரை"
+    },
+    {
+      "id": "G29",
+      "startMs": 95860,
+      "endMs": 97080,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "கமெント்ல சொல்லுங்க",
+      "reviewNote": "Mixed-script ASR. Proposed readable spelling கமெண்ட்ல."
+    },
+    {
+      "id": "G30",
+      "startMs": 97080,
+      "endMs": 99680,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "நீங்கள் சொல்ற பேர்ல இருந்து"
+    },
+    {
+      "id": "G31",
+      "startMs": 99680,
+      "endMs": 101300,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "ஒரு போருத்தமான பேரை"
+    },
+    {
+      "id": "G32",
+      "startMs": 101300,
+      "endMs": 102640,
+      "sceneIds": [
+        "S05"
+      ],
+      "text": "தேர்ந்து எடுக்கலாம்",
+      "reviewNote": "Editor end aligns to first recovered line; Groq ends at 102800 ms."
+    },
+    {
+      "id": "W2",
+      "startMs": 102640,
+      "endMs": 106640,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "உங்களுக்கும் புது நன்பர ரொம்ப புடுச்சிருக்கும் நனைக்கிறங்க,",
+      "reviewNote": "Verify colloquial wording."
+    },
+    {
+      "id": "W3",
+      "startMs": 107140,
+      "endMs": 109660,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "நீங்களும் வரவேர்க்கிறீர்கள் தான் வாங்க.",
+      "reviewNote": "Uncertain wording, especially the verb and final address."
+    },
+    {
+      "id": "W4",
+      "startMs": 109780,
+      "endMs": 111520,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "இனிமே எல்லாரும் சேர்ந்து,",
+      "reviewNote": "Verify colloquial wording."
+    },
+    {
+      "id": "W5",
+      "startMs": 112020,
+      "endMs": 113300,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "லைட்ட சிரிப்போம்,",
+      "reviewNote": "Verify spoken code-switch."
+    },
+    {
+      "id": "W6",
+      "startMs": 113440,
+      "endMs": 115040,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "஡ீப்ப யோசிப்போம்,",
+      "reviewNote": "Compare Groq #33."
+    },
+    {
+      "id": "W7",
+      "startMs": 115100,
+      "endMs": 117040,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "மீண்டும் மீண்டும் சந்திப்போம்,",
+      "reviewNote": "Compare Groq #34."
+    },
+    {
+      "id": "W8",
+      "startMs": 117040,
+      "endMs": 118500,
+      "sceneIds": [
+        "S06"
+      ],
+      "text": "நன்றி வணக்கம்",
+      "reviewNote": "Compare Groq #35 and verify wave anchor."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "narrationStartMs": 0,
+      "narrationEndMs": 28800
+    },
+    {
+      "id": "S02",
+      "narrationStartMs": 28800,
+      "narrationEndMs": 36640
+    },
+    {
+      "id": "S03",
+      "narrationStartMs": 36640,
+      "narrationEndMs": 63760
+    },
+    {
+      "id": "S04",
+      "narrationStartMs": 63760,
+      "narrationEndMs": 82600
+    },
+    {
+      "id": "S05",
+      "narrationStartMs": 82600,
+      "narrationEndMs": 102640
+    },
+    {
+      "id": "S06",
+      "narrationStartMs": 102640,
+      "narrationEndMs": 118500
+    }
+  ]
+}

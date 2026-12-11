@@ -1,0 +1,386 @@
+{
+  "backend": "groq",
+  "languageRequested": "ta",
+  "languageDetected": "ta",
+  "durationMs": 118536,
+  "durationSource": "options",
+  "text": " வணக்கங்க, Coffee with Kamala அப்படிங்கிற YouTube Channelக்கு உங்களை வரவே இருக்கிறேங்க. பொதுவா, நம்ம வீட்டுக்கு யாராவது விருந்தாலி வந்தா, என்ன பண்ணுவோம்? ஒரு கப் காப்பி கொடுத்து, உட்கார வச்சு, கொஞ்ச நேரம் பேசுவோம் இல்லையா. ஆனால் இன்னுக்கு நம்ம வீட்டுக்கு ஒரு வித்தியாசமான விருந்தாலி வந்திருக்காங்க என்ன வித்தியாசம் என்று கேட்கிறீங்களா வாங்க நீங்களே பாருங்க அடை அண்டாச்சா எல்லாருக்கும் ஒரு வணக்கம் சொல்ல பாக்கலாம் என்ன அழகா வணக்கம் சொல்லது பற்றீங்கலா நம்மல மாறியே இதுக்கும் காபி நான் ரொம்ப பிடிக்கிமாங்க. அது மட்டும் இல்ல புதுசு புதுசா விஷயங்களை தெரிந்துக்கிறதுல அவ்வளவு ஆர்வங்க. ஏதாவது ஒரு கேள்வி கேட்டா உடனே யோசிக்க ஆரம்சிறும். பதில் தெரிஞ்சிட்டா முகத்தில் வர சந்தோஷத்தை பாருங்களே. சில நேரம் நாம சொல்ற விஷயத்தை கேட்டு ரொம்ப ஆச்சரியப்படுங்க. சில நேரம் நம்முடன் சேர்ந்து சிறிக்கும். இனிமேல் நம்மா காபி வித் கமலா பயனத்துல, நம்மைக்கூட இந்த செல்ல விருந்தாலையும் பரப்போறார்கள். நம்ம பேசு கதைகள், ஸ்வாரசியமான தகவல்கள், ஆண்மீகம், அறிவியல் வாழ்க்கை, அனுபவங்கள் எல்லாத்தையே நம்மைக் கூடசேர்ந்து ரசிக்கப் போறார்கள். ஆனா ஒரு சின்ன பிரச்சென்றுங்க நம்ம புது நண்பருக்கு இன்னும் பேர் வைக்கல என்ன பேர் வைக்கலாம் அதை நீங்களே முடிவு பண்ணுங்களே நம்ம செல்ல குட்டிக்கு ஒரு அழகான பேரை கமெント்ல சொல்லுங்க நீங்கள் சொல்ற பேர்ல இருந்து ஒரு போருத்தமான பேரை தேர்ந்து எடுக்கலாம் டீபா யோசிப்போம் மீண்டும் மீண்டும் சந்திப்போம் நன்றி, வணக்கம்",
+  "segments": [
+    {
+      "id": 1,
+      "startMs": 0,
+      "endMs": 7340,
+      "startFrame": 0,
+      "endFrameExclusive": 221,
+      "text": " வணக்கங்க, Coffee with Kamala அப்படிங்கிற YouTube Channelக்கு உங்களை வரவே இருக்கிறேங்க."
+    },
+    {
+      "id": 2,
+      "startMs": 8100,
+      "endMs": 13000,
+      "startFrame": 243,
+      "endFrameExclusive": 390,
+      "text": " பொதுவா, நம்ம வீட்டுக்கு யாராவது விருந்தாலி வந்தா, என்ன பண்ணுவோம்?"
+    },
+    {
+      "id": 3,
+      "startMs": 13520,
+      "endMs": 18120,
+      "startFrame": 405,
+      "endFrameExclusive": 544,
+      "text": " ஒரு கப் காப்பி கொடுத்து, உட்கார வச்சு, கொஞ்ச நேரம் பேசுவோம் இல்லையா."
+    },
+    {
+      "id": 4,
+      "startMs": 18120,
+      "endMs": 23820,
+      "startFrame": 543,
+      "endFrameExclusive": 715,
+      "text": " ஆனால் இன்னுக்கு நம்ம வீட்டுக்கு ஒரு வித்தியாசமான விருந்தாலி வந்திருக்காங்க"
+    },
+    {
+      "id": 5,
+      "startMs": 23820,
+      "endMs": 26200,
+      "startFrame": 714,
+      "endFrameExclusive": 786,
+      "text": " என்ன வித்தியாசம் என்று கேட்கிறீங்களா"
+    },
+    {
+      "id": 6,
+      "startMs": 26200,
+      "endMs": 27820,
+      "startFrame": 786,
+      "endFrameExclusive": 835,
+      "text": " வாங்க நீங்களே பாருங்க"
+    },
+    {
+      "id": 7,
+      "startMs": 28820,
+      "endMs": 30260,
+      "startFrame": 864,
+      "endFrameExclusive": 908,
+      "text": " அடை அண்டாச்சா"
+    },
+    {
+      "id": 8,
+      "startMs": 30260,
+      "endMs": 33980,
+      "startFrame": 907,
+      "endFrameExclusive": 1020,
+      "text": " எல்லாருக்கும் ஒரு வணக்கம் சொல்ல பாக்கலாம்"
+    },
+    {
+      "id": 9,
+      "startMs": 33980,
+      "endMs": 36640,
+      "startFrame": 1019,
+      "endFrameExclusive": 1100,
+      "text": " என்ன அழகா வணக்கம் சொல்லது பற்றீங்கலா"
+    },
+    {
+      "id": 10,
+      "startMs": 36640,
+      "endMs": 50640,
+      "startFrame": 1099,
+      "endFrameExclusive": 1520,
+      "text": " நம்மல மாறியே இதுக்கும் காபி நான் ரொம்ப பிடிக்கிமாங்க. அது மட்டும் இல்ல புதுசு புதுசா விஷயங்களை தெரிந்துக்கிறதுல அவ்வளவு ஆர்வங்க. ஏதாவது ஒரு கேள்வி கேட்டா உடனே யோசிக்க ஆரம்சிறும்."
+    },
+    {
+      "id": 11,
+      "startMs": 50640,
+      "endMs": 63760,
+      "startFrame": 1519,
+      "endFrameExclusive": 1913,
+      "text": " பதில் தெரிஞ்சிட்டா முகத்தில் வர சந்தோஷத்தை பாருங்களே. சில நேரம் நாம சொல்ற விஷயத்தை கேட்டு ரொம்ப ஆச்சரியப்படுங்க. சில நேரம் நம்முடன் சேர்ந்து சிறிக்கும்."
+    },
+    {
+      "id": 12,
+      "startMs": 63760,
+      "endMs": 66880,
+      "startFrame": 1912,
+      "endFrameExclusive": 2007,
+      "text": " இனிமேல் நம்மா காபி வித் கமலா பயனத்துல,"
+    },
+    {
+      "id": 13,
+      "startMs": 67240,
+      "endMs": 71140,
+      "startFrame": 2017,
+      "endFrameExclusive": 2135,
+      "text": " நம்மைக்கூட இந்த செல்ல விருந்தாலையும் பரப்போறார்கள்."
+    },
+    {
+      "id": 14,
+      "startMs": 71560,
+      "endMs": 72740,
+      "startFrame": 2146,
+      "endFrameExclusive": 2183,
+      "text": " நம்ம பேசு கதைகள்,"
+    },
+    {
+      "id": 15,
+      "startMs": 73640,
+      "endMs": 74740,
+      "startFrame": 2209,
+      "endFrameExclusive": 2243,
+      "text": " ஸ்வாரசியமான தகவல்கள்,"
+    },
+    {
+      "id": 16,
+      "startMs": 75680,
+      "endMs": 75740,
+      "startFrame": 2270,
+      "endFrameExclusive": 2273,
+      "text": " ஆண்மீகம்,"
+    },
+    {
+      "id": 17,
+      "startMs": 76640,
+      "endMs": 76740,
+      "startFrame": 2299,
+      "endFrameExclusive": 2303,
+      "text": " அறிவியல்"
+    },
+    {
+      "id": 18,
+      "startMs": 77440,
+      "endMs": 78300,
+      "startFrame": 2323,
+      "endFrameExclusive": 2349,
+      "text": " வாழ்க்கை,"
+    },
+    {
+      "id": 19,
+      "startMs": 78440,
+      "endMs": 79180,
+      "startFrame": 2353,
+      "endFrameExclusive": 2376,
+      "text": " அனுபவங்கள்"
+    },
+    {
+      "id": 20,
+      "startMs": 79180,
+      "endMs": 80640,
+      "startFrame": 2375,
+      "endFrameExclusive": 2420,
+      "text": " எல்லாத்தையே நம்மைக் கூடசேர்ந்து"
+    },
+    {
+      "id": 21,
+      "startMs": 81240,
+      "endMs": 82600,
+      "startFrame": 2437,
+      "endFrameExclusive": 2478,
+      "text": " ரசிக்கப் போறார்கள்."
+    },
+    {
+      "id": 22,
+      "startMs": 82600,
+      "endMs": 84960,
+      "startFrame": 2478,
+      "endFrameExclusive": 2549,
+      "text": " ஆனா ஒரு சின்ன பிரச்சென்றுங்க"
+    },
+    {
+      "id": 23,
+      "startMs": 84960,
+      "endMs": 86720,
+      "startFrame": 2548,
+      "endFrameExclusive": 2602,
+      "text": " நம்ம புது நண்பருக்கு"
+    },
+    {
+      "id": 24,
+      "startMs": 86720,
+      "endMs": 88240,
+      "startFrame": 2601,
+      "endFrameExclusive": 2648,
+      "text": " இன்னும் பேர் வைக்கல"
+    },
+    {
+      "id": 25,
+      "startMs": 88240,
+      "endMs": 90280,
+      "startFrame": 2647,
+      "endFrameExclusive": 2709,
+      "text": " என்ன பேர் வைக்கலாம்"
+    },
+    {
+      "id": 26,
+      "startMs": 90280,
+      "endMs": 92460,
+      "startFrame": 2708,
+      "endFrameExclusive": 2774,
+      "text": " அதை நீங்களே முடிவு பண்ணுங்களே"
+    },
+    {
+      "id": 27,
+      "startMs": 92460,
+      "endMs": 94160,
+      "startFrame": 2773,
+      "endFrameExclusive": 2825,
+      "text": " நம்ம செல்ல குட்டிக்கு"
+    },
+    {
+      "id": 28,
+      "startMs": 94160,
+      "endMs": 95860,
+      "startFrame": 2824,
+      "endFrameExclusive": 2876,
+      "text": " ஒரு அழகான பேரை"
+    },
+    {
+      "id": 29,
+      "startMs": 95860,
+      "endMs": 97080,
+      "startFrame": 2875,
+      "endFrameExclusive": 2913,
+      "text": " கமெント்ல சொல்லுங்க"
+    },
+    {
+      "id": 30,
+      "startMs": 97080,
+      "endMs": 99680,
+      "startFrame": 2912,
+      "endFrameExclusive": 2991,
+      "text": " நீங்கள் சொல்ற பேர்ல இருந்து"
+    },
+    {
+      "id": 31,
+      "startMs": 99680,
+      "endMs": 101300,
+      "startFrame": 2990,
+      "endFrameExclusive": 3039,
+      "text": " ஒரு போருத்தமான பேரை"
+    },
+    {
+      "id": 32,
+      "startMs": 101300,
+      "endMs": 102800,
+      "startFrame": 3039,
+      "endFrameExclusive": 3084,
+      "text": " தேர்ந்து எடுக்கலாம்"
+    },
+    {
+      "id": 33,
+      "startMs": 112600,
+      "endMs": 115060,
+      "startFrame": 3378,
+      "endFrameExclusive": 3452,
+      "text": " டீபா யோசிப்போம்"
+    },
+    {
+      "id": 34,
+      "startMs": 115060,
+      "endMs": 117040,
+      "startFrame": 3451,
+      "endFrameExclusive": 3512,
+      "text": " மீண்டும் மீண்டும் சந்திப்போம்"
+    },
+    {
+      "id": 35,
+      "startMs": 117040,
+      "endMs": 118500,
+      "startFrame": 3511,
+      "endFrameExclusive": 3555,
+      "text": " நன்றி, வணக்கம்"
+    }
+  ],
+  "validation": {
+    "errors": [],
+    "warnings": [
+      "Gap of 9800 ms after segment 32."
+    ],
+    "gaps": [
+      {
+        "afterSegmentId": 1,
+        "startMs": 7340,
+        "endMs": 8100,
+        "durationMs": 760,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 2,
+        "startMs": 13000,
+        "endMs": 13520,
+        "durationMs": 520,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 6,
+        "startMs": 27820,
+        "endMs": 28820,
+        "durationMs": 1000,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 12,
+        "startMs": 66880,
+        "endMs": 67240,
+        "durationMs": 360,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 13,
+        "startMs": 71140,
+        "endMs": 71560,
+        "durationMs": 420,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 14,
+        "startMs": 72740,
+        "endMs": 73640,
+        "durationMs": 900,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 15,
+        "startMs": 74740,
+        "endMs": 75680,
+        "durationMs": 940,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 16,
+        "startMs": 75740,
+        "endMs": 76640,
+        "durationMs": 900,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 17,
+        "startMs": 76740,
+        "endMs": 77440,
+        "durationMs": 700,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 18,
+        "startMs": 78300,
+        "endMs": 78440,
+        "durationMs": 140,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 20,
+        "startMs": 80640,
+        "endMs": 81240,
+        "durationMs": 600,
+        "exceedsThreshold": false
+      },
+      {
+        "afterSegmentId": 32,
+        "startMs": 102800,
+        "endMs": 112600,
+        "durationMs": 9800,
+        "exceedsThreshold": true
+      }
+    ],
+    "leadingSilenceMs": 0,
+    "trailingSilenceMs": 36,
+    "speechDurationMs": 101460,
+    "coverageRatio": 0.855942498481474
+  }
+}

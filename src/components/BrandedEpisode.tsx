@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
-import { officialClips, productionBrandingTimeline } from "../utils/production-branding";
+import { officialClips, productionBrandingAssembly } from "../utils/production-branding";
 import { progressAtFrame } from "../utils/timing";
 import { Branding } from "./Branding";
 
@@ -14,26 +14,27 @@ function OutroDissolve({ durationInFrames }: { durationInFrames: number }) {
 }
 
 /** Wrap an approved content cut and its silent closing picture for delivery. */
-export function BrandedEpisode({ children, contentFrames, closingPicture }: {
+export function BrandedEpisode({ children, contentFrames, closingPicture, introAtSourceFrame }: {
   children: ReactNode;
   contentFrames: number;
   closingPicture: ReactNode;
+  introAtSourceFrame?: number;
 }) {
   const { fps } = useVideoConfig();
-  const cut = productionBrandingTimeline(contentFrames, fps);
+  const cut = productionBrandingAssembly(contentFrames, fps, introAtSourceFrame);
   return (
     <AbsoluteFill>
-      <Sequence name="Official KWK intro" durationInFrames={cut.introFrames}>
-        <Branding assets={assets} part="intro" />
-      </Sequence>
-      <Sequence name="Episode content" from={cut.introFrames} durationInFrames={contentFrames}>
-        {children}
-      </Sequence>
-      <Sequence name="Picture under branding handoff" from={cut.contentEnd}
+      {cut.segments.filter(({ kind }) => kind === "intro" || kind === "content").map((segment) =>
+        <Sequence key={segment.id} name={segment.kind === "intro" ? "Official KWK intro" : "Episode content"}
+          from={segment.startFrame} durationInFrames={segment.durationInFrames} trimBefore={segment.sourceStartFrame}>
+          {segment.kind === "intro" ? <Branding assets={assets} part="intro" /> : children}
+        </Sequence>
+      )}
+      <Sequence name="Picture under branding handoff" from={cut.contentEndFrame}
         durationInFrames={cut.holdFrames + cut.dissolveFrames}>
         {closingPicture}
       </Sequence>
-      <Sequence name="Official KWK outro" from={cut.outroFrom} durationInFrames={cut.outroFrames}>
+      <Sequence name="Official KWK outro" from={cut.outroStartFrame} durationInFrames={cut.outroFrames}>
         <OutroDissolve durationInFrames={cut.dissolveFrames} />
       </Sequence>
     </AbsoluteFill>

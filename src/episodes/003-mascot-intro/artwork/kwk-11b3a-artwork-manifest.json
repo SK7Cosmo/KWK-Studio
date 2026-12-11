@@ -1,0 +1,649 @@
+{
+  "schema": "kwk-mascot-artwork-spec/1",
+  "assessment": "KWK-11B.3A",
+  "state": "proposed-artwork",
+  "episode": "003-mascot-intro",
+  "intake": {
+    "checkpoint": "KWK-11B.3C.1",
+    "sourceVisualApproval": "approved",
+    "derivativeHumanApproval": "pending",
+    "publicUseClearance": "unresolved",
+    "packId": "cinematic-v1",
+    "manifest": "public/shared/mascot/characters/KWK-CH-001/v02/cinematic-v1/manifest.json",
+    "approvedSources": {
+      "KWK-11B.3B": ["HP-V1-01", "HP-V1-02L", "HP-V1-02R", "EX-V1-03", "EX-V1-04", "EX-V1-01"],
+      "KWK-11B.3B.1": ["EX-V1-07", "EX-V1-09", "EX-V1-10", "EX-V1-05", "EX-V1-02"]
+    }
+  },
+  "pathConvention": "Repository-relative. New PNG paths are proposed. Procedural filenames point to reused code where available.",
+  "referenceImages": {
+    "R-CANON": {
+      "file": "public/branding/Mascot Reference.png",
+      "role": "Canonical identity, proportions and lighting"
+    },
+    "R-WRIST": {
+      "file": "renders/kwk11b3a/v02-wrist-reference.png",
+      "role": "Local annotated crops; reproduce from v02 plates and registered joints",
+      "localOnly": true
+    },
+    "R-BRASS": {
+      "files": [
+        "public/shared/mascot/characters/KWK-CH-001/v02/tumbler.png",
+        "public/shared/mascot/characters/KWK-CH-001/v02/davara-front.png"
+      ],
+      "role": "Canonical brass grain and reflection reference"
+    },
+    "R-POSTURE": {
+      "file": "public/branding/mascot_assets/mascot_vanakkam_reference.png",
+      "role": "Posture only; keep original provenance and watermark"
+    },
+    "R-GRIP": {
+      "file": "src/mascot/MascotAccessoryView.tsx",
+      "role": "Magnifier artwork and SVG pivot (80,83)"
+    }
+  },
+  "minimumEpisode003Pack": [
+    "HP-V1-01",
+    "HP-V1-02L",
+    "HP-V1-02R",
+    "EX-V1-01",
+    "EX-V1-03",
+    "EX-V1-04"
+  ],
+  "optionalFuturePack": [
+    "HP-V1-04R",
+    "HP-V1-05L",
+    "HP-V1-05R"
+  ],
+  "generationPriority": [
+    [
+      "HP-V1-01"
+    ],
+    [
+      "HP-V1-02L",
+      "HP-V1-02R"
+    ],
+    [
+      "EX-V1-03"
+    ],
+    [
+      "EX-V1-04"
+    ],
+    [
+      "EX-V1-01"
+    ]
+  ],
+  "counts": {
+    "episode003NewFiles": 6,
+    "optionalFutureNewFiles": 3
+  },
+  "postGenerationMeasurements": [
+    "Alpha bounds and trimmed dimensions",
+    "Wrist normalized anchors, width, tangents and fitted body scale",
+    "Bilateral seam endpoints and wrist overlap/occlusion",
+    "Bulb glass contour and filament anchor",
+    "Confetti sprite bounds and visible centers",
+    "Per-format effect envelopes after placement"
+  ],
+  "entries": [
+    {
+      "id": "HP-V1-01",
+      "category": "hand-pose",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/vanakkam-contact.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "side": "bilateral",
+      "orientation": "Shallow front-high view, palms inward edge-on; fingers upright, distinct dorsal planes with subtle depth asymmetry",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "45–65% width",
+        "72–84% height"
+      ],
+      "anchorRequirements": "Measure two normalized outward lower wrist sockets and axes, and palm seam endpoints",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS",
+        "R-POSTURE"
+      ],
+      "intendedAnimation": "One rigid body-local pose through contact, bow and hold",
+      "dependencies": [
+        "v02 arm-left.png",
+        "v02 arm-right.png",
+        "HP-V1-02L",
+        "HP-V1-02R"
+      ],
+      "acceptanceCriteria": [
+        "Continuous narrow contact seam and credible anatomy",
+        "Clean wrist joins with independent arm reach",
+        "Stays below the face through tilt and bow"
+      ]
+    },
+    {
+      "id": "HP-V1-02L",
+      "category": "hand-pose",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/vanakkam-approach-left.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "format": "PNG",
+      "side": "L",
+      "orientation": "Shallow front-high near-contact perspective; fingers near vertical, palm turns image right into other palm; show slight inner edge",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "40–63% width",
+        "65–81% height"
+      ],
+      "anchorRequirements": "Measure normalized lower outer wrist pivot and tangent; align to corresponding contact-plate dorsal silhouette and socket",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS",
+        "R-POSTURE"
+      ],
+      "intendedAnimation": "Blend from relaxed curl during lift, match bilateral contact at handoff, reverse on release",
+      "dependencies": [
+        "HP-V1-01",
+        "v02 arm-left.png"
+      ],
+      "acceptanceCriteria": [
+        "Matches corresponding contact palm silhouette, knuckles and canonical lighting",
+        "No gap or doubled edge during handoff"
+      ]
+    },
+    {
+      "id": "HP-V1-02R",
+      "category": "hand-pose",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/vanakkam-approach-right.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "format": "PNG",
+      "side": "R",
+      "orientation": "Shallow front-high near-contact perspective; fingers near vertical, palm turns image left into other palm; show slight inner edge",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "40–63% width",
+        "65–81% height"
+      ],
+      "anchorRequirements": "Measure normalized lower outer wrist pivot and tangent; align to corresponding contact-plate dorsal silhouette and socket",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS",
+        "R-POSTURE"
+      ],
+      "intendedAnimation": "Blend from relaxed curl during lift, match bilateral contact at handoff, reverse on release",
+      "dependencies": [
+        "HP-V1-01",
+        "v02 arm-right.png"
+      ],
+      "acceptanceCriteria": [
+        "Matches corresponding contact palm silhouette, knuckles and canonical lighting",
+        "No gap or doubled edge during handoff"
+      ]
+    },
+    {
+      "id": "HP-V1-04R",
+      "category": "hand-pose",
+      "status": "optional",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/thinking-chin-right.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "format": "PNG",
+      "side": "R",
+      "orientation": "Shallow three-quarter dorsal knuckles, loosely bent fingers up and inward",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "45–67% width",
+        "60–79% height"
+      ],
+      "anchorRequirements": "Measure lower outer wrist pivot, tangent and knuckle contact",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Blend from the relaxed hand and hold near chin",
+      "dependencies": [
+        "v02 arm-right.png"
+      ],
+      "acceptanceCriteria": [
+        "Knuckles approach below the lip",
+        "No visible gaps or rim penetration"
+      ]
+    },
+    {
+      "id": "HP-V1-05L",
+      "category": "hand-pose",
+      "status": "optional",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/open-palm-left.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "format": "PNG",
+      "side": "L",
+      "orientation": "Slight three-quarter palm toward camera, fingers up and gently spread, thumb anatomical to side",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "50–72% width",
+        "65–83% height"
+      ],
+      "anchorRequirements": "Measure normalized lower wrist-center pivot, width and tangent",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Lift from rest; hold or small wave at wrist; reverse on fall",
+      "dependencies": [
+        "v02 arm-left.png"
+      ],
+      "acceptanceCriteria": [
+        "Distinct fingers and thumb at performance scale",
+        "Clean wrist overlap through the wave"
+      ]
+    },
+    {
+      "id": "HP-V1-05R",
+      "category": "hand-pose",
+      "status": "optional",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/open-palm-right.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "format": "PNG",
+      "side": "R",
+      "orientation": "Slight three-quarter palm toward camera, fingers up and gently spread, thumb anatomical to side",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "expectedSubjectOccupancy": [
+        "50–72% width",
+        "65–83% height"
+      ],
+      "anchorRequirements": "Measure normalized lower wrist-center pivot, width and tangent",
+      "mask": "Use silhouette alpha; measure wrist overlap and derive seam mask at intake where necessary",
+      "wristOverlap": "Short solid-alpha wrist stub; target one third to one half of local forearm width in composited overlap. Record actual fit after generation.",
+      "layer": "Above posed forearm tips and bowl front; shoulder roots remain behind front rim",
+      "mirroring": "Author each side under canonical lighting",
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Lift from rest; hold or small wave at wrist; reverse on fall",
+      "dependencies": [
+        "v02 arm-right.png"
+      ],
+      "acceptanceCriteria": [
+        "Distinct fingers and thumb at performance scale",
+        "Clean wrist overlap through the wave"
+      ]
+    },
+    {
+      "id": "HP-V1-03L",
+      "category": "hand-pose",
+      "status": "required",
+      "reuseDecision": "reuse-existing",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-left.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "side": "L",
+      "orientation": "Canonical relaxed curl in the body-local front view",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "anchorRequirements": {
+        "handPivot": [
+          266,
+          703
+        ],
+        "propContact": [
+          283,
+          730
+        ],
+        "space": "1024-square body canvas"
+      },
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST"
+      ],
+      "intendedAnimation": "Idle, walk, Vanakkam transitions, small wave, near-chin thinking and passive hold",
+      "dependencies": [
+        "v02 arm-left.png",
+        "v02 grip finger mask for held props"
+      ],
+      "acceptanceCriteria": [
+        "Canonical silhouette and magnifier grip preserved"
+      ]
+    },
+    {
+      "id": "HP-V1-03R",
+      "category": "hand-pose",
+      "status": "required",
+      "reuseDecision": "reuse-existing",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/hand-right.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG",
+      "side": "R",
+      "orientation": "Canonical relaxed curl in the body-local front view",
+      "material": "Canonical brushed brass with sculpted warm occlusion, fine grain and polished edges",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "anchorRequirements": {
+        "handPivot": [
+          761,
+          692
+        ],
+        "propContact": [
+          745,
+          721
+        ],
+        "space": "1024-square body canvas"
+      },
+      "referenceImages": [
+        "R-CANON",
+        "R-WRIST"
+      ],
+      "intendedAnimation": "Idle, walk, Vanakkam transitions, small wave, near-chin thinking and passive hold",
+      "dependencies": [
+        "v02 arm-right.png",
+        "v02 grip finger mask for held props"
+      ],
+      "acceptanceCriteria": [
+        "Canonical silhouette and magnifier grip preserved"
+      ]
+    },
+    {
+      "id": "EX-V1-01",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/expression-art-v1/question-brass.png",
+      "dimensions": [
+        384,
+        512
+      ],
+      "format": "PNG",
+      "orientation": "Upright front face with shallow three-quarter depth and separate rounded dot",
+      "material": "Sculpted aged brass with rounded bevels",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "anchorRequirements": "Visible mass center in existing question pocket",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Short ease-in and rise, stable hold, soft release",
+      "dependencies": [
+        "question expression effect"
+      ],
+      "acceptanceCriteria": [
+        "Shape and detached dot read at supporting size",
+        "No baked matte or scene"
+      ]
+    },
+    {
+      "id": "EX-V1-02",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "procedural",
+      "filename": "src/mascot/MascotAccessoryView.tsx",
+      "dimensions": [
+        100,
+        100
+      ],
+      "format": "React/SVG/CSS",
+      "orientation": "Head-on dimensional dots stepping away from the face",
+      "material": "Shaded teal pearl/cloudlet gradients, soft edge and self-shadow",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Transparent outside visible effect",
+      "anchorRequirements": "Existing thought pocket; reserve full cluster bounds",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Stagger three onsets, hold, fade out in sequence",
+      "dependencies": [
+        "thought expression effect"
+      ],
+      "acceptanceCriteria": [
+        "Dimensional dots stay clear of face and rim"
+      ]
+    },
+    {
+      "id": "EX-V1-03",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/expression-art-v1/bulb-incandescent.png",
+      "dimensions": [
+        512,
+        640
+      ],
+      "format": "PNG",
+      "orientation": "Upright shallow three-quarter vintage bulb, slight front-high view",
+      "material": "Translucent glass, visible filament and support wires, brushed threaded brass or nickel base",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "anchorRequirements": "Measure visible center, filament point and glass contour; attach center to discovery pocket",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Single unlit plate with procedural filament ramp, halo, hold and decay; optional local brass spill",
+      "dependencies": [
+        "bulb production expression effect",
+        "Glass and filament masks from intake"
+      ],
+      "acceptanceCriteria": [
+        "Glass reads on cream and dark backdrops",
+        "Filament remains visible off/on and halo clears protected areas"
+      ]
+    },
+    {
+      "id": "EX-V1-04",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "new-artwork",
+      "filename": "public/shared/mascot/characters/KWK-CH-001/v02/expression-art-v1/confetti-metallic-atlas.png",
+      "dimensions": [
+        768,
+        256
+      ],
+      "format": "PNG",
+      "orientation": "Three 256-square cells with oblique curl/fold/twist, one centered piece per cell",
+      "material": "Gold foil, muted teal foil, cream satin paper; faceted faces and shaded backs",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Straight RGBA sRGB, clean antialiased alpha, transparent padding",
+      "anchorRequirements": "Measure each visible centroid and isolate cells; use seeded emission from torso-side scene pocket",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Frame-driven burst, drag, gravity, flips and fade",
+      "dependencies": [
+        "confetti production expression effect",
+        "Per-format swept bounds"
+      ],
+      "acceptanceCriteria": [
+        "Sprites rotate independently with no alpha bleed",
+        "Particles avoid face, marks, motifs and Tamil"
+      ]
+    },
+    {
+      "id": "EX-V1-05",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "procedural",
+      "filename": "src/mascot/MascotAccessoryView.tsx",
+      "dimensions": [
+        75,
+        100
+      ],
+      "format": "React/SVG/CSS",
+      "orientation": "Tall custom sculpted exclamation with offset beveled depth and separate bead",
+      "material": "Amber brass with warm key and dark side plane",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Transparent outside visible effect",
+      "anchorRequirements": "Existing exclamation pocket; visible center",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Quick pop, settle, brief hold and release",
+      "dependencies": [
+        "exclamation expression effect"
+      ],
+      "acceptanceCriteria": [
+        "Short accent stays legible and clears face"
+      ]
+    },
+    {
+      "id": "EX-V1-06",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "procedural",
+      "filename": "src/mascot/MascotAccessoryView.tsx",
+      "dimensions": [
+        100,
+        100
+      ],
+      "format": "React/SVG/CSS",
+      "orientation": "Faceted golden stars with shallow orientation changes",
+      "material": "Gold bevel gradients and restrained glints",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Transparent outside visible effect",
+      "anchorRequirements": "Existing sparkle pocket; bound outer glow",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Single leading glint with short staggered followers and fade",
+      "dependencies": [
+        "sparkles expression effect"
+      ],
+      "acceptanceCriteria": [
+        "No looping flash; protect face and confetti space"
+      ]
+    },
+    {
+      "id": "EX-V1-07",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "reuse-existing",
+      "filename": "src/mascot/MascotAccessoryView.tsx",
+      "dimensions": [
+        100,
+        100
+      ],
+      "format": "SVG",
+      "orientation": "Front teal lens and oblique handle",
+      "material": "Translucent lens and brass-brown rim",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Transparent outside visible effect",
+      "anchorRequirements": "SVG (80,83) mounted at the deformed hand grip",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS",
+        "R-GRIP"
+      ],
+      "intendedAnimation": "Hold with the fingers occluding the handle; release with hand settle",
+      "dependencies": [
+        "HP-V1-03L",
+        "HP-V1-03R",
+        "existing grip masks"
+      ],
+      "acceptanceCriteria": [
+        "Preserve existing hold/point behavior"
+      ]
+    },
+    {
+      "id": "EX-V1-08",
+      "category": "expression",
+      "status": "required",
+      "reuseDecision": "procedural",
+      "filename": null,
+      "dimensions": {
+        "aspectRange": [
+          2.7,
+          3.4
+        ]
+      },
+      "format": "React/SVG/CSS",
+      "orientation": "Facing camera, flexible scene panel with tail toward the mascot",
+      "material": "Soft ivory bevel, warm shaded side and readable Tamil foreground",
+      "lighting": "Warm upper-front key biased toward image right, soft fill and warm metal reflections",
+      "background": "Transparent outside visible effect",
+      "anchorRequirements": "Scene-relative tail and text-driven rectangle above captions",
+      "referenceImages": [
+        "R-CANON",
+        "R-BRASS"
+      ],
+      "intendedAnimation": "Ease in, hold for reading, clear before farewell",
+      "dependencies": [
+        "Episode 003 scene layout",
+        "repository Tamil font",
+        "human CTA approval"
+      ],
+      "acceptanceCriteria": [
+        "Live text with lang=ta, readable wrapping and no overlap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "episodeId": "003-mascot-intro",
+  "fps": 30,
+  "sourceSha256": "cfd0f1c5673ece2a0d3ad9d434059f3280f934d52974792482c950657f8e0377",
+  "containerDurationMs": 118536,
+  "decodedDurationMs": 118500,
+  "decodedSamplesPerChannel": 5688000,
+  "method": "FFmpeg n7.1 native 48 kHz stereo PCM; RMS estimates on the decoded clock.",
+  "fileEdges": {
+    "leadingQuietMsApprox": 420,
+    "trailingQuietMsApprox": 50,
+    "rmsWindowMs": 20,
+    "thresholdDbfs": -40,
+    "retained": true
+  },
+  "openingCandidate": {
+    "proposedCutMs": 28800,
+    "sourceFrame": 864,
+    "asrPhraseStartMs": 28820,
+    "estimatedLowEnergyStartMs": 28380,
+    "estimatedSustainedRiseMs": 29040,
+    "confidence": "medium, pending human listening",
+    "context": "Groq #6 and #7 plus quiet waveform window. The offline reveal merges these phrases and also misreads the exact words."
+  },
+  "candidateCount": 12,
+  "gaps": [
+    {
+      "afterSegmentId": 1,
+      "startMs": 7340,
+      "endMs": 8100,
+      "durationMs": 760,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 2,
+      "startMs": 13000,
+      "endMs": 13520,
+      "durationMs": 520,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 6,
+      "startMs": 27820,
+      "endMs": 28820,
+      "durationMs": 1000,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 12,
+      "startMs": 66880,
+      "endMs": 67240,
+      "durationMs": 360,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 13,
+      "startMs": 71140,
+      "endMs": 71560,
+      "durationMs": 420,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 14,
+      "startMs": 72740,
+      "endMs": 73640,
+      "durationMs": 900,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 15,
+      "startMs": 74740,
+      "endMs": 75680,
+      "durationMs": 940,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 16,
+      "startMs": 75740,
+      "endMs": 76640,
+      "durationMs": 900,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 17,
+      "startMs": 76740,
+      "endMs": 77440,
+      "durationMs": 700,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 18,
+      "startMs": 78300,
+      "endMs": 78440,
+      "durationMs": 140,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 20,
+      "startMs": 80640,
+      "endMs": 81240,
+      "durationMs": 600,
+      "exceedsThreshold": false,
+      "status": "asr-gap-not-certified-silence"
+    },
+    {
+      "afterSegmentId": 32,
+      "startMs": 102800,
+      "endMs": 112600,
+      "durationMs": 9800,
+      "exceedsThreshold": true,
+      "status": "speech-recognized-offline-review-required"
+    }
+  ],
+  "recoveredSpeech": {
+    "rawGapStartMs": 102800,
+    "rawGapEndMs": 112600,
+    "energy": "At −35 dBFS RMS, sustained activity occurs near 102.9–103.8, 104.1–106.8, 107.1–108.9, 109.8–111.6 and 112.0 s onward.",
+    "offlineSourceOffsetMs": 100000,
+    "transcriptSegmentIds": [
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8"
+    ],
+    "review": "Listen to all restored lines; exact welcome wording remains uncertain."
+  },
+  "offlinePasses": [
+    {
+      "raw": "whisper-farewell-from-100000.raw.json",
+      "sourceOffsetMs": 100000,
+      "engine": "whisper.cpp v1.9.2",
+      "model": "ggml-large-v3-turbo-q5_0.bin",
+      "language": "ta"
+    },
+    {
+      "raw": "whisper-reveal-from-25000.raw.json",
+      "sourceOffsetMs": 25000,
+      "engine": "whisper.cpp v1.9.2",
+      "model": "ggml-large-v3-turbo-q5_0.bin",
+      "language": "ta"
+    },
+    {
+      "raw": "whisper-acting-from-36000.raw.json",
+      "sourceOffsetMs": 36000,
+      "engine": "whisper.cpp v1.9.2",
+      "model": "ggml-large-v3-turbo-q5_0.bin",
+      "language": "ta"
+    },
+    {
+      "raw": "whisper-topics-from-70000.raw.json",
+      "sourceOffsetMs": 70000,
+      "engine": "whisper.cpp v1.9.2",
+      "model": "ggml-large-v3-turbo-q5_0.bin",
+      "language": "ta"
+    }
+  ]
+}

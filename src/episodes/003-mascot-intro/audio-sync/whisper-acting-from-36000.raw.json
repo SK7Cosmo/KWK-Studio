@@ -1,0 +1,98 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "renders/003-mascot-intro/review/whisper/ggml-large-v3-turbo-q5_0.bin",
+		"language": "ta",
+		"translate": false
+	},
+	"result": {
+		"language": "ta"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5000
+			},
+			"text": " நம்மல மரியே இதுக்கும் காப்பினார் ஓம்ப பிடிக்கிமாங்க."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,000",
+				"to": "00:00:11,000"
+			},
+			"offsets": {
+				"from": 5000,
+				"to": 11000
+			},
+			"text": " அது மட்டும்ல புதுசு புதுசா விஷயங்கள திரிஞ்சுகிறதில் அவ்வளவு ஆர்வாங்க."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,000",
+				"to": "00:00:15,000"
+			},
+			"offsets": {
+				"from": 11000,
+				"to": 15000
+			},
+			"text": " ஏதாவது ஒரு கேள்விக்கேட்டா உடனே யோசிக்கே அரம்ச்சிரும்."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,000",
+				"to": "00:00:19,000"
+			},
+			"offsets": {
+				"from": 15000,
+				"to": 19000
+			},
+			"text": " பதில் திரிஞ்சிடா முகத்தில வர சாந்தோஷத்த பாருங்கள்"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,000",
+				"to": "00:00:24,000"
+			},
+			"offsets": {
+				"from": 19000,
+				"to": 24000
+			},
+			"text": " சில்ல நேரம் நாம் சொல்ற விஷயத்த கேட்டு ரும்ப ஆச்சிரிய படுங்க."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,000",
+				"to": "00:00:28,000"
+			},
+			"offsets": {
+				"from": 24000,
+				"to": 28000
+			},
+			"text": " சில்ல நேரம் நாம் குட சேந்து சிரிக்கும்."
+		}
+	]
+}

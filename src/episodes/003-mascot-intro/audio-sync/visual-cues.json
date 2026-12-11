@@ -1,0 +1,239 @@
+{
+  "episodeId": "003-mascot-intro",
+  "fps": 30,
+  "status": "proposed",
+  "sourceFiles": {
+    "sceneBoundaries": "cue-scenes.json",
+    "semanticCues": "cue-subscenes.json",
+    "artworkManifest": "../ARTWORK-PRODUCTION-MANIFEST.md"
+  },
+  "assets": {
+    "A01": "Coffee tabletop",
+    "A02": "Mascot reveal room",
+    "A03": "Topic motifs",
+    "A04": "Naming bubble and question mark",
+    "A05": "Closing room",
+    "A06": "Official bookends"
+  },
+  "visualCues": [
+    {
+      "cueId": "S01-01",
+      "sceneId": "S01",
+      "assetId": "A01",
+      "compositionStartFrame": 0,
+      "compositionEndFrameExclusive": 243
+    },
+    {
+      "cueId": "S01-02",
+      "sceneId": "S01",
+      "assetId": "A01",
+      "compositionStartFrame": 243,
+      "compositionEndFrameExclusive": 544
+    },
+    {
+      "cueId": "S01-03",
+      "sceneId": "S01",
+      "assetId": "A01",
+      "compositionStartFrame": 544,
+      "compositionEndFrameExclusive": 786
+    },
+    {
+      "cueId": "S01-04",
+      "sceneId": "S01",
+      "assetId": "A01",
+      "compositionStartFrame": 786,
+      "compositionEndFrameExclusive": 864
+    },
+    {
+      "cueId": "S02-01",
+      "sceneId": "S02",
+      "assetId": "A02",
+      "compositionStartFrame": 1014,
+      "compositionEndFrameExclusive": 1058
+    },
+    {
+      "cueId": "S02-02",
+      "sceneId": "S02",
+      "assetId": "A02",
+      "compositionStartFrame": 1058,
+      "compositionEndFrameExclusive": 1169
+    },
+    {
+      "cueId": "S02-03",
+      "sceneId": "S02",
+      "assetId": "A02",
+      "compositionStartFrame": 1169,
+      "compositionEndFrameExclusive": 1249
+    },
+    {
+      "cueId": "S03-01",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1249,
+      "compositionEndFrameExclusive": 1380
+    },
+    {
+      "cueId": "S03-02",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1380,
+      "compositionEndFrameExclusive": 1560
+    },
+    {
+      "cueId": "S03-03",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1560,
+      "compositionEndFrameExclusive": 1680
+    },
+    {
+      "cueId": "S03-04",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1680,
+      "compositionEndFrameExclusive": 1800
+    },
+    {
+      "cueId": "S03-05",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1800,
+      "compositionEndFrameExclusive": 1950
+    },
+    {
+      "cueId": "S03-06",
+      "sceneId": "S03",
+      "assetId": "A02",
+      "compositionStartFrame": 1950,
+      "compositionEndFrameExclusive": 2063
+    },
+    {
+      "cueId": "S04-01",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2063,
+      "compositionEndFrameExclusive": 2297
+    },
+    {
+      "cueId": "S04-02",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2297,
+      "compositionEndFrameExclusive": 2359
+    },
+    {
+      "cueId": "S04-03",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2359,
+      "compositionEndFrameExclusive": 2420
+    },
+    {
+      "cueId": "S04-04",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2420,
+      "compositionEndFrameExclusive": 2449
+    },
+    {
+      "cueId": "S04-05",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2449,
+      "compositionEndFrameExclusive": 2473
+    },
+    {
+      "cueId": "S04-06",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2473,
+      "compositionEndFrameExclusive": 2503
+    },
+    {
+      "cueId": "S04-07",
+      "sceneId": "S04",
+      "assetId": "A03",
+      "compositionStartFrame": 2503,
+      "compositionEndFrameExclusive": 2628
+    },
+    {
+      "cueId": "S05-01",
+      "sceneId": "S05",
+      "assetId": "A04",
+      "compositionStartFrame": 2628,
+      "compositionEndFrameExclusive": 2797
+    },
+    {
+      "cueId": "S05-02",
+      "sceneId": "S05",
+      "assetId": "A04",
+      "compositionStartFrame": 2797,
+      "compositionEndFrameExclusive": 2924
+    },
+    {
+      "cueId": "S05-03",
+      "sceneId": "S05",
+      "assetId": "A04",
+      "compositionStartFrame": 2924,
+      "compositionEndFrameExclusive": 3062
+    },
+    {
+      "cueId": "S05-04",
+      "sceneId": "S05",
+      "assetId": "A04",
+      "compositionStartFrame": 3062,
+      "compositionEndFrameExclusive": 3229
+    },
+    {
+      "cueId": "S06-01",
+      "sceneId": "S06",
+      "assetId": "A05",
+      "compositionStartFrame": 3229,
+      "compositionEndFrameExclusive": 3443
+    },
+    {
+      "cueId": "S06-02",
+      "sceneId": "S06",
+      "assetId": "A05",
+      "compositionStartFrame": 3443,
+      "compositionEndFrameExclusive": 3511
+    },
+    {
+      "cueId": "S06-03",
+      "sceneId": "S06",
+      "assetId": "A05",
+      "compositionStartFrame": 3511,
+      "compositionEndFrameExclusive": 3553
+    },
+    {
+      "cueId": "S06-04",
+      "sceneId": "S06",
+      "assetId": "A05",
+      "compositionStartFrame": 3553,
+      "compositionEndFrameExclusive": 3603
+    },
+    {
+      "cueId": "S06-05",
+      "sceneId": "S06",
+      "assetId": "A05",
+      "compositionStartFrame": 3603,
+      "compositionEndFrameExclusive": 3705
+    }
+  ],
+  "branding": [
+    {
+      "id": "KWK-intro",
+      "assetId": "A06",
+      "anchorAfter": "S01-04",
+      "compositionStartFrame": 864,
+      "compositionEndFrameExclusive": 1014
+    },
+    {
+      "id": "KWK-outro",
+      "assetId": "A06",
+      "anchorAfter": "S06-05",
+      "compositionStartFrame": 3711,
+      "compositionEndFrameExclusive": 3861
+    }
+  ]
+}

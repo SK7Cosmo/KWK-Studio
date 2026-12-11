@@ -11,12 +11,75 @@ export type MascotAppearance = {
   exit?: MascotTransition;
 };
 
-type MascotTransition = {
+export type MascotTransition = {
   duration: number;
   /** Composition-pixel offset at the hidden end of the transition. */
   offset?: Vec2;
   scale?: number;
 };
+
+export type MascotMove = {
+  position: Vec2;
+  scale: number;
+  duration: number;
+  steps?: 2 | 3;
+};
+
+/** The support foot holds its world-space contact while the other foot swings.
+ * Both the gait and framing use the same eased ground path. */
+export function sampleMascotMove(
+  start: { position: Vec2; scale: number }, move: MascotMove, seconds: number, width: number,
+  feet: { left: number; right: number },
+  direction = 1,
+) {
+  const progress = clamp(seconds / move.duration, 0, 1);
+  const placementAt = (phase: number) => {
+    const t = smoothstep(0, 1, phase);
+    return { position: mixPoint(start.position, move.position, t), scale: lerp(start.scale, move.scale, t) };
+  };
+  const steps = move.steps;
+  if (!steps) return { ...placementAt(progress), walk: undefined };
+  // Leave time for a weight shift before toe-off and a quiet settle after landing.
+  const travel = clamp((progress - .10) / .79, 0, 1);
+  const placement = placementAt(travel);
+  const phase = Math.min(steps - 1, Math.floor(travel * steps));
+  const step = travel * steps - phase;
+  const lift = Math.sin(Math.PI * step) ** 2;
+  const weight = smoothstep(0, .10, progress) * (1 - smoothstep(.89, 1, progress));
+  const rightLeads = move.position.x > start.position.x;
+  const rightSwing = rightLeads ? phase % 2 === 0 : phase % 2 !== 0;
+  const contactX = (at: number, foot: number) => {
+    const contact = placementAt(at);
+    return contact.position.x * width + foot * contact.scale * direction;
+  };
+  const foot = (offset: number, from: number, to = from, swinging = false) => {
+    const x = lerp(contactX(from, offset), contactX(to, offset), smoothstep(0, 1, step));
+    return { x: (x - placement.position.x * width) / (placement.scale * direction) - offset, y: swinging ? -19 * lift : 0 };
+  };
+  const lead = (offset: number) => {
+    const intermediate = steps === 3 ? 2 / 3 : 1;
+    if (phase === 0) return foot(offset, 0, intermediate, true);
+    if (phase === 1) return foot(offset, intermediate);
+    return foot(offset, intermediate, 1, true);
+  };
+  const follow = (offset: number) => {
+    if (phase === 0) return foot(offset, 0);
+    if (phase === 1) return foot(offset, 0, 1, true);
+    return foot(offset, 1);
+  };
+  const referenceRightLeads = rightLeads === (direction > 0);
+  const left = referenceRightLeads ? follow(feet.left) : lead(feet.left);
+  const right = referenceRightLeads ? lead(feet.right) : follow(feet.right);
+  const travelDirection = rightLeads ? direction : -direction;
+  const swingDirection = rightSwing ? 1 : -1;
+  const anticipation = (1 - smoothstep(.05, .28, progress)) * weight;
+  return { ...placement, walk: {
+    left, right, weight,
+    swing: direction * swingDirection * 7 * lift,
+    bounce: 3.6 * lift - 3 * anticipation,
+    sway: -travelDirection * 4 * anticipation - direction * 4 * swingDirection * lift,
+  } };
+}
 
 export type MascotLighting = {
   brightness?: number;
@@ -174,6 +237,7 @@ export function sampleMascotCues(
     gaze: sample(target(defaults.gazeTarget ?? null), (cue) => cue.gazeTarget === undefined ? undefined : target(cue.gazeTarget), mixTarget),
     point: sample<Vec2 | null>(defaults.pointTarget ?? null, (cue) => cue.pointTarget, (a, b, t) => a && b ? mixPoint(a, b, t) : b),
     gesture: action?.gesture,
+    gestureDuration: duration,
     gestureTime,
     gestureStrength,
   };

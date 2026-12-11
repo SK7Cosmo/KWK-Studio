@@ -1,14 +1,19 @@
-import type { MascotAccessory } from "./mascot-accessories.ts";
-import { isMascotEmotion, MAX_ACTING_INTENSITY, type MascotActing, type MascotEmotion } from "./mascot-acting.ts";
-import type { MascotGestureName, Vec2 } from "./mascot-animation.ts";
+import { sampleAccessory, type MascotAccessory } from "./mascot-accessories.ts";
+import { isMascotEmotion, MAX_ACTING_INTENSITY, sampleMascotActing, type MascotActing, type MascotEmotion, type MascotFacePose } from "./mascot-acting.ts";
+import { lerp, sampleVanakkam, smoothstep, type MascotGestureName, type Vec2 } from "./mascot-animation.ts";
+import { projectMascotCamera, sampleMascotCamera, type MascotCameraCue } from "./mascot-camera.ts";
 import { mascotCapabilities, mascotPresets, type MascotPresetName } from "./mascot-presets.ts";
 import registry from "./mascot-registry.json" with { type: "json" };
-import { groundPlacement, mascotSilhouette, type MascotSceneCue } from "./mascot-scene.ts";
+import { groundPlacement, mascotSilhouette, sampleAppearance, sampleMascotCues, sampleMascotMove,
+  type MascotAppearance, type MascotMove, type MascotSceneCue, type MascotTransition } from "./mascot-scene.ts";
+import { redesign } from "./mascot-redesign.ts";
 import { secondsToFrames } from "../utils/video.ts";
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Format = { width: number; height: number; fps: number };
 type AccessoryName = keyof typeof mascotCapabilities.accessories;
+type ExpressionEffect = keyof typeof mascotCapabilities.expressionEffects;
+export type MascotPerformanceMode = "rich" | "supporting";
 
 export type MascotPerformanceCue = {
   id: string;
@@ -30,6 +35,18 @@ export type MascotPerformanceCue = {
   acting?: MascotActing;
   /** Null disables the preset's accessory. Book artwork is added outside this layer. */
   accessory?: Exclude<AccessoryName, "book"> | null;
+  /** Optional mascot-relative effect. Times are relative to this cue. */
+  effect?: { kind: ExpressionEffect; at?: number; duration: number; enter?: number; exit?: number };
+  /** Join the immediately preceding appearance in a source-clock track. */
+  continuation?: boolean;
+  enter?: MascotTransition;
+  exit?: MascotTransition;
+  /** Move from this cue's placement. A linked following cue can share the path. */
+  move?: MascotMove;
+  /** Opt a continuous run into directed secondary acting. */
+  mode?: MascotPerformanceMode;
+  /** Cinematic-v1 live-lens pass on the chosen hand. */
+  inspect?: "L" | "R";
 };
 
 export type MascotScenePlan = {
@@ -44,7 +61,8 @@ export type MascotScenePlan = {
 
 const rules = mascotCapabilities.placement;
 const defaultMargins = { horizontal: rules.horizontalMargin, vertical: rules.verticalMargin };
-const cueFields = ["id", "at", "duration", "preset", "position", "scale", "orientation", "gaze", "pointAt", "intensity", "gestureAt", "gesture", "gestureDuration", "accessory", "acting"];
+const cueFields = ["id", "at", "duration", "preset", "position", "scale", "orientation", "gaze", "pointAt", "intensity",
+  "gestureAt", "gesture", "gestureDuration", "accessory", "effect", "acting", "continuation", "enter", "exit", "move", "mode", "inspect"];
 const effectSizes: Partial<Record<AccessoryName, number>> = { confetti: 295, bulb: 155, question: 140 };
 const groundAnchor = registry.anchors.ground;
 
@@ -74,11 +92,15 @@ function point(value: unknown, label: string): Vec2 {
 
 function compileActing(raw: unknown, fallback: MascotEmotion, seconds: number): MascotActing {
   requireValue(record(raw), "acting must be an object.");
-  const fields = ["emotion", "from", "intensity", "onset", "hold", "release"];
+  const fields = ["emotion", "from", "intensity", "onset", "hold", "release", "audience"];
   requireValue(Object.keys(raw).every((key) => fields.includes(key)), "Unsupported acting field.");
-  const { emotion = fallback, from, intensity, onset, hold, release } = raw;
+  const { emotion = fallback, from, intensity, onset, hold, release, audience } = raw;
   requireValue(isMascotEmotion(emotion) && (from === undefined || isMascotEmotion(from)), "Unsupported acting emotion.");
   const acting: MascotActing = { emotion, from };
+  if (audience !== undefined) {
+    requireValue(typeof audience === "boolean", "acting.audience must be a boolean.");
+    acting.audience = audience;
+  }
   if (intensity !== undefined) acting.intensity = fieldNumber(intensity, "acting.intensity", 0, MAX_ACTING_INTENSITY);
   if (onset !== undefined) acting.onset = fieldNumber(onset, "acting.onset", 0, seconds);
   if (hold !== undefined) acting.hold = fieldNumber(hold, "acting.hold", 0, seconds);
@@ -86,6 +108,59 @@ function compileActing(raw: unknown, fallback: MascotEmotion, seconds: number): 
   requireValue((acting.onset ?? 0) + (acting.hold ?? 0) + (acting.release ?? 0) <= seconds + 1e-9,
     "Explicit acting phases must fit the cue duration.");
   return acting;
+}
+
+function compileTransition(raw: unknown, seconds: number): MascotTransition | undefined {
+  if (raw === undefined) return undefined;
+  requireValue(record(raw) && Object.keys(raw).every((key) => ["duration", "offset", "scale"].includes(key)),
+    "Expected an entrance/exit duration with optional offset and scale.");
+  const duration = fieldNumber(raw.duration, "transition.duration", 0, seconds);
+  const scale = raw.scale === undefined ? undefined : fieldNumber(raw.scale, "transition.scale", 0.5, 1.5);
+  if (raw.offset === undefined) return { duration, scale };
+  requireValue(record(raw.offset) && Object.keys(raw.offset).length === 2, "transition.offset must contain x and y.");
+  return { duration, scale, offset: {
+    x: fieldNumber(raw.offset.x, "transition.offset.x", -480, 480),
+    y: fieldNumber(raw.offset.y, "transition.offset.y", -270, 270),
+  } };
+}
+
+function compileEffect(raw: unknown, cueSeconds: number, fps: number): MascotAccessory | undefined {
+  if (raw === undefined) return undefined;
+  requireValue(record(raw) && Object.keys(raw).every((key) => ["kind", "at", "duration", "enter", "exit"].includes(key)),
+    "Expected an effect kind, duration and optional at, enter and exit.");
+  const { kind } = raw;
+  const effects = mascotCapabilities.expressionEffects;
+  requireValue(typeof kind === "string" && Object.hasOwn(effects, kind), "Unsupported expression effect.");
+  const name = kind as ExpressionEffect;
+  const at = fieldNumber(raw.at ?? 0, "effect.at", 0, cueSeconds);
+  const duration = fieldNumber(raw.duration, "effect.duration", 3 / fps);
+  const startFrame = secondsToFrames(at, fps);
+  const endFrame = secondsToFrames(at + duration, fps);
+  const seconds = (endFrame - startFrame) / fps;
+  requireValue(endFrame <= secondsToFrames(cueSeconds, fps) && endFrame - startFrame >= 3,
+    "The expression effect must span at least three frames inside its cue.");
+  const enter = fieldNumber(raw.enter ?? Math.min(.24, seconds / 3), "effect.enter", 0, seconds);
+  const exit = fieldNumber(raw.exit ?? Math.min(.3, seconds / 3), "effect.exit", 0, seconds);
+  requireValue(enter + exit <= seconds + 1e-9, "Effect onset and release must fit its duration.");
+  const { anchor, size } = effects[name];
+  return { id: name, kind: name, at: startFrame / fps, duration: seconds, enter, exit, size,
+    appearance: "expression", anchor: { space: "mascot", position: anchor } };
+}
+
+function compileMove(raw: unknown, startSeconds: number, fps: number): MascotMove | undefined {
+  if (raw === undefined) return undefined;
+  requireValue(record(raw) && Object.keys(raw).every((key) => ["duration", "position", "scale", "steps"].includes(key)),
+    "Expected a move with duration, position, scale and optional steps.");
+  const seconds = fieldNumber(raw.duration, "move.duration", rules.minimumCueSeconds);
+  const duration = (secondsToFrames(startSeconds + seconds, fps) - secondsToFrames(startSeconds, fps)) / fps;
+  requireValue(duration * fps >= 3, "move must span at least three frames.");
+  const steps = raw.steps;
+  requireValue(steps === undefined || steps === 2 || steps === 3, "move.steps must be 2 or 3.");
+  requireValue(steps === undefined || duration >= steps * 0.25, "Leave at least 0.25 seconds per step.");
+  return {
+    duration, steps, position: point(raw.position, "move.position"),
+    scale: fieldNumber(raw.scale, "move.scale", rules.minimumScale, rules.maximumScale),
+  };
 }
 
 const right = (rect: Rect) => rect.x + rect.width;
@@ -110,7 +185,9 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   const { duration: requestedDuration = preset.seconds, position: requestedPosition = rules.defaultGround,
     scale: requestedScale = rules.defaultScale, orientation = "normal", intensity: requestedIntensity = preset.intensity,
     gestureAt: requestedGestureAt = 0 } = raw;
-  const accessory = raw.accessory === undefined ? ("accessory" in preset ? preset.accessory : null) : raw.accessory;
+  requireValue(raw.effect === undefined || raw.accessory == null, "Choose one expression effect or accessory per cue.");
+  const accessory = raw.accessory === undefined
+    ? (raw.effect === undefined && "accessory" in preset ? preset.accessory : null) : raw.accessory;
   requireValue(accessory === null || typeof accessory === "string" && Object.hasOwn(mascotCapabilities.accessories, accessory),
     `Unsupported accessory "${accessory}".`);
   requireValue(accessory !== "book", "Held book is deferred. Use standalone scene artwork or the explanation fallback.");
@@ -138,6 +215,15 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     && mascotCapabilities.gestures.some((name) => name === requestedGesture),
   `Unsupported gesture "${requestedGesture}".`);
   const gesture = requestedGesture as MascotGestureName;
+  const mode = raw.mode;
+  requireValue(mode === undefined || mode === "rich" || mode === "supporting", "Unsupported performance mode.");
+  const performanceMode: MascotPerformanceMode | undefined = mode;
+  const inspect = raw.inspect;
+  requireValue(inspect === undefined || ((inspect === "L" || inspect === "R") && mode === "rich"
+    && accessoryName === "magnifier" && gesture === "none" && duration >= 3.3),
+  "Inspection requires a rich magnifier cue with a free arm and at least 3.3 seconds.");
+  requireValue(mode !== "supporting" || (!accessoryName && !raw.effect && (gesture === "none" || gesture === "nod")),
+    "Supporting mode accepts restrained presence and nods. Stage content separately.");
   requireValue(!target || gesture === "point", "pointAt requires a pointing performance.");
   requireValue(gesture !== "point" || target, "A pointing performance requires pointAt.");
   requireValue(!accessoryRule || accessoryRule.gestures.includes(gesture),
@@ -146,9 +232,6 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   const held = accessoryRule && accessoryRule.mode === "held";
   const holdSize = held ? mascotCapabilities.accessories.magnifier.size : 0;
   // Include the held silhouette, idle/gesture movement and unrotated scene effects.
-  const halfWidth = (mascotSilhouette.side + (held ? 85 : 0)) * scale;
-  const above = mascotSilhouette.aboveGround * scale;
-  const below = (mascotSilhouette.belowGround + (held ? 70 : 0)) * scale;
   const safeArea = {
     x: safeMargins.horizontal, y: safeMargins.vertical,
     width: 1 - 2 * safeMargins.horizontal, height: 1 - 2 * safeMargins.vertical,
@@ -158,11 +241,27 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     const obstruction = protectedAreas.find((area) => overlaps(area, bounds));
     requireValue(!obstruction, `${name} overlaps protected area "${obstruction?.id}".`);
   };
-  checkBounds({
-    x: position.x - halfWidth / width, y: position.y - above / height,
-    width: 2 * halfWidth / width, height: (above + below) / height,
-  }, held ? "Mascot and held magnifier" : "Mascot");
+  const checkPlacement = (center: Vec2, size: number) => {
+    const halfWidth = (mascotSilhouette.side + (held ? 85 : 0)) * size;
+    const above = mascotSilhouette.aboveGround * size;
+    const below = (mascotSilhouette.belowGround + (held ? 70 : 0)) * size;
+    checkBounds({
+      x: center.x - halfWidth / width, y: center.y - above / height,
+      width: 2 * halfWidth / width, height: (above + below) / height,
+    }, held ? "Mascot and held magnifier" : "Mascot");
+  };
+  checkPlacement(position, scale);
   const cueSeconds = durationInFrames / fps;
+  const effect = compileEffect(raw.effect, cueSeconds, fps);
+  const checkEffect = (center: Vec2, scale: number, seconds: number) => {
+    if (!effect || effect.anchor.space !== "mascot" || seconds < effect.at || seconds >= effect.at + effect.duration) return;
+    const anchor = redesign.anchors.ground;
+    const x = center.x + (effect.anchor.position.x - anchor.x) * ground.direction * scale / width;
+    const y = center.y + (effect.anchor.position.y - anchor.y) * scale / height;
+    const half = effect.size! * scale / 2;
+    checkBounds({ x: x - half / width, y: y - (half + 9 * scale) / height,
+      width: 2 * half / width, height: (2 * half + 22 * scale) / height }, effect.kind);
+  };
   const acting = raw.acting === undefined ? undefined : compileActing(raw.acting, preset.emotion, duration);
   const gestureAt = fieldNumber(requestedGestureAt, "gestureAt", 0);
   const minimumGestureFrames = Math.max(3, secondsToFrames(0.2, fps));
@@ -177,14 +276,34 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     : fieldNumber(raw.gestureDuration, "gestureDuration", minimumGestureFrames / fps, availableGesture);
   const cues: MascotSceneCue[] = gesture === "none" ? [] : [{
     at: gestureStart, gesture, gestureDuration, pointTarget: target,
-    transition: Math.min(0.26, gestureDuration / 3),
+    transition: Math.min(mode && (gesture === "think" || gesture === "ponder") ? .63 : .26, gestureDuration / 3),
   }];
+  const enter = compileTransition(raw.enter, cueSeconds);
+  const exit = compileTransition(raw.exit, cueSeconds);
+  requireValue(raw.continuation === undefined || typeof raw.continuation === "boolean", "continuation must be a boolean.");
+  const move = compileMove(raw.move, scene.startSeconds + at, fps);
+  requireValue(mode !== "supporting" || !move, "Finish travel before settling into supporting mode.");
+  if (move?.steps) requireValue(move.position.x !== position.x && move.position.y === position.y,
+    "A walk requires horizontal travel on one ground plane.");
+  if (!move && raw.continuation !== true && effect) checkEffect(position, scale, effect.at);
   const accessories: MascotAccessory[] = [];
-  if (held) {
+  const checkCameraAccessories = (camera: ReturnType<typeof sampleMascotCamera>, seconds: number) => {
+    for (const accessory of accessories) {
+      if (accessory.anchor.space !== "scene" || !sampleAccessory(accessory, seconds)) continue;
+      const center = projectMascotCamera(camera, accessory.anchor.position);
+      const side = (accessory.size ?? 160) * .75 * camera.zoom;
+      checkBounds({ x: center.x - side / width, y: center.y - (side + 9 * camera.zoom) / height,
+        width: 2 * side / width, height: (2 * side + 22 * camera.zoom) / height }, accessory.kind);
+    }
+  };
+  if (effect) {
+    accessories.push({ ...effect, id });
+  } else if (held) {
     const targetRef = target && ground.unproject(target);
     const shoulderMidpoint = (registry.rig.arms.L.shoulder.x + registry.rig.arms.R.shoulder.x) / 2;
     const side = targetRef && targetRef.x < shoulderMidpoint ? "R" : "L";
-    accessories.push({ id, kind: "magnifier", anchor: { space: "hand", side }, size: holdSize, at: 0, duration: cueSeconds });
+    accessories.push({ id, kind: "magnifier", anchor: { space: "hand", side: inspect ?? side },
+      size: inspect ? undefined : holdSize, inspect: inspect ? true : undefined, at: 0, duration: cueSeconds });
   } else if (accessoryName) {
     const size = (effectSizes[accessoryName] ?? 160) * scale;
     const offset = accessoryName === "confetti" ? { x: 0, y: 490 } : { x: 298, y: 560 };
@@ -197,12 +316,14 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
       size, at: 0, duration: cueSeconds, layer: accessoryName === "confetti" ? "behind" : "front" });
   }
   return {
-    id, from, durationInFrames,
-    interaction: held ? (target ? "hold-and-point" : "hold") : gesture === "point" ? "point" : accessoryName ? "scene-effect" : "none",
+    id, from, durationInFrames, continuation: raw.continuation === true, enter, exit, move,
+    mode: performanceMode, inspect, checkPlacement, checkEffect, checkCameraAccessories,
+    emotion: preset.emotion,
+    interaction: held ? (target ? "hold-and-point" : "hold") : gesture === "point" ? "point" : accessoryName || effect ? "scene-effect" : "none",
     props: {
       placement, expression: preset.expression, intensity, idleIntensity: 0.18 * intensity,
       ...(acting && { acting }),
-      gazeTarget, cues, accessories, appearance: { enter: { duration: fade }, exit: { duration: fade } },
+      gazeTarget, cues, accessories, appearance: { enter: enter ?? { duration: fade }, exit: exit ?? { duration: fade } },
     },
   };
 }
@@ -272,7 +393,173 @@ export function chooseMascotFallback(cue: Omit<MascotPerformanceCue, "accessory"
   const original = mascotPresets[cue.preset];
   const candidate = cue.accessory === "book" ? mascotCapabilities.accessories.book.fallback as MascotPresetName : original.fallback;
   const preset = candidate === "explanation" && !cue.pointAt ? "observation" : candidate;
-  const { pointAt, gestureAt: _gestureAt, gesture: _gesture, gestureDuration: _gestureDuration, ...base } = cue;
+  const { pointAt, gestureAt: _gestureAt, gesture: _gesture, gestureDuration: _gestureDuration,
+    effect: _effect, inspect: _inspect, ...base } = cue;
   return { ...base, preset, duration: cue.duration ?? original.seconds, accessory: null,
     ...(preset === "explanation" ? { pointAt } : {}) };
+}
+
+type CompiledCue = ReturnType<typeof compileCue>;
+type ActiveMove = { from: number; start: CompiledCue["props"]["placement"]; move: MascotMove };
+type TrackCue = CompiledCue & { activeMove?: ActiveMove; acting: MascotActing; priorFace?: MascotFacePose; priorMode?: MascotPerformanceMode };
+export type MascotRun = {
+  from: number;
+  durationInFrames: number;
+  performances: TrackCue[];
+  appearance: MascotAppearance;
+  cues: MascotSceneCue[];
+  accessories: MascotAccessory[];
+};
+
+const feet = {
+  left: redesign.anchors.footL.x - redesign.anchors.ground.x,
+  right: redesign.anchors.footR.x - redesign.anchors.ground.x,
+};
+
+function samplePlacement(cue: TrackCue, sourceFrame: number, { fps, width }: Format) {
+  const active = cue.activeMove;
+  return active ? sampleMascotMove(active.start, active.move, (sourceFrame - active.from) / fps, width, feet,
+    cue.mode && active.start.orientation === "mirrored" ? -1 : 1)
+    : { ...cue.props.placement, walk: undefined };
+}
+
+function sampleTrackFace(cue: TrackCue, sourceFrame: number, fps: number) {
+  return sampleMascotActing(cue.acting, (sourceFrame - cue.from) / fps, (cue.durationInFrames - 1) / fps, cue.priorFace);
+}
+
+/** Only explicitly adjacent cues share a source-clock appearance. */
+export function validateMascotTrack(input: readonly unknown[], format: Format, cameraCues?: readonly MascotCameraCue[]) {
+  const issues: string[] = [];
+  const runs: MascotRun[] = [];
+  const { fps, width, height } = format;
+  const performances = input.flatMap((plan) => {
+    const result = validateMascotPlan(plan, format);
+    issues.push(...result.issues);
+    if (!result.performances.length) return [];
+    const start = secondsToFrames((plan as MascotScenePlan).scene.startSeconds, fps);
+    return result.performances.map((cue) => ({ ...cue, from: start + cue.from }));
+  }).sort((a, b) => a.from - b.from);
+  if (issues.length) return { issues, runs: [] };
+
+  let label = "Mascot track";
+  try {
+    if (cameraCues) {
+      label = "Mascot camera";
+      let previousAt = -Infinity;
+      for (const cue of cameraCues) {
+        fieldNumber(cue.at, "camera.at", 0);
+        fieldNumber(cue.duration, "camera.duration", 0);
+        fieldNumber(cue.zoom, "camera.zoom", 1, 1.25);
+        point(cue.focus, "camera.focus");
+        requireValue(cue.at >= previousAt, "Camera cues must be in time order.");
+        previousAt = cue.at;
+      }
+    }
+    for (const cue of performances) {
+      label = cue.id;
+      const lastRun = runs.at(-1);
+      const previous = lastRun?.performances.at(-1);
+      const previousEnd = previous && previous.from + previous.durationInFrames;
+      const { placement, gazeTarget, intensity, accessories } = cue.props;
+      requireValue(previousEnd === undefined || cue.from >= previousEnd, "Track cues overlap.");
+      let activeMove: ActiveMove | undefined;
+      if (cue.continuation) {
+        requireValue(previous && previousEnd === cue.from, "continuation requires an adjacent cue.");
+        requireValue(!cue.enter && !previous.exit && placement.orientation === previous.props.placement.orientation,
+          "A continuation must keep orientation and leave entrance and exit to the appearance boundaries.");
+        requireValue(Boolean(cue.mode) === Boolean(previous.mode), "Specify a mode on every cue in a directed run.");
+        requireValue(!cue.mode || cue.props.acting?.onset !== 0, "Use a positive expression onset on linked directed cues.");
+        const target = previous.activeMove?.move ?? previous.props.placement;
+        requireValue(placement.position.x === target.position.x && placement.position.y === target.position.y && placement.scale === target.scale,
+          "A continuation must use the preceding placement or move endpoint.");
+        if (previous.activeMove && cue.from < previous.activeMove.from + secondsToFrames(previous.activeMove.move.duration, fps)) {
+          requireValue(!cue.move, "A new move cannot interrupt unfinished travel.");
+          activeMove = previous.activeMove;
+        }
+      }
+      if (cue.move) activeMove = { from: cue.from, start: placement, move: cue.move };
+      requireValue(!cue.mode || !activeMove?.move.steps || (!cue.inspect && cue.props.cues[0]?.gesture !== "vanakkam"
+        && !accessories.some((accessory) => accessory.anchor.space === "hand")),
+      "Finish the steps before beginning a contact performance.");
+      const trackCue: TrackCue = {
+        ...cue, activeMove,
+        acting: { emotion: cue.emotion, release: 0, ...(cue.mode === "supporting" && { intensity: .5 }), ...cue.props.acting },
+        priorMode: cue.continuation ? previous?.mode : cue.mode,
+        priorFace: cue.continuation && previous ? sampleTrackFace(previous, cue.from, fps) : undefined,
+      };
+      const run: MascotRun = cue.continuation ? lastRun! : {
+        from: cue.from, durationInFrames: 0, performances: [], cues: [], accessories: [],
+        appearance: { enter: cue.props.appearance.enter },
+      };
+      if (!cue.continuation) runs.push(run);
+      const at = (cue.from - run.from) / fps;
+      const action = cue.props.cues[0];
+      run.cues.push({ at, expression: cue.props.expression, gazeTarget: gazeTarget ?? null, intensity });
+      if (action) run.cues.push({ ...action, at: at + action.at });
+      run.accessories.push(...accessories.map((accessory) => ({ ...accessory, at: at + (accessory.at ?? 0) })));
+      run.performances.push(trackCue);
+      run.durationInFrames = cue.from + cue.durationInFrames - run.from;
+      run.appearance.exit = cue.props.appearance.exit;
+    }
+    for (const run of runs) {
+      for (const cue of run.performances) {
+        label = cue.id;
+        const end = cue.from + cue.durationInFrames;
+        const move = cue.activeMove;
+        requireValue(!move || move.from + secondsToFrames(move.move.duration, fps) <= run.from + run.durationInFrames,
+          "The move must finish within one continuous appearance.");
+        for (let frame = cue.from; frame < end; frame += 1) {
+          const placement = samplePlacement(cue, frame, format);
+          const walk = placement.walk;
+          requireValue(!walk || Math.max(Math.abs(walk.left.x), Math.abs(walk.right.x)) <= 110,
+            "The stride exceeds the short walk range. Shorten the travel or use three steps.");
+          const appearance = sampleAppearance(frame - run.from, fps, run.durationInFrames, run.appearance);
+          const center = {
+            x: placement.position.x + appearance.offset.x / width,
+            y: placement.position.y + appearance.offset.y / height,
+          };
+          const scale = placement.scale * appearance.scale;
+          cue.checkPlacement(center, scale);
+          cue.checkEffect(center, scale, (frame - cue.from) / fps);
+          if (cameraCues) {
+            const camera = sampleMascotCamera(cameraCues, frame / fps);
+            const framedCenter = projectMascotCamera(camera, center);
+            cue.checkPlacement(framedCenter, scale * camera.zoom);
+            cue.checkEffect(framedCenter, scale * camera.zoom, (frame - cue.from) / fps);
+            cue.checkCameraAccessories(camera, (frame - cue.from) / fps);
+          }
+        }
+      }
+    }
+  } catch (error) {
+    issues.push(`${label}: ${(error as Error).message}`);
+  }
+  return { issues, runs: issues.length ? [] : runs };
+}
+
+export function sampleMascotRun(run: MascotRun, frame: number, format: Format) {
+  const sourceFrame = run.from + frame;
+  const first = run.performances[0];
+  const cue = run.performances.find(({ from, durationInFrames }) => sourceFrame >= from && sourceFrame < from + durationInFrames) ?? first;
+  const { position, scale, walk } = samplePlacement(cue, sourceFrame, format);
+  const seconds = frame / format.fps;
+  const richness = lerp(Number(cue.priorMode === "rich"), Number(cue.mode === "rich"),
+    smoothstep(0, .85, (sourceFrame - cue.from) / format.fps));
+  const choreography = cue.mode ? sampleMascotCues(run.cues, seconds, {
+    position, scale, expression: first.props.expression, intensity: first.props.intensity, speed: 1,
+    gazeTarget: first.props.gazeTarget,
+  }) : undefined;
+  const contact = choreography?.gesture === "vanakkam"
+    ? smoothstep(0, .17, sampleVanakkam(choreography.gestureTime / choreography.gestureDuration,
+      choreography.gestureStrength).close) : 0;
+  const grip = cue.mode ? Math.max(0, ...run.accessories.filter(({ anchor }) => anchor.space === "hand")
+    .map((accessory) => sampleAccessory(accessory, seconds)?.opacity ?? 0)) : 0;
+  return {
+    ...first.props, cues: run.cues, accessories: run.accessories, appearance: run.appearance,
+    idleIntensity: 0.16,
+    placement: { ...cue.props.placement, position, scale },
+    walk,
+    continuous: cue.mode ? { richness, contact: Math.max(contact, grip) } : undefined,
+    facePose: sampleTrackFace(cue, sourceFrame, format.fps),
+  };
 }

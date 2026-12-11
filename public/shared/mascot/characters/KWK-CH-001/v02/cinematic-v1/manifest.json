@@ -1,0 +1,1524 @@
+{
+  "schema": "kwk-mascot-cinematic-artwork/1",
+  "id": "cinematic-v1",
+  "checkpoint": "KWK-11B.3C.1",
+  "design": "v02",
+  "selection": "registered-review-only",
+  "sourceVisualApproval": {
+    "decision": "approved",
+    "reviewer": "human project owner",
+    "scope": "all 11 exact archived source PNGs; approval communicated in this intake request",
+    "date": null
+  },
+  "derivativeHumanApproval": "pending",
+  "usage": {
+    "provider": "Google Gemini",
+    "model": null,
+    "generationDate": null,
+    "generationSettings": null,
+    "reportedReferences": [
+      "canonical KWK-CH-001 V1.0 mascot",
+      "related previously approved artwork"
+    ],
+    "referenceMapping": "Exact per-file reference set was not supplied.",
+    "publicUseClearance": "unresolved",
+    "provenance": "Archived originals retain visible markings and embedded C2PA. Signatures and SynthID not verified. Derivatives carry explicit source attribution and checksum; original Content Credentials are not copied onto edited bytes.",
+    "visibleMarks": "Visible on source bulb and magnifier, outside extracted objects. Full marked sources are included in review evidence. Public-use and visible-mark disposition are pending."
+  },
+  "coordinates": "Top-left pixel space. Bounds are half-open [left, top, right, bottom]. Add cropInSource origin to plate-local points. Uniform eight-pixel padding around content or registered shared layer stack. Derivatives retain source pixel scale.",
+  "accessorySources": {
+    "bulb": "discovery-bulb",
+    "confetti": "celebration-confetti-atlas",
+    "question": "curiosity-question-mark",
+    "magnifier": "investigation-magnifier",
+    "book": "knowledge-book",
+    "heart": "affection-heart",
+    "exclamation": "surprise-exclamation-mark",
+    "thought": "thinking-spheres-atlas"
+  },
+  "sources": {
+    "vanakkam-contact": {
+      "specId": "HP-V1-01",
+      "filename": "vanakkam-contact.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/vanakkam-contact.png",
+      "sha256": "55fadefdd969f4b896c2ab290d2f0ad3b3177f847b64d318fc622932c1848a26",
+      "bytes": 959879,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "vanakkam-contact"
+      ]
+    },
+    "vanakkam-approach-left": {
+      "specId": "HP-V1-02L",
+      "filename": "vanakkam-approach-left.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/vanakkam-approach-left.png",
+      "sha256": "6505775952d7f839fc76afe4dd83ee19e97e09c03336d362d53e0e2efa68b06b",
+      "bytes": 777043,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "vanakkam-approach-left"
+      ]
+    },
+    "vanakkam-approach-right": {
+      "specId": "HP-V1-02R",
+      "filename": "vanakkam-approach-right.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/vanakkam-approach-right.png",
+      "sha256": "a28af5d5fcf08b29750d9a5e0126dbe87eea3e1cca7e2352c8ebea109105bc12",
+      "bytes": 807131,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "vanakkam-approach-right"
+      ]
+    },
+    "discovery-bulb": {
+      "specId": "EX-V1-03",
+      "filename": "discovery-bulb.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/discovery-bulb.png",
+      "sha256": "d0ecf89f6b171ef200d8c3617988da223283c0fd774f0060e5999698b8a80ba4",
+      "bytes": 1174703,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": [
+        870,
+        870,
+        937,
+        938
+      ],
+      "derivatives": [
+        "bulb-base",
+        "bulb-glass",
+        "bulb-filament-mask"
+      ]
+    },
+    "celebration-confetti-atlas": {
+      "specId": "EX-V1-04",
+      "filename": "celebration-confetti-atlas.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/celebration-confetti-atlas.png",
+      "sha256": "c5157d667abd53f555badeaaa14d5393608fd3dae8813a60b28799fc63a33c3a",
+      "bytes": 724228,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1200,
+        896
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "confetti-gold-1",
+        "confetti-gold-2",
+        "confetti-gold-3",
+        "confetti-gold-4",
+        "confetti-teal-1",
+        "confetti-teal-2",
+        "confetti-teal-3",
+        "confetti-teal-4",
+        "confetti-cream-1",
+        "confetti-cream-2",
+        "confetti-cream-3",
+        "confetti-cream-4"
+      ]
+    },
+    "curiosity-question-mark": {
+      "specId": "EX-V1-01",
+      "filename": "curiosity-question-mark.png",
+      "phase": "KWK-11B.3B",
+      "archivePath": "artwork-inbox/kwk11b3c/curiosity-question-mark.png",
+      "sha256": "a8668662c499352cb7fb97eced2f084a4b5018049c6f63588166170596f86bae",
+      "bytes": 920158,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "curiosity-question-mark"
+      ]
+    },
+    "investigation-magnifier": {
+      "specId": "EX-V1-07",
+      "filename": "investigation-magnifier.png",
+      "phase": "KWK-11B.3B.1",
+      "archivePath": "artwork-inbox/kwk11b3c/investigation-magnifier.png",
+      "sha256": "a297e9dac337b8564fb0f0632c3d5e2d1b96a8b30f1e5cf731c1bff4fe0adf8a",
+      "bytes": 1368911,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": [
+        870,
+        870,
+        937,
+        938
+      ],
+      "derivatives": [
+        "magnifier-frame",
+        "magnifier-aperture"
+      ]
+    },
+    "knowledge-book": {
+      "specId": "EX-V1-09",
+      "filename": "knowledge-book.png",
+      "phase": "KWK-11B.3B.1",
+      "archivePath": "artwork-inbox/kwk11b3c/knowledge-book.png",
+      "sha256": "e40890dc0357635d121528c276efdf086af6a94bd419d28fb922f435f5112972",
+      "bytes": 937781,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "knowledge-book"
+      ]
+    },
+    "affection-heart": {
+      "specId": "EX-V1-10",
+      "filename": "affection-heart.png",
+      "phase": "KWK-11B.3B.1",
+      "archivePath": "artwork-inbox/kwk11b3c/affection-heart.png",
+      "sha256": "504628c58f970fc2a6a19389d9cd7021401c4cfa297c97abbe550214ceb96d52",
+      "bytes": 997570,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "affection-heart"
+      ]
+    },
+    "surprise-exclamation-mark": {
+      "specId": "EX-V1-05",
+      "filename": "surprise-exclamation-mark.png",
+      "phase": "KWK-11B.3B.1",
+      "archivePath": "artwork-inbox/kwk11b3c/surprise-exclamation-mark.png",
+      "sha256": "0aa7e0c45ee90f36784e7c2c08d33ce1fd48b4ecf8b52c4e66b9d52b3c7311f0",
+      "bytes": 829494,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1024,
+        1024
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "surprise-exclamation-mark"
+      ]
+    },
+    "thinking-spheres-atlas": {
+      "specId": "EX-V1-02",
+      "filename": "thinking-spheres-atlas.png",
+      "phase": "KWK-11B.3B.1",
+      "archivePath": "artwork-inbox/kwk11b3c/thinking-spheres-atlas.png",
+      "sha256": "063b0760a35c770c9c8db74c2f69889bec0cb56ff4969fd6bdcb9fe2f1c89918",
+      "bytes": 929101,
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        1264,
+        848
+      ],
+      "embeddedColorProfile": false,
+      "alphaRange": [
+        255,
+        255
+      ],
+      "c2paChunkPresent": true,
+      "visibleProviderMarkBounds": null,
+      "derivatives": [
+        "thought-sphere-1",
+        "thought-sphere-2",
+        "thought-sphere-3"
+      ]
+    }
+  },
+  "plates": {
+    "vanakkam-contact": {
+      "file": "vanakkam-contact.png",
+      "source": "vanakkam-contact",
+      "sha256": "94d1e1b05172554680897504f5bc6012e477be7a0fb207bc86d5addb90502ff8",
+      "mode": "RGBA",
+      "size": [
+        703,
+        750
+      ],
+      "cropInSource": [
+        160,
+        143,
+        863,
+        893
+      ],
+      "bounds": [
+        8,
+        8,
+        695,
+        742
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        351.5,
+        375.0
+      ]
+    },
+    "vanakkam-approach-left": {
+      "file": "vanakkam-approach-left.png",
+      "source": "vanakkam-approach-left",
+      "sha256": "40733bf4b4a9cdbcb3743c47c4f24183c7ce1c008363bf3f8a87a77504175925",
+      "mode": "RGBA",
+      "size": [
+        369,
+        750
+      ],
+      "cropInSource": [
+        160,
+        143,
+        529,
+        893
+      ],
+      "bounds": [
+        8,
+        8,
+        361,
+        742
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        184.5,
+        375.0
+      ]
+    },
+    "vanakkam-approach-right": {
+      "file": "vanakkam-approach-right.png",
+      "source": "vanakkam-approach-right",
+      "sha256": "0b19ce3e385385b0e8eb14f18b61fbcf07e5300eb86d3b7b38ba2fac3c892b1f",
+      "mode": "RGBA",
+      "size": [
+        368,
+        751
+      ],
+      "cropInSource": [
+        495,
+        142,
+        863,
+        893
+      ],
+      "bounds": [
+        8,
+        8,
+        360,
+        743
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        184.0,
+        375.5
+      ]
+    },
+    "curiosity-question-mark": {
+      "file": "curiosity-question-mark.png",
+      "source": "curiosity-question-mark",
+      "sha256": "d80a3d97001126c68b7c7160b53e11780bbbe57951eb7200133fc7636cd2b122",
+      "mode": "RGBA",
+      "size": [
+        473,
+        702
+      ],
+      "cropInSource": [
+        276,
+        161,
+        749,
+        863
+      ],
+      "bounds": [
+        8,
+        8,
+        465,
+        694
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        236.5,
+        351.0
+      ]
+    },
+    "surprise-exclamation-mark": {
+      "file": "surprise-exclamation-mark.png",
+      "source": "surprise-exclamation-mark",
+      "sha256": "b9a76d5da3be5dd017e56ffb8f4da549571a060c579164f9619bc6c76f99de86",
+      "mode": "RGBA",
+      "size": [
+        207,
+        703
+      ],
+      "cropInSource": [
+        402,
+        161,
+        609,
+        864
+      ],
+      "bounds": [
+        8,
+        8,
+        199,
+        695
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        103.5,
+        351.5
+      ]
+    },
+    "affection-heart": {
+      "file": "affection-heart.png",
+      "source": "affection-heart",
+      "sha256": "418018bd10a47f0856ef81bc9ec37d39719c1126e3947ef3db1c8a75f867cceb",
+      "mode": "RGBA",
+      "size": [
+        623,
+        590
+      ],
+      "cropInSource": [
+        199,
+        216,
+        822,
+        806
+      ],
+      "bounds": [
+        8,
+        8,
+        615,
+        582
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        311.5,
+        295.0
+      ]
+    },
+    "knowledge-book": {
+      "file": "knowledge-book.png",
+      "source": "knowledge-book",
+      "sha256": "2e2c08bd93f910031d03a3a37b8ab8575cccfe2cbff8625e94915d05ac4b49f7",
+      "mode": "RGBA",
+      "size": [
+        780,
+        386
+      ],
+      "cropInSource": [
+        122,
+        319,
+        902,
+        705
+      ],
+      "bounds": [
+        8,
+        8,
+        772,
+        378
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        390,
+        334
+      ]
+    },
+    "confetti-gold-1": {
+      "file": "confetti-gold-1.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "50fd9fc37d111169b58a230df5c61a9282f3048e1d0e1a9a7a8eec9342411451",
+      "mode": "RGBA",
+      "size": [
+        182,
+        104
+      ],
+      "cropInSource": [
+        59,
+        98,
+        241,
+        202
+      ],
+      "bounds": [
+        8,
+        8,
+        174,
+        96
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        91.0,
+        52.0
+      ],
+      "material": "gold",
+      "atlasWindow": [
+        55,
+        39,
+        246,
+        263
+      ]
+    },
+    "confetti-gold-2": {
+      "file": "confetti-gold-2.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "2cdddbab1649eb56b0a2adf1b2f73b846c8d81c5b672e5ef621381c1ccb1e58c",
+      "mode": "RGBA",
+      "size": [
+        147,
+        210
+      ],
+      "cropInSource": [
+        380,
+        47,
+        527,
+        257
+      ],
+      "bounds": [
+        8,
+        8,
+        139,
+        202
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        73.5,
+        105.0
+      ],
+      "material": "gold",
+      "atlasWindow": [
+        372,
+        39,
+        536,
+        263
+      ]
+    },
+    "confetti-gold-3": {
+      "file": "confetti-gold-3.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "4c59d16a3c4e7186ff277637d53ad208adeca2f5d0b608591ac7be90e89d5058",
+      "mode": "RGBA",
+      "size": [
+        153,
+        153
+      ],
+      "cropInSource": [
+        673,
+        74,
+        826,
+        227
+      ],
+      "bounds": [
+        8,
+        8,
+        145,
+        145
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        76.5,
+        76.5
+      ],
+      "material": "gold",
+      "atlasWindow": [
+        674,
+        39,
+        827,
+        263
+      ]
+    },
+    "confetti-gold-4": {
+      "file": "confetti-gold-4.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "c6f5c156711126a19d22f08d3e0c8bd5ec307af94bd0912d84a5ecf83363762c",
+      "mode": "RGBA",
+      "size": [
+        212,
+        129
+      ],
+      "cropInSource": [
+        946,
+        85,
+        1158,
+        214
+      ],
+      "bounds": [
+        8,
+        8,
+        204,
+        121
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        106.0,
+        64.5
+      ],
+      "material": "gold",
+      "atlasWindow": [
+        940,
+        39,
+        1165,
+        263
+      ]
+    },
+    "confetti-teal-1": {
+      "file": "confetti-teal-1.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "996af9a406e88bad92f46a3478112a44f2aa376e68d01bbeb24ee3dd9a40bd85",
+      "mode": "RGBA",
+      "size": [
+        180,
+        101
+      ],
+      "cropInSource": [
+        60,
+        397,
+        240,
+        498
+      ],
+      "bounds": [
+        8,
+        8,
+        172,
+        93
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        90.0,
+        50.5
+      ],
+      "material": "teal",
+      "atlasWindow": [
+        55,
+        336,
+        246,
+        560
+      ]
+    },
+    "confetti-teal-2": {
+      "file": "confetti-teal-2.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "850285aeea561fff143fd162aef987f04a432490b954700e125b56551d1de5bc",
+      "mode": "RGBA",
+      "size": [
+        138,
+        211
+      ],
+      "cropInSource": [
+        380,
+        343,
+        518,
+        554
+      ],
+      "bounds": [
+        8,
+        8,
+        130,
+        203
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        69.0,
+        105.5
+      ],
+      "material": "teal",
+      "atlasWindow": [
+        372,
+        336,
+        536,
+        560
+      ]
+    },
+    "confetti-teal-3": {
+      "file": "confetti-teal-3.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "6ad6c8a7050be5f695aa3e6cec45e0c358e6a55075be9e1d4a5088e4529052b0",
+      "mode": "RGBA",
+      "size": [
+        153,
+        153
+      ],
+      "cropInSource": [
+        673,
+        372,
+        826,
+        525
+      ],
+      "bounds": [
+        8,
+        8,
+        145,
+        145
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        76.5,
+        76.5
+      ],
+      "material": "teal",
+      "atlasWindow": [
+        674,
+        336,
+        827,
+        560
+      ]
+    },
+    "confetti-teal-4": {
+      "file": "confetti-teal-4.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "a2a6f26be95e68732822dcf5590615f6aa3a96b53ddead242154c4273f075447",
+      "mode": "RGBA",
+      "size": [
+        213,
+        127
+      ],
+      "cropInSource": [
+        944,
+        384,
+        1157,
+        511
+      ],
+      "bounds": [
+        8,
+        8,
+        205,
+        119
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        106.5,
+        63.5
+      ],
+      "material": "teal",
+      "atlasWindow": [
+        940,
+        336,
+        1165,
+        560
+      ]
+    },
+    "confetti-cream-1": {
+      "file": "confetti-cream-1.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "3197fe5d022a7a0de58c5b376471bffb671ae1be7fb41fbb0be5761382fc94ac",
+      "mode": "RGBA",
+      "size": [
+        181,
+        107
+      ],
+      "cropInSource": [
+        59,
+        695,
+        240,
+        802
+      ],
+      "bounds": [
+        8,
+        8,
+        173,
+        99
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        90.5,
+        53.5
+      ],
+      "material": "cream",
+      "atlasWindow": [
+        55,
+        626,
+        246,
+        852
+      ]
+    },
+    "confetti-cream-2": {
+      "file": "confetti-cream-2.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "2261bc45eb85365efd540772d7d7e002758e6097a4fc2b83b662a3e2e316247f",
+      "mode": "RGBA",
+      "size": [
+        137,
+        220
+      ],
+      "cropInSource": [
+        381,
+        632,
+        518,
+        852
+      ],
+      "bounds": [
+        8,
+        8,
+        129,
+        212
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        68.5,
+        110.0
+      ],
+      "material": "cream",
+      "atlasWindow": [
+        372,
+        626,
+        536,
+        852
+      ]
+    },
+    "confetti-cream-3": {
+      "file": "confetti-cream-3.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "511666dd3203e1e0b20819754f4d99e30b13a47003e0f296bea0b807708ceade",
+      "mode": "RGBA",
+      "size": [
+        154,
+        157
+      ],
+      "cropInSource": [
+        673,
+        670,
+        827,
+        827
+      ],
+      "bounds": [
+        8,
+        8,
+        146,
+        149
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        77.0,
+        78.5
+      ],
+      "material": "cream",
+      "atlasWindow": [
+        674,
+        626,
+        827,
+        852
+      ]
+    },
+    "confetti-cream-4": {
+      "file": "confetti-cream-4.png",
+      "source": "celebration-confetti-atlas",
+      "sha256": "4f43cef912c9f9a41f20e205ab2e53136a8b00fde83ff19d024665729623ace7",
+      "mode": "RGBA",
+      "size": [
+        213,
+        129
+      ],
+      "cropInSource": [
+        944,
+        676,
+        1157,
+        805
+      ],
+      "bounds": [
+        8,
+        8,
+        205,
+        121
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        106.5,
+        64.5
+      ],
+      "material": "cream",
+      "atlasWindow": [
+        940,
+        626,
+        1165,
+        852
+      ]
+    },
+    "thought-sphere-1": {
+      "file": "thought-sphere-1.png",
+      "source": "thinking-spheres-atlas",
+      "sha256": "f2fee01288cd41d3e36b38a45660ab5142525f63b7577de1d93a45f2ff5e63ee",
+      "mode": "RGBA",
+      "size": [
+        179,
+        181
+      ],
+      "cropInSource": [
+        120,
+        333,
+        299,
+        514
+      ],
+      "bounds": [
+        8,
+        8,
+        171,
+        173
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        89.5,
+        90.5
+      ],
+      "atlasWindow": [
+        115,
+        330,
+        313,
+        522
+      ],
+      "displayScaleFor100PxDiameter": 0.606061
+    },
+    "thought-sphere-2": {
+      "file": "thought-sphere-2.png",
+      "source": "thinking-spheres-atlas",
+      "sha256": "374eb60c8ba97dc2455a18e15711bba20e82169ea973b8e05ab6e976fb20db49",
+      "mode": "RGBA",
+      "size": [
+        310,
+        311
+      ],
+      "cropInSource": [
+        477,
+        269,
+        787,
+        580
+      ],
+      "bounds": [
+        8,
+        8,
+        302,
+        303
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        155.0,
+        155.5
+      ],
+      "atlasWindow": [
+        465,
+        262,
+        795,
+        587
+      ],
+      "displayScaleFor100PxDiameter": 0.338983
+    },
+    "thought-sphere-3": {
+      "file": "thought-sphere-3.png",
+      "source": "thinking-spheres-atlas",
+      "sha256": "d40a89dde11d5762a97d93f9a4b79e440ac908fac70ad1edb0c459ebffd1694e",
+      "mode": "RGBA",
+      "size": [
+        363,
+        365
+      ],
+      "cropInSource": [
+        874,
+        242,
+        1237,
+        607
+      ],
+      "bounds": [
+        8,
+        8,
+        355,
+        357
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        181.5,
+        182.5
+      ],
+      "atlasWindow": [
+        870,
+        235,
+        1244,
+        610
+      ],
+      "displayScaleFor100PxDiameter": 0.286533
+    },
+    "magnifier-frame": {
+      "file": "magnifier-frame.png",
+      "source": "investigation-magnifier",
+      "sha256": "30e2a7de26f38d4cbeca8231ecf10d0542f8037c9dc8f1a321e189aa771b13da",
+      "mode": "RGBA",
+      "size": [
+        407,
+        769
+      ],
+      "cropInSource": [
+        309,
+        139,
+        716,
+        908
+      ],
+      "bounds": [
+        8,
+        8,
+        399,
+        761
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        203,
+        652
+      ]
+    },
+    "magnifier-aperture": {
+      "file": "magnifier-aperture.png",
+      "source": "investigation-magnifier",
+      "sha256": "5a567238b4212f7210bb144ac31d33493577ba809e21fd7643b51daf1ac942e1",
+      "mode": "L",
+      "size": [
+        407,
+        769
+      ],
+      "cropInSource": [
+        309,
+        139,
+        716,
+        908
+      ],
+      "bounds": [
+        47,
+        52,
+        360,
+        363
+      ],
+      "role": "mask",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        203,
+        207
+      ]
+    },
+    "bulb-base": {
+      "file": "bulb-base.png",
+      "source": "discovery-bulb",
+      "sha256": "65969d62a02a893270557c8b11449e21f58fe0fdc38e444618e80f3eb4d9c615",
+      "mode": "RGBA",
+      "size": [
+        446,
+        774
+      ],
+      "cropInSource": [
+        287,
+        136,
+        733,
+        910
+      ],
+      "bounds": [
+        123,
+        557,
+        326,
+        766
+      ],
+      "role": "sprite",
+      "technicalStatus": "production-ready",
+      "pivot": [
+        224,
+        383
+      ]
+    },
+    "bulb-glass": {
+      "file": "bulb-glass.png",
+      "source": "discovery-bulb",
+      "sha256": "7b76e1728a087862bde9f5de78a1e64f90d36328c5caf10430d6e3c68eff4f85",
+      "mode": "RGBA",
+      "size": [
+        446,
+        774
+      ],
+      "cropInSource": [
+        287,
+        136,
+        733,
+        910
+      ],
+      "bounds": [
+        8,
+        8,
+        438,
+        571
+      ],
+      "role": "glass-overlay",
+      "technicalStatus": "diagnostic-only",
+      "pivot": [
+        224,
+        383
+      ]
+    },
+    "bulb-filament-mask": {
+      "file": "bulb-filament-mask.png",
+      "source": "discovery-bulb",
+      "sha256": "6b3f5926cd262b5685d6365fb010db5bbd36c62102c9c67a1aef79bba8292fcd",
+      "mode": "L",
+      "size": [
+        446,
+        774
+      ],
+      "cropInSource": [
+        287,
+        136,
+        733,
+        910
+      ],
+      "bounds": [
+        131,
+        213,
+        313,
+        229
+      ],
+      "role": "mask",
+      "technicalStatus": "diagnostic-only",
+      "pivot": [
+        224,
+        383
+      ]
+    }
+  },
+  "vanakkam": {
+    "bodyCanvas": [
+      1024,
+      1024
+    ],
+    "contactPlaneToBody": {
+      "scale": 0.22,
+      "translate": [
+        399.86,
+        534.68
+      ]
+    },
+    "contactSeamInSource": [
+      [
+        511,
+        174
+      ],
+      [
+        508,
+        344
+      ],
+      [
+        510,
+        484
+      ],
+      [
+        511,
+        676
+      ]
+    ],
+    "sides": {
+      "L": {
+        "approachPlate": "vanakkam-approach-left",
+        "contactWrist": {
+          "pivotInSource": [
+            213,
+            806
+          ],
+          "inwardAxis": [
+            0.951,
+            -0.309
+          ],
+          "sectionInSource": [
+            [
+              195.08,
+              750.84
+            ],
+            [
+              235.25,
+              874.47
+            ]
+          ],
+          "widthSourcePx": 131,
+          "pivot": [
+            53,
+            663
+          ],
+          "section": [
+            [
+              35.08,
+              607.84
+            ],
+            [
+              75.25,
+              731.47
+            ]
+          ],
+          "normalizedPivot": [
+            0.07539,
+            0.884
+          ]
+        },
+        "approachWrist": {
+          "pivotInSource": [
+            213,
+            806
+          ],
+          "inwardAxis": [
+            0.951,
+            -0.309
+          ],
+          "sectionInSource": [
+            [
+              195.08,
+              750.84
+            ],
+            [
+              235.25,
+              874.47
+            ]
+          ],
+          "widthSourcePx": 131,
+          "pivot": [
+            53,
+            663
+          ],
+          "section": [
+            [
+              35.08,
+              607.84
+            ],
+            [
+              75.25,
+              731.47
+            ]
+          ],
+          "normalizedPivot": [
+            0.14363,
+            0.884
+          ]
+        },
+        "approachToContact": {
+          "scale": 1,
+          "rotationDegrees": 0,
+          "mirrored": false,
+          "translate": [
+            0,
+            0
+          ]
+        },
+        "wristInBody": [
+          446.72,
+          712.0
+        ],
+        "projectedWidthInBody": 28.82,
+        "overlapInBody": 11,
+        "halfSilhouetteIoU": 0.9977,
+        "meanAbsoluteRgbDelta": 5.76,
+        "canonicalReachInBody": 149.18,
+        "targetDistanceInBody": 186.62
+      },
+      "R": {
+        "approachPlate": "vanakkam-approach-right",
+        "contactWrist": {
+          "pivotInSource": [
+            811,
+            806
+          ],
+          "inwardAxis": [
+            -0.951,
+            -0.309
+          ],
+          "sectionInSource": [
+            [
+              788.75,
+              874.47
+            ],
+            [
+              828.92,
+              750.84
+            ]
+          ],
+          "widthSourcePx": 131,
+          "pivot": [
+            651,
+            663
+          ],
+          "section": [
+            [
+              628.75,
+              731.47
+            ],
+            [
+              668.92,
+              607.84
+            ]
+          ],
+          "normalizedPivot": [
+            0.92603,
+            0.884
+          ]
+        },
+        "approachWrist": {
+          "pivotInSource": [
+            811,
+            806
+          ],
+          "inwardAxis": [
+            -0.951,
+            -0.309
+          ],
+          "sectionInSource": [
+            [
+              788.75,
+              874.47
+            ],
+            [
+              828.92,
+              750.84
+            ]
+          ],
+          "widthSourcePx": 131,
+          "pivot": [
+            316,
+            664
+          ],
+          "section": [
+            [
+              293.75,
+              732.47
+            ],
+            [
+              333.92,
+              608.84
+            ]
+          ],
+          "normalizedPivot": [
+            0.8587,
+            0.88415
+          ]
+        },
+        "approachToContact": {
+          "scale": 1,
+          "rotationDegrees": 0,
+          "mirrored": false,
+          "translate": [
+            335,
+            -1
+          ]
+        },
+        "wristInBody": [
+          578.28,
+          712.0
+        ],
+        "projectedWidthInBody": 28.82,
+        "overlapInBody": 11,
+        "halfSilhouetteIoU": 0.999,
+        "meanAbsoluteRgbDelta": 6.57,
+        "canonicalReachInBody": 133.88,
+        "targetDistanceInBody": 186.62
+      }
+    },
+    "layerOrder": [
+      "body",
+      "textured forearms",
+      "approach hands or bilateral contact"
+    ],
+    "shoulderOccluder": "davara front over shoulder roots",
+    "status": "static registration; front reach and moving seam require runtime review"
+  },
+  "magnifier": {
+    "frame": "magnifier-frame",
+    "apertureMask": "magnifier-aperture",
+    "apertureCenter": [
+      203,
+      207
+    ],
+    "apertureRadii": [
+      156,
+      155
+    ],
+    "grip": [
+      203,
+      652
+    ],
+    "gripAxis": [
+      0,
+      -1
+    ],
+    "handleWidthSourcePx": 92,
+    "referenceLongAxisInBody": 205,
+    "layerOrder": [
+      "live scene or clipped magnified eye copy",
+      "rear hand",
+      "brass frame and handle",
+      "deformed foreground fingers"
+    ],
+    "v02GripContactsInBody": {
+      "L": [
+        283,
+        730
+      ],
+      "R": [
+        745,
+        721
+      ]
+    },
+    "fingerMask": "Use deformed v02 grips/fingers from the existing ArmRig."
+  },
+  "bulb": {
+    "base": "bulb-base",
+    "glass": "bulb-glass",
+    "emissionMask": "bulb-filament-mask",
+    "filamentCenter": [
+      222,
+      221
+    ],
+    "baseContact": [
+      223,
+      758
+    ],
+    "layerOrder": [
+      "live background transmitted through alpha",
+      "glass reflection and wire overlay",
+      "screw base",
+      "optional filament emission"
+    ],
+    "defaultEmission": 0,
+    "glassLimit": "Single opaque matte. Transmission and refraction are underdetermined."
+  },
+  "book": {
+    "plate": "knowledge-book",
+    "proposedSupports": {
+      "L": [
+        84,
+        335
+      ],
+      "R": [
+        696,
+        335
+      ]
+    },
+    "supportInwardAxes": {
+      "L": [
+        0.96,
+        -0.28
+      ],
+      "R": [
+        -0.96,
+        -0.28
+      ]
+    },
+    "layerOrder": [
+      "supporting palms",
+      "book cover and pages",
+      "local front fingers over lower cover corners"
+    ],
+    "heldApproval": "deferred",
+    "requires": "two-contact pose and new local finger occlusion checks"
+  }
+}

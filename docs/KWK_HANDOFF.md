@@ -41,14 +41,15 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 | KWK-07 / 08 | [Archival report and inventory](../src/episodes/001-pillayar-suzhi/KWK-07.md); approved cleanup removed 119 paths / 6.54 GB of build, preview, Whisper and derived audio, retained production evidence and verified masters/sources by SHA-256. |
 | KWK-09A / 09B | 09A visual-intelligence audit, production design, benchmark specification and lean plan accepted as a design baseline (benchmark not run; no manifest extension). 09B `npm run transcribe` and `npm run delivery:timing` implemented and merged (PR #3): Groq Whisper Large V3 default, raw/normalized/provenance output, validation, explicit whisper.cpp fallback, chapter conversion. |
 | KWK-10A/B.1/B.3/C | Mascot system design, roadmap, artwork specification, prototype audit, identity brief and rubric complete. Canonical identity 1.0.0 visually approved; G1 administration open. Component plan complete; KWK-10C.2 preparation complete pending human review. KWK-10C.3 review-only hybrid 2.5D runtime reconstruction implemented with two preview compositions; G2 not opened. |
+| KWK-11B.3C.3R1 | **COMPLETE — HUMAN APPROVED** on 11 December 2026. The approved 65-second reel is the canonical mascot performance reference. [Approval and closure](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish) |
 
 ## Current workstreams
 
 | Workstream | State | Next |
 | --- | --- | --- |
-| **KWK-ENG** | Scaffold and isolation contract implemented and validated. Portable QA not started. | Build [portable production QA](#roadmap-and-next-work). |
-| **KWK-EP** | Episode 01 released. Episode 02 content approved and branded delivery verified. | Publish/confirm Episode 02 metadata; start the next episode to test reuse. |
-| **Mascot (KWK-10)** | KWK-10F merged via PR #4. KWK-10G remains in the working tree over `a021988`. The developer approved the R2 facial design. The V1.0 integration uses the frozen design with the existing gesture and cinematic engine. | Review the new Full HD master. Formal G1–G4 and G6 records and rights clearance remain open. |
+| **KWK-ENG** | The dedicated mascot cycle is complete. KWK-11B.3C.3R1 is the approved production baseline. | Maintain the canonical reference. Take up future mascot changes through specific episode needs. [Reproduction and archive](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) |
+| **KWK-EP** | Episode 01 released. Episode 02 content approved and branded delivery verified. Episode 003 has a character-focused performance contract and remains at planning. | Await the supplied Episode 003 narration and episode direction before starting production. Confirm Episode 02 publication metadata. |
+| **Mascot provenance (KWK-10)** | V1.0 uses the approved R2 face. Historical formal G1–G4 and G6 records and public-use clearance remain open. | Record those decisions in their existing ledger when applicable. [Approval and provenance](#kwk-10f-approval-and-provenance) |
 | **Visual intelligence (KWK-09A)** | Design only; benchmark blocked. | Provider access, paid approval and cleared references, then run B01–B06/D1–D3. |
 | **Publication** | User publishes manually. Episode 01 watch URL/date still unverified; Episode 02 publication metadata may be pending. | Record confirmed URLs and dates in the registry. |
 
@@ -66,7 +67,7 @@ Identity version **1.0.0**: an original anthropomorphic South Indian filter-coff
 - **KWK-10R master reference.** `KWK-Mascot-MasterShowcase` assembles the registered mascot performances and corrected magnifier in one silent Full HD composition with official KWK bookends. The [catalog](VISUAL-ASSET-CATALOG.md#master-mascot-reference-showcase-kwk-10r) records the verified render, checksum, contact sheet, coverage and PowerShell reproduction command. This is internal review material pending formal decisions and rights clearance.
 - **KWK-10G facial acting.** The developer accepted all 15 R1 facial performances for cinematic integration. D2 coordinates their onset, hold and release with the original cinematic choreography, plus five supplementary beats. The new Full HD cut and timestamped index are in the [catalog](VISUAL-ASSET-CATALOG.md#final-cinematic-integration-kwk-10g-d2). Future episodes can select the vocabulary via the existing opt-in narration cue field. Record the final human picture decision before replacing the original master.
 
-- The 22 legacy prototype files remain byte-identical `legacy-prototype` material with no runtime use.
+- The KWK-10H freeze retired the legacy prototype pack from the runtime tree. The earlier review files remain in Git history.
 - Canonical reference: `public/shared/mascot/characters/KWK-CH-001/v01/reference/KWK-CH-001-master-reference-v01.png`, SHA-256 `eee109bd1986b408215186e8b5863f97cb71a9f9001563d8e29ee07cf25128e4`.
 - Full identity, provenance, prepared inventory and open reconstruction tasks: [catalog](VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001). System design: [architecture](ARCHITECTURE.md#mascot-system-kwk-ch-001). The detailed [canonical identity record](KWK-10B3-canonical-mascot-identity.md), [G1 approval record](KWK-10B3-G1-approval-record.md) and [KWK-10C component asset plan](KWK-10C-component-asset-plan.md) are retained as the active mascot records because they are uncommitted evidence and the reference metadata points to them.
 
@@ -78,7 +79,7 @@ The developer chose [the new supplied reference](../public/branding/Mascot%20Ref
 
 **KWK-10H-R2 visually approved by the developer.** The developer accepted the R1 eye realism and nose-to-mouth spacing. R2 restores the canonical width and sculpted lip thickness and applies it across all 15 expressions. The earlier R1 review stays reproducible. [R2 measurements and review package](VISUAL-ASSET-CATALOG.md#canonical-lip-proportions-kwk-10h-r2)
 
-**KWK Mascot V1.0.** The new default for Episode 03 uses `v02` with the approved R2 face. Use the [production cue workflow](PRODUCTION_PLAYBOOK.md#episode-03-cue-configuration) and the [timestamped capability reference](MASCOT_CAPABILITY_REFERENCE.md). The Full HD master is rendered and technically verified at 2,925 frames, with final cinematic approval pending. The prior masters remain available through review. Future changes to the frozen visual design and capability set should come from specific episode needs and a recorded decision.
+**KWK Mascot V1.0.** The baseline uses `v02` with the approved R2 face and the established cue, accessory and choreography capabilities. Use the human-approved 1,950-frame KWK-11B.3C.3R1 performance reel for future picture comparisons. The 2,925-frame master remains the earlier capability showcase. [Canonical performance reference](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) · [Production cue workflow](PRODUCTION_PLAYBOOK.md#episode-03-cue-configuration)
 
 ### KWK-10F approval and provenance
 
@@ -132,17 +133,20 @@ The developer chose [the new supplied reference](../public/branding/Mascot%20Ref
 | P1 | Voiceover-to-storyboard synchronization | Link storyboard IDs, approved cue bounds and optional phrase cues; human listening approval remains mandatory. |
 | P1 | Cache and archival tooling | Report sizes, verify backup fingerprints, dry-run cleanup with approval for deletion. |
 | P2 | Landscape/portrait thumbnails, rendering efficiency, publishing preparation | After layout/palette contracts; portrait teasers and reels stay manual. |
-| P2 | Mascot system | V1.0 visually approved and feature-frozen. Apply it to Episode 03 with the current cue layer. Reopen development for specific episode needs. |
+| P2 | Mascot reuse | Dedicated development complete. Future refinements are incremental and episode-driven. Require a concrete narration cue and direction, reuse the approved capability set first, and validate any shared extension against the episode beat and canonical reel. [Approved baseline and accepted limits](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish) |
 
-**Mascot sequence:** G1 closure → human review of prepared parts → KWK-10C.3 reconstruction (implemented, review-only) → G2 → KWK-10D expressions/animation (G3, G4) → KWK-10E cinematic demos (G5) → KWK-10F integration and handoff (G6). KWK-10G-R1 facial vocabulary is accepted for cinematic integration. KWK-10H-Final uses the approved canonical artwork and the D2 timeline. Record the full master picture decision after review. Use the [canonical mascot workflow](PRODUCTION_PLAYBOOK.md#canonical-mascot-selection-kwk-10h) for future episode planning.
+**Mascot baseline:** KWK-11B.3C.3R1 completes the dedicated development sequence. Preserve the approved appearance and existing cue defaults. The older KWK-10 formal gate and rights records remain in the [approval ledger](#kwk-10f-approval-and-provenance). [Episode-driven workflow](PRODUCTION_PLAYBOOK.md#8-mascot-production-workflow)
+
+**Episode 003 production sequence** — After receiving the narration and episode direction, confirm the spoken cues and original intro seam, then start KWK-11C/D for setting, motifs and performance integration. Obtain the applicable clearance and delivery approval before release. [Episode 003 performance contract](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#approved-episode-003-performance-contract)
 
 **Artwork sequence:** benchmark (B01–B06, D1–D3, three attempts each) → lightweight manifest extension (`prompts`, `references`, `reviews`, `generations`) → provenance → manual intake → approval records → contact sheets/master-pack gate.
 
 ## Exact next steps
 
 - **KWK-ENG:** implement portable production QA; keep the existing suite green; enumerate compositions if registration changes.
-- **KWK-EP:** record Episode 02 publication metadata when confirmed; start the next episode from the scaffold and test palette/reuse boundaries.
-- **Mascot session:** stop at final cinematic approval. Use the V1.0 visual default and cue workflow for Episode 03 planning. Resolve the open G1–G4 and G6 records and artwork rights before public mascot use.
+- **KWK-EP** — Record Episode 02 publication metadata when confirmed.
+- **Episode 003** — Await the narration and episode direction before beginning KWK-11C/D. Confirm the Tamil CTA and spoken effect windows in that phase. [Original seam excerpt](../src/episodes/003-mascot-intro/KWK-11B-implementation-and-review.md#cinematic-review)
+- **Mascot baseline:** preserve the approved MP4 and keep the source and assets needed to reproduce it. Resolve the outstanding formal records and artwork rights before public mascot use. [Closure and cleanup inventory](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#retention-and-cleanup)
 - **Artwork session:** obtain provider access, paid approval and cleared references; run the benchmark before writing tooling.
 - **Every session:** update an existing living document, not a new phase file; run `npm run typecheck`, `npm test` and `git diff --check`; enumerate compositions when registration or metadata changes.
 

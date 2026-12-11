@@ -199,9 +199,11 @@ export function blendExpressionParams(
 /* Gestures                                                                   */
 /* -------------------------------------------------------------------------- */
 
-export type MascotGestureName = "none" | "wave" | "point" | "nod" | "think" | "peekaboo" | "bounce";
-
-export const GESTURE_NAMES: MascotGestureName[] = ["none", "wave", "point", "nod", "think", "peekaboo", "bounce"];
+export const GESTURE_NAMES = [
+  "none", "wave", "point", "nod", "think", "peekaboo", "bounce", "vanakkam",
+  "lean-in", "ponder", "celebrate", "recoil", "chuckle",
+] as const;
+export type MascotGestureName = typeof GESTURE_NAMES[number];
 
 export type Vec2 = { x: number; y: number };
 
@@ -274,6 +276,31 @@ export function solveArmIK(rig: MascotArmRig, target: Vec2, bend: 1 | -1 = 1, wr
   return { shoulder, elbow, wrist, reach: d, clamped: raw > d + 1e-6 };
 }
 
+export function sampleVanakkam(progress: number, strength = 1) {
+  const close = smoothstep(0.10, 0.34, progress) * (1 - smoothstep(0.78, 0.98, progress));
+  const bow = smoothstep(0.36, 0.52, progress) * (1 - smoothstep(0.64, 0.78, progress));
+  return { close, bow: bow * strength };
+}
+
+// Both greeting plates end at the same body-local seam, beneath the face.
+export const vanakkamPalm = { center: 512.5, wristY: 700, halfGap: 36 };
+
+export function vanakkamArm(rest: MascotArmRig, side: "L" | "R", close: number) {
+  const mirror = side === "L" ? 1 : -1;
+  const { center, wristY, halfGap } = vanakkamPalm;
+  const shoulder = rest.shoulder;
+  // The greeting turns the foreshortened resting arms across the davara.
+  const elbow = { x: center - 213 * mirror, y: 671 };
+  const target = { x: center - halfGap * mirror, y: wristY };
+  return {
+    shoulder,
+    elbow: { x: lerp(rest.elbow.x, elbow.x, close), y: lerp(rest.elbow.y, elbow.y, close) },
+    wrist: { x: lerp(rest.wrist.x, target.x, close), y: lerp(rest.wrist.y, target.y, close) },
+    // Turn the fingers inward during the lift, then finish upright before the
+    // palms close the remaining gap.
+    angle: mirror * 148 * (1 - smoothstep(0, .74, close)),
+  };
+}
 export type GesturePose = {
   targetL: Vec2 | null;
   targetR: Vec2 | null;
@@ -355,12 +382,40 @@ export function gesturePose(
     pose.bodyBob = -5 * Math.sin(TAU * s * 1.15) * envelope;
     pose.bodyTilt = 1.4 * Math.sin(TAU * s * 1.15 + 0.6) * envelope;
     pose.squash = 0.018 * Math.sin(TAU * s * 1.15) * envelope;
-  } else if (gesture === "think") {
-    pose.targetR = { x: 616 + 4 * Math.sin(TAU * s * 0.35), y: 588 + 5 * Math.sin(TAU * s * 0.65) };
-    pose.wristAimR = -12;
+  } else if (gesture === "think" || gesture === "ponder") {
+    const towardChin = gesture === "ponder";
+    pose.targetR = { x: (towardChin ? 602 : 616) + 4 * Math.sin(TAU * s * 0.35),
+      y: (towardChin ? 575 : 588) + 5 * Math.sin(TAU * s * 0.65) };
+    pose.wristAimR = towardChin ? -19 : -12;
     pose.bendR = 1;
     pose.bodyTilt = -3.5 * envelope;
     pose.bodySway = -0.8 * envelope;
+  } else if (gesture === "lean-in") {
+    pose.bodyTilt = 3.5 * k;
+    pose.bodyBob = 4 * k;
+    pose.squash = -0.022 * k;
+  } else if (gesture === "celebrate" || gesture === "recoil") {
+    const happy = gesture === "celebrate";
+    const lift = happy ? 31 : 55;
+    const reach = happy ? 86 : 101;
+    const shL = rig?.armL.shoulder ?? { x: 320, y: 575 };
+    const shR = rig?.armR.shoulder ?? { x: 705, y: 575 };
+    pose.targetL = { x: shL.x - reach, y: shL.y + lift };
+    pose.targetR = { x: shR.x + reach, y: shR.y + lift };
+    pose.bendL = -1;
+    pose.bendR = 1;
+    pose.wristAimL = happy ? 10 : -5;
+    pose.wristAimR = -pose.wristAimL;
+    pose.bodyBob = (happy ? -7 : 5) * k;
+    pose.bodyTilt = (happy ? 0.8 : -3) * k;
+    pose.squash = (happy ? 0.021 : 0.026) * k;
+  } else if (gesture === "chuckle") {
+    const pulse = (start: number, end: number) => Math.sin(Math.PI * clamp((s - start) / (end - start), 0, 1)) ** 2;
+    const first = pulse(.09, .59);
+    const second = pulse(.62, 1.14) * .63;
+    pose.bodyBob = -6.5 * (first + second) * k;
+    pose.bodyTilt = 1.7 * (first - second) * k;
+    pose.squash = 0.018 * (first + second) * k;
   } else if (gesture === "peekaboo") {
     const p = clamp(s / 3.6, 0, 1);
     // Duck into the davara, hold with a tiny peek, then pop back up.
@@ -431,6 +486,12 @@ export type MascotPerformanceApi = {
   gestureStrength?: number;
   /** Seconds since the active cue for gesture choreography. */
   gestureTime?: number;
+  /** Authored action window in seconds, used by phase-based gestures. */
+  gestureDuration?: number;
+  /** Motion sampled from the production cue's shared travel path. */
+  walk?: { left: Vec2; right: Vec2; swing: number; bounce: number; sway: number; weight: number };
+  /** Continuous direction. Richness blends from supporting (0) to rich (1). */
+  continuous?: { richness: number; contact?: number };
   gaze?: MascotGaze;
   /** Direction target in character reference coordinates. */
   pointTarget?: Vec2;
@@ -468,10 +529,12 @@ export type MascotFrameState = {
   peek: number;
   blinkOpen: number;
   expression: MascotExpressionParams;
+  secondaryGaze?: Vec2;
   steamIntensity: number;
   entrance: number;
   exit: number;
   gesture: MascotGestureName;
+  greeting: number;
 };
 
 function defaultRigFromPose(): MascotRig {
@@ -510,15 +573,31 @@ export function resolvePerformance(
     : expressionPreset(api.expression ?? "warm");
 
   const gaze = api.gaze ?? { x: 0, y: 0 };
+  const continuous = api.continuous;
+  const variation = (period: number, phase: number, channel: number) => {
+    const time = t / period + phase;
+    const interval = Math.floor(time);
+    return lerp(seededUnit(seed + channel, interval), seededUnit(seed + channel, interval + 1),
+      smoothstep(0, 1, time - interval)) * 2 - 1;
+  };
+  const presence = continuous ? lerp(.52, 1, continuous.richness) : 0;
+  const contact = continuous?.contact ?? 0;
+  const free = 1 - Math.max(contact, api.walk?.weight ?? 0, continuous ? gestureStrength * .84 : 0);
+  const glance = continuous ? {
+    x: variation(1.48, .35, 119) * .095 * presence * (1 - contact),
+    y: variation(2.07, .65, 164) * .055 * presence * (1 - contact),
+  } : { x: 0, y: 0 };
   const expression: MascotExpressionParams = {
     ...preset,
-    pupilX: clamp(preset.pupilX + gaze.x * 0.6, -1, 1),
-    pupilY: clamp(preset.pupilY + gaze.y * 0.6, -1, 1),
+    pupilX: clamp(preset.pupilX + gaze.x * 0.6 + glance.x, -1, 1),
+    pupilY: clamp(preset.pupilY + gaze.y * 0.6 + glance.y, -1, 1),
   };
 
-  const breath = Math.sin((TAU * t) / 3.4);
-  const bob = idle * 5 * Math.sin((TAU * t) / 2.7);
-  const sway = idle * 0.8 * Math.sin((TAU * t) / 5.1 + 0.6);
+  const breath = Math.sin((TAU * t) / 3.4 + (continuous ? .38 * variation(4.2, .52, 31) : 0));
+  const bob = continuous ? presence * (2.8 * breath + 2 * variation(2.3, .15, 47)) * (1 - .75 * contact)
+    : idle * 5 * Math.sin((TAU * t) / 2.7);
+  const sway = continuous ? presence * 3.8 * variation(1.9, .7, 56) * (1 - .78 * contact)
+    : idle * 0.8 * Math.sin((TAU * t) / 5.1 + 0.6);
   const squashY = 1 + idle * 0.012 * breath;
   const squashX = 1 - idle * 0.009 * breath;
 
@@ -546,6 +625,14 @@ export function resolvePerformance(
   const restArmR = idle * 2 * Math.sin((TAU * t) / 3.1);
   const restHandL = idle * 2 * Math.sin((TAU * t) / 3.6);
   const restHandR = idle * 2 * Math.sin((TAU * t) / 3.6 + 0.8);
+  const greeting = gesture === "vanakkam"
+    ? sampleVanakkam(gestureTime / (api.gestureDuration ?? 3.72), clamp(gestureStrength, 0, 1)) : undefined;
+  const close = greeting?.close ?? 0;
+  const bow = greeting?.bow ?? 0;
+  const walk = api.walk;
+  const swing = (walk?.swing ?? 0) * (continuous ? 1 - Math.max(contact, weight) : 1);
+  const armDriftL = continuous ? 2.6 * variation(1.62, .35, 78) * presence * free : restArmL;
+  const armDriftR = continuous ? 2.2 * variation(2.43, .06, 92) * presence * free : restArmR;
 
   const legL = idle * 1.6 * Math.sin((TAU * t) / 2.7 + Math.PI);
   const legR = idle * 1.6 * Math.sin((TAU * t) / 2.7);
@@ -563,18 +650,19 @@ export function resolvePerformance(
   if (exitSeconds > 0 && duration !== undefined) exit = 1 - smoothstep(duration - exitSeconds * fps, duration - 1, frame);
 
   return {
-    bob: bob + pose.bodyBob,
-    sway: sway + pose.bodySway,
+    bob: bob + pose.bodyBob - (walk?.bounce ?? 0),
+    sway: sway + pose.bodySway + (walk?.sway ?? 0),
     squashX: squashX - bounceSquash * 0.6,
-    squashY: squashY + bounceSquash,
-    tilt: expression.headTilt * 0.55 + pose.bodyTilt,
+    squashY: squashY + bounceSquash - bow * 0.075,
+    tilt: expression.headTilt * 0.55 + pose.bodyTilt + bow * 0.65 + (walk?.sway ?? 0) * 0.16
+      + (continuous ? presence * (1.26 * variation(1.88, .3, 66) + .29 * breath) * (1 - .85 * contact) : 0),
     lift: expression.headLift + pose.bodyBob * 0.2,
-    shoulderL: armL.shoulder + restArmL,
-    elbowL: armL.elbow,
-    wristL: armL.wrist + restHandL,
-    shoulderR: armR.shoulder + restArmR,
-    elbowR: armR.elbow,
-    wristR: armR.wrist + restHandR,
+    shoulderL: armL.shoulder + armDriftL + swing,
+    elbowL: armL.elbow + swing * 0.35,
+    wristL: armL.wrist + restHandL * (continuous ? free : 1),
+    shoulderR: armR.shoulder + armDriftR + swing,
+    elbowR: armR.elbow + swing * 0.35,
+    wristR: armR.wrist + restHandR * (continuous ? free : 1),
     legL,
     legR,
     davaraX: davara * 10 + pose.davaraShift,
@@ -582,10 +670,12 @@ export function resolvePerformance(
     peek: pose.peek,
     blinkOpen: blink ? blinkOpenness(frame, fps, seed) : 1,
     expression,
+    ...(continuous && { secondaryGaze: glance }),
     steamIntensity: steam * (0.88 + 0.12 * Math.sin((TAU * t) / 4.3)) * (1 - 0.55 * smoothstep(0, 79, pose.peek)),
     entrance,
     exit,
     gesture,
+    greeting: close,
   };
 }
 

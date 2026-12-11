@@ -1,0 +1,32 @@
+{
+  "id": "003-mascot-intro",
+  "title": "Mascot Introduction",
+  "audio": "public/episodes/003-mascot-intro/Mascot Intro Audio.mp3",
+  "transcript": "src/episodes/003-mascot-intro/audio-sync/transcript.ta.json",
+  "scenes": [
+    {
+      "id": "S01",
+      "scriptCue": "வணக்கங்க, Coffee with Kamala"
+    },
+    {
+      "id": "S02",
+      "scriptCue": "அட வந்தாச்சா"
+    },
+    {
+      "id": "S03",
+      "scriptCue": "இதுக்கும் காபி … ரொம்ப பிடிக்கிமாங்க"
+    },
+    {
+      "id": "S04",
+      "scriptCue": "நம்மைக்கூட இந்த செல்ல விருந்தாலையும்"
+    },
+    {
+      "id": "S05",
+      "scriptCue": "நம்ம புது நண்பருக்கு இன்னும் பேர் வைக்கல"
+    },
+    {
+      "id": "S06",
+      "scriptCue": "உங்களுக்கும் புது நன்பர ரொம்ப புடுச்சிருக்கும் … நீங்களும் வரவேர்க்கிறீர்கள் தான் வாங்க"
+    }
+  ]
+}

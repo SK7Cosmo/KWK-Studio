@@ -5,6 +5,10 @@ import { actingEyeOpenness, actingGaze, sampleMascotActing, type MascotActing, t
 import { MascotRedesignFace, RedesignPlate, redesignAsset } from "./MascotRedesignFace";
 import { DEFAULT_MASCOT_DESIGN, DEFAULT_MASCOT_FACE_FINISH, legacyFacePose, redesign, redesignArmRows, redesignRig, type MascotDesign } from "./mascot-redesign";
 import { MascotAccessoryView } from "./MascotAccessoryView";
+import { MascotVanakkam } from "./MascotVanakkam";
+import { CinematicGreeting, CinematicMagnifier } from "./MascotCinematicArtwork";
+import { bulbEmission, greetingArmTurn, greetingHandAngle, greetingPalmTransfer, greetingRestHandTurn, greetingWeights, greetingWrist, inspectionAngles, inspectionReach,
+  magnifierAngle, reachRows, reachingSection } from "./mascot-cinematic";
 import { handGrips, resolveHandGrip, sampleAccessory, type MascotAccessory } from "./mascot-accessories";
 import {
   DEFAULT_MASCOT_POSITION, groundPlacement, sampleAppearance, sampleMascotCues,
@@ -13,7 +17,9 @@ import {
 import {
   clamp,
   deformArmPoint,
+  lerp,
   resolvePerformance,
+  rotateAround,
   steamRibbons,
   smoothstep,
   type Vec2,
@@ -47,6 +53,9 @@ export type MascotFocus = { x: number; y: number };
 
 export type KWKCh001MascotProps = MascotPerformanceApi & {
   design?: MascotDesign;
+  artworkPack?: "cinematic-v1";
+  /** Refined greeting transitions and discovery lighting for the cinematic pack. */
+  cinematicPolish?: boolean;
   /** Historical picture override. Omit for the approved canonical face. */
   realismReview?: boolean | "r2";
   /** Display scale of the 1024 reference-space stage. */
@@ -61,6 +70,8 @@ export type KWKCh001MascotProps = MascotPerformanceApi & {
   showShadow?: boolean;
   /** Opt into the facial acting envelope on the appearance-local clock. */
   acting?: MascotActing;
+  /** A face pose sampled by a continuous cue sequence. */
+  facePose?: MascotFacePose;
   /** Start of the facial envelope, in seconds after the appearance starts. */
   actingAt?: number;
   appearance?: MascotAppearance;
@@ -151,7 +162,7 @@ const armRows = {
 };
 
 function drawArmTriangle(
-  context: CanvasRenderingContext2D, texture: HTMLCanvasElement,
+  context: CanvasRenderingContext2D, texture: CanvasImageSource,
   [a, b, c]: [Vec2, Vec2, Vec2], [p, q, r]: [Vec2, Vec2, Vec2],
 ) {
   const sx = b.x - a.x;
@@ -185,8 +196,13 @@ function drawArmTriangle(
   context.restore();
 }
 
-function ArmRig({ side, state, accessories, seconds, redesigned }: {
+const armAngles = (side: "L" | "R", state: MascotFrameState) => side === "L"
+  ? { shoulder: state.shoulderL, elbow: state.elbowL, wrist: state.wristL }
+  : { shoulder: state.shoulderR, elbow: state.elbowR, wrist: state.wristR };
+
+function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, polish, optics }: {
   side: "L" | "R"; state: MascotFrameState; accessories: readonly MascotAccessory[]; seconds: number; redesigned: boolean;
+  cinematic: boolean; polish: boolean; optics?: ReactNode;
 }) {
   const rig = (redesigned ? redesign.arms : registry.rig.arms)[side];
   const grips = redesigned ? redesign.grips : handGrips;
@@ -196,19 +212,33 @@ function ArmRig({ side, state, accessories, seconds, redesigned }: {
   const arm = useRef<HTMLImageElement | null>(null);
   const hand = useRef<HTMLImageElement | null>(null);
   const texture = useRef<HTMLCanvasElement | null>(null);
+  const armTexture = useRef<HTMLCanvasElement | null>(null);
+  const releaseHand = useRef<HTMLCanvasElement | null>(null);
   const fingerTexture = useRef<HTMLCanvasElement | null>(null);
   const armId = `CC01-RECON-ARM-${side}-01`;
   const handId = `CC01-RECON-HAND-${side}-01`;
-  const angles = side === "L"
-    ? { shoulder: state.shoulderL, elbow: state.elbowL, wrist: state.wristL }
-    : { shoulder: state.shoulderR, elbow: state.elbowR, wrist: state.wristR };
+  const rest = armAngles(side, state);
   const held = accessories.filter((accessory) =>
     accessory.anchor.space === "hand" && accessory.anchor.side === side &&
     (sampleAccessory(accessory, seconds)?.opacity ?? 0) > 0,
   );
+  const lens = cinematic && held.find((a) => a.kind === "magnifier" && a.inspect);
+  const inspection = lens ? inspectionReach(seconds - lens.at, lens.duration) : 0;
+  const sign = side === "L" ? 1 : -1;
+  const angles = inspectionAngles(side, inspection, rest);
   const deform = (point: Vec2) => deformArmPoint(point, rig, angles);
+  const close = cinematic ? state.greeting : 0;
+  const turn = greetingArmTurn(close, polish);
+  const handMix = greetingWeights(close, polish).hands;
   const needsFingers = held.some((accessory) => accessory.layer === undefined);
   const socketOcclusion = smoothstep(46, 76, Math.abs(angles.shoulder));
+  // The thinking arm folds across the front wall below the rim. Masking that
+  // entire reach at the socket leaves the hand visibly detached.
+  const socketMask = lens
+    ? `ellipse(60px 28px at ${rig.shoulder.x}px ${rig.shoulder.y - 4}px)`
+    : redesigned && (state.gesture === "think" || state.gesture === "ponder")
+    ? `ellipse(60px 17px at ${rig.shoulder.x}px ${rig.shoulder.y - 6}px)`
+    : `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`;
 
   const draw = () => {
     const context = canvas.current?.getContext("2d");
@@ -230,28 +260,122 @@ function ArmRig({ side, state, accessories, seconds, redesigned }: {
     }
     context.clearRect(0, 0, CANVAS, CANVAS);
     fingerContext?.clearRect(0, 0, CANVAS, CANVAS);
-    const rows = (redesigned ? redesignArmRows : armRows)[side];
-    for (let i = 1; i < rows.length; i += 1) {
-      const [y0, left0, right0] = rows[i - 1];
-      const [y1, left1, right1] = rows[i];
-      const slices = Math.ceil((y1 - y0) / 7);
-      for (let slice = 0; slice < slices; slice += 1) {
-        const point = (x0: number, x1: number, row: number) => ({
-          x: x0 + (x1 - x0) * row / slices,
-          y: y0 + (y1 - y0) * row / slices,
-        });
-        const a = point(left0, left1, slice);
-        const b = point(right0, right1, slice);
-        const c = point(left0, left1, slice + 1);
-        const d = point(right0, right1, slice + 1);
-        const [p, q, r, s] = [a, b, c, d].map(deform);
-        drawArmTriangle(context, texture.current, [a, b, c], [p, q, r]);
-        drawArmTriangle(context, texture.current, [d, c, b], [s, r, q]);
-        if (fingerContext && fingerTexture.current && y1 >= rig.hand.y) {
-          drawArmTriangle(fingerContext, fingerTexture.current, [a, b, c], [p, q, r]);
-          drawArmTriangle(fingerContext, fingerTexture.current, [d, c, b], [s, r, q]);
+    const restWrist = deform(rig.wrist);
+    const drawRest = (raster: CanvasRenderingContext2D, handOnly: boolean, transform = deform) => {
+      const rows = (redesigned ? redesignArmRows : armRows)[side];
+      const source = handOnly ? hand.current! : texture.current!;
+      for (let i = 1; i < rows.length; i += 1) {
+        const [y0, left0, right0] = rows[i - 1];
+        const [y1, left1, right1] = rows[i];
+        const slices = Math.ceil((y1 - y0) / 7);
+        for (let slice = 0; slice < slices; slice += 1) {
+          const point = (x0: number, x1: number, row: number) => ({
+            x: x0 + (x1 - x0) * row / slices,
+            y: y0 + (y1 - y0) * row / slices,
+          });
+          const a = point(left0, left1, slice);
+          const b = point(right0, right1, slice);
+          const c = point(left0, left1, slice + 1);
+          const d = point(right0, right1, slice + 1);
+          if (handOnly && !polish && c.y < reachRows[side].at(-1)![0]) continue;
+          const [p, q, r, s] = [a, b, c, d].map(transform);
+          drawArmTriangle(raster, source, [a, b, c], [p, q, r]);
+          drawArmTriangle(raster, source, [d, c, b], [s, r, q]);
+          if ((!polish || !handOnly) && fingerContext && fingerTexture.current && y1 >= rig.hand.y) {
+            drawArmTriangle(fingerContext, fingerTexture.current, [a, b, c], [p, q, r]);
+            drawArmTriangle(fingerContext, fingerTexture.current, [d, c, b], [s, r, q]);
+          }
         }
       }
+    };
+    // Keep the ordinary rig and finger-occlusion path for all other actions.
+    if (turn <= 0) {
+      drawRest(context, false);
+      return;
+    }
+    if (!releaseHand.current) {
+      releaseHand.current = document.createElement("canvas");
+      releaseHand.current.width = releaseHand.current.height = CANVAS;
+    }
+    const scratch = releaseHand.current.getContext("2d")!;
+    const armMix = polish ? smoothstep(.035, .205, close) : 1;
+    const reachRaster = armMix < 1 ? scratch : context;
+    if (armMix < 1) {
+      scratch.clearRect(0, 0, CANVAS, CANVAS);
+      drawRest(context, false);
+    }
+    if (turn > 0) {
+      if (!armTexture.current) {
+        armTexture.current = document.createElement("canvas");
+        armTexture.current.width = armTexture.current.height = CANVAS;
+        armTexture.current.getContext("2d")!.drawImage(arm.current, 0, 0);
+      }
+      const path = reachRows[side];
+      const first = path[0][0];
+      const last = path[path.length - 1][0];
+      const shoulder = { x: rig.shoulder.x + sign * 23, y: first };
+      const section = ([y, center, width]: number[]) => {
+        const t = (y - first) / (last - first);
+        const { center: point, normal } = reachingSection(side, close, t, shoulder, restWrist, polish);
+        const half = lerp(width / 2, 15.5, smoothstep(.79, 1, t));
+        return [-1, 1].map((direction) => {
+          const source = { x: center + direction * width / 2, y };
+          const restPoint = deform(source);
+          return { source, target: {
+            x: lerp(restPoint.x, point.x + normal.x * half * direction, turn),
+            y: lerp(restPoint.y, point.y + normal.y * half * direction, turn),
+          } };
+        });
+      };
+      for (let i = 1; i < path.length; i++) {
+        const before = path[i - 1];
+        const after = path[i];
+        const count = Math.ceil((after[0] - before[0]) / 3);
+        for (let j = 0; j < count; j++) {
+          const [a, b] = section(before.map((v, k) => lerp(v, after[k], j / count)));
+          const [c, d] = section(before.map((v, k) => lerp(v, after[k], (j + 1) / count)));
+          const grade = smoothstep(.58, .98, (a.source.y - first) / (last - first)) * turn;
+          reachRaster.filter = `brightness(${1 + grade * (side === "L" ? .16 : -.14)})`;
+          drawArmTriangle(reachRaster, armTexture.current, [a.source, b.source, c.source], [a.target, b.target, c.target]);
+          drawArmTriangle(reachRaster, armTexture.current, [d.source, c.source, b.source], [d.target, c.target, b.target]);
+        }
+      }
+      reachRaster.filter = "none";
+    }
+    if (handMix < 1) {
+      if (reachRaster !== scratch) scratch.clearRect(0, 0, CANVAS, CANVAS);
+      const wrist = greetingWrist(side, close, restWrist, polish);
+      const opening = smoothstep(.29, .56, close);
+      drawRest(scratch, true, polish ? (point) => {
+        // Register the resting texture around the measured wrist before the open palm takes over.
+        const restPoint = deform(point);
+        const handPoint = rotateAround({
+          x: restWrist.x + (restPoint.x - restWrist.x) * (1 - .23 * opening),
+          y: restWrist.y + (restPoint.y - restWrist.y) * (1 + .46 * opening),
+        }, restWrist, greetingRestHandTurn(side, close));
+        return { x: handPoint.x + turn * (wrist.x - restWrist.x), y: handPoint.y + turn * (wrist.y - restWrist.y) };
+      } : deform);
+      if (polish && handMix > 0) {
+        // The open palm and relaxed texture share complementary mattes along the
+        // hand axis. The arm is already opaque on the main canvas.
+        const { axis, cut, feather } = greetingPalmTransfer(side, handMix);
+        const direction = rotateAround(axis, { x: 0, y: 0 }, greetingHandAngle(side, close, true));
+        const gradient = scratch.createLinearGradient(
+          wrist.x + direction.x * (cut - feather), wrist.y + direction.y * (cut - feather),
+          wrist.x + direction.x * (cut + feather), wrist.y + direction.y * (cut + feather),
+        );
+        gradient.addColorStop(0, "#000");
+        gradient.addColorStop(1, "transparent");
+        scratch.save();
+        scratch.globalCompositeOperation = "destination-in";
+        scratch.fillStyle = gradient;
+        scratch.fillRect(0, 0, CANVAS, CANVAS);
+        scratch.restore();
+      }
+      context.save();
+      context.globalAlpha = armMix < 1 ? armMix : polish ? 1 : 1 - handMix;
+      context.drawImage(releaseHand.current, 0, 0);
+      context.restore();
     }
   };
   useLayoutEffect(draw);
@@ -259,22 +383,29 @@ function ArmRig({ side, state, accessories, seconds, redesigned }: {
   const heldProps = (layer: MascotAccessory["layer"]) => held.map((accessory) => {
     if (accessory.anchor.space !== "hand" || accessory.layer !== layer) return null;
     const grip = resolveHandGrip(side, rig, angles, accessory.anchor.offset, grips);
+    if (cinematic && accessory.kind === "magnifier") {
+      const visible = sampleAccessory(accessory, seconds)!;
+      return <CinematicMagnifier key={accessory.id} grip={grip.position}
+        angle={magnifierAngle(side, grip.angle, inspection)}
+        size={(accessory.size ?? 296) * visible.scale} opacity={visible.opacity} optics={optics} />;
+    }
     return <MascotAccessoryView key={accessory.id} accessory={accessory} seconds={seconds}
       position={grip.position} angle={grip.angle} flip={side === "R"} />;
   });
 
   return (
-    <div style={{ position: "absolute", inset: 0, zIndex: 80 }}>
+    <div style={{ position: "absolute", inset: 0, zIndex: 80,
+      opacity: redesigned && !cinematic ? 1 - smoothstep(0, .16, state.greeting) : undefined }}>
       {heldProps("behind")}
       <canvas ref={canvas} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />
       {socketOcclusion > 0 && (redesigned
         ? <RedesignPlate name="davara-front" style={{
           zIndex: 0, opacity: socketOcclusion,
-          clipPath: `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`,
+          clipPath: socketMask,
         }} />
         : <LayerImage assetId={VESSEL} style={{
           zIndex: 0, opacity: socketOcclusion,
-          clipPath: `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`,
+          clipPath: socketMask,
         }} />)}
       {heldProps(undefined)}
       {needsFingers && <canvas ref={fingers} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />}
@@ -638,6 +769,8 @@ function MascotShadow({ bob, opacity = 1, settings, ground = ANCHORS.ground }: {
 
 export function KWKCh001Mascot({
   design = DEFAULT_MASCOT_DESIGN,
+  artworkPack,
+  cinematicPolish,
   realismReview = DEFAULT_MASCOT_FACE_FINISH,
   scale,
   focus,
@@ -645,6 +778,7 @@ export function KWKCh001Mascot({
   wave,
   showShadow = true,
   acting,
+  facePose,
   actingAt = 0,
   appearance,
   cues,
@@ -658,6 +792,8 @@ export function KWKCh001Mascot({
   ...apiProps
 }: KWKCh001MascotProps) {
   const redesigned = design === "v02";
+  const cinematic = redesigned && artworkPack === "cinematic-v1";
+  const polish = cinematic && cinematicPolish === true;
   const anchors = redesigned ? redesign.anchors : ANCHORS;
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -698,11 +834,12 @@ export function KWKCh001Mascot({
   const gesture = choreography?.gesture ?? apiProps.gesture ?? (wave !== undefined && wave > 0 ? "wave" : "none");
   const api: MascotPerformanceApi = {
     ...apiProps,
-    gesture,
+    gesture: gesture === "vanakkam" && !redesigned ? "none" : gesture,
     expression: choreography?.expression ?? apiProps.expression,
     gaze: gazeDirection,
     pointTarget: point ? unproject(point) : apiProps.pointTarget,
     gestureTime: choreography?.gesture === undefined ? apiProps.gestureTime : choreography.gestureTime,
+    gestureDuration: choreography?.gesture === undefined ? apiProps.gestureDuration : choreography.gestureDuration,
     gestureStrength: choreography?.gesture === undefined ? apiProps.gestureStrength ?? wave ?? 1 : choreography.gestureStrength,
     intensity: choreography?.intensity ?? apiProps.intensity ?? idle ?? 1,
     idleIntensity: apiProps.idleIntensity ?? (choreography ? idle ?? 0.18 : undefined),
@@ -713,7 +850,7 @@ export function KWKCh001Mascot({
   });
   const faceFrames = appearance?.duration === undefined ? durationInFrames - Math.round((appearance?.at ?? 0) * fps)
     : Math.round(appearance.duration * fps);
-  const face = acting && sampleMascotActing(acting, seconds - actingAt, Math.max(0, (faceFrames - 1) / fps - actingAt));
+  const face = facePose ?? (acting && sampleMascotActing(acting, seconds - actingAt, Math.max(0, (faceFrames - 1) / fps - actingAt)));
   const entranceScale = 0.965 + 0.035 * state.entrance;
   const entranceY = (1 - state.entrance) * 26 - (1 - state.exit) * 26;
   const stageScale = (anchored ? ground.scale : finalScale) * entranceScale * appearanceState.scale;
@@ -725,7 +862,9 @@ export function KWKCh001Mascot({
     lighting.key && `drop-shadow(${(lighting.key.from === "left" ? -4 : 4) * direction}px 0 5px color-mix(in srgb, ${lighting.key.color} ${clamp(lighting.key.opacity, 0, 1) * 100}%, transparent))`,
   ].filter(Boolean).join(" ");
 
-  const bodyTransform = `translate(${state.sway + state.davaraX * 0.35}px, ${state.bob + state.lift + entranceY + state.davaraY}px) rotate(${state.tilt}deg) scale(${state.squashX}, ${state.squashY})`;
+  const bodyX = state.sway + state.davaraX * 0.35;
+  const bodyY = state.bob + state.lift + entranceY + state.davaraY;
+  const bodyTransform = `translate(${bodyX}px, ${bodyY}px) rotate(${state.tilt}deg) scale(${state.squashX}, ${state.squashY})`;
   const bodyStyle: CSSProperties = {
     position: "absolute",
     inset: 0,
@@ -741,8 +880,70 @@ export function KWKCh001Mascot({
       ? { x: anchor.position.x * width, y: anchor.position.y * height }
       : { x: stageX + anchor.position.x * stageScale * direction, y: stageY + anchor.position.y * stageScale };
     return <MascotAccessoryView key={accessory.id} accessory={accessory} seconds={seconds}
-      position={position} scale={sceneRelative ? 1 : stageScale} />;
+      position={position} scale={sceneRelative ? 1 : stageScale} cinematic={cinematic} polish={polish} />;
   });
+  const redesignFace = () => <>
+    <RedesignPlate name="tumbler" />
+    <RedesignPlate name="coffee" />
+    <MascotRedesignFace realismReview={realismReview} pose={face ?? legacyFacePose(state.expression)} blink={state.blinkOpen}
+      legacy={face ? undefined : state.expression}
+      gaze={face ? actingGaze(face, state.secondaryGaze ? {
+        x: (gazeDirection?.x ?? 0) + state.secondaryGaze.x,
+        y: (gazeDirection?.y ?? 0) + state.secondaryGaze.y,
+      } : gazeDirection) : { x: state.expression.pupilX, y: state.expression.pupilY }} />
+  </>;
+  const optics = cinematic && accessories.some((a) => a.kind === "magnifier" && a.anchor.space === "hand")
+    ? <div style={{ position: "absolute", inset: 0 }}>
+      <RedesignPlate name="davara-back" />
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${state.peek}px)` }}>{redesignFace()}</div>
+      <RedesignPlate name="davara-front" />
+    </div> : undefined;
+  const reflection = cinematic ? accessories.find((a) => a.kind === "bulb" && a.anchor.space !== "hand" && sampleAccessory(a, seconds)) : undefined;
+  const emission = reflection ? bulbEmission(seconds - reflection.at, polish) * (sampleAccessory(reflection, seconds)?.opacity ?? 0) : 0;
+  const bulbAtLeft = reflection?.anchor.space === "mascot" ? reflection.anchor.position.x < anchors.faceCenter.x
+    : reflection?.anchor.space === "scene" && (reflection.anchor.position.x * width < stageX + anchors.faceCenter.x * stageScale * direction) === (direction > 0);
+  const leg = (side: "L" | "R") => {
+    const hip = anchors[side === "L" ? "hipL" : "hipR"];
+    const suffix = side === "L" ? "left" : "right";
+    const idleAngle = side === "L" ? state.legL : state.legR;
+    const walk = redesigned ? api.walk : undefined;
+    const plant = Math.max(smoothstep(0, .16, state.greeting), walk?.weight ?? 0);
+    if (plant <= 0) {
+      return <Pivot x={hip.x} y={hip.y} rotate={idleAngle} zIndex={20}>
+        {redesigned ? <><RedesignPlate name={`leg-${suffix}`} /><RedesignPlate name={`foot-${suffix}`} /></>
+          : <LayerImage assetId={`CC01-RECON-LEG-${side}-01`} />}
+      </Pivot>;
+    }
+    const offset = walk?.[suffix] ?? { x: 0, y: 0 };
+    const ankle = { x: hip.x, y: 829 };
+    const transformLegPoint = (point: Vec2) => {
+      const idle = rotateAround(point, hip, idleAngle * (1 - plant));
+      const local = rotateAround({
+        x: anchors.ground.x + (idle.x - anchors.ground.x) * state.squashX,
+        y: anchors.ground.y + (idle.y - anchors.ground.y) * state.squashY,
+      }, anchors.ground, state.tilt);
+      return { x: local.x + bodyX, y: local.y + bodyY };
+    };
+    const root = transformLegPoint(hip);
+    const looseAnkle = transformLegPoint(ankle);
+    const planted = {
+      x: lerp(looseAnkle.x, ankle.x, plant) + offset.x,
+      y: lerp(looseAnkle.y, ankle.y, plant) + offset.y,
+    };
+    const shaft = ankle.y - hip.y;
+    // Cancel the parent transform, then stretch between the moving hip and
+    // the independently anchored ankle in stage reference space.
+    return <div style={{ position: "absolute", inset: 0, zIndex: 20, transformOrigin: bodyStyle.transformOrigin,
+      transform: `scale(${1 / state.squashX}, ${1 / state.squashY}) rotate(${-state.tilt}deg) translate(${-bodyX}px, ${-bodyY}px)` }}>
+      <RedesignPlate name={`leg-${suffix}`} style={{ transformOrigin: `${hip.x}px ${hip.y}px`,
+        transform: `translate(${root.x - hip.x}px, ${root.y - hip.y}px)
+          matrix(1, 0, ${(planted.x - root.x) / shaft}, ${(planted.y - root.y) / shaft}, 0, 0)` }} />
+      <RedesignPlate name={`foot-${suffix}`} style={{ transformOrigin: `${ankle.x}px ${ankle.y}px`,
+        transform: `translate(${planted.x - ankle.x}px, ${planted.y - ankle.y}px)
+          rotate(${(state.tilt + idleAngle) * (1 - plant)}deg)
+          scale(${lerp(state.squashX, 1, plant)}, ${lerp(state.squashY, 1, plant)})` }} />
+    </div>;
+  };
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex, pointerEvents: "none" }}>
@@ -756,11 +957,7 @@ export function KWKCh001Mascot({
             {redesigned ? <>
               <RedesignPlate name="davara-back" style={{ zIndex: 10 }} />
               <div style={{ position: "absolute", inset: 0, zIndex: 31, transform: `translateY(${state.peek}px)` }}>
-                <RedesignPlate name="tumbler" />
-                <RedesignPlate name="coffee" />
-                <MascotRedesignFace realismReview={realismReview} pose={face ?? legacyFacePose(state.expression)} blink={state.blinkOpen}
-                  legacy={face ? undefined : state.expression}
-                  gaze={face ? actingGaze(face, gazeDirection) : { x: state.expression.pupilX, y: state.expression.pupilY }} />
+                {redesignFace()}
                 <MascotSteam frame={frame} fps={fps} intensity={state.steamIntensity} uid={uid} rim={anchors.rimCenter} />
               </div>
               <RedesignPlate name="davara-front" style={{ zIndex: 70 }} />
@@ -781,20 +978,26 @@ export function KWKCh001Mascot({
                 </div>
               </div>
             </>}
-            <Pivot x={anchors.hipL.x} y={anchors.hipL.y} rotate={state.legL} zIndex={20}>
-              {redesigned ? <>
-                <RedesignPlate name="leg-left" />
-                <RedesignPlate name="foot-left" />
-              </> : <LayerImage assetId="CC01-RECON-LEG-L-01" />}
-            </Pivot>
-            <Pivot x={anchors.hipR.x} y={anchors.hipR.y} rotate={state.legR} zIndex={20}>
-              {redesigned ? <>
-                <RedesignPlate name="leg-right" />
-                <RedesignPlate name="foot-right" />
-              </> : <LayerImage assetId="CC01-RECON-LEG-R-01" />}
-            </Pivot>
-            <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds} />
-            <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds} />
+            {leg("L")}
+            {leg("R")}
+            <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds} cinematic={cinematic} polish={polish} optics={optics} />
+            <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds} cinematic={cinematic} polish={polish} optics={optics} />
+            {redesigned && state.greeting > 0 && <>
+              {cinematic ? <CinematicGreeting close={state.greeting} polish={polish} wrists={{
+                L: deformArmPoint(redesignRig.armL.wrist, redesignRig.armL, armAngles("L", state)),
+                R: deformArmPoint(redesignRig.armR.wrist, redesignRig.armR, armAngles("R", state)),
+              }} /> : <MascotVanakkam close={state.greeting} uid={uid} />}
+              <RedesignPlate name="davara-front" style={{ zIndex: 82, opacity: polish ? smoothstep(.035, .38, state.greeting) : undefined,
+                clipPath: cinematic ? 'path("M 255 540 H 350 V 618 H 255 Z M 675 540 H 770 V 618 H 675 Z")'
+                  : 'path("M 278 540 H 350 V 593 H 278 Z M 675 540 H 745 V 593 H 675 Z")' }} />
+            </>}
+            {emission > 0 && <RedesignPlate name="tumbler" style={{ zIndex: 76, opacity: emission * (polish ? .48 : .34),
+              filter: polish ? "sepia(1) saturate(2.5) brightness(1.44)" : "sepia(1) saturate(2.3) brightness(1.42)",
+              mixBlendMode: polish ? "screen" : undefined,
+              maskImage: polish
+                ? `radial-gradient(ellipse 94px 125px at ${bulbAtLeft ? 352 : 674}px 431px, #000b, #0004 54%, transparent)`
+                : `radial-gradient(ellipse 75px 150px at ${bulbAtLeft ? 368 : 650}px 468px, #000a, transparent)`,
+              transform: `translateY(${state.peek}px)` }} />}
           </div>
         </div>
         {floatingEffects("front")}
