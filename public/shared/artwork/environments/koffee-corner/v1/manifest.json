@@ -1,0 +1,173 @@
+{
+  "id": "kwk-koffee-corner-environment",
+  "title": "KWK Koffee Corner Environment Pack V1",
+  "version": 1,
+  "provenance": {
+    "suppliedBy": "KWK Studio project owner",
+    "sourceFolder": "KWK-12-Artwork/environment-v1",
+    "providerEvidence": "Visible Gemini mark on E01. No embedded origin metadata reported by Pillow for the six PNGs.",
+    "creator": null,
+    "license": null,
+    "prompt": null,
+    "generatedAt": null
+  },
+  "normalization": "Original PNG bytes. Cutout display windows use alpha ≥ 16 with an 8 px guard, clamped to the source canvas. Plates use their full canvas. Live scaling, grading, backplates and contact shadows are presentation only.",
+  "assets": {
+    "E01": {
+      "sourceFilename": "kwk-koffee-corner-background-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-koffee-corner-background-v1.png",
+      "width": 1376,
+      "height": 768,
+      "aspectRatio": "43:24",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "transparentPixels": 0,
+      "sha256": "5f42502039df814ceb2301f037327d13ef11c6acf6493d8507c8a8b731b6774a",
+      "presentationBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1376,
+        "height": 768
+      },
+      "usage": "Room, shelving, window and original Gemini mark."
+    },
+    "E02": {
+      "sourceFilename": "kwk-koffee-corner-tabletop-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-koffee-corner-tabletop-v1.png",
+      "width": 1672,
+      "height": 941,
+      "aspectRatio": "1672:941",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        19,
+        1672,
+        941
+      ],
+      "transparentPixels": 822713,
+      "sha256": "865fe5e9c9f95d85f42aa57587b4895f556ef39c2f88cab47aa3d04254de6c40",
+      "presentationBounds": {
+        "x": 0,
+        "y": 327,
+        "width": 1672,
+        "height": 444
+      },
+      "usage": "Independent wood performance surface, with the original baked highlight at right."
+    },
+    "E03": {
+      "sourceFilename": "kwk-prop-notebook-spectacles-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-prop-notebook-spectacles-v1.png",
+      "width": 1755,
+      "height": 896,
+      "aspectRatio": "1755:896",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        0,
+        1733,
+        896
+      ],
+      "transparentPixels": 601001,
+      "sha256": "a24bba57a78a49effabffdee7bb6abaf57a58a3c04f5dd8177a604a6173d0bbc",
+      "presentationBounds": {
+        "x": 6,
+        "y": 19,
+        "width": 1731,
+        "height": 827
+      },
+      "usage": "Open notebook and spectacles on a single flattened cutout."
+    },
+    "E05": {
+      "sourceFilename": "kwk-prop-indoor-plant-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-prop-indoor-plant-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "1:1",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        0,
+        1245,
+        1254
+      ],
+      "transparentPixels": 857588,
+      "sha256": "86093b29a20924c58b38d77f134df9410183ca993b29f0e94b923b23486e6819",
+      "presentationBounds": {
+        "x": 107,
+        "y": 36,
+        "width": 1021,
+        "height": 1213
+      },
+      "usage": "Terracotta pot and trailing leaves. Anchor the pot rather than the lowest leaf."
+    },
+    "E06": {
+      "sourceFilename": "kwk-prop-book-stack-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-prop-book-stack-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        25,
+        1356,
+        1086
+      ],
+      "transparentPixels": 581640,
+      "sha256": "ca89339f0fcba4412464ed0f03870b25ae26aab1311e4423e7ab0b4e902b0bc2",
+      "presentationBounds": {
+        "x": 63,
+        "y": 62,
+        "width": 1298,
+        "height": 1010
+      },
+      "usage": "Stack of decorated books. Keep subordinate to the mascot."
+    },
+    "E07": {
+      "sourceFilename": "kwk-imagination-space-background-v1.png",
+      "path": "shared/artwork/environments/koffee-corner/v1/kwk-imagination-space-background-v1.png",
+      "width": 1672,
+      "height": 941,
+      "aspectRatio": "1672:941",
+      "alphaRange": [
+        202,
+        251
+      ],
+      "nonzeroAlphaBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "transparentPixels": 0,
+      "sha256": "06063b6a77be8459454940d40b00974aa5c09f975d11df1ef98bfcc7cc98e7e6",
+      "presentationBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "Translucent teal and indigo field. Composite over deep petrol teal."
+    }
+  }
+}

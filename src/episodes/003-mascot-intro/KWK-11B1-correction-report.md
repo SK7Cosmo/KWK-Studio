@@ -1,5 +1,7 @@
 # KWK-11B.1 cinematic correction report
 
+> Historical remediation and performance-review evidence for KWK-11B.1 through KWK-11B.3A. The [final EP03 narration map](KWK-11A-narration-and-direction.md#story-and-performance) and [production artwork disposition](ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) govern the episode.
+
 10 December 2026 · Episode 003 · KWK-ENG and KWK-EP · Human picture decision pending
 
 The correction excerpt covers the reveal and personality sequence through the return to the supporting position. It uses the canonical v02 R2 mascot and the original recording. The source-frame cut and the full episode branding assembly retain their existing timing. [Original review](KWK-11B-implementation-and-review.md) · [Active cue sheet](audio-sync/mascot-cues.json) · [Review edit](review-timing.ts)

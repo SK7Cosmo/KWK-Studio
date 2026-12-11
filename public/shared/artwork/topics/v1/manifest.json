@@ -1,0 +1,211 @@
+{
+  "id": "kwk-topic-artwork",
+  "title": "KWK Topic Artwork Pack V1",
+  "version": 1,
+  "generationProvenance": {
+    "provider": "OpenAI",
+    "tool": "ChatGPT Image Generation",
+    "suppliedBy": "KWK Studio project owner",
+    "sourceFolder": "KWK-12-Artwork",
+    "prompt": null,
+    "generatedAt": null
+  },
+  "normalization": "Original PNG bytes. Presentation bounds enclose alpha >= 16 with a 16 px guard, clamped to the source canvas. The player clips outside this window and scales proportionally. No baked alpha cleanup.",
+  "assets": [
+    {
+      "id": "kwk-topic-stories",
+      "version": 1,
+      "names": {
+        "en": "Stories",
+        "ta": "கதைகள்"
+      },
+      "path": "shared/artwork/topics/v1/topic-stories-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ca216731786d35daca7f5db8e88434e3c2adbb2d0cfa09e61cf8cf75c927df17",
+      "sourceFilename": "topic-stories-v1.png",
+      "dominantPalette": [
+        "#14575B",
+        "#E8CD9D"
+      ],
+      "recommendedUsage": "Open teal storybook for oral storytelling and reading.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        35,
+        243,
+        1208,
+        1013
+      ],
+      "transparentPixels": 975101,
+      "presentationBounds": {
+        "x": 19,
+        "y": 227,
+        "width": 1205,
+        "height": 802
+      }
+    },
+    {
+      "id": "kwk-topic-interesting-facts",
+      "version": 1,
+      "names": {
+        "en": "Interesting facts",
+        "ta": "சுவாரசியமான தகவல்கள்"
+      },
+      "path": "shared/artwork/topics/v1/topic-interesting-facts-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "dc24fc26c32a05ce981d049a09791d0402754e89cb576c5471fce2397901b4b3",
+      "sourceFilename": "topic-interesting-facts-v1.png",
+      "dominantPalette": [
+        "#1546A0",
+        "#22C4F2"
+      ],
+      "recommendedUsage": "Sapphire discovery sparkle for an unexpected fact.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        165,
+        134,
+        1084,
+        1120
+      ],
+      "transparentPixels": 1234126,
+      "presentationBounds": {
+        "x": 149,
+        "y": 118,
+        "width": 951,
+        "height": 1018
+      }
+    },
+    {
+      "id": "kwk-topic-spirituality",
+      "version": 1,
+      "names": {
+        "en": "Spirituality",
+        "ta": "ஆன்மீகம்"
+      },
+      "path": "shared/artwork/topics/v1/topic-spirituality-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "03ee08197a3936830e4d8ac29d73cf61b89060069527718abd15ba35c6c64fd9",
+      "sourceFilename": "topic-spirituality-v1.png",
+      "dominantPalette": [
+        "#AB4D2A",
+        "#F79228"
+      ],
+      "recommendedUsage": "Terracotta agal vilakku for a spiritual or reflective passage.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        139,
+        224,
+        1114,
+        1052
+      ],
+      "transparentPixels": 1122469,
+      "presentationBounds": {
+        "x": 123,
+        "y": 208,
+        "width": 1007,
+        "height": 860
+      }
+    },
+    {
+      "id": "kwk-topic-science",
+      "version": 1,
+      "names": {
+        "en": "Science",
+        "ta": "அறிவியல்"
+      },
+      "path": "shared/artwork/topics/v1/topic-science-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "481a2ac7127723f7984b626bce4dd267c7ccdb51790e85fdef0b4aebd8b06f8f",
+      "sourceFilename": "topic-science-v1.png",
+      "dominantPalette": [
+        "#2E4286",
+        "#6B4BA7",
+        "#B1B9CD"
+      ],
+      "recommendedUsage": "Indigo and silver atomic model as a stylized science symbol.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        141,
+        106,
+        1132,
+        1118
+      ],
+      "transparentPixels": 1158924,
+      "presentationBounds": {
+        "x": 125,
+        "y": 90,
+        "width": 1023,
+        "height": 1044
+      }
+    },
+    {
+      "id": "kwk-topic-life",
+      "version": 1,
+      "names": {
+        "en": "Life",
+        "ta": "வாழ்க்கை"
+      },
+      "path": "shared/artwork/topics/v1/topic-life-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d1b0736c730bdb1f39abc6722a04d06b7da2600383bf60c9cd2419c919bc6e19",
+      "sourceFilename": "topic-life-v1.png",
+      "dominantPalette": [
+        "#315844",
+        "#F0D9AE",
+        "#A64E2D"
+      ],
+      "recommendedUsage": "Traditional Tamil home entrance and kolam for daily life.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        30,
+        61,
+        1227,
+        1218
+      ],
+      "transparentPixels": 427586,
+      "presentationBounds": {
+        "x": 14,
+        "y": 45,
+        "width": 1229,
+        "height": 1189
+      }
+    },
+    {
+      "id": "kwk-topic-experiences",
+      "version": 1,
+      "names": {
+        "en": "Experiences",
+        "ta": "அனுபவங்கள்"
+      },
+      "path": "shared/artwork/topics/v1/topic-experiences-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "bcc3d63f27eb9ee10a366a56a71f47ac70c1be3a5078f0191f7c3846c6ae29f0",
+      "sourceFilename": "topic-experiences-v1.png",
+      "dominantPalette": [
+        "#7E2141",
+        "#79895B",
+        "#D7A876"
+      ],
+      "recommendedUsage": "Scenic path for journeys and lived experiences.",
+      "approvalStatus": "artwork-approved-for-production",
+      "alphaBounds": [
+        11,
+        19,
+        1222,
+        1221
+      ],
+      "transparentPixels": 465548,
+      "presentationBounds": {
+        "x": 0,
+        "y": 3,
+        "width": 1238,
+        "height": 1234
+      }
+    }
+  ]
+}

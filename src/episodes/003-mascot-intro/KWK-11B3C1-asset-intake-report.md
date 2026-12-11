@@ -1,5 +1,7 @@
 # KWK-11B.3C.1 cinematic artwork intake report
 
+> Historical intake evidence. The asset lineage remains part of the shared cinematic pack record. The [final EP03 narration map](KWK-11A-narration-and-direction.md#story-and-performance) and [production artwork disposition](ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) govern the episode.
+
 11 December 2026 · Episode 003 · KWK-ENG shared asset preparation
 
 ## Intake and clearance

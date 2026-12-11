@@ -1,5 +1,7 @@
 # Episode 003 mascot and branding capability audit
 
+> Historical capability audit. The pre-integration limits and verification targets refer to the KWK-11A baseline. The [final EP03 narration map](KWK-11A-narration-and-direction.md#story-and-performance) and [production artwork disposition](ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) govern the episode.
+
 This is the KWK-11A baseline. The active implementation, visual evidence and remaining review decisions are in the [KWK-11B report](KWK-11B-implementation-and-review.md).
 
 Episode 003 uses the approved KWK Mascot V1.0 appearance (`v02`, R2 face). The [production workflow](../../../docs/PRODUCTION_PLAYBOOK.md#canonical-mascot-selection-kwk-10h) and [timestamped cinematic reference](../../../docs/MASCOT_CAPABILITY_REFERENCE.md) record the visual decision and existing demonstrations. Production readiness and public-use rights remain open in the [handoff](../../../docs/KWK_HANDOFF.md#kwk-10f-approval-and-provenance).

@@ -1,19 +1,25 @@
 {
   "episodeId": "003-mascot-intro",
   "fps": 30,
-  "status": "proposed",
+  "status": "implemented",
   "sourceFiles": {
     "sceneBoundaries": "cue-scenes.json",
     "semanticCues": "cue-subscenes.json",
-    "artworkManifest": "../ARTWORK-PRODUCTION-MANIFEST.md"
+    "artworkManifest": "../ARTWORK-PRODUCTION-MANIFEST.md",
+    "composition": "../Episode003Staging.tsx",
+    "assembly": "../review-timing.ts",
+    "openingShots": "../opening-shots.ts",
+    "mascotTrack": "../staging-timing.ts",
+    "topicPack": "../../../../public/shared/artwork/topics/v1/manifest.json",
+    "environmentPack": "../../../../public/shared/artwork/environments/koffee-corner/v1/manifest.json"
   },
   "assets": {
-    "A01": "Coffee tabletop",
-    "A02": "Mascot reveal room",
-    "A03": "Topic motifs",
-    "A04": "Naming bubble and question mark",
-    "A05": "Closing room",
-    "A06": "Official bookends"
+    "A01": "Authored Koffee Corner opening and E02 tabletop",
+    "A02": "Authored room, E02 tabletop, copper set, notebook and v02/R2 performance",
+    "A03": "Notebook aperture, E07 route and six approved topic PNGs",
+    "A04": "Folded tabletop card and live two-stage Tamil naming panel",
+    "A05": "Koffee Corner farewell and live Tamil signature",
+    "A06": "Official KWK intro and outro"
   },
   "visualCues": [
     {
@@ -21,203 +27,232 @@
       "sceneId": "S01",
       "assetId": "A01",
       "compositionStartFrame": 0,
-      "compositionEndFrameExclusive": 243
+      "compositionEndFrameExclusive": 243,
+      "visualDirection": "Jamb peek with first eye contact on the greeting, then a wide welcome and an offered chair."
     },
     {
       "cueId": "S01-02",
       "sceneId": "S01",
       "assetId": "A01",
       "compositionStartFrame": 243,
-      "compositionEndFrameExclusive": 544
+      "compositionEndFrameExclusive": 544,
+      "visualDirection": "Door opens, the copper cup and davara slide into their serving mark, then seating and conversation inserts."
     },
     {
       "cueId": "S01-03",
       "sceneId": "S01",
       "assetId": "A01",
       "compositionStartFrame": 544,
-      "compositionEndFrameExclusive": 786
+      "compositionEndFrameExclusive": 786,
+      "visualDirection": "Conversation framing carries into the entry-side return. Part of the mascot emerges beside the jamb, then a close look back meets the viewer."
     },
     {
       "cueId": "S01-04",
       "sceneId": "S01",
       "assetId": "A01",
       "compositionStartFrame": 786,
-      "compositionEndFrameExclusive": 864
+      "compositionEndFrameExclusive": 864,
+      "visualDirection": "Both eyes and smile are readable in the pre-intro face shot. The crop withholds the full figure."
     },
     {
       "cueId": "S02-01",
       "sceneId": "S02",
       "assetId": "A02",
       "compositionStartFrame": 1014,
-      "compositionEndFrameExclusive": 1058
+      "compositionEndFrameExclusive": 1058,
+      "visualDirection": "Same right-side staging resumes in a medium shot. Full figure walks two planted steps across the table at fixed scale."
     },
     {
       "cueId": "S02-02",
       "sceneId": "S02",
       "assetId": "A02",
       "compositionStartFrame": 1058,
-      "compositionEndFrameExclusive": 1169
+      "compositionEndFrameExclusive": 1169,
+      "visualDirection": "Following the last footfall, joined palms rise, bow and release in the same framing."
     },
     {
       "cueId": "S02-03",
       "sceneId": "S02",
       "assetId": "A02",
       "compositionStartFrame": 1169,
-      "compositionEndFrameExclusive": 1249
+      "compositionEndFrameExclusive": 1249,
+      "visualDirection": "Relax from the bow with a warm, audience-facing reaction to Kamala's praise."
     },
     {
       "cueId": "S03-01",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1249,
-      "compositionEndFrameExclusive": 1380
+      "compositionEndFrameExclusive": 1380,
+      "visualDirection": "Look down toward the copper set, then lift into a happy, direct nod."
     },
     {
       "cueId": "S03-02",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1380,
-      "compositionEndFrameExclusive": 1560
+      "compositionEndFrameExclusive": 1560,
+      "visualDirection": "Notebook opens and bookmark comes into view. The mascot leans toward it, then opens its hands toward the audience."
     },
     {
       "cueId": "S03-03",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1560,
-      "compositionEndFrameExclusive": 1680
+      "compositionEndFrameExclusive": 1680,
+      "visualDirection": "A brief brass question gives way to a thought trail. Ponder toward the open space beside the head."
     },
     {
       "cueId": "S03-04",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1680,
-      "compositionEndFrameExclusive": 1800
+      "compositionEndFrameExclusive": 1800,
+      "visualDirection": "Thinking gives way to a happy discovery with a brief bulb, recoil and direct reaction."
     },
     {
       "cueId": "S03-05",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1800,
-      "compositionEndFrameExclusive": 1950
+      "compositionEndFrameExclusive": 1950,
+      "visualDirection": "Curious setup changes to surprise with a short exclamation, then returns to a warm viewer-facing reaction."
     },
     {
       "cueId": "S03-06",
       "sceneId": "S03",
       "assetId": "A02",
       "compositionStartFrame": 1950,
-      "compositionEndFrameExclusive": 2063
+      "compositionEndFrameExclusive": 2063,
+      "visualDirection": "Chuckle, then take three planted steps toward the notebook as the view widens."
     },
     {
       "cueId": "S04-01",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2063,
-      "compositionEndFrameExclusive": 2297
+      "compositionEndFrameExclusive": 2297,
+      "visualDirection": "The open notebook leads through a short trail into the E07 imagination field. The mascot settles at the right."
     },
     {
       "cueId": "S04-02",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2297,
-      "compositionEndFrameExclusive": 2359
+      "compositionEndFrameExclusive": 2359,
+      "visualDirection": "First grid cell reveals stories with a persistent Tamil label."
     },
     {
       "cueId": "S04-03",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2359,
-      "compositionEndFrameExclusive": 2420
+      "compositionEndFrameExclusive": 2420,
+      "visualDirection": "Second grid cell reveals interesting facts beside stories."
     },
     {
       "cueId": "S04-04",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2420,
-      "compositionEndFrameExclusive": 2449
+      "compositionEndFrameExclusive": 2449,
+      "visualDirection": "Third grid cell reveals spirituality."
     },
     {
       "cueId": "S04-05",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2449,
-      "compositionEndFrameExclusive": 2473
+      "compositionEndFrameExclusive": 2473,
+      "visualDirection": "Fourth grid cell starts the lower row with science."
     },
     {
       "cueId": "S04-06",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2473,
-      "compositionEndFrameExclusive": 2503
+      "compositionEndFrameExclusive": 2503,
+      "visualDirection": "Fifth grid cell reveals life."
     },
     {
       "cueId": "S04-07",
       "sceneId": "S04",
       "assetId": "A03",
       "compositionStartFrame": 2503,
-      "compositionEndFrameExclusive": 2628
+      "compositionEndFrameExclusive": 2628,
+      "visualDirection": "Sixth cell reveals experiences. The gathered grid holds with six labels, then returns to the notebook."
     },
     {
       "cueId": "S05-01",
       "sceneId": "S05",
       "assetId": "A04",
       "compositionStartFrame": 2628,
-      "compositionEndFrameExclusive": 2797
+      "compositionEndFrameExclusive": 2797,
+      "visualDirection": "The folded card sits on the table. The mascot returns to the room and notices the unnamed card."
     },
     {
       "cueId": "S05-02",
       "sceneId": "S05",
       "assetId": "A04",
       "compositionStartFrame": 2797,
-      "compositionEndFrameExclusive": 2924
+      "compositionEndFrameExclusive": 2924,
+      "visualDirection": "Ponder with a brief brass question and thought trail. Replace them with the first live Tamil line and an open-hand invitation."
     },
     {
       "cueId": "S05-03",
       "sceneId": "S05",
       "assetId": "A04",
       "compositionStartFrame": 2924,
-      "compositionEndFrameExclusive": 3062
+      "compositionEndFrameExclusive": 3062,
+      "visualDirection": "Reveal the Tamil comment request under the first line and point toward the panel."
     },
     {
       "cueId": "S05-04",
       "sceneId": "S05",
       "assetId": "A04",
       "compositionStartFrame": 3062,
-      "compositionEndFrameExclusive": 3229
+      "compositionEndFrameExclusive": 3229,
+      "visualDirection": "Nod on the promise to choose a name, then a short confetti accent beside the two-line panel."
     },
     {
       "cueId": "S06-01",
       "sceneId": "S06",
       "assetId": "A05",
       "compositionStartFrame": 3229,
-      "compositionEndFrameExclusive": 3443
+      "compositionEndFrameExclusive": 3443,
+      "visualDirection": "Wider room view, two planted steps, a listening beat toward Kamala and an audience nod."
     },
     {
       "cueId": "S06-02",
       "sceneId": "S06",
       "assetId": "A05",
       "compositionStartFrame": 3443,
-      "compositionEndFrameExclusive": 3511
+      "compositionEndFrameExclusive": 3511,
+      "visualDirection": "Open hands to invite the audience along in medium room framing."
     },
     {
       "cueId": "S06-03",
       "sceneId": "S06",
       "assetId": "A05",
       "compositionStartFrame": 3511,
-      "compositionEndFrameExclusive": 3553
+      "compositionEndFrameExclusive": 3553,
+      "visualDirection": "Chuckle with the first live Tamil signature line."
     },
     {
       "cueId": "S06-04",
       "sceneId": "S06",
       "assetId": "A05",
       "compositionStartFrame": 3553,
-      "compositionEndFrameExclusive": 3603
+      "compositionEndFrameExclusive": 3603,
+      "visualDirection": "Ponder and look up-left as the second signature line joins the first."
     },
     {
       "cueId": "S06-05",
       "sceneId": "S06",
       "assetId": "A05",
       "compositionStartFrame": 3603,
-      "compositionEndFrameExclusive": 3705
+      "compositionEndFrameExclusive": 3705,
+      "visualDirection": "Both slogan lines fade as the mascot waves. Final thanks brings joined palms, followed by a settled smile."
     }
   ],
   "branding": [

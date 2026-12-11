@@ -26,6 +26,7 @@ import { AnimationShowcase, enginePreviews, previewSeconds } from "./composition
 import { PillayarSuzhiPreviews } from "./episodes/001-pillayar-suzhi/previews";
 import { GenerationsPreviews } from "./episodes/002-generations/Episode";
 import { KWK11BReviewRegistration } from "./episodes/003-mascot-intro/KWK11BReview";
+import { Episode003StagingRegistration } from "./episodes/003-mascot-intro/Episode003Staging";
 import { PillayarSuzhiVisualPreviews } from "./episodes/001-pillayar-suzhi/visual-previews";
 import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
 import { videoConfig } from "./utils/video";
@@ -34,6 +35,7 @@ export function Root() {
   return (
     <>
       <KWK11BReviewRegistration />
+      <Episode003StagingRegistration />
       <Composition
         id="LandscapePreview"
         component={FormatPreview}

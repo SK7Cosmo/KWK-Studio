@@ -40,7 +40,7 @@ Start with the [handoff](docs/KWK_HANDOFF.md) for current state, blockers and ne
 - [Episode registry](docs/EPISODE_REGISTRY.md) for per-episode approval, delivery and publication state.
 - [Agent conventions](AGENTS.md) for development rules and approved artifact preservation.
 
-The mascot is KWK-CH-001, a silent animated co-host. Its identity is visually approved at version 1.0.0, but the G1 approval record is still open. A review-only hybrid 2.5D reconstruction now exists with neutral and rig-demo previews, pending G2. See the [catalog](docs/VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001).
+Episode 003, Mascot Introduction, is production complete with a human-approved 1080p branded master. The episode uses canonical KWK-CH-001 v02/R2. The registry records the master checksum and publication status, and the catalog records the reusable mascot and its approval limitations. [EP03 registry](docs/EPISODE_REGISTRY.md#ep03-final-master-registry) · [Mascot catalog](docs/VISUAL-ASSET-CATALOG.md#mascot-kwk-ch-001)
 
 ## Remotion license
 

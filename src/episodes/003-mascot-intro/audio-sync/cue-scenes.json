@@ -3,8 +3,8 @@
   "fps": 30,
   "decodedFileDurationMs": 118500,
   "containerDurationMs": 118536,
-  "status": "proposed",
-  "timestampBasis": "Decoded source time, rounded to nearest 30 fps frame. Ends are exclusive.",
+  "status": "implemented",
+  "timestampBasis": "Source ms are editorial anchors on zero-based decoded audio. Integer source frames are rounded at 30 fps. Composition fields use the branded delivery clock. All ends are exclusive.",
   "composition": {
     "durationInFrames": 3861,
     "durationMs": 128700,
@@ -73,14 +73,14 @@
         "G6"
       ],
       "intent": "Welcome viewers and turn ordinary coffee hospitality into anticipation.",
-      "visualDirection": "A single tabletop with slowly tighter framing.",
-      "mascotVisibility": "Hidden",
-      "expression": "None",
-      "movement": "None",
+      "visualDirection": "Early peek and welcome, door, serving insert, chair and conversation. Entry-side return and face reveal before branding.",
+      "mascotVisibility": "Partial peek and pre-intro face reveal",
+      "expression": "Warm and curious",
+      "movement": "Jamb lean, retreat, hospitality inserts and close reveal",
       "assetId": "A01",
-      "transition": "Cut to the official intro after the invitation.",
+      "transition": "Hard cut to official intro",
       "priority": "High",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     },
     {
       "sceneId": "S02",
@@ -100,14 +100,14 @@
         "G9"
       ],
       "intent": "Introduce the guest as part of the story.",
-      "visualDirection": "Reveal the canonical mascot at the same table, center-front.",
-      "mascotVisibility": "Center, moving right",
+      "visualDirection": "Right-side match after the intro, full-figure two-step entrance, bilateral Vanakkam and a warm reaction.",
+      "mascotVisibility": "Full figure",
       "expression": "Warm",
-      "movement": "Offset entrance, Vanakkam, begin corner walk",
+      "movement": "Two planted steps, joined palms, bow and release",
       "assetId": "A02",
-      "transition": "Carry the move into S03.",
+      "transition": "Continuous performance into S03",
       "priority": "Required",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     },
     {
       "sceneId": "S03",
@@ -126,14 +126,14 @@
         "G11"
       ],
       "intent": "Let coffee and the guest’s reactions establish its personality.",
-      "visualDirection": "Stay in the room; change the performance on spoken cues.",
-      "mascotVisibility": "Lower right",
-      "expression": "Warm, curious, thinking, surprised, amused",
-      "movement": "Settle, gaze, restrained idle and expression changes",
+      "visualDirection": "Coffee and notebook anchor the narration-driven sequence of curiosity, thought, discovery, surprise and amusement.",
+      "mascotVisibility": "Rich mode",
+      "expression": "Curious, thinking, happy, surprised and amused",
+      "movement": "Nod, lean, open hands, ponder, recoil, chuckle and three steps",
       "assetId": "A02",
-      "transition": "Open the tabletop into the topic field.",
+      "transition": "Carry notebook approach into S04",
       "priority": "High",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     },
     {
       "sceneId": "S04",
@@ -160,14 +160,14 @@
         "G21"
       ],
       "intent": "Show the guest joining viewers across the spoken topic list.",
-      "visualDirection": "Reveal individual motifs across a continuous composition.",
-      "mascotVisibility": "Lower right or briefly hidden",
-      "expression": "Warm",
-      "movement": "Observe; clear the canvas during the densest topic beats",
+      "visualDirection": "Open notebook leads into the E07 route. Six topic illustrations accumulate in fixed tiles with persistent Tamil labels.",
+      "mascotVisibility": "Rich prelude, then supporting",
+      "expression": "Curious, warm and amused",
+      "movement": "Look across the grid, nod and turn back to audience",
       "assetId": "A03",
-      "transition": "Gather motifs and settle on the guest.",
+      "transition": "Gather the six tiles, then fade to the room",
       "priority": "High",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     },
     {
       "sceneId": "S05",
@@ -195,14 +195,14 @@
         "G32"
       ],
       "intent": "Make the naming invitation the audience’s decision.",
-      "visualDirection": "Clear the left side for one question and one Tamil CTA.",
-      "mascotVisibility": "Lower right",
-      "expression": "Curious, warm",
-      "movement": "Tilt, hold and return gaze to camera",
+      "visualDirection": "Folded tabletop card gives way to a brief thought trail and question, then a two-stage Tamil naming invitation.",
+      "mascotVisibility": "Rich mode",
+      "expression": "Curious, thinking, warm and happy",
+      "movement": "Notice card, ponder, open hands, point and nod",
       "assetId": "A04",
-      "transition": "Clear the CTA into the closing room.",
+      "transition": "Fade the live naming panel before farewell",
       "priority": "High",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     },
     {
       "sceneId": "S06",
@@ -226,14 +226,14 @@
         "W8"
       ],
       "intent": "Welcome the guest with the audience and close warmly.",
-      "visualDirection": "Return to the table with a clear farewell silhouette.",
-      "mascotVisibility": "Lower right or reframed nearer center",
-      "expression": "Warm, amused, thinking",
-      "movement": "Small reactions and farewell wave",
+      "visualDirection": "Audience welcome and an open invitation lead into the two-step Tamil slogan, wave and last Vanakkam.",
+      "mascotVisibility": "Rich mode",
+      "expression": "Warm, amused and thinking",
+      "movement": "Two steps, nod, open hands, chuckle, ponder, wave and joined palms",
       "assetId": "A05",
-      "transition": "Settle into the silent hold and official outro.",
+      "transition": "Last picture freezes for the silent hold and outro dissolve",
       "priority": "High",
-      "review": "Proposed listening boundary. See subscene notes."
+      "review": "Locked editorial window. Phrase wording and fine onsets retain the source-evidence limitations documented in the narration guide."
     }
   ]
 }

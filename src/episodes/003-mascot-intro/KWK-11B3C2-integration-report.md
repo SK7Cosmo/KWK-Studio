@@ -1,5 +1,7 @@
 # KWK-11B.3C.2 cinematic integration report
 
+> Historical integration report and active approval record for the canonical mascot performance reel. The [final EP03 narration map](KWK-11A-narration-and-direction.md#story-and-performance) and [production artwork disposition](ARTWORK-PRODUCTION-MANIFEST.md#final-artwork-and-capability-use) govern the episode.
+
 11 December 2026 · KWK-ENG · Episode 003 internal review
 
 The developer reviewed the six intake sheets and approved the cinematic-v1 derivatives for internal integration subject to motion, glass and contrast corrections. The shared v02 mascot now accepts `artworkPack="cinematic-v1"`. The prepared images, original archive, provenance and public-use clearance record remain part of the intake evidence. [Intake report](KWK-11B3C1-asset-intake-report.md) · [Artwork manifest](ARTWORK-PRODUCTION-MANIFEST.md#kwk-11b3c1-approved-source-intake)
