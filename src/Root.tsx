@@ -29,6 +29,8 @@ import { KWK11BReviewRegistration } from "./episodes/003-mascot-intro/KWK11BRevi
 import { Episode003StagingRegistration } from "./episodes/003-mascot-intro/Episode003Staging";
 import { PillayarSuzhiVisualPreviews } from "./episodes/001-pillayar-suzhi/visual-previews";
 import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
+import { BankingEpisodeRegistration } from "./episodes/004-banking-kyc/BankingEpisode";
+import { BankingReviewRegistration } from "./episodes/004-banking-kyc/BankingVisualShowcase";
 import { videoConfig } from "./utils/video";
 
 export function Root() {
@@ -36,6 +38,8 @@ export function Root() {
     <>
       <KWK11BReviewRegistration />
       <Episode003StagingRegistration />
+      <BankingReviewRegistration />
+      <BankingEpisodeRegistration />
       <Composition
         id="LandscapePreview"
         component={FormatPreview}

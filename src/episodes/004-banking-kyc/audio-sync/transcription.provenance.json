@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "kwk-transcribe",
+    "version": 1
+  },
+  "backend": "groq",
+  "provider": "groq",
+  "model": "whisper-large-v3",
+  "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+  "languageRequested": "ta",
+  "languageDetected": "ta",
+  "generatedAt": "2026-12-14T07:00:24.556Z",
+  "requestId": "req_01m9snm8p2eh7aqcz00scx30vr",
+  "audio": {
+    "path": "../../../YouTube Channel/4_Banking_KYC/Banking KYC Audio.mp3",
+    "sha256": "1a7bf7227bca43fba7b30504d3c4fbb93390934f4da1f57c5464401007bc9732",
+    "bytes": 12638444,
+    "durationMs": 315936,
+    "durationSource": "ffprobe"
+  },
+  "output": {
+    "durationMs": 315936,
+    "segments": 88,
+    "raw": {
+      "path": "renders/004-banking-kyc/transcription/transcript.raw.json",
+      "sha256": "a653d197db86451c8cd25e127b341bafa107bd19fa49fccb096292cabe4d67d0",
+      "bytes": 42380
+    },
+    "normalized": {
+      "path": "renders/004-banking-kyc/transcription/transcript.normalized.json",
+      "sha256": "6f4615ad243b2a239461ab8bde81461ee50b7890fe8a59e973443b360fc64d41",
+      "bytes": 32252
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 2,
+    "gaps": 28
+  }
+}

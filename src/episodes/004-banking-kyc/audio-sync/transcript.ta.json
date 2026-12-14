@@ -1,0 +1,1300 @@
+{
+  "sourceSha256": "1a7bf7227bca43fba7b30504d3c4fbb93390934f4da1f57c5464401007bc9732",
+  "language": "ta",
+  "decodedDurationMs": 315905,
+  "timelineProposal": {
+    "fps": 30,
+    "status": "needs-human-listening"
+  },
+  "evidence": {
+    "full": "transcript.raw.json",
+    "recovery": "excerpts.groq.json",
+    "method": "Full-pass and excerpt segment IDs are zero-based. Excerpt offsets are already applied. Some timings have editorial edges; high-risk readings are flagged. English terminology has been regularized and Tamil spelling lightly repaired for review."
+  },
+  "segments": [
+    {
+      "id": "full-0",
+      "startMs": 0,
+      "endMs": 2560,
+      "text": "Welcome back to Coffee with Kamala.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-1",
+      "startMs": 3180,
+      "endMs": 8320,
+      "text": "நேத்து என்னுடைய friend புதுசா bank account ஒன்னு open பண்ணணும்னு சொன்னாங்கங்க.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-2",
+      "startMs": 8680,
+      "endMs": 11400,
+      "text": "அதுக்கு என்னெல்லாம் வேணும்னு கேட்டாங்க.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-3",
+      "startMs": 11800,
+      "endMs": 13920,
+      "text": "நா எனக்கு தெரிஞ்சதை சொன்னேங்க.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-4",
+      "startMs": 14320,
+      "endMs": 16860,
+      "text": "அவங்களும் நா சொன்னதை கேட்டிட்டு போய்",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-5",
+      "startMs": 16860,
+      "endMs": 19460,
+      "text": "உடனே bankல account open பண்ணிட்டேன்",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-6",
+      "startMs": 19460,
+      "endMs": 21140,
+      "text": "அப்படின்னு வந்து சொல்லிட்டு போனாங்கங்க.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-7",
+      "startMs": 21140,
+      "endMs": 28320,
+      "text": "அப்பதான் எனக்கு தோனிச்சு, ஒரு ஒரு நாளும் வேறு வேறு சம்மந்தம் இல்லாத topic எடுத்து பேசுவதை விட,",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-8",
+      "startMs": 28520,
+      "endMs": 34160,
+      "text": "நாம எல்லாருக்கும் ஓரளவு தெரிஞ்ச, but முழுசா தெரியாத விஷயத்தைப் பற்றி,",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-9",
+      "startMs": 34520,
+      "endMs": 38320,
+      "text": "தெளிவா, detail ஆ பேசுனா என்ன, அப்படின்னு எனக்கு தோனிச்சுங்க.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-10",
+      "startMs": 38760,
+      "endMs": 42060,
+      "text": "To start with, இன்னைக்கு நாம ஆரம்பிக்க போற topic,",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-11",
+      "startMs": 42060,
+      "endMs": 45420,
+      "text": "நாம எல்லாரும் கண்டிப்பா தெரிஞ்சிக்க வேண்டிய",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-12",
+      "startMs": 45420,
+      "endMs": 47280,
+      "text": "Basics of Banking",
+      "reviewNote": "Both Groq passes end at 47.260. Editorial bound includes the sound decay to 47.280.",
+      "sceneIds": [
+        "S01"
+      ]
+    },
+    {
+      "id": "full-13",
+      "startMs": 47990,
+      "endMs": 50360,
+      "text": "நாம எந்த professionல இருந்தாலுங்க",
+      "reviewNote": "First sustained onset after the measured quiet interval. ASR begins this line at 47.260.",
+      "sceneIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "full-14",
+      "startMs": 50360,
+      "endMs": 52180,
+      "text": "homemakerஆ இருந்தாக்கூட",
+      "sceneIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "full-15",
+      "startMs": 52180,
+      "endMs": 54200,
+      "text": "bank account தேவைப்படுதுங்க",
+      "sceneIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "full-16",
+      "startMs": 54200,
+      "endMs": 57820,
+      "text": "அந்த bank account open பண்ண என்ன வேண்டும",
+      "sceneIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "full-17",
+      "startMs": 57820,
+      "endMs": 60520,
+      "text": "அதைப்பற்றிதாங்க நாம இன்னைக்கு பேசப்போறோம்",
+      "reviewNote": "Short pass 057b repeats the same line across the apparent full-pass gap. Decoded voice-level energy decays around 60.520.",
+      "sceneIds": [
+        "S02"
+      ]
+    },
+    {
+      "id": "full-18",
+      "startMs": 61100,
+      "endMs": 63060,
+      "text": "நாம first தெரிஞ்சிக்க வேண்டியது",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "full-19",
+      "startMs": 63060,
+      "endMs": 64000,
+      "text": "KYC",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "full-20",
+      "startMs": 64000,
+      "endMs": 65200,
+      "text": "அப்படின்னா என்ன",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "full-21",
+      "startMs": 65200,
+      "endMs": 67340,
+      "text": "know your customer",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-1",
+      "startMs": 67340,
+      "endMs": 69980,
+      "text": "ஒரு bank, ஒரு person பத்தி",
+      "reviewNote": "Cross-checked onset with the 057b pass; the two excerpt timestamps disagree.",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-2",
+      "startMs": 69980,
+      "endMs": 72180,
+      "text": "fullா தெரிஞ்சிட்ட பிறகுதாங்க",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-3",
+      "startMs": 72180,
+      "endMs": 74360,
+      "text": "account open பண்ணலாம்.",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-4",
+      "startMs": 74360,
+      "endMs": 75520,
+      "text": "எப்படி bankல",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-5",
+      "startMs": 75520,
+      "endMs": 78220,
+      "text": "KYC confirm பண்ணுவாங்கன்னு பாக்கலாம்மாங்க?",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-6",
+      "startMs": 78740,
+      "endMs": 79880,
+      "text": "அதுக்கு நாம",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-7",
+      "startMs": 79880,
+      "endMs": 81720,
+      "text": "அவருக்கு கொடுக்க வேண்டியது",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-8",
+      "startMs": 81720,
+      "endMs": 83420,
+      "text": "KYC documents.",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-9",
+      "startMs": 84000,
+      "endMs": 86040,
+      "text": "correctா banking terms",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-10",
+      "startMs": 86040,
+      "endMs": 87020,
+      "text": "ல சொல்லணும்னா",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-11",
+      "startMs": 87020,
+      "endMs": 89640,
+      "text": "OVD. அதாவது",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "066-12",
+      "startMs": 89640,
+      "endMs": 92040,
+      "text": "officially valid documents.",
+      "sceneIds": [
+        "S03"
+      ]
+    },
+    {
+      "id": "full-26",
+      "startMs": 92636,
+      "endMs": 96236,
+      "text": "எதெல்லாம் banks accept பண்டுர o v d'sன்னு பாக்கலாம் மாங்க.",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-27",
+      "startMs": 96236,
+      "endMs": 100236,
+      "text": "ஆறு விதமான documents அவங்க accept பணுவாங்கங்க",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-28",
+      "startMs": 100236,
+      "endMs": 102996,
+      "text": "அதுல main தெரிஞ்சிக்க வேண்டியது",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-29",
+      "startMs": 102996,
+      "endMs": 106056,
+      "text": "நாம எல்லாரும் பெரும்பாலும் use பண்றது",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-30",
+      "startMs": 106056,
+      "endMs": 107976,
+      "text": "இந்த நாலு விதமான documents",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-31",
+      "startMs": 107976,
+      "endMs": 112676,
+      "text": "Aadhaar card, Passport, Driving Licence, Voter ID.",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-32",
+      "startMs": 112676,
+      "endMs": 115976,
+      "text": "இதுல passport, driving license",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-33",
+      "startMs": 115976,
+      "endMs": 118856,
+      "text": "இதெல்லாம் expiry date பாத்துக்குவாங்கங்க.",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "full-34",
+      "startMs": 118856,
+      "endMs": 122476,
+      "text": "அந்த dateக்கப்புறம் அந்த documents செல்லாது.",
+      "sceneIds": [
+        "S04"
+      ]
+    },
+    {
+      "id": "122-0",
+      "startMs": 122476,
+      "endMs": 126000,
+      "text": "இதைத் தவிர, இன்னும் ரெண்டு official documents இருக்குங்க.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "122-1",
+      "startMs": 126000,
+      "endMs": 130000,
+      "text": "ஒண்ணு NREGA Job Card,",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "122-2",
+      "startMs": 130000,
+      "endMs": 134000,
+      "text": "இன்னொண்ணு NPR Letter. இந்த NREGA…",
+      "reviewNote": "Review onset by ear. Several 122 excerpt bounds are coarse 4 s ASR intervals.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "122-3",
+      "startMs": 134000,
+      "endMs": 138000,
+      "text": "job cardனா, என்னன் பாக்கலாம் அங்க? Mahatma Gandhi",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "122-4",
+      "startMs": 138000,
+      "endMs": 141860,
+      "text": "National Rural Employment Guarantee Act",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "139b-1",
+      "startMs": 141860,
+      "endMs": 142840,
+      "text": "அதாவது",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "139b-2",
+      "startMs": 142840,
+      "endMs": 145300,
+      "text": "நூறு நாள் வேலை திட்டத்தின் கீழ்",
+      "reviewNote": "Short pass reads நூறு நாள்; long excerpt incorrectly reads 104.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "139b-3",
+      "startMs": 145300,
+      "endMs": 146820,
+      "text": "நம்ம இந்டியன் கவன்மண்டால",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "139b-4",
+      "startMs": 146820,
+      "endMs": 149340,
+      "text": "கொடுக்கப்படுற அடையாள அட்டைங்க.",
+      "reviewNote": "Editorial spelling repair of ASR misrecognition. Confirm the final syllables by listening.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-1",
+      "startMs": 149340,
+      "endMs": 151720,
+      "text": "சரி, NPR letter நா",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-2",
+      "startMs": 151720,
+      "endMs": 153460,
+      "text": "NPR letter நா",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-3",
+      "startMs": 153460,
+      "endMs": 156160,
+      "text": "National Population Register",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-4",
+      "startMs": 156160,
+      "endMs": 157200,
+      "text": "அதாவது",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-5",
+      "startMs": 157200,
+      "endMs": 159320,
+      "text": "தேசிய மக்கள் தொகை",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-6",
+      "startMs": 159320,
+      "endMs": 161480,
+      "text": "பதிவேடு அதிகாரிகளால",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-7",
+      "startMs": 161480,
+      "endMs": 162380,
+      "text": "வழங்கப்படுற",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-8",
+      "startMs": 162380,
+      "endMs": 165093,
+      "text": "அதிகாரப்பூர்வமான ஒரு letterங்க.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-9",
+      "startMs": 165093,
+      "endMs": 167260,
+      "text": "இந்த ஆறு documentல",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-10",
+      "startMs": 167260,
+      "endMs": 169780,
+      "text": "ஏதாவது ஒன்னு இருந்தா கூட போதுங்க",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "148-11",
+      "startMs": 169780,
+      "endMs": 173033,
+      "text": "நாம bankல account open பண்ணிடலாம்.",
+      "reviewNote": "The recording’s broad sufficiency claim requires owner review. Do not amplify it in graphics.",
+      "sceneIds": [
+        "S05"
+      ]
+    },
+    {
+      "id": "full-38",
+      "startMs": 173033,
+      "endMs": 176113,
+      "text": "இதோட கூட, நம்ம கிட்ட PAN Card கேப்பாங்கங்க.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-39",
+      "startMs": 176533,
+      "endMs": 178313,
+      "text": "PAN Card இல்லாத பட்சத்தில,",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-40",
+      "startMs": 178753,
+      "endMs": 179313,
+      "text": "பாங்கரு,",
+      "reviewNote": "Word before Form 60 is indistinct; likely banker.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-41",
+      "startMs": 179773,
+      "endMs": 180693,
+      "text": "Form 60,",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-42",
+      "startMs": 181033,
+      "endMs": 182013,
+      "text": "அல்லது 61,",
+      "reviewNote": "Full pass and cropped 177b support 61. Confirm the connector and both numbers by listening.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-43",
+      "startMs": 182393,
+      "endMs": 183033,
+      "text": "கொடுப்பாங்க,",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-44",
+      "startMs": 183233,
+      "endMs": 183773,
+      "text": "அதை நம்ம,",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-45",
+      "startMs": 183873,
+      "endMs": 185213,
+      "text": "fill பண்ணி கொடுக்கலாம்.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-46",
+      "startMs": 185213,
+      "endMs": 185713,
+      "text": "அதோட,",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "full-47",
+      "startMs": 185713,
+      "endMs": 188533,
+      "text": "ஒரு passport size photo வேணுங்க.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-0",
+      "startMs": 188933,
+      "endMs": 189620,
+      "text": "இதெல்லாம்…",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-1",
+      "startMs": 189620,
+      "endMs": 191780,
+      "text": "நன்றாயா பங்கல, இப்ப கேக்கரது",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-2",
+      "startMs": 191780,
+      "endMs": 192960,
+      "text": "இல்லங்க, அவங்க…",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-3",
+      "startMs": 192960,
+      "endMs": 195000,
+      "text": "அவங்களோட mobile appல",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-4",
+      "startMs": 195000,
+      "endMs": 196720,
+      "text": "live photo எடுத்துட்டு",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-5",
+      "startMs": 196720,
+      "endMs": 198700,
+      "text": "போயிடுறாங்க. Live…",
+      "reviewNote": "ASR repeats live photo; confirm whether repetition is spoken.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-6",
+      "startMs": 198700,
+      "endMs": 200380,
+      "text": "photo எடுத்துட்டு போயிடுறாங்க.",
+      "sceneIds": [
+        "S06"
+      ]
+    },
+    {
+      "id": "188-7",
+      "startMs": 200380,
+      "endMs": 202960,
+      "text": "அது மட்டும் இல்லங்க, இன்னொரு",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "188-8",
+      "startMs": 202960,
+      "endMs": 204000,
+      "text": "விஷயமும் இருக்குங்க.",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-0",
+      "startMs": 204000,
+      "endMs": 206900,
+      "text": "bankல, account open பண்ற போது,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-1",
+      "startMs": 207040,
+      "endMs": 208500,
+      "text": "நாம already பேசின",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-2",
+      "startMs": 208500,
+      "endMs": 209440,
+      "text": "documents உட,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-3",
+      "startMs": 209960,
+      "endMs": 211500,
+      "text": "Xerox copy மட்டும்",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-4",
+      "startMs": 211560,
+      "endMs": 212180,
+      "text": "எடுத்துட்டு போனா,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-5",
+      "startMs": 212220,
+      "endMs": 212860,
+      "text": "பத்தாதுங்க,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-6",
+      "startMs": 213340,
+      "endMs": 214060,
+      "text": "கண்டிப்பா,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-7",
+      "startMs": 214160,
+      "endMs": 216560,
+      "text": "originals எடுத்துட்டு போய் காமிக்கணும்,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-8",
+      "startMs": 216560,
+      "endMs": 217040,
+      "text": "அவங்க,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-9",
+      "startMs": 217460,
+      "endMs": 218840,
+      "text": "அந்த originals எ நல்ல,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-10",
+      "startMs": 218920,
+      "endMs": 219800,
+      "text": "check பண்ணிட்டு,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-11",
+      "startMs": 220140,
+      "endMs": 220800,
+      "text": "அப்புறம் தாங்க,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-12",
+      "startMs": 220860,
+      "endMs": 222020,
+      "text": "நம்ம documents உட,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-13",
+      "startMs": 222100,
+      "endMs": 223080,
+      "text": "Xerox copyயை",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-14",
+      "startMs": 223180,
+      "endMs": 224100,
+      "text": "accept பண்ணுவாங்க,",
+      "sceneIds": [
+        "S07"
+      ]
+    },
+    {
+      "id": "204-15",
+      "startMs": 224100,
+      "endMs": 225000,
+      "text": "இப்போ,",
+      "sceneIds": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "221-2",
+      "startMs": 225040,
+      "endMs": 226460,
+      "text": "இன்னும் advanced ஆயிடுச்சுங்க,",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-3",
+      "startMs": 226860,
+      "endMs": 228700,
+      "text": "Aadhaar இருந்தா, வெறும்",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-4",
+      "startMs": 228700,
+      "endMs": 231060,
+      "text": "Aadhaar number மட்டும் தெரிஞ்சா போதுங்க,",
+      "reviewNote": "Illustrative e-KYC example. Owner to review the implied sufficiency and applicability.",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-5",
+      "startMs": 231540,
+      "endMs": 232600,
+      "text": "நிறைய bankல,",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-6",
+      "startMs": 233000,
+      "endMs": 234520,
+      "text": "அந்த number அ, அவங்க",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-7",
+      "startMs": 234520,
+      "endMs": 236160,
+      "text": "account opening appல,",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-8",
+      "startMs": 236160,
+      "endMs": 237540,
+      "text": "enter பண்ணிட்டு,",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-9",
+      "startMs": 237780,
+      "endMs": 240220,
+      "text": "நம்முடை mobileக்கு, ஒரு OTP வருங்க,",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "221-10",
+      "startMs": 240660,
+      "endMs": 242560,
+      "text": "அதை enter பண்ணாலே போதுங்க.",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "239-1",
+      "startMs": 242560,
+      "endMs": 246720,
+      "text": "Aadhaar card submit பண்ண வேண்டாம், இதுக்கு பேரு…",
+      "sceneIds": [
+        "S08"
+      ]
+    },
+    {
+      "id": "239-2",
+      "startMs": 246720,
+      "endMs": 251340,
+      "text": "e-KYCன்னு சொல்லுவாங்கங்க, இன்னொரு method கூட இருக்குங்க.",
+      "sceneIds": [
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "id": "239-3",
+      "startMs": 251340,
+      "endMs": 254440,
+      "text": "அதுக்கு பேரு Video KYC.",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "253b-1",
+      "startMs": 254440,
+      "endMs": 257440,
+      "text": "நீங்க account open பண்ணுன்னு சொன்னாலே",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "253b-2",
+      "startMs": 257440,
+      "endMs": 259400,
+      "text": "bankலேருந்து",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "253b-3",
+      "startMs": 259400,
+      "endMs": 261020,
+      "text": "ஒரு video call வருங்க",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-65",
+      "startMs": 261020,
+      "endMs": 264489,
+      "text": "அதுல நம்ம முகத்தைத் தெளிவா காமிக்கணும்.",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-66",
+      "startMs": 264489,
+      "endMs": 266009,
+      "text": "plus நம்முடைய documents",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-67",
+      "startMs": 266009,
+      "endMs": 267829,
+      "text": "எல்லாத்தியும் அவங்களுக்கு",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-68",
+      "startMs": 267829,
+      "endMs": 269989,
+      "text": "அந்த video callல காட்டுண்ணா",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-69",
+      "startMs": 269989,
+      "endMs": 272269,
+      "text": "அதனோட clarityயை பொருத்து",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-70",
+      "startMs": 272269,
+      "endMs": 274409,
+      "text": "அவங்களுக்கு OK ஆயிடுச்சுன்னா",
+      "reviewNote": "Use a review endpoint in the demo. The narration links the call to account opening.",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-71",
+      "startMs": 274409,
+      "endMs": 275849,
+      "text": "அவங்க bankல",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-72",
+      "startMs": 275849,
+      "endMs": 277409,
+      "text": "account open பண்ணிடுவாங்கங்க",
+      "sceneIds": [
+        "S09"
+      ]
+    },
+    {
+      "id": "full-73",
+      "startMs": 277409,
+      "endMs": 279689,
+      "text": "technology ரொம்ப வளந்திருச்சிலங்க",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-74",
+      "startMs": 279689,
+      "endMs": 281769,
+      "text": "சரிங்க இன்னிக்கு",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-75",
+      "startMs": 281769,
+      "endMs": 283309,
+      "text": "இவ்ல போதும் நினைக்கிறேன",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-76",
+      "startMs": 283309,
+      "endMs": 287589,
+      "text": "இது உங்களுக்கு பயன்வில் தகவலாவும் இருக்குன்னா நினைக்குறேன்.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-77",
+      "startMs": 287589,
+      "endMs": 289460,
+      "text": "அடுத்த எப்பிசோட்ல பாக்கலாங்க,",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-78",
+      "startMs": 289460,
+      "endMs": 292469,
+      "text": "என்னோட இந்த தகவல் உங்களுக்கு பிடிச்சிருந்தா,",
+      "reviewNote": "Onset cross-checked with short pass 285b. Confirm by ear.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-79",
+      "startMs": 292689,
+      "endMs": 293729,
+      "text": "ஒரு like பண்ணுங்க.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-80",
+      "startMs": 294369,
+      "endMs": 297009,
+      "text": "நீங்க போன எப்பிசோடு பாத்திருந்தா தெரியிங்க,",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-81",
+      "startMs": 297009,
+      "endMs": 300189,
+      "text": "நம்மளோட guestக்கு இன்னும் நம்ம பேர் வைக்கல.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-82",
+      "startMs": 300189,
+      "endMs": 302769,
+      "text": "அதுக்கு பேர் என்னன்னு suggest பண்ணுங்க.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-83",
+      "startMs": 302769,
+      "endMs": 306249,
+      "text": "நம்ம அதுலருந்து ஒரு நல்ல name எடுத்து",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "full-84",
+      "startMs": 306249,
+      "endMs": 308329,
+      "text": "choose பண்ணி நம்ம guestக்கு",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "309b-0",
+      "startMs": 308329,
+      "endMs": 311940,
+      "text": "நம்ம வச்சிரலாம். என்னோட காணொளி பிடிச்சிருந்தா subscribe பண்ணுங்க.",
+      "reviewNote": "Splice joins full-pass line 85 to 309b. Confirm the first words and exact transition by listening.",
+      "sceneIds": [
+        "S10"
+      ]
+    },
+    {
+      "id": "309b-1",
+      "startMs": 311940,
+      "endMs": 315000,
+      "text": "இப்போதைக்கு பாய் மீண்டும் சந்திப்போம்",
+      "sceneIds": [
+        "S10"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "narrationStartMs": 0,
+      "narrationEndMs": 47500
+    },
+    {
+      "id": "S02",
+      "narrationStartMs": 47500,
+      "narrationEndMs": 61100
+    },
+    {
+      "id": "S03",
+      "narrationStartMs": 61100,
+      "narrationEndMs": 92636
+    },
+    {
+      "id": "S04",
+      "narrationStartMs": 92636,
+      "narrationEndMs": 122476
+    },
+    {
+      "id": "S05",
+      "narrationStartMs": 122476,
+      "narrationEndMs": 173033
+    },
+    {
+      "id": "S06",
+      "narrationStartMs": 173033,
+      "narrationEndMs": 200380
+    },
+    {
+      "id": "S07",
+      "narrationStartMs": 200380,
+      "narrationEndMs": 224640
+    },
+    {
+      "id": "S08",
+      "narrationStartMs": 224640,
+      "narrationEndMs": 249000
+    },
+    {
+      "id": "S09",
+      "narrationStartMs": 249000,
+      "narrationEndMs": 277409
+    },
+    {
+      "id": "S10",
+      "narrationStartMs": 277409,
+      "narrationEndMs": 315905
+    }
+  ]
+}

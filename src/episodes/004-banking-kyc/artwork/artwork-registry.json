@@ -1,0 +1,298 @@
+{
+  "episode": "004-banking-kyc",
+  "sourceArchive": "EP04-Artwork.zip",
+  "sha256": "b0e64cfbf5f8543093e044b38282904e538f88ddcf6d2004a6e6c7d9767fba24",
+  "assets": [
+    {
+      "id": "A01",
+      "file": "EP04-A01-tamil-home.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 2059871,
+      "sha256": "bb1c828d4b6895a41147dac5223b7a79bafeb4a039a25ad854918eeaf3b6383c",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A01-tamil-home.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A02",
+      "file": "EP04-A02-bank-exterior.png",
+      "width": 1408,
+      "height": 768,
+      "bytes": 1972954,
+      "sha256": "c01f4c4eda87ea370927cf649986b43e7bfda8ab5758553cd5e4989c02eb4896",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A02-bank-exterior.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A03",
+      "file": "EP04-A03-bank-interior.png",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2006724,
+      "sha256": "24e9a5880ec9b1c72d347103ffeeae1969f54718496f50e94b0bbce7399e3a23",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A03-bank-interior.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A04",
+      "file": "EP04-A04-service-desk.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1868593,
+      "sha256": "ae034e05b85545d15837b7ace8792e0104bc398acad16df1b318ad1bc0443f5c",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A04-service-desk.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A05",
+      "file": "EP04-A05-bank-officer.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1642816,
+      "sha256": "8a5441304fb315e3cdcc6d2ec626c860a2058e8974fcfb038d6ae5223b13b5b9",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A05-bank-officer.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A06",
+      "file": "EP04-A06-document-discovery.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1659383,
+      "sha256": "a570e1217010a7f438be4c021ba231592e439c4ddb83fdb15c1e8cceff592977",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A06-document-discovery.png",
+      "watermark": "Gemini sparkle and additional visible credit at extreme bottom-right"
+    },
+    {
+      "id": "A07",
+      "file": "EP04-A07-rural-employment.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 2633821,
+      "sha256": "7f54d86e0c73bb9f260dc1e5ff51f20ac8e07eaa9a527ea32b0ab57334a9c60f",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A07-rural-employment.png",
+      "watermark": "No distinct mark found in visual inspection; original frame retained"
+    },
+    {
+      "id": "A08",
+      "file": "EP04-A08-population-landscape.png",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2573784,
+      "sha256": "221c73d9d0a7ae5e9210c10acc53d1c0320ef5d07a98d5f1796686a7ab1b7a6e",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A08-population-landscape.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A09",
+      "file": "EP04-A09-verification-desk.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1670007,
+      "sha256": "88ff06140a0cf3ef19e86aa4be86ae8ee5875d6d803c1132013d8b2e4e5fe660",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A09-verification-desk.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A10",
+      "file": "EP04-A10-digital-banking.png",
+      "width": 1408,
+      "height": 768,
+      "bytes": 1826828,
+      "sha256": "dd51b8eddb9e4febaabd75941abfad2a689a353b5cf8ca2c76f466751055dc01",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A10-digital-banking.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A11",
+      "file": "EP04-A11-home-digital-kyc.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1742513,
+      "sha256": "bfaca689e8cf3a61e030a76c3444e92407db29b9af3646c837c4bc8eb718f232",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A11-home-digital-kyc.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A12",
+      "file": "EP04-A12-success-stage.png",
+      "width": 1408,
+      "height": 768,
+      "bytes": 1680005,
+      "sha256": "c165b1e2f067d2f480b3190d290051b87faf18c76458cdb06bb4b243c84f698c",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A12-success-stage.png",
+      "watermark": "Gemini sparkle in lower-right, baked into source"
+    },
+    {
+      "id": "A13",
+      "file": "EP04-A13-conversation.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1996702,
+      "sha256": "fb7809334293c2c3d4788aec72d9f79c50458e9c84309593506363454acf57d1",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A13-conversation.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Coffee conversation",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A14",
+      "file": "EP04-A14-customer-reaction.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1833465,
+      "sha256": "4fd23a226718e25fb6630b95d5b0e80cc602ce630402e28ef99a6843098a245d",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A14-customer-reaction.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Customer reaction",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A15",
+      "file": "EP04-A15-bank-entry.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1988055,
+      "sha256": "66a89866df10e8d202f8ba50d3ac98d499e1af8fb017a3726f541a63457746e6",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A15-bank-entry.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Arrival at the bank",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A16",
+      "file": "EP04-A16-bank-waiting.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 2166543,
+      "sha256": "470fa2673c3d691eab40f955238f391a05cff47505eec36bef6a75fd57d05079",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A16-bank-waiting.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Waiting inside the bank",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A17",
+      "file": "EP04-A17-bank-consultation.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1868259,
+      "sha256": "174d7155643a7a958066d08ecb0547c8dd160745c72b34e84e3656646b5340c5",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A17-bank-consultation.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Consultation with the bank officer",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A18",
+      "file": "EP04-A18-document-interaction.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1557142,
+      "sha256": "c8bcd3f188f784750f52446301a85accd9c1c23d057571267deaa7b9eda5c6e5",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A18-document-interaction.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Illustrative document handoff",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A19",
+      "file": "EP04-A19-ekyc.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1856821,
+      "sha256": "2550b782734fffacdad52c27ef9ec515a62304203c03fb4083777bc61d8c4f96",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A19-ekyc.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "e-KYC at home",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    },
+    {
+      "id": "A20",
+      "file": "EP04-A20-video-kyc.png",
+      "width": 1376,
+      "height": 768,
+      "bytes": 1702892,
+      "sha256": "95402aa4059cf4d33a1b929a8cfbd146e633e3efeab9ce958926b3e20b31578a",
+      "path": "public/episodes/004-banking-kyc/artwork/EP04-A20-video-kyc.png",
+      "source": "EP04-Artwork-2",
+      "creator": "Owner-supplied Gemini-generated artwork",
+      "purpose": "Video KYC at home",
+      "watermark": "Gemini sparkle in lower-right, baked into source; retained"
+    }
+  ],
+  "programmaticAssets": [
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "FlippingCard",
+      "variants": [
+        "aadhaar",
+        "licence",
+        "voter",
+        "pan"
+      ]
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "SpecimenBook",
+      "variants": [
+        "passport",
+        "job"
+      ]
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "SpecimenLetter",
+      "variants": [
+        "npr",
+        "declaration"
+      ]
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "PhotoPrint"
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "Photocopy"
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "DocumentFolder"
+    },
+    {
+      "source": "BankingVisualKit.tsx",
+      "component": "VerificationIndicator"
+    },
+    {
+      "source": "BankingPhone.tsx",
+      "component": "BankingPhone",
+      "variants": [
+        "auth",
+        "capture",
+        "video"
+      ]
+    }
+  ],
+  "visualReview": {
+    "compositionId": "KWK-EP04-BankingVisualShowcase",
+    "source": "BankingVisualShowcase.tsx",
+    "plates": [
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12"
+    ]
+  }
+}

@@ -17,7 +17,7 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 | [EP03 final narration and production guide](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md), [artwork manifest and closure](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) | EP03 source and delivery clocks, approved staging, artwork and capability disposition, reproduction and archive evidence |
 | [Pillayar Suzhi episode guide](../src/episodes/001-pillayar-suzhi/EPISODE.md), [storyboard](../src/episodes/001-pillayar-suzhi/STORYBOARD.md) and linked reports | Episode-specific inputs, timing, approvals and delivery evidence |
 
-## Current baseline · 11 December 2026
+## Shared production baseline · 11 December 2026
 
 **Production-ready · temporarily in maintenance mode.** KWK-13A closes planned development and records the workflow for the next episode.
 
@@ -56,16 +56,31 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 | KWK-11B.3C.3R1 | **COMPLETE — HUMAN APPROVED** on 11 December 2026. The approved 65-second reel is the canonical mascot performance reference. [Approval and closure](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish) |
 | KWK-12D.3C / KWK-12E | The developer approved the EP03 review clippings and froze the edit on 11 December 2026. The integrated Full HD publishing master and its checksum are registered. [EP03 master registry](EPISODE_REGISTRY.md#ep03-final-master-registry) |
 | KWK-12F / KWK-13A | EP03 cues and archival evidence reconciled. KWK-13A completed the retrospective and adopted narration-first pre-production with a human pre-artwork gate. [Closure audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) · [Retrospective](#production-retrospective) |
+| KWK-14A | EP04 Banking KYC intake, narration analysis, art assessment and cinematic storyboard approved for production. [Checkpoint and approvals](../src/episodes/004-banking-kyc/EPISODE.md#creative-review-gate) |
+| KWK-14B | EP04 visual kit and Full HD showcase implemented on the existing episode branch. Owner approved the 75.5-second visual review. [Approval record](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14b-visual-review-gate) |
+| KWK-14C | EP04 assembled on the approved source clock and held at the full episode human review gate. [Episode review and verification](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c-episode-review-gate) |
+| KWK-14C.1 | EP04 cinematic revision with a human-led opening, twenty artwork plates and a distributed mascot performance. [Creative approval gate](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c1-human-creative-approval-gate) |
+| KWK-14C.2 | EP04 mascot choreography and expression refinement on the approved KWK-10H rig. The owner deferred watermark resolution and retained all twenty originals. [Performance coverage and approval gate](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c2-human-creative-approval-gate) |
+| KWK-14C.3 | Superseded Cloudflare experiment. Reference-image generation and integration succeeded. Later review found anatomical defects. [Experiment evidence](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c3-superseded-cloudflare-experiment) |
+| KWK-14C.4 | The owner selected the Gemini KWK-14C.2 cut. Source artwork and framing were restored, and the existing branded master was verified. Final owner approval is pending. [Production closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) |
 
 ## Current workstreams
 
 | Workstream | State | Next |
 | --- | --- | --- |
 | **KWK-ENG** | The dedicated mascot cycle is complete. KWK-11B.3C.3R1 is the approved production baseline. | Maintain the canonical reference. Take up future mascot changes through specific episode needs. [Reproduction and archive](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) |
-| **KWK-EP** | The first three episodes have verified local masters. EP03's encoded branded master is human-approved. | Resume when the developer supplies EP04 narration or direction. [Resume production](#resume-production) |
+| **KWK-EP** | EP04 Banking KYC uses the verified KWK-14C.2 Gemini master on `codex/kwk-ep/004-banking-kyc`, based on `434b913`. | Final owner approval of the branded master. [EP04 closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) |
 | **Mascot provenance (KWK-10)** | V1.0 uses the approved R2 face. Historical formal G1–G4 and G6 records and public-use clearance remain open. | Record those decisions in their existing ledger when applicable. [Approval and provenance](#kwk-10f-approval-and-provenance) |
 | **Visual intelligence (KWK-09A)** | Design only; benchmark blocked. | Provider access, paid approval and cleared references, then run B01–B06/D1–D3. |
 | **Publication** | User publishes manually. Episode 01 watch URL/date still unverified; Episode 02 publication metadata may be pending. | Record confirmed URLs and dates in the registry. |
+
+## Post-EP04 roadmap
+
+These sessions are deferred and implementation has not begun.
+
+- **KWK-15A** Human-controlled Cloudflare artwork generation pipeline.
+- **KWK-15B** Reusable mascot hand gestures and modular rigging.
+- **KWK-15C** Hook-first storytelling, visual direction and narration-aligned mascot choreography.
 
 ## Production retrospective
 
@@ -78,6 +93,7 @@ The developer's governing lesson from EP03 is to give priority to the episode's 
 | **Mascot and cinematic capability** | The v02/R2 appearance and continuous performance reel established an approved reference. Human review targeted the greeting hand transfer and discovery lighting. The approved capability set covers gaze, facial expression, short grounded walks, gestures and selective accessories, with Rich and Supporting modes. Held book, complex prop handling and body turns were deferred. [Approved performance and limits](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish) | Use the reel and a cue-specific preview for shared changes. Select performance and accessories for a spoken beat, and carry approved fallbacks forward when they serve it. |
 | **EP03 · Opening and staging remediation** | Review accepted improved spacing but declined an opening with a question mark, repeated wide views, static inserts, a blank-card hold and a fade-based entrance. The next storyboard tied the peek, hospitality and reveal to the spoken welcome and saved the naming question for later. R2 used an authored room after the visible Gemini mark on E01 was flagged. Shared table coordinates grounded the coffee, notebook and card and kept the mascot's foot lane clear. [Opening review and overlap audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3a-opening-and-composition-review) · [Narration-first revision](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#kwk-12d3a-r1-narration-first-opening-reconstruction) · [R2 review](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3a-r2-revised-opening-and-reveal) | Lock what the viewer should discover and when before commissioning or animating the opening. Block with actual art early enough to catch perspective, contact, gesture clearance, watermark and text issues. An art pack can be reusable even when one plate fails the needs of a specific shot. |
 | **EP03 · Performance review and closure** | Review of four clippings isolated personality, imagination, naming and farewell. Corrections included Tamil wrapping, gesture and foot framing, prop clearance and persistent topic labels. The creative freeze fixed the R2 opening and approved clippings. Final QA compared the encode with those picture references and source audio. KWK-12F reconciled the cue records, verified master copies and removed disposable bundles and scratch. [Performance audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#visual-engagement-and-spatial-audit) · [Creative freeze](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md#kwk-12d3c-creative-freeze) · [Master and closure](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12d3c-and-kwk-12e-final-integration-and-master) | Give reviewers a focused excerpt and the exact decision to make. Verify Tamil at delivery size and retain approved excerpts with hashes. Reuse art and acting capabilities and reserve generation for the remaining shot requirements. Targeted previews and free-first routine agent work can reduce AI credit use. The records do not quantify credit savings. |
+| **EP04 · Artwork fallback and closure** | The Cloudflare reference experiment produced a complete alternate cut. Later anatomical review led the owner to choose the existing Gemini cut. [Artwork findings](../src/episodes/004-banking-kyc/artwork/ARTWORK-PRODUCTION-MANIFEST.md#kwk-14c4-lessons-from-the-experiment) · [Closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) | Keep generation and selection human-controlled, inspect each image individually at full resolution and regenerate only failed plates. Keep engine experiments off the delivery schedule. Prioritize the opening hook and narration-aligned beats over artwork count. Give the mascot a specific job in each beat and keep the educational content clear. |
 
 ## Mascot KWK-CH-001
 
@@ -169,7 +185,7 @@ The implemented scaffold stays available. Proposed engine work stays deferred du
 
 ## Resume production
 
-1. When the developer supplies EP04 narration or creative direction, check the current reviewed baseline, select KWK-EP and use Stage A to agree on the crux. Preserve the original recording and record its hash when received. [Episode workflow and templates](PRODUCTION_PLAYBOOK.md#episode-production-workflow)
+1. For the next episode, check the current reviewed baseline, select KWK-EP and use Stage A to agree on the crux. Preserve the original recording and record its hash on intake. [Episode workflow and templates](PRODUCTION_PLAYBOOK.md#episode-production-workflow)
 2. Sketch the hook, narrative progression, defining moments and close. Obtain human approval of that rough flow before generating episode-specific artwork. Then map the narration, select reusable assets and follow the remaining stages at the level of detail the episode needs. [Rough flow template](PRODUCTION_PLAYBOOK.md#rough-narrative-flow-b)
 3. During maintenance, retain approved masters, their verified archives, source inputs and the canonical mascot reel. Record confirmed publication metadata and public-use decisions in their owning records when available. [Episode registry](EPISODE_REGISTRY.md) · [Mascot approval and provenance](#kwk-10f-approval-and-provenance) · [Archival policy](PRODUCTION_PLAYBOOK.md#production-and-archival-policies)
 

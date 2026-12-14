@@ -8,6 +8,7 @@ Record the approved source, production and publication state for each channel vi
 | `001-pillayar-suzhi` | [Pillayar Suzhi](#001-pillayar-suzhi) | Spirituality | First published content episode. Master approved and locally verified. Public URL/date pending verification. |
 | `002-generations` | [Generations](#002-generations) | Generational history and culture | Episode content approved. Officially branded Full HD delivery verified. |
 | `003-mascot-intro` | [Mascot Introduction](#003-mascot-intro) | Channel mascot introduction | Production complete. [Final branded master human-approved](#ep03-final-master-registry). Publication unconfirmed. |
+| `004-banking-kyc` | [Basics of Banking — Know Your Customer](#004-banking-kyc) | Banking education | KWK-14C.2 Gemini master selected and verified in KWK-14C.4. Final owner approval pending. |
 
 ## Channel introduction
 
@@ -72,3 +73,16 @@ Record the approved source, production and publication state for each channel vi
 | Approval and publication | The project owner confirmed the encoded master approval in the KWK-12F task. Production is complete and publication is unconfirmed. The existing public-use clearance record remains open. |
 | Archive copy | The matching off-checkout copy is in `C:/SK7 Officials/YouTube Channel/3_Mascot_Intro/` under the same filename. Both copies matched the recorded SHA-256 during KWK-12F. |
 | Retention | Keep all three local masters, EP03 approval clips and comparison evidence. Production source and shared artwork are tracked on the production baseline. [Closure and storage audit](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) |
+
+## 004-banking-kyc
+
+- **Intake.** KWK-14A verified the authoritative Tamil/Tanglish MP3, the rough reference PDF and all twelve owner-approved cinematic plates from the owner archive. [Source hashes and artwork inventory](../src/episodes/004-banking-kyc/EPISODE.md#source-intake)
+- **Creative approval.** Owner approved the original narration, creative treatment, twelve plates, 44 cues, eight hero storyboards and source 00:47.500 intro insertion. Depict the spoken Form 60/61 reference with a generic unnumbered declaration. [Owner decision](../src/episodes/004-banking-kyc/EPISODE.md#creative-review-gate)
+- **Visual checkpoint.** KWK-14B implemented the BankingVisualKit and registered one Full HD review composition. The owner approved the showcase and authorized full production. [Showcase and gate](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14b-visual-review-gate)
+
+- **Full episode review.** KWK-14C includes the complete owner narration, all 44 picture cues, both official clips, and the approved interior intro. The owner accepted the BankingVisualKit and requested a human-led opening, broader mascot participation and a cinematic revision. [Full episode review, scene sheet and QA](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c-episode-review-gate)
+
+- **Creative revision.** KWK-14C.1 integrates eight more owner-supplied plates, stages the mascot across approximately 35.8% of the branded timeline, and preserves the narration, cue grid and official branding. [Revised review and owner gate](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c1-human-creative-approval-gate) · [Artwork and marks](../src/episodes/004-banking-kyc/artwork/ARTWORK-PRODUCTION-MANIFEST.md#kwk-14c1-artwork-presentation-and-provenance)
+- **Mascot review.** KWK-14C.2 refines the narration-aligned expressions, gestures, eyelines and accessories. All twenty original plates remain in the asset registry. Watermark resolution is deferred by the owner. [Branded review and approval gate](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c2-human-creative-approval-gate)
+- **Superseded experiment.** KWK-14C.3 demonstrated Cloudflare artwork integration. The owner superseded the cut after anatomical defects surfaced. Its request metrics, selected art, reference work and encode remain in the local experiment archive. [Historical artwork and provenance](../src/episodes/004-banking-kyc/artwork/ARTWORK-PRODUCTION-MANIFEST.md#kwk-14c3-cloudflare-artwork-replacement)
+- **Selected publication master.** KWK-14C.4 restored the twenty original Gemini PNGs and their KWK-14C.2 framing. The existing branded encode passed full decode and matches the original delivery digest. Final owner approval and publication details are pending. [Publication MP4](../exports/004-banking-kyc/KWK-EP04-BankingKYC-KWK-14C.2-Master.mp4) · [Master checksum and closure QA](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure)
