@@ -1,0 +1,19 @@
+{
+  "id": "004-banking-kyc",
+  "title": "Basics of Banking — Know Your Customer",
+  "audio": "public/episodes/004-banking-kyc/narration.mp3",
+  "scriptPdf": "src/episodes/004-banking-kyc/rough-script.pdf",
+  "transcript": "src/episodes/004-banking-kyc/audio-sync/transcript.ta.json",
+  "scenes": [
+    {"id": "S01", "scriptCue": "Welcome back to Coffee with Kamala"},
+    {"id": "S02", "scriptCue": "நாம எந்த professionல இருந்தாலுங்க"},
+    {"id": "S03", "scriptCue": "நாம first தெரிஞ்சிக்க வேண்டியது KYC"},
+    {"id": "S04", "scriptCue": "எதெல்லாம் banks accept பண்ற OVDs"},
+    {"id": "S05", "scriptCue": "இதைத் தவிர, இன்னும் ரெண்டு official documents இருக்குங்க"},
+    {"id": "S06", "scriptCue": "இதோட கூட, நம்ம கிட்ட PAN Card கேப்பாங்கங்க"},
+    {"id": "S07", "scriptCue": "அது மட்டும் இல்லங்க"},
+    {"id": "S08", "scriptCue": "இப்போ இன்னும் advanced ஆயிடுச்சுங்க"},
+    {"id": "S09", "scriptCue": "இன்னொரு method கூட இருக்குங்க"},
+    {"id": "S10", "scriptCue": "Technology ரொம்ப வளந்திருச்சில்லங்க"}
+  ]
+}

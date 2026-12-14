@@ -1,0 +1,657 @@
+{
+  "sourceSha256": "1a7bf7227bca43fba7b30504d3c4fbb93390934f4da1f57c5464401007bc9732",
+  "methodology": "FFmpeg n7.1 48 kHz stereo interleaved signed 16-bit PCM, zero-based decode. Levels are windowed RMS across channels. Threshold excursions indicate signal, including breath/room noise. ASR interval coverage is not speech completeness.",
+  "sampleRate": 48000,
+  "samplesPerChannel": 15163462,
+  "durationMs": 315905.4583333333,
+  "sourceContainerDurationMs": 315936,
+  "edges": {
+    "firstSustainedOnsetMs": 260,
+    "finalSustainedDecayMs": 314960,
+    "isolatedTailRiseMs": 315160,
+    "auditWindowMs": 20,
+    "auditThresholdDbfs": -40
+  },
+  "intro": {
+    "asrPhraseStartMs": 45420,
+    "asrPhraseEndMs": 47260,
+    "measuredDecayMs": 47280,
+    "nextSustainedOnsetMs": 47990,
+    "recommendedSplitMs": 47500,
+    "frameAt30fps": 1425,
+    "sampleAt48000Hz": 2280000,
+    "waveform10Ms": [
+      {
+        "startMs": 47200,
+        "rmsDbfs": -20.5
+      },
+      {
+        "startMs": 47210,
+        "rmsDbfs": -19.1
+      },
+      {
+        "startMs": 47220,
+        "rmsDbfs": -22.3
+      },
+      {
+        "startMs": 47230,
+        "rmsDbfs": -22.4
+      },
+      {
+        "startMs": 47240,
+        "rmsDbfs": -22.1
+      },
+      {
+        "startMs": 47250,
+        "rmsDbfs": -25.8
+      },
+      {
+        "startMs": 47260,
+        "rmsDbfs": -29.8
+      },
+      {
+        "startMs": 47270,
+        "rmsDbfs": -33.8
+      },
+      {
+        "startMs": 47280,
+        "rmsDbfs": -43.1
+      },
+      {
+        "startMs": 47290,
+        "rmsDbfs": -42.5
+      },
+      {
+        "startMs": 47300,
+        "rmsDbfs": -43.1
+      },
+      {
+        "startMs": 47310,
+        "rmsDbfs": -43.5
+      },
+      {
+        "startMs": 47320,
+        "rmsDbfs": -43.7
+      },
+      {
+        "startMs": 47330,
+        "rmsDbfs": -45.7
+      },
+      {
+        "startMs": 47340,
+        "rmsDbfs": -48.3
+      },
+      {
+        "startMs": 47350,
+        "rmsDbfs": -48.4
+      },
+      {
+        "startMs": 47360,
+        "rmsDbfs": -48.3
+      },
+      {
+        "startMs": 47370,
+        "rmsDbfs": -47.9
+      },
+      {
+        "startMs": 47380,
+        "rmsDbfs": -46
+      },
+      {
+        "startMs": 47390,
+        "rmsDbfs": -49.9
+      },
+      {
+        "startMs": 47400,
+        "rmsDbfs": -48.4
+      },
+      {
+        "startMs": 47410,
+        "rmsDbfs": -49.8
+      },
+      {
+        "startMs": 47420,
+        "rmsDbfs": -51.3
+      },
+      {
+        "startMs": 47430,
+        "rmsDbfs": -50.9
+      },
+      {
+        "startMs": 47440,
+        "rmsDbfs": -53.6
+      },
+      {
+        "startMs": 47450,
+        "rmsDbfs": -53.6
+      },
+      {
+        "startMs": 47460,
+        "rmsDbfs": -54.1
+      },
+      {
+        "startMs": 47470,
+        "rmsDbfs": -53.5
+      },
+      {
+        "startMs": 47480,
+        "rmsDbfs": -55.5
+      },
+      {
+        "startMs": 47490,
+        "rmsDbfs": -55.6
+      },
+      {
+        "startMs": 47500,
+        "rmsDbfs": -60.7
+      },
+      {
+        "startMs": 47510,
+        "rmsDbfs": -58.3
+      },
+      {
+        "startMs": 47520,
+        "rmsDbfs": -57.6
+      },
+      {
+        "startMs": 47530,
+        "rmsDbfs": -54.8
+      },
+      {
+        "startMs": 47540,
+        "rmsDbfs": -56.5
+      },
+      {
+        "startMs": 47550,
+        "rmsDbfs": -54
+      },
+      {
+        "startMs": 47560,
+        "rmsDbfs": -52.9
+      },
+      {
+        "startMs": 47570,
+        "rmsDbfs": -55.1
+      },
+      {
+        "startMs": 47580,
+        "rmsDbfs": -55.3
+      },
+      {
+        "startMs": 47590,
+        "rmsDbfs": -53.3
+      },
+      {
+        "startMs": 47600,
+        "rmsDbfs": -53.2
+      },
+      {
+        "startMs": 47610,
+        "rmsDbfs": -50.3
+      },
+      {
+        "startMs": 47620,
+        "rmsDbfs": -51.3
+      },
+      {
+        "startMs": 47630,
+        "rmsDbfs": -51.4
+      },
+      {
+        "startMs": 47640,
+        "rmsDbfs": -50.9
+      },
+      {
+        "startMs": 47650,
+        "rmsDbfs": -49.8
+      },
+      {
+        "startMs": 47660,
+        "rmsDbfs": -48.2
+      },
+      {
+        "startMs": 47670,
+        "rmsDbfs": -48.2
+      },
+      {
+        "startMs": 47680,
+        "rmsDbfs": -49
+      },
+      {
+        "startMs": 47690,
+        "rmsDbfs": -46.8
+      },
+      {
+        "startMs": 47700,
+        "rmsDbfs": -47.4
+      },
+      {
+        "startMs": 47710,
+        "rmsDbfs": -48.5
+      },
+      {
+        "startMs": 47720,
+        "rmsDbfs": -47.7
+      },
+      {
+        "startMs": 47730,
+        "rmsDbfs": -49.1
+      },
+      {
+        "startMs": 47740,
+        "rmsDbfs": -47.7
+      },
+      {
+        "startMs": 47750,
+        "rmsDbfs": -46.6
+      },
+      {
+        "startMs": 47760,
+        "rmsDbfs": -48.1
+      },
+      {
+        "startMs": 47770,
+        "rmsDbfs": -47.6
+      },
+      {
+        "startMs": 47780,
+        "rmsDbfs": -47
+      },
+      {
+        "startMs": 47790,
+        "rmsDbfs": -40.6
+      },
+      {
+        "startMs": 47800,
+        "rmsDbfs": -41.4
+      },
+      {
+        "startMs": 47810,
+        "rmsDbfs": -44.4
+      },
+      {
+        "startMs": 47820,
+        "rmsDbfs": -44.2
+      },
+      {
+        "startMs": 47830,
+        "rmsDbfs": -45.3
+      },
+      {
+        "startMs": 47840,
+        "rmsDbfs": -45.7
+      },
+      {
+        "startMs": 47850,
+        "rmsDbfs": -46.1
+      },
+      {
+        "startMs": 47860,
+        "rmsDbfs": -48.5
+      },
+      {
+        "startMs": 47870,
+        "rmsDbfs": -48.5
+      },
+      {
+        "startMs": 47880,
+        "rmsDbfs": -49.3
+      },
+      {
+        "startMs": 47890,
+        "rmsDbfs": -52.2
+      },
+      {
+        "startMs": 47900,
+        "rmsDbfs": -52.3
+      },
+      {
+        "startMs": 47910,
+        "rmsDbfs": -54.1
+      },
+      {
+        "startMs": 47920,
+        "rmsDbfs": -57.9
+      },
+      {
+        "startMs": 47930,
+        "rmsDbfs": -57.6
+      },
+      {
+        "startMs": 47940,
+        "rmsDbfs": -58.2
+      },
+      {
+        "startMs": 47950,
+        "rmsDbfs": -51.5
+      },
+      {
+        "startMs": 47960,
+        "rmsDbfs": -54.7
+      },
+      {
+        "startMs": 47970,
+        "rmsDbfs": -50.1
+      },
+      {
+        "startMs": 47980,
+        "rmsDbfs": -50.4
+      },
+      {
+        "startMs": 47990,
+        "rmsDbfs": -21.5
+      },
+      {
+        "startMs": 48000,
+        "rmsDbfs": -15
+      },
+      {
+        "startMs": 48010,
+        "rmsDbfs": -13.6
+      },
+      {
+        "startMs": 48020,
+        "rmsDbfs": -12
+      },
+      {
+        "startMs": 48030,
+        "rmsDbfs": -11.8
+      },
+      {
+        "startMs": 48040,
+        "rmsDbfs": -12
+      },
+      {
+        "startMs": 48050,
+        "rmsDbfs": -13
+      },
+      {
+        "startMs": 48060,
+        "rmsDbfs": -11.9
+      },
+      {
+        "startMs": 48070,
+        "rmsDbfs": -12.9
+      },
+      {
+        "startMs": 48080,
+        "rmsDbfs": -12.5
+      },
+      {
+        "startMs": 48090,
+        "rmsDbfs": -12.5
+      }
+    ]
+  },
+  "fullPassFailure": {
+    "omittedRangesMs": [
+      [
+        217373,
+        223033
+      ],
+      [
+        223033,
+        261909
+      ]
+    ],
+    "speechSignalSamples": [
+      {
+        "startMs": 218000,
+        "rmsDbfs": -15.7
+      },
+      {
+        "startMs": 219000,
+        "rmsDbfs": -18.6
+      },
+      {
+        "startMs": 220000,
+        "rmsDbfs": -18.2
+      },
+      {
+        "startMs": 221000,
+        "rmsDbfs": -18.4
+      },
+      {
+        "startMs": 222000,
+        "rmsDbfs": -17.9
+      },
+      {
+        "startMs": 223000,
+        "rmsDbfs": -19.4
+      },
+      {
+        "startMs": 224000,
+        "rmsDbfs": -16.8
+      },
+      {
+        "startMs": 225000,
+        "rmsDbfs": -15.4
+      },
+      {
+        "startMs": 226000,
+        "rmsDbfs": -18.7
+      },
+      {
+        "startMs": 227000,
+        "rmsDbfs": -17.4
+      },
+      {
+        "startMs": 228000,
+        "rmsDbfs": -15.6
+      },
+      {
+        "startMs": 229000,
+        "rmsDbfs": -18.2
+      },
+      {
+        "startMs": 230000,
+        "rmsDbfs": -17
+      },
+      {
+        "startMs": 231000,
+        "rmsDbfs": -17.4
+      },
+      {
+        "startMs": 232000,
+        "rmsDbfs": -18.9
+      },
+      {
+        "startMs": 233000,
+        "rmsDbfs": -15.9
+      },
+      {
+        "startMs": 234000,
+        "rmsDbfs": -17.7
+      },
+      {
+        "startMs": 235000,
+        "rmsDbfs": -17.5
+      },
+      {
+        "startMs": 236000,
+        "rmsDbfs": -18
+      },
+      {
+        "startMs": 237000,
+        "rmsDbfs": -16.9
+      },
+      {
+        "startMs": 238000,
+        "rmsDbfs": -15.5
+      },
+      {
+        "startMs": 239000,
+        "rmsDbfs": -16.3
+      },
+      {
+        "startMs": 240000,
+        "rmsDbfs": -20.7
+      },
+      {
+        "startMs": 241000,
+        "rmsDbfs": -16.2
+      },
+      {
+        "startMs": 242000,
+        "rmsDbfs": -18.9
+      },
+      {
+        "startMs": 243000,
+        "rmsDbfs": -17.4
+      },
+      {
+        "startMs": 244000,
+        "rmsDbfs": -20.7
+      },
+      {
+        "startMs": 245000,
+        "rmsDbfs": -19.6
+      },
+      {
+        "startMs": 246000,
+        "rmsDbfs": -17.3
+      },
+      {
+        "startMs": 247000,
+        "rmsDbfs": -17.1
+      },
+      {
+        "startMs": 248000,
+        "rmsDbfs": -17.4
+      },
+      {
+        "startMs": 249000,
+        "rmsDbfs": -17.8
+      },
+      {
+        "startMs": 250000,
+        "rmsDbfs": -15.1
+      },
+      {
+        "startMs": 251000,
+        "rmsDbfs": -21.3
+      },
+      {
+        "startMs": 252000,
+        "rmsDbfs": -16.4
+      },
+      {
+        "startMs": 253000,
+        "rmsDbfs": -14.7
+      },
+      {
+        "startMs": 254000,
+        "rmsDbfs": -22.2
+      },
+      {
+        "startMs": 255000,
+        "rmsDbfs": -15
+      },
+      {
+        "startMs": 256000,
+        "rmsDbfs": -16.9
+      },
+      {
+        "startMs": 257000,
+        "rmsDbfs": -17.1
+      },
+      {
+        "startMs": 258000,
+        "rmsDbfs": -17.5
+      },
+      {
+        "startMs": 259000,
+        "rmsDbfs": -17
+      },
+      {
+        "startMs": 260000,
+        "rmsDbfs": -17.7
+      },
+      {
+        "startMs": 261000,
+        "rmsDbfs": -20.1
+      }
+    ]
+  },
+  "listeningDraft": {
+    "segments": 135,
+    "intervalMs": 301214,
+    "intervalCoveragePercent": 95.3494129506837,
+    "gapsAtLeast500Ms": [
+      {
+        "after": "full-0",
+        "before": "full-1",
+        "startMs": 2560,
+        "endMs": 3180,
+        "maxWindowRmsDbfs": -41.1,
+        "windowsAtOrAboveMinus40Dbfs": 0
+      },
+      {
+        "after": "full-12",
+        "before": "full-13",
+        "startMs": 47280,
+        "endMs": 47990,
+        "maxWindowRmsDbfs": -42.7,
+        "windowsAtOrAboveMinus40Dbfs": 0
+      },
+      {
+        "after": "full-17",
+        "before": "full-18",
+        "startMs": 60520,
+        "endMs": 61100,
+        "maxWindowRmsDbfs": -41,
+        "windowsAtOrAboveMinus40Dbfs": 0
+      },
+      {
+        "after": "066-5",
+        "before": "066-6",
+        "startMs": 78220,
+        "endMs": 78740,
+        "maxWindowRmsDbfs": -18.9,
+        "windowsAtOrAboveMinus40Dbfs": 4,
+        "firstActiveStartMs": 78220,
+        "lastActiveStartMs": 78280
+      },
+      {
+        "after": "066-8",
+        "before": "066-9",
+        "startMs": 83420,
+        "endMs": 84000,
+        "maxWindowRmsDbfs": -27.1,
+        "windowsAtOrAboveMinus40Dbfs": 5,
+        "firstActiveStartMs": 83420,
+        "lastActiveStartMs": 83500
+      },
+      {
+        "after": "066-12",
+        "before": "full-26",
+        "startMs": 92040,
+        "endMs": 92636,
+        "maxWindowRmsDbfs": -23.3,
+        "windowsAtOrAboveMinus40Dbfs": 5,
+        "firstActiveStartMs": 92040,
+        "lastActiveStartMs": 92620
+      },
+      {
+        "after": "204-2",
+        "before": "204-3",
+        "startMs": 209440,
+        "endMs": 209960,
+        "maxWindowRmsDbfs": -15.9,
+        "windowsAtOrAboveMinus40Dbfs": 6,
+        "firstActiveStartMs": 209440,
+        "lastActiveStartMs": 209540
+      },
+      {
+        "after": "full-79",
+        "before": "full-80",
+        "startMs": 293729,
+        "endMs": 294369,
+        "maxWindowRmsDbfs": -30.7,
+        "windowsAtOrAboveMinus40Dbfs": 2,
+        "firstActiveStartMs": 293729,
+        "lastActiveStartMs": 294249
+      }
+    ]
+  }
+}
