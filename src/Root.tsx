@@ -32,6 +32,10 @@ import { PillayarSuzhiCuts } from "./episodes/001-pillayar-suzhi/Episode";
 import { BankingEpisodeRegistration } from "./episodes/004-banking-kyc/BankingEpisode";
 import { BankingReviewRegistration } from "./episodes/004-banking-kyc/BankingVisualShowcase";
 import { videoConfig } from "./utils/video";
+import { CHOREOGRAPHY_DEMO_ID, CHOREOGRAPHY_DEMO_SECONDS, MascotChoreographyDemo } from "./mascot/MascotChoreographyDemo";
+import { MascotGestureReview } from "./mascot/MascotGestureReview";
+import { gestureBeatSeconds, gestureCloseupBeats, gestureHeartBeats, gestureMasterBeats, gesturePortraitBeats,
+  gestureReviewIds, gestureShowcaseBeats } from "./mascot/mascot-gesture-review";
 
 export function Root() {
   return (
@@ -85,6 +89,18 @@ export function Root() {
         defaultProps={{ backdrop: "varied" }} {...videoConfig("landscape", CINEMATIC_V1_SECONDS)} />
       <Composition id="KWK-Mascot-PerformanceReview" component={MascotPerformanceReview}
         {...videoConfig("landscape", PERFORMANCE_REVIEW_SECONDS)} />
+      <Composition id={CHOREOGRAPHY_DEMO_ID} component={MascotChoreographyDemo}
+        {...videoConfig("landscape", CHOREOGRAPHY_DEMO_SECONDS)} />
+      <Composition id={gestureReviewIds.showcase} component={MascotGestureReview} defaultProps={{ view: "showcase" }}
+        {...videoConfig("landscape", gestureShowcaseBeats.length * gestureBeatSeconds)} />
+      <Composition id={gestureReviewIds.master} component={MascotGestureReview} defaultProps={{ view: "master" }}
+        {...videoConfig("landscape", gestureMasterBeats.length * gestureBeatSeconds)} />
+      <Composition id={gestureReviewIds.portrait} component={MascotGestureReview} defaultProps={{ view: "portrait" }}
+        {...videoConfig("portrait", gesturePortraitBeats.length * gestureBeatSeconds)} />
+      <Composition id={gestureReviewIds.closeups} component={MascotGestureReview} defaultProps={{ view: "closeups" }}
+        {...videoConfig("landscape", gestureCloseupBeats.length * gestureBeatSeconds)} />
+      <Composition id={gestureReviewIds.heart} component={MascotGestureReview} defaultProps={{ view: "heart" }}
+        {...videoConfig("landscape", gestureHeartBeats.length * gestureBeatSeconds)} />
       <Composition id="KWK-Mascot-RehearsalLandscape" component={MascotProductionRehearsal}
         {...videoConfig("landscape", MASCOT_REHEARSAL_SECONDS)} />
       <Composition id="KWK-Mascot-RehearsalPortrait" component={MascotProductionRehearsal}

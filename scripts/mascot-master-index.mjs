@@ -6,11 +6,31 @@ import {
 import { blindBeats, BLIND_BEAT_SECONDS } from "../src/mascot/mascot-expression-review.ts";
 import { emotionLabel, MASCOT_EMOTIONS } from "../src/mascot/mascot-acting.ts";
 import { mascotCapabilities } from "../src/mascot/mascot-presets.ts";
+import { gestureBeatSeconds, gestureMasterBeats, gestureReviewIds, gestureTimecode } from "../src/mascot/mascot-gesture-review.ts";
 import { officialClips } from "../src/utils/production-branding.ts";
 import { DEFAULT_FPS, secondsToFrames, videoFormats } from "../src/utils/video.ts";
 
 const fps = DEFAULT_FPS;
 const { width, height } = videoFormats.landscape;
+if (process.argv.includes("--v2-gestures")) {
+  const segment = secondsToFrames(gestureBeatSeconds, fps);
+  const stamp = (frame) => gestureTimecode(frame, fps);
+  const lines = [
+    "# Mascot V2 Master Showcase timestamp index", "",
+    `Studio ID \`${gestureReviewIds.master}\` · ${width} × ${height} · ${fps} fps · silent · ends at ${stamp(gestureMasterBeats.length * segment)}`,
+    "",
+    "Timecodes use minutes, seconds and frames. Each range excludes its end frame. Screen side refers to the unmirrored character.",
+    "",
+    "| Start | End | Gesture | Performance |",
+    "| --- | --- | --- | --- |",
+    ...gestureMasterBeats.map(({ title, note }, index) =>
+      `| ${stamp(index * segment)} | ${stamp((index + 1) * segment)} | ${title} | ${note} |`),
+    "",
+  ];
+  process.stdout.write(lines.join("\n"));
+  process.exit(0);
+}
+
 const time = (seconds) => {
   const frame = secondsToFrames(seconds, fps);
   const minutes = Math.floor(frame / (fps * 60));

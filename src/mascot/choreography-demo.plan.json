@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "cueId": "welcome",
+      "purpose": "Welcome viewers with a brief Vanakkam.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 0–3s",
+      "performance": {
+        "id": "welcome",
+        "at": 0,
+        "duration": 3.0,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.63,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G13",
+          "at": 0.25,
+          "duration": 2.47,
+          "hold": 1.83,
+          "intensity": 0.72
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The joined-palms greeting reads at .63 scale. The bow releases before the fade."
+    },
+    {
+      "cueId": "question",
+      "purpose": "Let the shrug invite viewers to guess.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 3–5.8s",
+      "performance": {
+        "id": "question",
+        "at": 3.0,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "confusion",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.25,
+          "duration": 2.27,
+          "hold": 1.63,
+          "intensity": 0.72
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "effect": {
+          "kind": "question",
+          "at": 0.55,
+          "duration": 1.8,
+          "enter": 0.2,
+          "exit": 0.3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The mark is staged outside the face and the raised palms."
+    },
+    {
+      "cueId": "thinking",
+      "purpose": "Give the audience time to examine the filter.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 5.8–8.6s",
+      "performance": {
+        "id": "thinking",
+        "at": 5.8,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.55,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G11",
+          "at": 0.25,
+          "duration": 2.27,
+          "hold": 1.63,
+          "intensity": 0.72,
+          "side": "L"
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "effect": {
+          "kind": "thought",
+          "at": 0.62,
+          "duration": 1.62,
+          "enter": 0.2,
+          "exit": 0.3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The chin pose is subtler at supporting scale. The thought dots help the viewer read the pause."
+    },
+    {
+      "cueId": "detail",
+      "purpose": "Let the size comparison fill the screen.",
+      "decision": "absent",
+      "notes": "A silent lean was considered. The size diagram carries the comparison on its own."
+    },
+    {
+      "cueId": "discovery",
+      "purpose": "Lift the gaze and pointing hand as the idea lights.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 10.8–14.1s",
+      "performance": {
+        "id": "discovery",
+        "at": 2.2,
+        "duration": 3.3,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.64,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "discovery",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "V01",
+          "at": 0.25,
+          "duration": 2.77,
+          "hold": 2.13,
+          "intensity": 0.72,
+          "side": "R"
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": -14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "effect": {
+          "kind": "bulb",
+          "at": 0.43,
+          "duration": 2.52,
+          "enter": 0.2,
+          "exit": 0.3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.52,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The bulb has time to light beside the raised index finger. Keep the full illumination before release."
+    },
+    {
+      "cueId": "explanation",
+      "purpose": "Point toward the diagram with the free hand and hold the lens in the other.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 14.1–17.1s",
+      "performance": {
+        "id": "explanation",
+        "at": 5.5,
+        "duration": 3.0,
+        "preset": "observation",
+        "position": {
+          "x": 0.28,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G05",
+          "at": 0.25,
+          "duration": 2.47,
+          "hold": 1.83,
+          "intensity": 0.72,
+          "side": "R"
+        },
+        "accessory": "magnifier",
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": -14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "accessorySide": "L",
+        "gaze": {
+          "x": 0.65,
+          "y": 0.55
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.52,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The point is a fixed sideways indication. Ground placement and the right-hand card define the visual target. The opposite hand uses the existing resting grip."
+    },
+    {
+      "cueId": "recommendation",
+      "purpose": "Endorse the suggestion with a small thumbs-up.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 17.1–19.9s",
+      "performance": {
+        "id": "recommendation",
+        "at": 0.0,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "happy",
+          "intensity": 0.55,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G01",
+          "at": 0.25,
+          "duration": 2.27,
+          "hold": 1.63,
+          "intensity": 0.72,
+          "side": "L"
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "Small thumbs-up at supporting scale. Keep the full hold available for the silhouette to read."
+    },
+    {
+      "cueId": "appreciation",
+      "purpose": "Pair the joined heart with a brief floating heart.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 19.9–22.7s",
+      "performance": {
+        "id": "appreciation",
+        "at": 2.8,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.64,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G03",
+          "at": 0.25,
+          "duration": 2.27,
+          "hold": 1.63,
+          "intensity": 0.72
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "effect": {
+          "kind": "heart",
+          "at": 0.72,
+          "duration": 1.55,
+          "enter": 0.2,
+          "exit": 0.3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The floating heart reinforces the detailed joined-hand shape once, then clears."
+    },
+    {
+      "cueId": "pour",
+      "purpose": "Give the pour and its caption a clean pause.",
+      "decision": "absent",
+      "notes": "The narration card gets a quiet pause. A future filmed pour could occupy this beat without a mascot overlay."
+    },
+    {
+      "cueId": "celebration",
+      "purpose": "Celebrate the result with two claps and a short burst behind the mascot.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 24.7–27.5s",
+      "performance": {
+        "id": "celebration",
+        "at": 0.0,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.72,
+          "y": 0.84
+        },
+        "scale": 0.65,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "excited",
+          "intensity": 0.88,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G09",
+          "at": 0.25,
+          "duration": 2.27,
+          "hold": 1.63,
+          "intensity": 0.72
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "effect": {
+          "kind": "confetti",
+          "backdrop": "cream",
+          "at": 0.59,
+          "duration": 1.58,
+          "enter": 0.2,
+          "exit": 0.3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "Use the cream confetti palette for contrast on the pale stage. The effect stays behind the face and clap."
+    },
+    {
+      "cueId": "farewell",
+      "purpose": "Take two short steps before the wave, then leave with a soft fade.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 · 27.5–31.3s",
+      "performance": {
+        "id": "farewell",
+        "at": 2.8,
+        "duration": 3.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.68,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "satisfaction",
+          "intensity": 0.55,
+          "onset": 0.28,
+          "release": 0.24
+        },
+        "modularGesture": {
+          "id": "G07",
+          "at": 1.8,
+          "duration": 1.72,
+          "hold": 1.08,
+          "intensity": 0.72,
+          "side": "L"
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.27,
+          "offset": {
+            "x": 14,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.23
+        },
+        "move": {
+          "duration": 1.65,
+          "position": {
+            "x": 0.72,
+            "y": 0.84
+          },
+          "scale": 0.59,
+          "steps": 2
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "narration-card",
+          "x": 0.09,
+          "y": 0.25,
+          "width": 0.39,
+          "height": 0.5
+        }
+      ],
+      "notes": "The two planted steps finish before the wave. The shot stays front-facing."
+    }
+  ]
+}

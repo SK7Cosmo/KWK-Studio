@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { mascotChoreographyCapabilities } from "../src/mascot/mascot-capabilities.ts";
+import { reviewChoreography } from "../src/mascot/mascot-choreography.ts";
 import { mascotRehearsal } from "../src/mascot/mascot-rehearsal.ts";
 import { validateMascotPlan, validateMascotTrack } from "../src/mascot/mascot-production.ts";
 import { mascotCapabilities } from "../src/mascot/mascot-presets.ts";
@@ -15,14 +17,59 @@ function summary(plan, format, fps, sceneFrames) {
     cues: performances.map(({ id, from, durationInFrames, interaction, props }) => ({
       id, from, durationInFrames, interaction, expression: props.expression,
       ...(props.acting && { acting: props.acting }),
+      ...(props.modularGesture && { modularGesture: props.modularGesture }),
       accessories: props.accessories.map(({ kind, anchor }) => ({ kind, anchor })),
     })),
   };
 }
 
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+function formatChoreographyReport(report) {
+  const lines = ["# Mascot choreography utilization", ""];
+  for (const { id, decisions } of report.scenes ?? []) {
+    const tally = decisions.map(({ decision }) => decision ?? "unreviewed");
+    lines.push(`## ${id}`, "", `${tally.filter((value) => value === "perform").length} performances · ${tally.filter((value) => value === "rest").length} rests · ${tally.filter((value) => value === "absent").length} absent beats`, "");
+    for (const beat of report.beats.filter(({ sceneId }) => sceneId === id)) {
+      const { cueId, phrase, startMs, endMs, direction, utilization } = beat;
+      lines.push(`- **${cueId} · ${startMs / 1000}–${endMs / 1000}s** “${phrase}”`);
+      if (!direction) continue;
+      lines.push(`  - ${direction.decision}. ${direction.purpose}`);
+      if (utilization) {
+        const { expression, gesture, accessories, artifacts, move, startSeconds, endSeconds } = utilization;
+        const timestamp = `${startSeconds.toFixed(2)}–${endSeconds.toFixed(2)}s`;
+        const choices = [expression, gesture, ...accessories, ...artifacts, move && (move.steps ? `${move.steps} steps` : "reposition")].filter(Boolean);
+        lines.push(`  - ${choices.join(", ")} · ${timestamp} · ${direction.status}${direction.evidence ? ` · ${direction.evidence}` : ""}`);
+      }
+      if (direction.notes) lines.push(`  - Review note. ${direction.notes}`);
+      if (direction.proposedArtifact) lines.push(`  - Artifact proposal. ${direction.proposedArtifact}`);
+    }
+    lines.push("");
+  }
+  lines.push("## Review findings", "");
+  const findings = [...report.issues, ...report.findings.map(({ cueId, message }) => `${cueId} · ${message}`),
+    ...(report.repeatedCombinations ?? []).map(({ combination, cueIds }) => `Repeated ${combination} · ${cueIds.join(", ")}`)];
+  lines.push(...(findings.length ? findings.map((finding) => `- ${finding}`) : ["No technical issues or automatic review prompts."]));
+  return lines.join("\n");
+}
+
 try {
   let results;
-  if (input === "--performance-review" && !format) {
+  if (input === "--capabilities" && !format) {
+    console.log(JSON.stringify(mascotChoreographyCapabilities, null, 2));
+  } else if (input === "--choreography") {
+    const [, planPath, scenesPath, subScenesPath, formatName, ...options] = process.argv.slice(2);
+    const flags = options.filter((option) => option !== "--markdown");
+    const fps = Number(flags[0] ?? DEFAULT_FPS);
+    if (!planPath || !scenesPath || !subScenesPath || !Object.hasOwn(videoFormats, formatName)
+      || flags.length > 1 || !Number.isFinite(fps) || fps <= 0) {
+      throw new Error("Usage: npm run mascot:qa -- --choreography <plan.json> <scenes.json> <subscenes.json> <landscape|portrait> [fps] [--markdown]");
+    }
+    const narration = { scenes: readJson(scenesPath).scenes, subScenes: readJson(subScenesPath).subScenes };
+    const { plans: _plans, ...report } = reviewChoreography(readJson(planPath), narration, { ...videoFormats[formatName], fps });
+    console.log(options.includes("--markdown") ? formatChoreographyReport(report) : JSON.stringify(report, null, 2));
+    if (report.issues.length) process.exitCode = 1;
+  } else if (input === "--performance-review" && !format) {
     const reviewFormat = { ...videoFormats.landscape, fps: DEFAULT_FPS };
     const { issues, runs } = validateMascotTrack(performanceReviewPlans, reviewFormat, performanceReviewCamera);
     const auditedRuns = runs.map((run) => ({
@@ -47,7 +94,7 @@ try {
     }
   } else {
     if (!input || !Object.hasOwn(videoFormats, format) || extra.length) {
-      throw new Error("Usage: npm run mascot:qa -- <scene-plan.json> <landscape|portrait> [fps], --rehearsal, or --performance-review.");
+      throw new Error("Usage: npm run mascot:qa -- <scene-plan.json> <landscape|portrait> [fps], --rehearsal, --performance-review, --capabilities, or --choreography.");
     }
     const fps = fpsText === undefined ? DEFAULT_FPS : Number(fpsText);
     const plan = JSON.parse(readFileSync(input, "utf8"));

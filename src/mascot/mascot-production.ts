@@ -1,8 +1,10 @@
 import { sampleAccessory, type MascotAccessory } from "./mascot-accessories.ts";
 import { isMascotEmotion, MAX_ACTING_INTENSITY, sampleMascotActing, type MascotActing, type MascotEmotion, type MascotFacePose } from "./mascot-acting.ts";
 import { lerp, sampleVanakkam, smoothstep, type MascotGestureName, type Vec2 } from "./mascot-animation.ts";
+import type { CinematicBackdrop } from "./mascot-cinematic.ts";
 import { projectMascotCamera, sampleMascotCamera, type MascotCameraCue } from "./mascot-camera.ts";
-import { mascotCapabilities, mascotPresets, type MascotPresetName } from "./mascot-presets.ts";
+import { getGestureDefinition, validModularGesture, type ArmSide, type ModularGesture } from "./mascot-gestures.ts";
+import { choreographyArtifacts, mascotCapabilities, mascotPresets, type MascotPresetName } from "./mascot-presets.ts";
 import registry from "./mascot-registry.json" with { type: "json" };
 import { groundPlacement, mascotSilhouette, sampleAppearance, sampleMascotCues, sampleMascotMove,
   type MascotAppearance, type MascotMove, type MascotSceneCue, type MascotTransition } from "./mascot-scene.ts";
@@ -12,7 +14,7 @@ import { secondsToFrames } from "../utils/video.ts";
 type Rect = { x: number; y: number; width: number; height: number };
 type Format = { width: number; height: number; fps: number };
 type AccessoryName = keyof typeof mascotCapabilities.accessories;
-type ExpressionEffect = keyof typeof mascotCapabilities.expressionEffects;
+type ExpressionEffect = keyof typeof mascotCapabilities.expressionEffects | keyof typeof choreographyArtifacts;
 export type MascotPerformanceMode = "rich" | "supporting";
 
 export type MascotPerformanceCue = {
@@ -31,12 +33,17 @@ export type MascotPerformanceCue = {
   /** Optional body gesture override. An omitted value retains preset behavior. */
   gesture?: MascotGestureName;
   gestureDuration?: number;
+  /** Opt into the approved v02 hand pack for this standalone appearance. */
+  modularGesture?: ModularGesture;
+  /** Reference-space hand for a resting magnifier grip. */
+  accessorySide?: ArmSide;
   /** Opt into facial performance, defaulting to the preset's emotion. */
   acting?: MascotActing;
   /** Null disables the preset's accessory. Book artwork is added outside this layer. */
   accessory?: Exclude<AccessoryName, "book"> | null;
   /** Optional mascot-relative effect. Times are relative to this cue. */
-  effect?: { kind: ExpressionEffect; at?: number; duration: number; enter?: number; exit?: number };
+  effect?: { kind: ExpressionEffect; at?: number; duration: number; enter?: number; exit?: number;
+    backdrop?: CinematicBackdrop };
   /** Join the immediately preceding appearance in a source-clock track. */
   continuation?: boolean;
   enter?: MascotTransition;
@@ -62,7 +69,7 @@ export type MascotScenePlan = {
 const rules = mascotCapabilities.placement;
 const defaultMargins = { horizontal: rules.horizontalMargin, vertical: rules.verticalMargin };
 const cueFields = ["id", "at", "duration", "preset", "position", "scale", "orientation", "gaze", "pointAt", "intensity",
-  "gestureAt", "gesture", "gestureDuration", "accessory", "effect", "acting", "continuation", "enter", "exit", "move", "mode", "inspect"];
+  "gestureAt", "gesture", "gestureDuration", "modularGesture", "accessory", "accessorySide", "effect", "acting", "continuation", "enter", "exit", "move", "mode", "inspect"];
 const effectSizes: Partial<Record<AccessoryName, number>> = { confetti: 295, bulb: 155, question: 140 };
 const groundAnchor = registry.anchors.ground;
 
@@ -126,10 +133,13 @@ function compileTransition(raw: unknown, seconds: number): MascotTransition | un
 
 function compileEffect(raw: unknown, cueSeconds: number, fps: number): MascotAccessory | undefined {
   if (raw === undefined) return undefined;
-  requireValue(record(raw) && Object.keys(raw).every((key) => ["kind", "at", "duration", "enter", "exit"].includes(key)),
-    "Expected an effect kind, duration and optional at, enter and exit.");
-  const { kind } = raw;
-  const effects = mascotCapabilities.expressionEffects;
+  requireValue(record(raw) && Object.keys(raw).every((key) => ["kind", "at", "duration", "enter", "exit", "backdrop"].includes(key)),
+    "Expected an effect kind, duration and optional at, enter, exit and confetti backdrop.");
+  const { kind, backdrop } = raw;
+  requireValue(backdrop === undefined || (kind === "confetti" && typeof backdrop === "string"
+    && ["cream", "coffee", "teal", "episode"].includes(backdrop)),
+  "Only confetti accepts a cinematic backdrop: cream, coffee, teal or episode.");
+  const effects = { ...mascotCapabilities.expressionEffects, ...choreographyArtifacts };
   requireValue(typeof kind === "string" && Object.hasOwn(effects, kind), "Unsupported expression effect.");
   const name = kind as ExpressionEffect;
   const at = fieldNumber(raw.at ?? 0, "effect.at", 0, cueSeconds);
@@ -142,9 +152,11 @@ function compileEffect(raw: unknown, cueSeconds: number, fps: number): MascotAcc
   const enter = fieldNumber(raw.enter ?? Math.min(.24, seconds / 3), "effect.enter", 0, seconds);
   const exit = fieldNumber(raw.exit ?? Math.min(.3, seconds / 3), "effect.exit", 0, seconds);
   requireValue(enter + exit <= seconds + 1e-9, "Effect onset and release must fit its duration.");
-  const { anchor, size } = effects[name];
-  return { id: name, kind: name, at: startFrame / fps, duration: seconds, enter, exit, size,
-    appearance: "expression", anchor: { space: "mascot", position: anchor } };
+  const definition = effects[name];
+  return { id: name, kind: name, at: startFrame / fps, duration: seconds, enter, exit, size: definition.size,
+    ...("layer" in definition ? { layer: definition.layer } : { appearance: "expression" as const }),
+    ...(backdrop !== undefined && { backdrop: backdrop as CinematicBackdrop }),
+    anchor: { space: "mascot", position: definition.anchor } };
 }
 
 function compileMove(raw: unknown, startSeconds: number, fps: number): MascotMove | undefined {
@@ -210,7 +222,16 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   const ground = groundPlacement(format, placement, groundAnchor);
   const target = raw.pointAt === undefined ? undefined : point(raw.pointAt, "pointAt");
   const presetGesture = presetName === "investigation" && target ? "point" : preset.gesture;
-  const requestedGesture = raw.gesture ?? presetGesture;
+  const modular = raw.modularGesture;
+  requireValue(modular === undefined || (record(modular)
+    && Object.keys(modular).every((key) => ["id", "side", "count", "at", "duration", "hold", "intensity"].includes(key))
+    && validModularGesture(modular as ModularGesture)),
+  "Expected a valid V2 modularGesture from the gesture registry.");
+  const modularGesture = modular as ModularGesture | undefined;
+  const modularDefinition = modularGesture && getGestureDefinition(modularGesture.id);
+  requireValue(!modularGesture || (raw.gesture === undefined && raw.continuation !== true),
+    "A modular gesture requires a standalone appearance and replaces the legacy gesture.");
+  const requestedGesture = raw.gesture ?? (modularGesture ? "none" : presetGesture);
   requireValue(raw.gesture !== null && typeof requestedGesture === "string"
     && mascotCapabilities.gestures.some((name) => name === requestedGesture),
   `Unsupported gesture "${requestedGesture}".`);
@@ -222,7 +243,8 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   requireValue(inspect === undefined || ((inspect === "L" || inspect === "R") && mode === "rich"
     && accessoryName === "magnifier" && gesture === "none" && duration >= 3.3),
   "Inspection requires a rich magnifier cue with a free arm and at least 3.3 seconds.");
-  requireValue(mode !== "supporting" || (!accessoryName && !raw.effect && (gesture === "none" || gesture === "nod")),
+  requireValue(mode !== "supporting" || (!accessoryName && !raw.effect
+    && (!modularGesture || modularGesture.id === "G14") && (gesture === "none" || gesture === "nod")),
     "Supporting mode accepts restrained presence and nods. Stage content separately.");
   requireValue(!target || gesture === "point", "pointAt requires a pointing performance.");
   requireValue(gesture !== "point" || target, "A pointing performance requires pointAt.");
@@ -230,6 +252,15 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     `${accessoryName} is incompatible with the ${gesture} gesture.`);
   const gazeTarget = raw.gaze === undefined ? target : point(raw.gaze, "gaze");
   const held = accessoryRule && accessoryRule.mode === "held";
+  const accessorySide = raw.accessorySide;
+  requireValue(accessorySide === undefined || (held && !inspect && !target && (accessorySide === "L" || accessorySide === "R")),
+    "accessorySide requires a resting magnifier without a legacy point target.");
+  requireValue(!modularGesture || !inspect, "Live-lens inspection uses the existing non-modular cue path.");
+  const heldSide = accessorySide as ArmSide | undefined;
+  requireValue(!held || !modularDefinition || ("arm" in modularDefinition
+    ? (modularGesture?.side ?? "L") !== (heldSide ?? "L")
+    : "legacy" in modularDefinition && modularDefinition.legacy === "rest"),
+  "The magnifier occupies a hand required by this modular gesture.");
   const holdSize = held ? mascotCapabilities.accessories.magnifier.size : 0;
   // Include the held silhouette, idle/gesture movement and unrotated scene effects.
   const safeArea = {
@@ -252,13 +283,20 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   };
   checkPlacement(position, scale);
   const cueSeconds = durationInFrames / fps;
+  if (modularGesture) {
+    const start = modularGesture.at ?? 0;
+    const duration = modularGesture.duration ?? 3.4;
+    const edge = (duration - (modularGesture.hold ?? duration * .55)) / 2;
+    requireValue(start + duration <= cueSeconds + 1e-9 && edge * fps >= 1,
+      "The modular gesture must fit the appearance with at least one frame each to enter and release.");
+  }
   const effect = compileEffect(raw.effect, cueSeconds, fps);
   const checkEffect = (center: Vec2, scale: number, seconds: number) => {
     if (!effect || effect.anchor.space !== "mascot" || seconds < effect.at || seconds >= effect.at + effect.duration) return;
     const anchor = redesign.anchors.ground;
     const x = center.x + (effect.anchor.position.x - anchor.x) * ground.direction * scale / width;
     const y = center.y + (effect.anchor.position.y - anchor.y) * scale / height;
-    const half = effect.size! * scale / 2;
+    const half = effect.size! * scale * (effect.appearance === "expression" ? .5 : .75);
     checkBounds({ x: x - half / width, y: y - (half + 9 * scale) / height,
       width: 2 * half / width, height: (2 * half + 22 * scale) / height }, effect.kind);
   };
@@ -283,8 +321,16 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
   requireValue(raw.continuation === undefined || typeof raw.continuation === "boolean", "continuation must be a boolean.");
   const move = compileMove(raw.move, scene.startSeconds + at, fps);
   requireValue(mode !== "supporting" || !move, "Finish travel before settling into supporting mode.");
-  if (move?.steps) requireValue(move.position.x !== position.x && move.position.y === position.y,
-    "A walk requires horizontal travel on one ground plane.");
+  if (move?.steps) {
+    requireValue(move.position.x !== position.x && move.position.y === position.y,
+      "A walk requires horizontal travel on one ground plane.");
+    requireValue(!modularGesture || modularGesture.id === "G14" || (modularGesture.at ?? 0) >= move.duration,
+      "Finish the steps before the modular gesture begins.");
+  }
+  if (modularGesture || effect && effect.appearance !== "expression") {
+    requireValue((enter?.duration ?? 0) + (exit?.duration ?? 0) <= cueSeconds + 1e-9,
+      "Entrance and exit must fit within the appearance.");
+  }
   if (!move && raw.continuation !== true && effect) checkEffect(position, scale, effect.at);
   const accessories: MascotAccessory[] = [];
   const checkCameraAccessories = (camera: ReturnType<typeof sampleMascotCamera>, seconds: number) => {
@@ -302,7 +348,7 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     const targetRef = target && ground.unproject(target);
     const shoulderMidpoint = (registry.rig.arms.L.shoulder.x + registry.rig.arms.R.shoulder.x) / 2;
     const side = targetRef && targetRef.x < shoulderMidpoint ? "R" : "L";
-    accessories.push({ id, kind: "magnifier", anchor: { space: "hand", side: inspect ?? side },
+    accessories.push({ id, kind: "magnifier", anchor: { space: "hand", side: inspect ?? heldSide ?? side },
       size: inspect ? undefined : holdSize, inspect: inspect ? true : undefined, at: 0, duration: cueSeconds });
   } else if (accessoryName) {
     const size = (effectSizes[accessoryName] ?? 160) * scale;
@@ -315,14 +361,16 @@ function compileCue(raw: unknown, format: Format, scene: MascotScenePlan["scene"
     accessories.push({ id, kind: accessoryName, anchor: { space: "scene", position: center },
       size, at: 0, duration: cueSeconds, layer: accessoryName === "confetti" ? "behind" : "front" });
   }
+  const pointing = gesture === "point" || modularGesture?.id === "G05" || modularGesture?.id === "V01";
   return {
     id, from, durationInFrames, continuation: raw.continuation === true, enter, exit, move,
     mode: performanceMode, inspect, checkPlacement, checkEffect, checkCameraAccessories,
     emotion: preset.emotion,
-    interaction: held ? (target ? "hold-and-point" : "hold") : gesture === "point" ? "point" : accessoryName || effect ? "scene-effect" : "none",
+    interaction: held ? (pointing ? "hold-and-point" : "hold") : pointing ? "point" : accessoryName || effect ? "scene-effect" : "none",
     props: {
       placement, expression: preset.expression, intensity, idleIntensity: 0.18 * intensity,
       ...(acting && { acting }),
+      ...(modularGesture && { modularGesture }),
       gazeTarget, cues, accessories, appearance: { enter: enter ?? { duration: fade }, exit: exit ?? { duration: fade } },
     },
   };
@@ -394,7 +442,7 @@ export function chooseMascotFallback(cue: Omit<MascotPerformanceCue, "accessory"
   const candidate = cue.accessory === "book" ? mascotCapabilities.accessories.book.fallback as MascotPresetName : original.fallback;
   const preset = candidate === "explanation" && !cue.pointAt ? "observation" : candidate;
   const { pointAt, gestureAt: _gestureAt, gesture: _gesture, gestureDuration: _gestureDuration,
-    effect: _effect, inspect: _inspect, ...base } = cue;
+    effect: _effect, inspect: _inspect, modularGesture: _modularGesture, accessorySide: _accessorySide, ...base } = cue;
   return { ...base, preset, duration: cue.duration ?? original.seconds, accessory: null,
     ...(preset === "explanation" ? { pointAt } : {}) };
 }
@@ -465,6 +513,7 @@ export function validateMascotTrack(input: readonly unknown[], format: Format, c
       let activeMove: ActiveMove | undefined;
       if (cue.continuation) {
         requireValue(previous && previousEnd === cue.from, "continuation requires an adjacent cue.");
+        requireValue(!previous.props.modularGesture, "A modular gesture cannot be followed by a continuation.");
         requireValue(!cue.enter && !previous.exit && placement.orientation === previous.props.placement.orientation,
           "A continuation must keep orientation and leave entrance and exit to the appearance boundaries.");
         requireValue(Boolean(cue.mode) === Boolean(previous.mode), "Specify a mode on every cue in a directed run.");
