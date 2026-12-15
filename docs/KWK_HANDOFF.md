@@ -68,7 +68,7 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 
 | Workstream | State | Next |
 | --- | --- | --- |
-| **KWK-ENG** | KWK-15B.1 is on `feat/kwk-15b-mascot-v2`, based on `aa0f9d1`. The owner accepted the revised batches 01–06 and corrected rig. The opt-in pack now covers the complete register, including clapping, count four, thinking and hands on hips. KWK-11B.3C.3R1 remains the approved production reference. | Final owner visual approval of the V2 Master Showcase at episode display size. [Master and verification](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase) |
+| **KWK-ENG** | KWK-15B.2 is complete on `feat/kwk-15b-mascot-v2`. The owner visually approved the choreography demo on 15 December 2026 and requested more breathing room and a slightly slower, narration-driven cadence in episodes. The workflow uses the existing cue layer and the approved V2 pack. | Ready for manual commit and merge. Apply the [episode pacing guideline](PRODUCTION_PLAYBOOK.md#narration-aligned-choreography) in future production. [Approval and verification](VISUAL-ASSET-CATALOG.md#narration-aligned-choreography-demo-kwk-15b2) |
 | **KWK-EP** | EP04 Banking KYC is production complete and published per the owner. PR #9 merged at `aa0f9d1`. | Record the public watch URL and date when supplied. [EP04 closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) |
 | **Mascot provenance (KWK-10)** | V1.0 uses the approved R2 face. Historical formal G1–G4 and G6 records and public-use clearance remain open. | Record those decisions in their existing ledger when applicable. [Approval and provenance](#kwk-10f-approval-and-provenance) |
 | **Visual intelligence (KWK-09A)** | Design only; benchmark blocked. | Provider access, paid approval and cleared references, then run B01–B06/D1–D3. |
@@ -78,7 +78,7 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 
 - **KWK-15A** Opening Hook & Creative Direction is deferred until the next episode's content is final.
 - **KWK-15B.1** The v02 opt-in arm track covers G01–G14 and V01–V02. The master includes both sides for one-handed gestures, mirrored placement, combined expression and accessory performances, and an episode-size passage. [Architecture and coverage](ARCHITECTURE.md#modular-hand-and-arm-gestures--kwk-15b1) · [Review status](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase)
-- **KWK-15B.2** Further performance work is deferred. Use the visual decision on this pass before planning more complex interactions, gaze or scene placement.
+- **KWK-15B.2** Use the [required narration pass and utilization review](PRODUCTION_PLAYBOOK.md#narration-aligned-choreography) in future episodes. The demo uses existing art and the local Remotion track. Extend the library only for a concrete episode cue.
 - **Artwork tooling** The Cloudflare experiment remains archived with EP04. [Experiment record](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c3-superseded-cloudflare-experiment)
 
 ## Production retrospective
@@ -185,7 +185,7 @@ The implemented scaffold stays available. Proposed engine work stays deferred du
 ## Resume production
 
 1. For the next episode, check the current reviewed baseline, select KWK-EP and use Stage A to agree on the crux. Preserve the original recording and record its hash on intake. [Episode workflow and templates](PRODUCTION_PLAYBOOK.md#episode-production-workflow)
-2. Sketch the hook, narrative progression, defining moments and close. Obtain human approval of that rough flow before generating episode-specific artwork. Then map the narration, select reusable assets and follow the remaining stages at the level of detail the episode needs. [Rough flow template](PRODUCTION_PLAYBOOK.md#rough-narrative-flow-b)
+2. Sketch the hook, narrative progression, defining moments and close. Obtain human approval of that rough flow before generating episode-specific artwork. Then map the narration, plan and review the mascot choreography, select reusable assets and follow the remaining stages at the level of detail the episode needs. [Rough flow template](PRODUCTION_PLAYBOOK.md#rough-narrative-flow-b)
 3. During maintenance, retain approved masters, their verified archives, source inputs and the canonical mascot reel. Record confirmed publication metadata and public-use decisions in their owning records when available. [Episode registry](EPISODE_REGISTRY.md) · [Mascot approval and provenance](#kwk-10f-approval-and-provenance) · [Archival policy](PRODUCTION_PLAYBOOK.md#production-and-archival-policies)
 
 ## Parallel workstreams

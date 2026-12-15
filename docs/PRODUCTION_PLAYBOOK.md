@@ -10,12 +10,12 @@ Use this workflow for each Koffee with Kamala episode. The developer approves th
 | --- | --- |
 | **A · Narration and episode crux** | Understand the topic and audience. Identify the central message, intended emotional or intellectual takeaway and primary engagement objective. Listen to the supplied recording when available and obtain human alignment on the crux. |
 | **B · Rough creative flow** | Sketch the opening hook, storytelling concept, progression, two or three defining visual moments, conclusion and audience interaction. Identify the beats where the mascot earns a role. A few bullets are enough. **Mandatory pre-artwork gate:** obtain and record human approval of the rough flow before generating any episode-specific artwork. |
-| **C · Narration-aligned visual screenplay** | Map meaningful visual events to spoken cues. Develop the defining moments first and keep supporting beats compact. Use listening-approved boundaries for production and mark estimated phrase timings where still uncertain. Use the mascot where it advances the beat. [Listening and storyboard timing](#3-listening-approval-and-storyboard-timing) |
+| **C · Narration-aligned visual screenplay** | Map meaningful visual events to spoken cues. Develop the defining moments first and keep supporting beats compact. Use listening-approved boundaries for production and mark estimated phrase timings where still uncertain. Complete the required [mascot choreography pass](#narration-aligned-choreography) across the source narration. [Listening and storyboard timing](#3-listening-approval-and-storyboard-timing) |
 | **D · Artwork planning and approval** | Check the catalog and existing episode assets first. Specify only the gaps serving the approved flow, with the layers, aspect ratio, alpha, lighting, perspective and continuity each shot needs. Use asset-specific prompts and consistent visual references. Before integration, check dimensions, quality, artifacts, watermarks, provenance, public-use status and animation suitability. Record the human artwork decision. [Asset catalog](VISUAL-ASSET-CATALOG.md#choose-assets-for-a-new-episode) · [Artwork intake and provenance](#7-artwork-production-and-provenance) |
-| **E · Asset-based storyboard** | Block representative compositions with the approved artwork. Check scale, spatial relationships, foreground/background separation, prop placement and contact, text readability, hierarchy, safe areas, occlusion, unintended overlaps and continuity. Get human review before expensive animation work. |
+| **E · Asset-based storyboard** | Block representative compositions with the approved artwork. Check scale, spatial relationships, foreground/background separation, prop placement and contact, text readability, hierarchy, safe areas, occlusion, unintended overlaps and continuity. Review the choreography plan and utilization with the storyboard and record the human decision before full animation. |
 | **F · Animated pilot** | For a new or complex visual concept, preview the opening hook (about 10–30 seconds) and one defining or complex scene (about 10–15 seconds). Start with established capabilities. A simple episode using established compositions can use a lightweight preview instead of separate pilots. Resolve the human decision on the central concept before full production. |
 | **G · Full production** | Implement the approved screenplay in Remotion, React and TypeScript with existing shared components. Add capabilities when a specific episode beat requires them. Preserve the original narration and official branding. Review meaningful scene groups and seam excerpts as work progresses. [Build and preview](#4-build-and-preview-the-composition) |
-| **H · Final QA and closure** | Verify the encoded master and record the human approval and SHA-256. Reconcile active cue documentation with the final edit, retain approvals and essential assets, and verify archives before cleaning disposable artifacts. Update the episode registry, production manifests and handoff. Record publication independently. [QA](#5-qa-and-approval) · [Delivery](#6-delivery-and-publishing-preparation) |
+| **H · Final QA and closure** | Check rendered mascot timing, visibility, variety and limitations before final rendering. Verify the encoded master and record the human approval and SHA-256. Reconcile active cue documentation with the final edit, retain approvals and essential assets, and verify archives before cleaning disposable artifacts. Update the episode registry, production manifests and handoff. Record publication independently. [QA](#5-qa-and-approval) · [Delivery](#6-delivery-and-publishing-preparation) |
 
 ### Reusable production templates
 
@@ -39,6 +39,8 @@ Copy the relevant fields into the episode's existing guide, storyboard and artwo
 | Scene or subscene and narration anchor | Narrative purpose, visual event and emotional tone | Environment, characters, props and artwork IDs | Composition, camera, character performance, motion and transition | Visual acceptance criteria |
 | --- | --- | --- | --- | --- |
 | Cue ID, spoken phrase or time range and timing confidence | What the viewer understands or feels | Link reusable assets or list gaps | Include focal point and movement as applicable | Describe what the reviewer should be able to see or read |
+
+Link the choreography JSON and utilization report beside this table. Use the [narration-aligned choreography template](#narration-aligned-choreography) for performance direction, deliberate absence, technical checks and storyboard approval.
 
 #### Artwork requirements and approval (D)
 
@@ -222,6 +224,34 @@ Start with the human-approved KWK-11B.3C.3R1 baseline. Use Rich Mode for a masco
 3. **Expression and animation (KWK-10D, G3/G4).** Parameterized expressions, blink, look, gestures, idle, entrance/exit; deterministic frame tests; 540p and 1080p readability.
 4. **Cinematic demos (KWK-10E, G5).** Review the three landscape shots and portrait technical preview at the [catalog paths](VISUAL-ASSET-CATALOG.md#cinematic-integration-kwk-10e). Check raised shoulders on dark backgrounds, gaze and pointing through both filter cues, magnifier contact, foreground overlap, and safe-area spacing in both formats. Record the reviewer, date and decision before production integration. The [G5 decision](KWK_HANDOFF.md#mascot-kwk-ch-001) defers the handheld book and retains the artwork for standalone scenes.
 5. **Production integration and handoff (KWK-10F, G6).** The shared cue layer and both rehearsal formats are ready for human G6 review. Use the [approval and provenance checklist](KWK_HANDOFF.md#kwk-10f-approval-and-provenance) before authorizing production or release.
+
+### Narration-aligned choreography
+
+After transcription, segment and listen to the whole narration. Review hooks, questions, emotional changes, problems and solutions, explanations, facts, discoveries, recommendations, warnings, lists, jokes, appreciation, celebrations, transitions and the close. Start with the [capability reference](MASCOT_CAPABILITY_REFERENCE.md#production-capability-reference) and choose a job for the silent co-host. Consider different combinations before choosing a pose. A glance or short lean may carry a beat. Reserve full gestures and effects for moments that benefit from them, and mark quiet rest or deliberate absence where the story needs the screen.
+
+The owner approved the compact pacing of the KWK-15B.2 review demo. Give actual episodes a slightly slower, narration-driven cadence. Let the audience see a gesture form, hold its peak long enough to register the expression and hand shape, give props and artifacts time to read, and release naturally. Listen while viewing at episode size and account for the audience following the narration and primary artwork at the same time. Leave breathing room between expressive performances. If a short cue can support only one clear action, choose it and let the other ideas go. Set the timing cue by cue, without a global duration target or pressure to increase utilization.
+
+Use the listening export's `scenes` and the semantic cue export's `subScenes`. The latter supplies `sceneId`, `cueId`, `startMs`, `endMs` and the narrated `phrase`, all on the recording clock. Keep timing in those files. In the episode's choreography JSON, use `schemaVersion: 1` and one `beats` row per semantic cue. Refine segmentation where the narration has distinct beats with enough time for each chosen performance. Copy the [example plan](../src/mascot/choreography-demo.plan.json) and review these fields.
+
+| Plan field | Direction to record |
+| --- | --- |
+| `cueId`, optional `shotId` | Link the semantic subscene and, when different, the storyboard shot. |
+| `decision`, `purpose` | Choose `perform`, `rest` or `absent` and say what the audience gains. |
+| `performance` | For perform/rest use a unique runtime cue with scene-local `at`, `duration`, ground `position`, `scale` and `preset`. Set facial `acting`, either a legacy `gesture` or `modularGesture`, optional `accessory` or `effect`, and any `move`. Set appearance `enter` and `exit` and align the gesture hold and effect onset to the spoken phrase. |
+| `protectedAreas`, `notes` | Reserve critical art and captions. Record gesture direction, grip/contact or overlap constraints, estimated phrase timings, reasons for longer holds, and unresolved or missed opportunities as applicable. |
+| `proposedArtifact` | Describe the story need, the existing alternatives considered, and the smallest reusable addition worth reviewing. |
+| `status`, `evidence` | A performance begins `planned`. Once wired, record `implemented` with a source or Studio reference. After viewing, use `visually-verified` with the rendered file and viewed range. Record the human approval of the storyboard and render separately. |
+
+Run the same validator before storyboard approval and before final rendering. Omit `--markdown` for machine-readable JSON. Use `--capabilities` to export the planning vocabulary.
+
+```powershell
+npm run mascot:qa -- --capabilities
+npm run mascot:qa -- --choreography path/to/mascot-plan.json path/to/cue-scenes.json path/to/cue-subscenes.json landscape 30 --markdown
+```
+
+Review scene coverage, repeated combinations, extended holds, missed opportunities, effects density and cue peaks alongside the storyboard. Record reviewer, date, plan revision and accepted limitations. Implement the approved performers using the validated plans on the narration clock inside the composition. Inspect an actual excerpt at delivery viewing size. Listen for the gesture's peak against the words. Check formation, peak hold, prop and artifact visibility, and release while the primary artwork and captions are on screen. Check adjacent beats for repetitive reactions and long static holds. Capture findings in the plan and storyboard and rerun QA. There is no usage quota.
+
+For an artifact, first choose existing artwork and time its onset, hold and exit. Set its size and anchor to reinforce the beat and check it against the face, hands and protected areas across motion. Keep bursts sparse and use the background layer where it preserves focus. For a concrete gap propose a procedural SVG or CSS overlay keyed to frames, with a local clock, normalized or body-relative anchor, size envelope, layer, compatibility notes and review frames. Use generated art only for a documented need that existing and procedural assets cannot meet. Register the implementation and review at episode size before reuse. [Available art and limitations](MASCOT_CAPABILITY_REFERENCE.md#production-capability-reference)
 
 ### From narration to a mascot cue
 

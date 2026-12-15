@@ -1,4 +1,19 @@
-# KWK Mascot V1.0 — Complete Cinematic Capability Showcase
+# KWK mascot capability reference
+
+## Production capability reference
+
+Run `npm run mascot:qa -- --capabilities` for the [machine-readable reference](../src/mascot/mascot-capabilities.ts). It includes all 15 approved facial performances and story contexts, the six legacy expression presets, the registered body gestures, all 16 V2 gestures and variants, nine props and artifacts, presets, motion, placement and recorded approval limits. Use it with the [choreography workflow](PRODUCTION_PLAYBOOK.md#narration-aligned-choreography).
+
+| Intent | Combinations to audition |
+| --- | --- |
+| Welcome, question and thought | Warm Vanakkam, a confused shrug with question, or thinking with G11 and thought dots. |
+| Investigate and reveal | Rest or point with an opposite-hand magnifier, use a raised point toward the bulb, or let a curious lean precede a brief sparkle. |
+| Explain, recommend or warn | Point toward artwork, present an open palm, count in distinct cue windows, endorse with thumbs-up, or pair concern with thumbs-down. |
+| Thank, celebrate or close | Heart pose with a floating heart, clap with background confetti, a satisfied nod, or a brief wave. |
+
+One-handed V2 gestures can use either free hand. Check reference side before mirroring. G03, G08, G09, G12, G13 and V02 use both hands. G05 and V01 follow authored directions. Time the face, gesture hold and effect peak independently and leave room for release. Short front-facing travel, body leans, bounce, peek and entry/exit are available. Body turns and advanced hand–prop manipulation remain deferred. The book is scene artwork. The magnifier uses a resting grip or a dedicated cinematic live-lens cue. The cinematic heart is a single floating graphic. The thought treatment is a three-dot bubble. The library already includes sparkles and an exclamation mark. [Runtime matrix](ARCHITECTURE.md#modular-hand-and-arm-gestures--kwk-15b1)
+
+## KWK Mascot V1.0 cinematic showcase
 
 Studio ID `KWK-Mascot-V1-MasterShowcase` · 1920 × 1080 · 30 fps · 00:01:37:15 · silent
 
@@ -279,4 +294,4 @@ The v02 mascot supports G01–G14 and V01–V02 through the direct, opt-in `modu
 
 The silent master demonstrates paired heart and clap contact, thinking with an upward glance, hands on hips with amusement, shrug with a question mark, and pointing with the established opposite-hand magnifier and aperture. The final section uses EP04's .59 supporting placement scale. Each gesture window shows the movement into and out of the hold. Neutral rest shows the canonical idle pose. [Master video, contact sheet and timestamp index](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase)
 
-The owner accepted minor cuff seams, brass highlight differences, stylized finger counts and mild deformation at normal episode size. Fixed authored directions, one modular window per appearance and hand reservation by accessories define the current runtime. Narration-aligned modular choreography, arbitrary target tracking on the modular track, continuous finger articulation, new prop grips, bilateral prop handling and scene-aware hand placement remain deferred. Final visual approval of the V2 master is pending.
+The owner accepted minor cuff seams, brass highlight differences, stylized finger counts and mild deformation at normal episode size. Fixed authored directions, one modular window per appearance and hand reservation by accessories define the current runtime. The owner approved the V2 master in the KWK-15B.2 brief. Arbitrary target tracking on the modular track, continuous finger articulation and complex grip changes remain deferred. Use the narration-aligned choreography plan for new episode direction.

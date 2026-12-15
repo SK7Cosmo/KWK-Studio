@@ -522,7 +522,7 @@ npm run render -- KWK-Mascot-GestureShowcase renders/kwk15b1/rig-refinement/KWK-
 
 #### Mascot V2 Master Showcase
 
-**Final owner visual approval pending · 15 December 2026.** The `KWK-Mascot-V2MasterShowcase` Studio composition reuses the gesture review scene and adds 44 labeled beats at 1920 × 1080, 30 fps, and 2:34 total. The ending uses the EP04 supporting scale of .59 for clap, thinking, hips and pointing with the magnifier. Side labels refer to unmirrored placement. Mirrored samples reflect the complete character. [MP4](../renders/kwk15b1/master/KWK-Mascot-V2MasterShowcase.mp4) · [Consolidated gesture contact sheet](../renders/kwk15b1/master/gesture-contact-sheet.jpg) · [Timestamp index](../renders/kwk15b1/master/timestamp-index.md)
+**Owner visually approved in the KWK-15B.2 brief · 15 December 2026.** The `KWK-Mascot-V2MasterShowcase` Studio composition reuses the gesture review scene and adds 44 labeled beats at 1920 × 1080, 30 fps, and 2:34 total. The ending uses the EP04 supporting scale of .59 for clap, thinking, hips and pointing with the magnifier. Side labels refer to unmirrored placement. Mirrored samples reflect the complete character. [MP4](../renders/kwk15b1/master/KWK-Mascot-V2MasterShowcase.mp4) · [Consolidated gesture contact sheet](../renders/kwk15b1/master/gesture-contact-sheet.jpg) · [Timestamp index](../renders/kwk15b1/master/timestamp-index.md)
 
 **Final artwork provenance.** The owner supplied `KWK-Hand-Poses-Master.zip` in the Mascot Artwork Pack. Its SHA-256 is `1a83fc458da329e146030b559fc56ac652e0bfffaf43fb720c7f08c99d56a2a4`. The eight runtime files are byte-identical to `final-additions/plates/`. The provisional draft, source plates, assembled clap reference and historical material are retained in the owner archive. Registration was measured on the native transparent crops. The runtime continues to use the calibrated G03 and batches 02–06 files. [Final plates](../public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/final-additions/) · [Canonical registration](../src/mascot/mascot-hand-pose-pack.ts)
 
@@ -542,6 +542,24 @@ The owner accepts minor wrist seams, metallic-lighting differences, stylized ana
 npm run render -- KWK-Mascot-V2MasterShowcase renders/kwk15b1/master/KWK-Mascot-V2MasterShowcase.mp4 --muted
 node scripts/mascot-master-index.mjs --v2-gestures
 ```
+
+### Narration-aligned choreography demo (KWK-15B.2)
+
+Studio ID `KWK-Mascot-ChoreographyDemo` takes no props. The silent Full HD composition uses the approved v02 cinematic pack and V2 hands against synthetic narration cards about a coffee filter. It shows nine brief performances through a welcome, a question, a discovery, an explanation, a recommendation, appreciation, celebration and farewell, with two story-only pauses. The [scene and semantic cue clock](../src/mascot/choreography-demo.narration.json) and [choreography plan](../src/mascot/choreography-demo.plan.json) drive the [demo composition](../src/mascot/MascotChoreographyDemo.tsx).
+
+The production cue layer accepts `modularGesture` and `accessorySide` for a resting grip. Timed mascot-relative `effect` also supports the existing bulb, heart and background confetti. The demo chooses the cinematic `cream` confetti backdrop for contrast with its pale stage. [Supported capabilities](MASCOT_CAPABILITY_REFERENCE.md#production-capability-reference) · [Plan and validation contract](ARCHITECTURE.md#narration-aligned-choreography-planning--kwk-15b2)
+
+[Local MP4](../renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4) · [Utilization report](../renders/kwk15b2/utilization.md) · [JSON report](../renders/kwk15b2/utilization.json) · [Performance stills](../renders/kwk15b2/contact-sheet.jpg) · [Motion samples](../renders/kwk15b2/motion-samples.jpg)
+
+```powershell
+npm run render -- KWK-Mascot-ChoreographyDemo renders/kwk15b2/KWK-Mascot-ChoreographyDemo.mp4 --muted
+```
+
+**Owner visually approved · 15 December 2026.** The owner accepted the compact demo pacing and requested a slightly slower, narration-driven cadence in episodes so viewers can follow the narration and artwork while registering the mascot's performance. [Episode pacing guideline](PRODUCTION_PLAYBOOK.md#narration-aligned-choreography)
+
+**Verification.** Typecheck, 162 tests, choreography QA and the Git whitespace check passed. All 81 existing Studio registrations retained their IDs, dimensions, frame rates and durations. Ten sampled canonical performance and G03 review frames matched the approved V2 baseline pixel for pixel. The silent demo was reviewed at episode scale with sampled entry, contact, release and travel frames. [Regression suite](../renders/kwk15b2/tests-verified.log) · [Studio comparison](../renders/kwk15b2/studio-compatibility.log) · [Legacy frame comparison](../renders/kwk15b2/legacy-frame-comparison.json) · [Media probe](../renders/kwk15b2/probe.json) · [Approved MP4 SHA-256](../renders/kwk15b2/sha256.txt)
+
+If the bundled encoder exits early on Windows, render the PNG sequence with `--sequence` and encode it locally at the composition FPS. The review run uses this fallback. [Frame render log](../renders/kwk15b2/final-render.log) · [Local encoder log](../renders/kwk15b2/final-encode.log)
 
 ### Canonical redesign (KWK-10H)
 

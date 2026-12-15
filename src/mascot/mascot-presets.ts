@@ -5,6 +5,13 @@ import type { MascotExpressionName, MascotGestureName } from "./mascot-animation
 
 export const mascotCapabilities = registry.production;
 
+/** Existing artwork, timed and staged relative to the mascot on new choreography cues. */
+export const choreographyArtifacts = {
+  heart: { anchor: { x: 852, y: 410 }, size: 175, layer: "front" },
+  bulb: { anchor: { x: 863, y: 395 }, size: 180, layer: "front" },
+  confetti: { anchor: { x: 512, y: 550 }, size: 520, layer: "behind" },
+} as const;
+
 type PerformancePreset = {
   expression: MascotExpressionName;
   emotion: MascotEmotion;

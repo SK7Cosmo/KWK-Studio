@@ -1,0 +1,103 @@
+{
+  "scenes": [
+    {
+      "id": "Gather",
+      "startSeconds": 0,
+      "endSeconds": 8.6
+    },
+    {
+      "id": "Compare",
+      "startSeconds": 8.6,
+      "endSeconds": 17.1
+    },
+    {
+      "id": "Brew",
+      "startSeconds": 17.1,
+      "endSeconds": 24.7
+    },
+    {
+      "id": "Close",
+      "startSeconds": 24.7,
+      "endSeconds": 31.3
+    }
+  ],
+  "subScenes": [
+    {
+      "sceneId": "Gather",
+      "cueId": "welcome",
+      "startMs": 0,
+      "endMs": 3000,
+      "phrase": "Welcome. Let's make a small cup of filter coffee."
+    },
+    {
+      "sceneId": "Gather",
+      "cueId": "question",
+      "startMs": 3000,
+      "endMs": 5800,
+      "phrase": "Why do a few grounds slip into the cup?"
+    },
+    {
+      "sceneId": "Gather",
+      "cueId": "thinking",
+      "startMs": 5800,
+      "endMs": 8600,
+      "phrase": "Think about the holes in the filter."
+    },
+    {
+      "sceneId": "Compare",
+      "cueId": "detail",
+      "startMs": 8600,
+      "endMs": 10800,
+      "phrase": "Each hole is an opening, and every grain has a size."
+    },
+    {
+      "sceneId": "Compare",
+      "cueId": "discovery",
+      "startMs": 10800,
+      "endMs": 14100,
+      "phrase": "Aha! The finer grounds can pass through."
+    },
+    {
+      "sceneId": "Compare",
+      "cueId": "explanation",
+      "startMs": 14100,
+      "endMs": 17100,
+      "phrase": "These larger grains stay above the filter."
+    },
+    {
+      "sceneId": "Brew",
+      "cueId": "recommendation",
+      "startMs": 17100,
+      "endMs": 19900,
+      "phrase": "Try a slightly coarser grind for this filter."
+    },
+    {
+      "sceneId": "Brew",
+      "cueId": "appreciation",
+      "startMs": 19900,
+      "endMs": 22700,
+      "phrase": "Thank you for brewing along with me."
+    },
+    {
+      "sceneId": "Brew",
+      "cueId": "pour",
+      "startMs": 22700,
+      "endMs": 24700,
+      "phrase": "Here comes the first pour."
+    },
+    {
+      "sceneId": "Close",
+      "cueId": "celebration",
+      "startMs": 24700,
+      "endMs": 27500,
+      "phrase": "A lovely clear cup. We did it!"
+    },
+    {
+      "sceneId": "Close",
+      "cueId": "farewell",
+      "startMs": 27500,
+      "endMs": 31300,
+      "phrase": "See you for the next cup."
+    }
+  ]
+}
