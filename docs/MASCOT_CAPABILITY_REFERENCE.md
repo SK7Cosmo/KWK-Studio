@@ -272,3 +272,11 @@ KWK-11B.3C.3R1 is human-approved and closes dedicated mascot development. Apply 
 | `cinematicPolish` | On a v02 cinematic-v1 cue layer, opts into the 3C.3R1 Vanakkam transitions and discovery lighting. The performance review enables it by default. |
 
 [Technical review and local render command](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) · [Canonical review cues](../src/mascot/mascot-performance-review.ts)
+
+## Mascot V2 modular gestures · KWK-15B.1
+
+The v02 mascot supports G01–G14 and V01–V02 through the direct, opt-in `modularGesture` and `modularHandPack` props. One-hand poses select either side. Finger counting selects one through five. Position mirroring reflects the complete performance. The pack shares the corrected shoulder, elbow, wrist and hand-transfer implementation. Vanakkam and rest use their established paths. [Complete gesture matrix and prop contract](ARCHITECTURE.md#modular-hand-and-arm-gestures--kwk-15b1)
+
+The silent master demonstrates paired heart and clap contact, thinking with an upward glance, hands on hips with amusement, shrug with a question mark, and pointing with the established opposite-hand magnifier and aperture. The final section uses EP04's .59 supporting placement scale. Each gesture window shows the movement into and out of the hold. Neutral rest shows the canonical idle pose. [Master video, contact sheet and timestamp index](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase)
+
+The owner accepted minor cuff seams, brass highlight differences, stylized finger counts and mild deformation at normal episode size. Fixed authored directions, one modular window per appearance and hand reservation by accessories define the current runtime. Narration-aligned modular choreography, arbitrary target tracking on the modular track, continuous finger articulation, new prop grips, bilateral prop handling and scene-aware hand placement remain deferred. Final visual approval of the V2 master is pending.

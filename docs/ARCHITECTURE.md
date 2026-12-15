@@ -124,6 +124,59 @@ The scene owns [camera cues](../src/mascot/mascot-camera.ts). Transform the worl
 
 KWK-11B.3C.3R1 closes dedicated mascot development. Use the approved reel as the picture regression reference. Episodes own narration, blocking and cue timing. Extend the shared rig incrementally when a specific episode cue needs a capability the baseline cannot express, and review the smallest viable change against that cue and the reference. Preserve the approved identity and established defaults. [Approval and accepted limits](../src/episodes/003-mascot-intro/KWK-11B3C2-integration-report.md#kwk-11b3c3r1-final-cinematic-polish)
 
+### Modular hand and arm gestures · KWK-15B.1
+
+`KWKCh001Mascot` accepts an optional `modularGesture` and `modularHandPack` on design `v02`. The [gesture registry and sampler](../src/mascot/mascot-gestures.ts) define an elbow guide, a wrist target, a hand asset key and a clockwise angle in the 1024 px reference space. A definition can mirror the arm coordinates or supply an independent pose for each side. The shared solver uses the elbow guide to choose the bend direction and brings targets into the canonical arm's reach. [The hand plate renderer](../src/mascot/ModularHand.tsx) applies the solved wrist transform to independently authored RGBA plates. A [versioned pack](../src/mascot/mascot-hand-plates.ts) supplies one locally cropped asset per pose and side. The plate takes a uniform scale and registers at its measured cuff and axis. Missing plates leave the corresponding gesture at canonical rest. A paired gesture requires both plates.
+
+**Visual review status, 15 December 2026.** The owner accepted the revised batches 01–06 showcase, including the corrected shared rig. The opt-in [`handPosePack`](../src/mascot/mascot-hand-pose-pack.ts) combines those registrations with eight native RGBA plates from the master archive's `final-additions` directory. Final visual approval is pending for the consolidated V2 master. G13 samples the approved greeting clock. G14 uses the canonical rest plates.
+
+| ID | Gesture | Authored coverage |
+| --- | --- | --- |
+| G01 | Thumbs-up | Both sides |
+| G02 | Thumbs-down | Both sides |
+| G03 | Two-hand heart | Owner-approved Gemini v2 plates registered from index and thumb contacts |
+| G04 | Hand raise | Both sides using the shared palm |
+| G05 | Index finger pointing | Both sides |
+| G06 | Open palm | Both sides using the shared palm |
+| G07 | Waving | Both sides with periodic wrist rotation |
+| G08 | Shrug | Paired palms with a small lift |
+| G09 | Clapping | Paired profile plates with registered palm contact and repeated opening |
+| G10 | Finger counting | Dedicated plates for one through five on either side |
+| G11 | Hand on chin | Either side, with measured index tips and a lower-face hold |
+| G12 | Hands on hips | Paired palms angled toward the davara |
+| G13 | Vanakkam | Approved cinematic greeting and bow |
+| G14 | Neutral rest | Canonical rest plates |
+| V01 | Point upward | Both sides, reuses G05's hand shape |
+| V02 | Two open palms | Paired use of G06's hand shape |
+
+`at` defaults to 0 seconds, `duration` to 3.4 seconds and `hold` to 55% of the duration. Entry and release split the remaining time evenly. `intensity` ranges from 0 to 1 and scales motion and the Vanakkam bow. The fully extended hand positions stay fixed for deliberate contacts. Intensity 0 selects rest. `side` selects L or R in reference space for one-hand gestures and defaults to L. Placement mirroring reflects the entire rendered character, including hands and props. G10 accepts `count` from 1 to 5 and defaults to 1. Invalid IDs or parameter values fall back to rest.
+
+To add a gesture, select a pose key and author an elbow, wrist and angle in the registry. Use `mirrorArmPose` for symmetric arm endpoints or supply independent left and right poses. For a new hand shape, register the asset key and add the two cropped plates and their metadata to the pack. Validate both sides with `validArmPose`, add a review beat, and inspect entry, hold and release at full size. G05 and V01 use the same point plate and measured index tip with distinct authored wrist directions. G04, G06, G07, G08 and V02 share the palm pair. Count five uses its own plate pair. Modular pointing uses the authored wrist pose. Scene-targeted pointing remains available through the existing legacy `pointAt` path.
+
+The prop controls one gesture window per mascot appearance and owns the legacy gesture channel while present. Expressions, placement and effects still use the existing APIs. A held accessory reserves its hand for any overlapping modular window. A paired gesture falls back to rest when either hand is occupied. A compatible one-hand gesture leaves the opposite prop grip and finger occlusion active. Current cue schemas and presets retain their legacy paths. The v01 design uses its existing gesture API.
+
+The heart uses measured index tips and thumb pads. The clap uses the inward edges of the two palms. The rig translates paired wrists to register the landmarks and checks the planned opening range against the arm limits. The clap repeats its open and close phases within the shared cue envelope. Artwork with incompatible contact spacing requires revised plates. Both hands travel together on the same entrance and release clock. The approved heart's full-extension wrist and orientation come directly from its registered contacts. The relaxed hand follows the mesh's terminal edge with a short underlap at the join. The active hand retains its plate scale and authored cuff axis. The brief whole-plate dissolve keeps both silhouettes at size through the hand transfer.
+
+The [modular arm sampler](../src/mascot/mascot-modular-arm.ts) fixes the shoulder pivot inside the davara and draws the lip over the local shoulder cap. It solves wrist reach from canonical arm measurements and interpolates joint angles and bounded segment lengths through entry and release. The texture follows the rounded elbow by arc length. It rotates unit cross-section axes, applies the source profile's transverse projection and aligns the terminal tangent with the cuff. When a plate provides `cuffWidth`, the arm tapers toward the registered width and feathers a sampled cuff highlight into the underlying arm texture. Calibrate each pose's plate scale by its visible palm and finger silhouette against the resting hand, then check the cuff separately. Extended fingers and folded fists have different bounds. The cinematic greeting, accessory and resting paths use their established arm rendering.
+
+#### Owner artwork brief · KWK-CH-001 v02 Hand Poses v1
+
+**Approved acceptance criteria, 15 December 2026.** Four- and five-digit stylized hands are acceptable across otherwise satisfactory supplied artwork. Each pose must read clearly, keep anatomically coherent thumbs and curled fingers, and match the approved mascot's brass finish, proportions and cuffs. The owner approved the revised Gemini v2 G03 heart artwork. Count five uses a dedicated five-digit silhouette.
+
+Use the [approved KWK-10H reference](../public/branding/Mascot%20Reference.png), [v02 arm and relaxed hand plates](../public/shared/mascot/characters/KWK-CH-001/v02/) and the [approved cinematic review](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review). Keep the antique brushed brass, warm highlights, soft edge shadows and compact mascot proportions. Match the arm at the cuff with the key light coming from the same character-space direction. Supply viewer-left and viewer-right plates separately so the thumb anatomy and lighting agree. Reserve any mirroring for the scene's established whole-character orientation transform.
+
+| Priority | Asset | Owner-assisted generation or illustration specification |
+| --- | --- | --- |
+| Pilot | Heart pair | Make one assembled front-view reference of two separate hands. Curl each index through the knuckles to form the upper lobes. Meet index fingertips at the top notch and thumb pads at the bottom point. Tuck the remaining fingers naturally behind each palm with credible thickness. Deliver isolated L/R plates from the same setup and mark both contact points. Keep the outer palms hand-shaped and let the negative space between the fingers and thumbs form the heart. |
+| Pilot | Index point | Show one extended index with a relaxed joint curve, a braced thumb and naturally folded remaining fingers. Choose a front three-quarter view that reads when the rig aims both outward and upward. Deliver L/R plates with a clean cuff and mark the index tip. |
+| Pilot | Magnifier grip | Use the existing magnifier handle as a scale and orientation reference. Wrap the fingers around the shaft with the thumb opposing them. Provide L/R beauty plates, an aligned transparent foreground finger pass for each and one assembled contact reference showing where the handle meets the fingers. Mark the grip center and direction. The runtime will preserve the existing grip and optical path until a replacement passes review. |
+| Next | Palm and count | Supply open palm L/R and keep the count silhouettes in a consistent plane. Each count needs the correct number of raised digits and physically plausible curled fingers. The palm pair also serves wave, presentation, hand raise and shrug. |
+| Next | Thumb, profile, thinking and hips | Supply thumbs-up/down, profile clap, thinking and hips as L/R plates. Record palm contact for the clap. Show the thinking hand resting at the lower face edge. Give each profile a cuff and thumb placement consistent with its handedness and viewpoint. |
+
+Generate or draw isolated wrists and hands in the same camera, scale and lighting. Deliver straight-alpha RGBA PNGs, one tightly cropped plate per side and pose, preferably at 2× reference scale, with padded transparent edges and a short visible wrist cuff. The two approved rest hands are about 86–92 reference pixels tall. Start the active cuff at about 24–30 reference pixels across to match the tapered arm mesh, then verify the seam separately for each side. Preserve the original paired or gripped references for comparisons. Keep each crop clean of background, prop pixels, watermarks and baked arm shadows. Record source and owner approval in the pack's provenance. Place approved derivatives under `public/shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1/`. For each image record the path, width, height, wrist pivot in image pixels, cuff-to-hand direction vector and uniform reference-space scale. Measure any required landmarks on the final cropped PNG. Heart pairs carry `indexTip` and `thumbPad`, clap carries `palm`, and proposed gripping carries `grip` plus a handle axis and co-registered finger pass. The last two grip fields are intake requirements for a future runtime extension.
+
+Review the pilot in a native-size still, in close-up and through motion in both orientations. Check finger articulation and count, matching brass highlights across the seam, cuff attachment at the widest elbow bend, hand-to-hand contact through entry and release, and handle occlusion before changing the grip. The later grip extension can apply one wrist transform to a base hand plate, prop and foreground fingers, with the existing cinematic aperture following the grip. Existing Vanakkam, the current magnifier grip and published scenes stay on their approved paths. More complex hand–prop choreography and scene-aware positioning remain deferred to KWK-15B.2. [Review status and commands](VISUAL-ASSET-CATALOG.md#modular-gesture-review-kwk-15b1)
+
 ### Rendering and component architecture
 
 The approved target is **hybrid 2.5D, vector-first and deterministic**:

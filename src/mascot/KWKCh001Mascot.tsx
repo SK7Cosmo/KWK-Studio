@@ -6,6 +6,10 @@ import { MascotRedesignFace, RedesignPlate, redesignAsset } from "./MascotRedesi
 import { DEFAULT_MASCOT_DESIGN, DEFAULT_MASCOT_FACE_FINISH, legacyFacePose, redesign, redesignArmRows, redesignRig, type MascotDesign } from "./mascot-redesign";
 import { MascotAccessoryView } from "./MascotAccessoryView";
 import { MascotVanakkam } from "./MascotVanakkam";
+import { ModularHand } from "./ModularHand";
+import { sampleModularGesture, type ActiveArm, type ModularGesture } from "./mascot-gestures";
+import { registerContactArms, resolveHandPlates, type HandPlate, type ModularHandPack } from "./mascot-hand-plates";
+import { blendCuffProfile, modularArmSource, sampleCuffProfile, sampleModularArm } from "./mascot-modular-arm";
 import { CinematicGreeting, CinematicMagnifier } from "./MascotCinematicArtwork";
 import { bulbEmission, greetingArmTurn, greetingHandAngle, greetingPalmTransfer, greetingRestHandTurn, greetingWeights, greetingWrist, inspectionAngles, inspectionReach,
   magnifierAngle, reachRows, reachingSection } from "./mascot-cinematic";
@@ -78,6 +82,10 @@ export type KWKCh001MascotProps = MascotPerformanceApi & {
   /** Cues and accessories use seconds relative to the appearance start. */
   cues?: readonly MascotSceneCue[];
   accessories?: readonly MascotAccessory[];
+  /** Opt-in v02 arm track on the appearance-local clock. */
+  modularGesture?: ModularGesture;
+  /** Registered v02 plates for modular gestures. Missing poses use canonical rest. */
+  modularHandPack?: ModularHandPack;
   /** Normalized composition coordinates. */
   gazeTarget?: Vec2;
   pointAt?: Vec2;
@@ -164,6 +172,7 @@ const armRows = {
 function drawArmTriangle(
   context: CanvasRenderingContext2D, texture: CanvasImageSource,
   [a, b, c]: [Vec2, Vec2, Vec2], [p, q, r]: [Vec2, Vec2, Vec2],
+  overlap = 1.25,
 ) {
   const sx = b.x - a.x;
   const sy = c.y - a.y;
@@ -186,7 +195,7 @@ function drawArmTriangle(
     const after = normal(point, vertices[(i + 1) % 3]);
     // Expand perpendicular to the shared edges. Radial expansion leaves seams
     // on long, thin triangles even when their vertices appear to overlap.
-    const miter = 1.25 / Math.max(0.23, 1 + before.x * after.x + before.y * after.y);
+    const miter = overlap / Math.max(0.23, 1 + before.x * after.x + before.y * after.y);
     context.lineTo(point.x + (before.x + after.x) * miter, point.y + (before.y + after.y) * miter);
   }
   context.closePath();
@@ -200,9 +209,9 @@ const armAngles = (side: "L" | "R", state: MascotFrameState) => side === "L"
   ? { shoulder: state.shoulderL, elbow: state.elbowL, wrist: state.wristL }
   : { shoulder: state.shoulderR, elbow: state.elbowR, wrist: state.wristR };
 
-function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, polish, optics }: {
+function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, polish, optics, active, plate, preserveContact }: {
   side: "L" | "R"; state: MascotFrameState; accessories: readonly MascotAccessory[]; seconds: number; redesigned: boolean;
-  cinematic: boolean; polish: boolean; optics?: ReactNode;
+  cinematic: boolean; polish: boolean; optics?: ReactNode; active?: ActiveArm; plate?: HandPlate; preserveContact?: boolean;
 }) {
   const rig = (redesigned ? redesign.arms : registry.rig.arms)[side];
   const grips = redesigned ? redesign.grips : handGrips;
@@ -215,6 +224,8 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
   const armTexture = useRef<HTMLCanvasElement | null>(null);
   const releaseHand = useRef<HTMLCanvasElement | null>(null);
   const fingerTexture = useRef<HTMLCanvasElement | null>(null);
+  const cuffImage = useRef<{ src: string; image: HTMLImageElement } | null>(null);
+  const cuffProfile = useRef<{ plate: HandPlate; texture: ReturnType<typeof sampleCuffProfile> } | null>(null);
   const armId = `CC01-RECON-ARM-${side}-01`;
   const handId = `CC01-RECON-HAND-${side}-01`;
   const rest = armAngles(side, state);
@@ -239,6 +250,13 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
     : redesigned && (state.gesture === "think" || state.gesture === "ponder")
     ? `ellipse(60px 17px at ${rig.shoulder.x}px ${rig.shoulder.y - 6}px)`
     : `circle(82px at ${rig.shoulder.x}px ${rig.shoulder.y}px)`;
+  const modular = active && plate && (() => {
+    const source = modularArmSource(side, reachRows[side].at(-1)![0]);
+    const restWrist = deform(source);
+    const grip = deform(grips[side].contact);
+    const restAngle = Math.atan2(grip.x - restWrist.x, restWrist.y - grip.y) * 180 / Math.PI;
+    return sampleModularArm(side, active, plate, deform, restAngle, preserveContact);
+  })();
 
   const draw = () => {
     const context = canvas.current?.getContext("2d");
@@ -261,13 +279,14 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
     context.clearRect(0, 0, CANVAS, CANVAS);
     fingerContext?.clearRect(0, 0, CANVAS, CANVAS);
     const restWrist = deform(rig.wrist);
-    const drawRest = (raster: CanvasRenderingContext2D, handOnly: boolean, transform = deform) => {
+    const drawRest = (raster: CanvasRenderingContext2D, handOnly: boolean, transform = deform, limbOnly = false) => {
       const rows = (redesigned ? redesignArmRows : armRows)[side];
-      const source = handOnly ? hand.current! : texture.current!;
+      const source = handOnly ? hand.current! : limbOnly ? arm.current! : texture.current!;
+      const overlap = limbOnly ? .8 : undefined;
       for (let i = 1; i < rows.length; i += 1) {
         const [y0, left0, right0] = rows[i - 1];
         const [y1, left1, right1] = rows[i];
-        const slices = Math.ceil((y1 - y0) / 7);
+        const slices = Math.ceil((y1 - y0) / (limbOnly ? 4 : 7));
         for (let slice = 0; slice < slices; slice += 1) {
           const point = (x0: number, x1: number, row: number) => ({
             x: x0 + (x1 - x0) * row / slices,
@@ -279,8 +298,8 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
           const d = point(right0, right1, slice + 1);
           if (handOnly && !polish && c.y < reachRows[side].at(-1)![0]) continue;
           const [p, q, r, s] = [a, b, c, d].map(transform);
-          drawArmTriangle(raster, source, [a, b, c], [p, q, r]);
-          drawArmTriangle(raster, source, [d, c, b], [s, r, q]);
+          drawArmTriangle(raster, source, [a, b, c], [p, q, r], overlap);
+          drawArmTriangle(raster, source, [d, c, b], [s, r, q], overlap);
           if ((!polish || !handOnly) && fingerContext && fingerTexture.current && y1 >= rig.hand.y) {
             drawArmTriangle(fingerContext, fingerTexture.current, [a, b, c], [p, q, r]);
             drawArmTriangle(fingerContext, fingerTexture.current, [d, c, b], [s, r, q]);
@@ -288,6 +307,41 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
         }
       }
     };
+    if (modular && plate) {
+      const { restWrist, restTurn, restAnchor, handAngle, palmMix, cuffWidth, section, last } = modular;
+      const anchor = section(last).center;
+      const sections = new Map<number, ReturnType<typeof section>>();
+      drawRest(context, false, (point) => {
+        const row = sections.get(point.y) ?? section(point.y);
+        sections.set(point.y, row);
+        const across = (point.x - modularArmSource(side, point.y).x) * row.width;
+        return { x: row.center.x + row.across.x * across, y: row.center.y + row.across.y * across };
+      }, true);
+      const loadedCuff = cuffImage.current;
+      if (plate.cuffWidth && loadedCuff?.src === plate.src) {
+        if (cuffProfile.current?.plate !== plate) {
+          cuffProfile.current = { plate, texture: sampleCuffProfile(loadedCuff.image, plate) };
+        }
+        blendCuffProfile(context, anchor, handAngle, cuffWidth, cuffProfile.current.texture, palmMix);
+      }
+      if (palmMix < 1) {
+        if (!releaseHand.current) {
+          releaseHand.current = document.createElement("canvas");
+          releaseHand.current.width = releaseHand.current.height = CANVAS;
+        }
+        const scratch = releaseHand.current.getContext("2d")!;
+        scratch.clearRect(0, 0, CANVAS, CANVAS);
+        drawRest(scratch, true, (point) => {
+          const turned = rotateAround(deform(point), restWrist, restTurn);
+          return { x: turned.x + restAnchor.x - restWrist.x, y: turned.y + restAnchor.y - restWrist.y };
+        });
+        context.save();
+        context.globalAlpha = 1 - palmMix;
+        context.drawImage(releaseHand.current, 0, 0);
+        context.restore();
+      }
+      return;
+    }
     // Keep the ordinary rig and finger-occlusion path for all other actions.
     if (turn <= 0) {
       drawRest(context, false);
@@ -398,7 +452,10 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
       opacity: redesigned && !cinematic ? 1 - smoothstep(0, .16, state.greeting) : undefined }}>
       {heldProps("behind")}
       <canvas ref={canvas} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />
-      {socketOcclusion > 0 && (redesigned
+      {modular && <RedesignPlate name="davara-front" style={{
+        zIndex: 0, clipPath: `ellipse(25px 26px at ${rig.shoulder.x}px ${rig.shoulder.y - 9}px)`,
+      }} />}
+      {!modular && socketOcclusion > 0 && (redesigned
         ? <RedesignPlate name="davara-front" style={{
           zIndex: 0, opacity: socketOcclusion,
           clipPath: socketMask,
@@ -410,6 +467,12 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
       {heldProps(undefined)}
       {needsFingers && <canvas ref={fingers} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />}
       {heldProps("front")}
+      {modular && plate && modular.palmMix > 0 && <ModularHand plate={plate} anchor={modular.section(modular.last).center}
+        angle={modular.handAngle} opacity={modular.palmMix} onLoad={(image) => {
+          cuffImage.current = { src: plate.src, image };
+          cuffProfile.current = null;
+          draw();
+        }} />}
       <Img src={redesigned ? redesignAsset(`arm-${suffix}`) : assetUrl(armId)} style={{ display: "none" }} onLoad={(event) => { arm.current = event.currentTarget; draw(); }} />
       <Img src={redesigned ? redesignAsset(`hand-${suffix}`) : assetUrl(handId)} style={{ display: "none" }} onLoad={(event) => { hand.current = event.currentTarget; draw(); }} />
     </div>
@@ -783,6 +846,8 @@ export function KWKCh001Mascot({
   appearance,
   cues,
   accessories = [],
+  modularGesture,
+  modularHandPack,
   gazeTarget,
   pointAt,
   lighting,
@@ -832,6 +897,9 @@ export function KWKCh001Mascot({
   } : apiProps.gaze;
   const point = choreography ? choreography.point : pointAt;
   const gesture = choreography?.gesture ?? apiProps.gesture ?? (wave !== undefined && wave > 0 ? "wave" : "none");
+  const modular = redesigned && modularGesture ? sampleModularGesture(modularGesture, seconds, accessories) : undefined;
+  const handPlates = resolveHandPlates(modular, modularHandPack);
+  const modularArms = registerContactArms(modular, handPlates);
   const api: MascotPerformanceApi = {
     ...apiProps,
     gesture: gesture === "vanakkam" && !redesigned ? "none" : gesture,
@@ -845,6 +913,13 @@ export function KWKCh001Mascot({
     idleIntensity: apiProps.idleIntensity ?? (choreography ? idle ?? 0.18 : undefined),
     timing: { ...apiProps.timing, speed: choreography?.speed ?? apiProps.timing?.speed },
   };
+  if (modular) {
+    api.gesture = modular.vanakkamTime === undefined ? "none" : "vanakkam";
+    api.gestureDuration = 1;
+    api.gestureTime = (modular.vanakkamTime ?? 0) / (api.timing?.speed || 1);
+    api.gestureStrength = modular.intensity ?? 0;
+    api.timing = { ...api.timing, speed: api.timing?.speed || 1, anticipation: 0 };
+  }
   const state = resolvePerformance(appearanceState.localFrame, fps, api, {
     rig: redesigned ? redesignRig : RIG, durationInFrames: appearance?.duration === undefined ? durationInFrames - frame + appearanceState.localFrame : Math.round(appearance.duration * fps),
   });
@@ -980,8 +1055,10 @@ export function KWKCh001Mascot({
             </>}
             {leg("L")}
             {leg("R")}
-            <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds} cinematic={cinematic} polish={polish} optics={optics} />
-            <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds} cinematic={cinematic} polish={polish} optics={optics} />
+            <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds}
+              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.L} plate={handPlates.L} preserveContact={!!modular?.contact} />
+            <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds}
+              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.R} plate={handPlates.R} preserveContact={!!modular?.contact} />
             {redesigned && state.greeting > 0 && <>
               {cinematic ? <CinematicGreeting close={state.greeting} polish={polish} wrists={{
                 L: deformArmPoint(redesignRig.armL.wrist, redesignRig.armL, armAngles("L", state)),

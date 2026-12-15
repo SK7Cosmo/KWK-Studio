@@ -68,19 +68,18 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 
 | Workstream | State | Next |
 | --- | --- | --- |
-| **KWK-ENG** | The dedicated mascot cycle is complete. KWK-11B.3C.3R1 is the approved production baseline. | Maintain the canonical reference. Take up future mascot changes through specific episode needs. [Reproduction and archive](VISUAL-ASSET-CATALOG.md#kwk-11b3c3-continuous-performance-review) |
-| **KWK-EP** | EP04 Banking KYC uses the verified KWK-14C.2 Gemini master on `codex/kwk-ep/004-banking-kyc`, based on `434b913`. | Final owner approval of the branded master. [EP04 closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) |
+| **KWK-ENG** | KWK-15B.1 is on `feat/kwk-15b-mascot-v2`, based on `aa0f9d1`. The owner accepted the revised batches 01–06 and corrected rig. The opt-in pack now covers the complete register, including clapping, count four, thinking and hands on hips. KWK-11B.3C.3R1 remains the approved production reference. | Final owner visual approval of the V2 Master Showcase at episode display size. [Master and verification](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase) |
+| **KWK-EP** | EP04 Banking KYC is production complete and published per the owner. PR #9 merged at `aa0f9d1`. | Record the public watch URL and date when supplied. [EP04 closure](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) |
 | **Mascot provenance (KWK-10)** | V1.0 uses the approved R2 face. Historical formal G1–G4 and G6 records and public-use clearance remain open. | Record those decisions in their existing ledger when applicable. [Approval and provenance](#kwk-10f-approval-and-provenance) |
 | **Visual intelligence (KWK-09A)** | Design only; benchmark blocked. | Provider access, paid approval and cleared references, then run B01–B06/D1–D3. |
 | **Publication** | User publishes manually. Episode 01 watch URL/date still unverified; Episode 02 publication metadata may be pending. | Record confirmed URLs and dates in the registry. |
 
 ## Post-EP04 roadmap
 
-These sessions are deferred and implementation has not begun.
-
-- **KWK-15A** Human-controlled Cloudflare artwork generation pipeline.
-- **KWK-15B** Reusable mascot hand gestures and modular rigging.
-- **KWK-15C** Hook-first storytelling, visual direction and narration-aligned mascot choreography.
+- **KWK-15A** Opening Hook & Creative Direction is deferred until the next episode's content is final.
+- **KWK-15B.1** The v02 opt-in arm track covers G01–G14 and V01–V02. The master includes both sides for one-handed gestures, mirrored placement, combined expression and accessory performances, and an episode-size passage. [Architecture and coverage](ARCHITECTURE.md#modular-hand-and-arm-gestures--kwk-15b1) · [Review status](VISUAL-ASSET-CATALOG.md#mascot-v2-master-showcase)
+- **KWK-15B.2** Further performance work is deferred. Use the visual decision on this pass before planning more complex interactions, gaze or scene placement.
+- **Artwork tooling** The Cloudflare experiment remains archived with EP04. [Experiment record](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c3-superseded-cloudflare-experiment)
 
 ## Production retrospective
 

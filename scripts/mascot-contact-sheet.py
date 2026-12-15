@@ -9,9 +9,28 @@ from PIL import Image, ImageDraw, ImageOps
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
 parser.add_argument("stills", type=Path, nargs="+")
-parser.add_argument("--full-size-rows", action="store_true",
-                    help="Stack already labeled rows without resampling.")
+full_size = parser.add_mutually_exclusive_group()
+full_size.add_argument("--full-size-rows", action="store_true",
+                       help="Stack already labeled rows without resampling.")
+full_size.add_argument("--full-size-grid", type=int, metavar="COLUMNS",
+                       help="Arrange equally sized, already labeled stills without resampling.")
 args = parser.parse_args()
+
+if args.full_size_grid is not None:
+    columns = args.full_size_grid
+    if columns < 1:
+        parser.error("--full-size-grid needs at least one column")
+    with Image.open(args.stills[0]) as first:
+        width, height = first.size
+    sheet = Image.new("RGB", (columns * width, ceil(len(args.stills) / columns) * height), "#eceae5")
+    for index, path in enumerate(args.stills):
+        with Image.open(path) as still:
+            if still.size != (width, height):
+                parser.error(f"{path} must have the same dimensions as {args.stills[0]}")
+            sheet.paste(still.convert("RGB"), (index % columns * width, index // columns * height))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(args.output)
+    raise SystemExit(0)
 
 if args.full_size_rows:
     rows = []
