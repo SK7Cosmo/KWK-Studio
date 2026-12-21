@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { choreographyArtifacts } from "./mascot-presets";
-import { handPosePack } from "./mascot-hand-pose-pack";
+import { refinedHandPosePack } from "./mascot-hand-pose-pack";
 import { KWKCh001Mascot } from "./KWKCh001Mascot";
 import { sampleMascotRun, validateMascotPlan, validateMascotTrack, type MascotScenePlan } from "./mascot-production";
 import type { MascotDesign } from "./mascot-redesign";
@@ -44,7 +44,7 @@ function TrackPerformance({ run, ...appearance }: LayerAppearance & { run: Run }
   const frame = useCurrentFrame();
   const format = useVideoConfig();
   const props = sampleMascotRun(run, frame, format);
-  return <KWKCh001Mascot {...props} {...appearance} modularHandPack={props.modularGesture ? handPosePack : undefined} />;
+  return <KWKCh001Mascot {...props} {...appearance} modularHandPack={props.modularGesture ? refinedHandPosePack : undefined} />;
 }
 
 function MascotTrack({ plans, startSeconds, ...appearance }: LayerAppearance & {

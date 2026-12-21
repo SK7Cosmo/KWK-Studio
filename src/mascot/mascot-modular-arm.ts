@@ -39,7 +39,7 @@ export function modularArmSource(side: ArmSide, row: number): Vec2 {
 
 /** Solve the gesture around the socket, then travel between poses in joint space. */
 export function sampleModularArm(side: ArmSide, { pose, weight }: ActiveArm, plate: HandPlate,
-  deform: (point: Vec2) => Vec2, restHandAngle: number, preserveContact = false) {
+  deform: (point: Vec2) => Vec2, restHandAngle: number, preserveContact = false, refined = false) {
   const profile = armProfile[side];
   const { root } = profile;
   const first = root.y;
@@ -78,7 +78,7 @@ export function sampleModularArm(side: ArmSide, { pose, weight }: ActiveArm, pla
   const handAngle = lowerAngle + lerp(restFlex, angleDelta(targetLowerAngle, targetHandAngle), weight);
   const palmMix = smoothstep(.43, .57, weight);
   const cuffWidth = plate.cuffWidth ? plate.cuffWidth * plate.scale : profile.cuff;
-  const curve = modularArmSection(root, elbow, wrist, handAngle, smoothstep(.15, .55, weight));
+  const curve = modularArmSection(root, elbow, wrist, handAngle, smoothstep(.15, .55, weight), refined);
   const warp = smoothstep(0, .24, weight);
   const section = (y: number) => {
     const source = modularArmSource(side, y);
@@ -90,14 +90,16 @@ export function sampleModularArm(side: ArmSide, { pose, weight }: ActiveArm, pla
     const center = between(rest, offset(target.center, handDirection(upperAngle), Math.min(0, y - first)), warp);
     const restAxis = direction(rest, deform({ x: source.x + 1, y }));
     const turn = angleDelta(heading(restAxis), heading(target.normal)) * warp;
-    const width = lerp(1, cuffWidth / profile.cuff,
-      palmMix * smoothstep(last - 34, last, y));
+    const fullness = refined ? armFullness(t) : 1;
+    const width = lerp(fullness, cuffWidth / profile.cuff,
+      palmMix * smoothstep(last - (refined ? 53 : 34), last, y));
     // The rest plate is cut on horizontal rows; measure across the arm so
     // diagonals don't become thicker when those rows turn toward the tangent.
-    const sourceAxis = direction(modularArmSource(side, Math.min(last - 1, y - 3)),
-      modularArmSource(side, Math.min(last, y + 3)));
+    const sampleRadius = refined ? 11 : 3;
+    const sourceAxis = direction(modularArmSource(side, Math.min(last - 1, y - sampleRadius)),
+      modularArmSource(side, Math.min(last, y + sampleRadius)));
     return { center, across: rotateAround(restAxis, { x: 0, y: 0 }, turn),
-      width: width * lerp(1, Math.max(.72, sourceAxis.y), warp * (1 - smoothstep(last - 18, last, y))) };
+      width: width * lerp(1, Math.max(refined ? .84 : .72, sourceAxis.y), warp * (1 - smoothstep(last - 18, last, y))) };
   };
   const cuff = section(last);
   const restAcross = direction(restWrist, deform({ x: sourceWrist.x + 1, y: last }));
@@ -111,18 +113,21 @@ export function sampleModularArm(side: ArmSide, { pose, weight }: ActiveArm, pla
 }
 
 /** Round the elbow and distribute the source texture by travel along the curve. */
-export function modularArmSection(start: Vec2, elbow: Vec2, wrist: Vec2, handAngle: number, cuffMix: number) {
+export function modularArmSection(start: Vec2, elbow: Vec2, wrist: Vec2, handAngle: number, cuffMix: number,
+  refined = false) {
   const upper = distance(start, elbow);
   const lower = distance(elbow, wrist);
   const bend = Math.abs(angleDelta(heading(direction(start, elbow)), heading(direction(elbow, wrist))));
-  const trim = Math.min(upper, lower) * lerp(.23, .45, smoothstep(35, 112, bend));
+  const trim = Math.min(upper, lower) * (refined
+    ? lerp(.32, .48, smoothstep(35, 112, bend))
+    : lerp(.23, .45, smoothstep(35, 112, bend)));
   const entry = between(elbow, start, trim / (upper || 1));
   const exit = between(elbow, wrist, trim / (lower || 1));
   const forearm = direction(elbow, wrist);
   const forearmAngle = Math.atan2(forearm.x, -forearm.y) * 180 / Math.PI;
   const turn = ((handAngle - forearmAngle + 540) % 360) - 180;
   const endAxis = handDirection(forearmAngle + turn * cuffMix);
-  const handle = Math.min(16, (lower - trim) / 3);
+  const handle = refined ? Math.min(26, (lower - trim) * .46) : Math.min(16, (lower - trim) / 3);
   const forearmControl = offset(exit, forearm, handle);
   const cuffControl = offset(wrist, endAxis, -handle);
   const steps = 24;
@@ -157,6 +162,11 @@ export function modularArmSection(start: Vec2, elbow: Vec2, wrist: Vec2, handAng
     return { center: between(a.center, b.center, weight),
       normal: normal(direction({ x: 0, y: 0 }, between(axes[next - 1], axes[next], weight))) };
   };
+}
+
+/** Additional brass volume at the socket and mid-arm, tapering to the cuff. */
+export function armFullness(t: number) {
+  return 1 + lerp(.42, .24, smoothstep(0, .55, t)) * (1 - smoothstep(.57, 1, t));
 }
 
 const profileStops = 9;

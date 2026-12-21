@@ -4,7 +4,7 @@ import { KWKCh001Mascot } from "./KWKCh001Mascot";
 import { gestureBeatSeconds, gestureCloseupBeats, gestureHeartBeats, gestureMasterBeats, gesturePortraitBeats,
   gestureShowcaseBeats, gestureTimecode } from "./mascot-gesture-review";
 import { g03HandPack } from "./mascot-heart-pack";
-import { handPosePack } from "./mascot-hand-pose-pack";
+import { refinedHandPosePack } from "./mascot-hand-pose-pack";
 import { sampleModularGesture } from "./mascot-gestures";
 import { registerContactArms, resolveHandPlates, type ModularHandPack } from "./mascot-hand-plates";
 
@@ -12,7 +12,7 @@ const closeupFocus = [
   { x: .50, y: .61 }, { x: .50, y: .63 }, { x: .24, y: .51 },
 ] as const;
 
-export function MascotGestureReview({ view = "showcase", handPack = view === "heart" ? g03HandPack : handPosePack }: {
+export function MascotGestureReview({ view = "showcase", handPack = view === "heart" ? g03HandPack : refinedHandPosePack }: {
   view?: "master" | "showcase" | "portrait" | "closeups" | "heart"; handPack?: ModularHandPack;
 }) {
   const { fps, width, height } = useVideoConfig();

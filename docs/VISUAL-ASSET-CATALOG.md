@@ -561,6 +561,12 @@ npm run render -- KWK-Mascot-ChoreographyDemo renders/kwk15b2/KWK-Mascot-Choreog
 
 If the bundled encoder exits early on Windows, render the PNG sequence with `--sequence` and encode it locally at the composition FPS. The review run uses this fallback. [Frame render log](../renders/kwk15b2/final-render.log) · [Local encoder log](../renders/kwk15b2/final-encode.log)
 
+### V2 mascot visual remediation (owner review pending)
+
+The existing V2 gesture review and modular production cue path select the derived `refinedHandPosePack` from [mascot-hand-pose-pack.ts](../src/mascot/mascot-hand-pose-pack.ts). Its `finish: "refined"` selects the fuller shoulder/arm profile, rounded wrist transition, softened shoulder occlusion and calibrated passive magnifier attachment. The original `handPosePack` remains available for reproduction of the owner-approved V2 picture. The independently registered G03 review and legacy episode cue paths retain their original finish.
+
+The same approved PNG artwork supplies both pack choices. Some active open-palm plates have five visible digits, including the shared V02 palm pair. The hand pack retains the original silhouettes and the measured paired contacts. [Visual review and before/after paths](../src/mascot/MASCOT_VISUAL_REVIEW.md) · [Implementation and validation](../src/mascot/MASCOT_REMEDIATION.md).
+
 ### Canonical redesign (KWK-10H)
 
 The developer selected [Mascot Reference.png](../public/branding/Mascot%20Reference.png) as the canonical visual reference on 9 December 2026. The source file and its provenance are retained. The [v02 asset manifest](../public/shared/mascot/characters/KWK-CH-001/v02/manifest.json) records 16 isolated RGBA plates and their placement and extraction evidence. The source floor, shadow, background and off-character watermark are outside the production layer masks. The runtime supplies steam and contact shadow.

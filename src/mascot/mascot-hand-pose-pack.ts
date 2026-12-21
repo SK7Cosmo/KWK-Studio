@@ -1,4 +1,4 @@
-import type { HandPlate, ModularHandPack } from "./mascot-hand-plates.ts";
+import { HAND_PLATE_RADIUS, type HandPlate, type ModularHandPack } from "./mascot-hand-plates.ts";
 import { g03HandPack } from "./mascot-heart-pack.ts";
 
 const directory = "shared/mascot/characters/KWK-CH-001/v02/hand-poses-v1";
@@ -73,3 +73,18 @@ export const handPosePack = {
     },
   },
 } satisfies ModularHandPack;
+
+// Keep the owner-approved registrations available for historical reproduction.
+// The review finish increases the whole silhouette, including its landmarks,
+// within the existing hand frame. It does not stretch digits independently.
+function fullerPlate(plate: HandPlate): HandPlate {
+  const radius = Math.hypot(Math.max(plate.wrist.x, plate.width - plate.wrist.x),
+    Math.max(plate.wrist.y, plate.height - plate.wrist.y));
+  return { ...plate, scale: Math.min(plate.scale * 1.09, HAND_PLATE_RADIUS / radius) };
+}
+
+export const refinedHandPosePack: ModularHandPack = {
+  ...handPosePack, finish: "refined",
+  poses: Object.fromEntries(Object.entries(handPosePack.poses).map(([name, pair]) =>
+    [name, { L: fullerPlate(pair.L), R: fullerPlate(pair.R) }])),
+};

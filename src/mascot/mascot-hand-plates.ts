@@ -20,6 +20,8 @@ export type HandPlate = {
 export type ModularHandPack = {
   version: 1;
   design: "v02";
+  /** Select the shared fuller arm finish with calibrated larger palms. */
+  finish?: "refined";
   poses: Partial<Record<HandPoseName, Partial<Record<ArmSide, HandPlate>>>>;
 };
 

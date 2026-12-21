@@ -9,7 +9,7 @@ import { MascotVanakkam } from "./MascotVanakkam";
 import { ModularHand } from "./ModularHand";
 import { sampleModularGesture, type ActiveArm, type ModularGesture } from "./mascot-gestures";
 import { registerContactArms, resolveHandPlates, type HandPlate, type ModularHandPack } from "./mascot-hand-plates";
-import { blendCuffProfile, modularArmSource, sampleCuffProfile, sampleModularArm } from "./mascot-modular-arm";
+import { armFullness, blendCuffProfile, modularArmSource, sampleCuffProfile, sampleModularArm } from "./mascot-modular-arm";
 import { CinematicGreeting, CinematicMagnifier } from "./MascotCinematicArtwork";
 import { bulbEmission, greetingArmTurn, greetingHandAngle, greetingPalmTransfer, greetingRestHandTurn, greetingWeights, greetingWrist, inspectionAngles, inspectionReach,
   magnifierAngle, reachRows, reachingSection } from "./mascot-cinematic";
@@ -209,9 +209,10 @@ const armAngles = (side: "L" | "R", state: MascotFrameState) => side === "L"
   ? { shoulder: state.shoulderL, elbow: state.elbowL, wrist: state.wristL }
   : { shoulder: state.shoulderR, elbow: state.elbowR, wrist: state.wristR };
 
-function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, polish, optics, active, plate, preserveContact }: {
+function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, polish, optics, active, plate, preserveContact, refined }: {
   side: "L" | "R"; state: MascotFrameState; accessories: readonly MascotAccessory[]; seconds: number; redesigned: boolean;
   cinematic: boolean; polish: boolean; optics?: ReactNode; active?: ActiveArm; plate?: HandPlate; preserveContact?: boolean;
+  refined?: boolean;
 }) {
   const rig = (redesigned ? redesign.arms : registry.rig.arms)[side];
   const grips = redesigned ? redesign.grips : handGrips;
@@ -238,6 +239,13 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
   const sign = side === "L" ? 1 : -1;
   const angles = inspectionAngles(side, inspection, rest);
   const deform = (point: Vec2) => deformArmPoint(point, rig, angles);
+  const armEnd = reachRows[side].at(-1)![0];
+  const restDeform = (point: Vec2) => {
+    if (!refined || point.y >= armEnd) return deform(point);
+    const center = modularArmSource(side, point.y);
+    const fullness = armFullness(clamp((point.y - 573) / (armEnd - 573), 0, 1));
+    return deform({ ...point, x: center.x + (point.x - center.x) * fullness });
+  };
   const close = cinematic ? state.greeting : 0;
   const turn = greetingArmTurn(close, polish);
   const handMix = greetingWeights(close, polish).hands;
@@ -255,7 +263,7 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
     const restWrist = deform(source);
     const grip = deform(grips[side].contact);
     const restAngle = Math.atan2(grip.x - restWrist.x, restWrist.y - grip.y) * 180 / Math.PI;
-    return sampleModularArm(side, active, plate, deform, restAngle, preserveContact);
+    return sampleModularArm(side, active, plate, deform, restAngle, preserveContact, refined);
   })();
 
   const draw = () => {
@@ -279,7 +287,7 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
     context.clearRect(0, 0, CANVAS, CANVAS);
     fingerContext?.clearRect(0, 0, CANVAS, CANVAS);
     const restWrist = deform(rig.wrist);
-    const drawRest = (raster: CanvasRenderingContext2D, handOnly: boolean, transform = deform, limbOnly = false) => {
+    const drawRest = (raster: CanvasRenderingContext2D, handOnly: boolean, transform = restDeform, limbOnly = false) => {
       const rows = (redesigned ? redesignArmRows : armRows)[side];
       const source = handOnly ? hand.current! : limbOnly ? arm.current! : texture.current!;
       const overlap = limbOnly ? .8 : undefined;
@@ -371,10 +379,10 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
       const section = ([y, center, width]: number[]) => {
         const t = (y - first) / (last - first);
         const { center: point, normal } = reachingSection(side, close, t, shoulder, restWrist, polish);
-        const half = lerp(width / 2, 15.5, smoothstep(.79, 1, t));
+        const half = lerp(width / 2, 15.5, smoothstep(.79, 1, t)) * (refined ? armFullness(t) : 1);
         return [-1, 1].map((direction) => {
           const source = { x: center + direction * width / 2, y };
-          const restPoint = deform(source);
+          const restPoint = restDeform(source);
           return { source, target: {
             x: lerp(restPoint.x, point.x + normal.x * half * direction, turn),
             y: lerp(restPoint.y, point.y + normal.y * half * direction, turn),
@@ -436,11 +444,18 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
 
   const heldProps = (layer: MascotAccessory["layer"]) => held.map((accessory) => {
     if (accessory.anchor.space !== "hand" || accessory.layer !== layer) return null;
-    const grip = resolveHandGrip(side, rig, angles, accessory.anchor.offset, grips);
+    // The resting V2 hand has a curved thumb and tucked fingers. Register
+    // through the middle of that opening so the handle reaches into the palm.
+    const gripOffset = refined && accessory.kind === "magnifier" && !accessory.inspect
+      ? { x: (accessory.anchor.offset?.x ?? 0) + sign * 6, y: (accessory.anchor.offset?.y ?? 0) + 18 }
+      : accessory.anchor.offset;
+    const grip = resolveHandGrip(side, rig, angles, gripOffset, grips);
     if (cinematic && accessory.kind === "magnifier") {
       const visible = sampleAccessory(accessory, seconds)!;
+      const angle = magnifierAngle(side, grip.angle, inspection) -
+        (refined && !accessory.inspect ? sign * 30 : 0);
       return <CinematicMagnifier key={accessory.id} grip={grip.position}
-        angle={magnifierAngle(side, grip.angle, inspection)}
+        angle={angle}
         size={(accessory.size ?? 296) * visible.scale} opacity={visible.opacity} optics={optics} />;
     }
     return <MascotAccessoryView key={accessory.id} accessory={accessory} seconds={seconds}
@@ -452,8 +467,11 @@ function ArmRig({ side, state, accessories, seconds, redesigned, cinematic, poli
       opacity: redesigned && !cinematic ? 1 - smoothstep(0, .16, state.greeting) : undefined }}>
       {heldProps("behind")}
       <canvas ref={canvas} width={CANVAS} height={CANVAS} style={{ position: "absolute", inset: 0 }} />
-      {modular && <RedesignPlate name="davara-front" style={{
-        zIndex: 0, clipPath: `ellipse(25px 26px at ${rig.shoulder.x}px ${rig.shoulder.y - 9}px)`,
+      {(modular || refined && turn <= 0) && <RedesignPlate name="davara-front" style={{
+        zIndex: 0,
+        ...(refined
+          ? { maskImage: `radial-gradient(ellipse 40px 34px at ${rig.shoulder.x}px ${rig.shoulder.y - 2}px, black 48%, transparent 100%)` }
+          : { clipPath: `ellipse(25px 26px at ${rig.shoulder.x}px ${rig.shoulder.y - 9}px)` }),
       }} />}
       {!modular && socketOcclusion > 0 && (redesigned
         ? <RedesignPlate name="davara-front" style={{
@@ -1056,17 +1074,21 @@ export function KWKCh001Mascot({
             {leg("L")}
             {leg("R")}
             <ArmRig redesigned={redesigned} side="L" state={state} accessories={accessories} seconds={seconds}
-              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.L} plate={handPlates.L} preserveContact={!!modular?.contact} />
+              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.L} plate={handPlates.L} preserveContact={!!modular?.contact}
+              refined={redesigned && modularHandPack?.finish === "refined"} />
             <ArmRig redesigned={redesigned} side="R" state={state} accessories={accessories} seconds={seconds}
-              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.R} plate={handPlates.R} preserveContact={!!modular?.contact} />
+              cinematic={cinematic} polish={polish} optics={optics} active={modularArms?.R} plate={handPlates.R} preserveContact={!!modular?.contact}
+              refined={redesigned && modularHandPack?.finish === "refined"} />
             {redesigned && state.greeting > 0 && <>
               {cinematic ? <CinematicGreeting close={state.greeting} polish={polish} wrists={{
                 L: deformArmPoint(redesignRig.armL.wrist, redesignRig.armL, armAngles("L", state)),
                 R: deformArmPoint(redesignRig.armR.wrist, redesignRig.armR, armAngles("R", state)),
               }} /> : <MascotVanakkam close={state.greeting} uid={uid} />}
               <RedesignPlate name="davara-front" style={{ zIndex: 82, opacity: polish ? smoothstep(.035, .38, state.greeting) : undefined,
-                clipPath: cinematic ? 'path("M 255 540 H 350 V 618 H 255 Z M 675 540 H 770 V 618 H 675 Z")'
-                  : 'path("M 278 540 H 350 V 593 H 278 Z M 675 540 H 745 V 593 H 675 Z")' }} />
+                ...(modularHandPack?.finish === "refined" && cinematic
+                  ? { maskImage: "radial-gradient(ellipse 48px 45px at 320px 567px, black 55%, transparent 100%), radial-gradient(ellipse 48px 45px at 705px 567px, black 55%, transparent 100%)" }
+                  : { clipPath: cinematic ? 'path("M 255 540 H 350 V 618 H 255 Z M 675 540 H 770 V 618 H 675 Z")'
+                    : 'path("M 278 540 H 350 V 593 H 278 Z M 675 540 H 745 V 593 H 675 Z")' }) }} />
             </>}
             {emission > 0 && <RedesignPlate name="tumbler" style={{ zIndex: 76, opacity: emission * (polish ? .48 : .34),
               filter: polish ? "sepia(1) saturate(2.5) brightness(1.44)" : "sepia(1) saturate(2.3) brightness(1.42)",
