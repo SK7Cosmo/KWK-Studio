@@ -173,6 +173,44 @@ Studio ID `KWK-EP04-BankingKYC` is the branded Full HD production composition. [
 
 KWK-14C.4 restores the original A06 gallery and A13 tabletop framing. The Gemini source marks are preserved. The selected deliverable is the existing branded KWK-14C.2 encode. [Production master and verification](../src/episodes/004-banking-kyc/EPISODE.md#kwk-14c4-production-closure) · [Superseded Cloudflare experiment](../src/episodes/004-banking-kyc/artwork/ARTWORK-PRODUCTION-MANIFEST.md#kwk-14c3-cloudflare-artwork-replacement)
 
+### Everyday AI artwork intake (EP05)
+
+EP05 has 31 owner-supplied cinematic PNG plates in `public/episodes/005-everyday-ai/artwork/` for its six domestic AI scenarios. [Intake manifest](../src/episodes/005-everyday-ai/artwork/intake-manifest.json) records paths, dimensions and hashes. The [artwork coverage and provenance record](../src/episodes/005-everyday-ai/artwork/ARTWORK-PRODUCTION-MANIFEST.md) links the two source batches and documents final-version lineage questions. [Proposed scene and mascot staging](../src/episodes/005-everyday-ai/STORYBOARD.md) reuses existing phone, branding, animation and mascot capabilities where appropriate. Planning only. No Studio ID or render command is registered for EP05 yet.
+
+### Everyday AI production pilot (EP05-02)
+
+[Episode visual kit](../src/episodes/005-everyday-ai/EverydayAI.tsx) and [AI demonstration layouts](../src/episodes/005-everyday-ai/AIDemonstration.tsx) reuse A01–A31, local Tamil fonts, official branding and canonical mascot V2. Studio IDs: KWK-EP05-Pilot, KWK-EP05-D01 through KWK-EP05-D06 (default props id and sample=true), KWK-EP05-D03-Narrated, KWK-EP05-D06-Narrated, and KWK-EP05-Pointing (the source-clock S04b mascot performance). The narrated samples use original audio for fraction and birthday phrase cues. [Canonical timeline](../src/episodes/005-everyday-ai/timeline.ts) and [scene manifest](../src/episodes/005-everyday-ai/scene-manifest.json) own timing.
+
+Example local render: `npm run render -- KWK-EP05-Pilot renders/ep05-02/KWK-EP05-Pilot.mp4`. For a layout review replace the ID with the corresponding sample ID and choose its output MP4. Full HD / 30 FPS. No live service or new artwork required. [Pilot review gate](../src/episodes/005-everyday-ai/EPISODE.md#kwk-ep05-02--production-pilot-and-owner-visual-review).
+### Everyday AI pilot revision V2
+
+The episode-local [cinematic revisions](../src/episodes/005-everyday-ai/PilotVisualsV2.tsx) use original A01–A31 and the canonical v02 mascot. [Reusable demonstration shell, prompt interaction and audio](../src/episodes/005-everyday-ai/PilotDemoV2.tsx) support whole-word Tamil entry, processing, confirmation and result exploration. The interaction timing and typing cue marks are defined in [timeline.ts](../src/episodes/005-everyday-ai/timeline.ts). D01 V2 adds recipe option cards, a selected result and staged recipe instructions. The four approved WAVs are in `public/episodes/005-everyday-ai/audio-v2/`, with source hashes and gain recorded in the [episode guide](../src/episodes/005-everyday-ai/EPISODE.md#kwk-ep05-pilot-revision-v2). The V1 IDs and all five other demonstration layouts remain available.
+
+Studio IDs `KWK-EP05-D01-V2` (24-second demonstration) and `KWK-EP05-Pilot-V2` (branded pilot), Full HD / 30 FPS. `EverydayAIPilot` defaults to revision 1, and the V2 composition uses `{"revision":2}`. `DemoShell` accepts a title and children. `PromptInteraction` accepts prompt lines, elapsed time, typing end, submitted/processing state, and optional input artwork. `DemoAudio` accepts interaction timing with duration, typing cue marks, submission and answer times, and optional episode audio music filename. Mount it inside a narration-free sequence.
+
+```powershell
+npm run render -- KWK-EP05-D01-V2 renders/ep05-v2/KWK-EP05-AI-Demo-Preview-V2.mp4
+npm run render -- KWK-EP05-Pilot-V2 renders/ep05-v2/KWK-EP05-Pilot-Review-V2.mp4
+```
+
+### EP05 story-driven choreography review
+
+Studio IDs `KWK-EP05-Pilot-Choreography` (6,594 frames) and `KWK-EP05-ChoreographyReview` (21,726 frames), Full HD / 30 FPS, opt in with `revision: 3` and the latter with `full: true`. The [story plan](../src/episodes/005-everyday-ai/mascot-plan.json) and [choreography staging](../src/episodes/005-everyday-ai/PilotVisualsV2.tsx) preserve the source-clock spans and existing demonstration layouts. Previous pilot IDs use the [baseline plan](../src/episodes/005-everyday-ai/mascot-plan-pilot-baseline.json). The new review adds protected picture margins and approved V2 gestures, timed cinematic artifacts, and independent `knowledge-book.png` artwork. A full-length review composition supplies provisional existing downstream scenes for cue inspection. [Choreography direction, hold audit and still validation](../src/episodes/005-everyday-ai/STORYBOARD.md#story-driven-mascot-v2-choreography-review).
+
+```powershell
+npm exec -- remotion still src/index.ts KWK-EP05-ChoreographyReview renders/ep05-choreography/S10e-example.png --frame=21477 --scale=0.5
+```
+
+### EP05 visual storytelling rework
+
+The owner-approved [visual rework plan](../src/episodes/005-everyday-ai/VISUAL_REWORK_PLAN.md) is implemented in the episode-owned [story picture system](../src/episodes/005-everyday-ai/StoryVisuals.tsx), wired through [PilotVisualsV2](../src/episodes/005-everyday-ai/PilotVisualsV2.tsx). `Stage` accepts an artwork ID plus a named plate motion (`push`, `pull`, `left`, `right`, `rise`, `settle`, `still`), a shade side and an optional grade; `CrossPlate`, `PlateTimeline` and `CyclePlate` own motivated in-shot transitions; `Caption`, `Chip`, `Panel`, `CountValue` and `Meter` are the shared information surfaces. Scene entries are selected by shot ID through `storyScene(id)`.
+
+No Studio ID changes. `KWK-EP05-ChoreographyReview` remains the 21,726-frame Full HD / 30 FPS full review (opt in with `{"revision":3,"full":true}`); `KWK-EP05-Pilot-Choreography` keeps its 6,594-frame pilot cut. The source clock, narration, demonstration content and mascot plan are unchanged. S04-S10 use the new scenes; S01-S03 keep the reviewed V2 picture. Full-length review render:
+
+```powershell
+npm run render -- KWK-EP05-ChoreographyReview renders/ep05-rework/KWK-EP05-VisualRework.mp4
+```
+
 ## KWK Topic Artwork Pack V1
 
 The [manifest](../public/shared/artwork/topics/v1/manifest.json) records six approved topic illustrations, their ChatGPT Image Generation provenance, palette, source hashes, paths and proportional display windows. The PNGs are original bytes. [TopicArtwork](../src/illustrations/TopicArtwork.tsx) accepts `asset`, `width` and `height` in pixels. Select the asset by ID in `topicArtworkPack.assets`; use its Tamil name in a separate `lang="ta"` element. The component limits scaling to native resolution.

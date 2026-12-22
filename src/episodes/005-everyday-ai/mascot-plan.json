@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "cueId": "S01a",
+      "shotId": "S01a",
+      "purpose": "Warm G13 Vanakkam on the open counter side during the greeting; hold and release before montage.",
+      "notes": "Source-clock estimate. Morning jade. Slow push then three short cuts, title நம்ம வீட்டிலும் AI! as spoken.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s01a",
+        "at": 1.0,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G13",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "person-title",
+          "x": 0,
+          "y": 0,
+          "width": 0.55,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S01a-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S01b",
+      "shotId": "S01b",
+      "purpose": "Absent — human stories lead.",
+      "notes": "Source-clock estimate. Match tabletop geometry, shift from green to sky blue. No text.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S01c",
+      "shotId": "S01c",
+      "purpose": "Month-end salary puzzle: briefly think beside the complete ledger photograph; exit before the phone cut.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s01c",
+        "at": 19.33,
+        "duration": 4.3,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G11",
+          "at": 0.5,
+          "duration": 3.3,
+          "hold": 1.9,
+          "intensity": 0.68,
+          "side": "R"
+        },
+        "effect": {
+          "kind": "thought",
+          "at": 0.85,
+          "duration": 2.5,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S01c-peak.png (rendered peak still); S01c-entry.png and S01c-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S01d",
+      "shotId": "S01d",
+      "purpose": "Anticipate the AI reveal, light bulb beside the raised index and release before the full question interface returns.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s01d",
+        "at": 35.2,
+        "duration": 3.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.2,
+          "y": 0.84
+        },
+        "scale": 0.52,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "realization",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "V01",
+          "at": 0.5,
+          "duration": 2.8,
+          "hold": 1.6,
+          "intensity": 0.68,
+          "side": "R"
+        },
+        "effect": {
+          "kind": "bulb",
+          "at": 0.65,
+          "duration": 2.35,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "device-and-companion-text",
+          "x": 0.34,
+          "y": 0,
+          "width": 0.66,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S01d-peak.png (rendered peak still); S01d-entry.png and S01d-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S01e",
+      "shotId": "S01e",
+      "purpose": "Give the readable AI question and answer the entire screen.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S01f",
+      "shotId": "S01f",
+      "purpose": "Absent to give montage room.",
+      "notes": "Source-clock estimate. Sequential flashes spaced by phrase, no answers/extra text; filmic finish.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02a",
+      "shotId": "S02a",
+      "purpose": "Curious shrug at the jokingly technical definition, with a small question mark; exit into the cat analogy.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s02a",
+        "at": 6.866666667,
+        "duration": 4.5,
+        "preset": "observation",
+        "position": {
+          "x": 0.2,
+          "y": 0.84
+        },
+        "scale": 0.52,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "confusion",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.5,
+          "duration": 3.5,
+          "hold": 2.2,
+          "intensity": 0.68
+        },
+        "effect": {
+          "kind": "question",
+          "at": 0.9,
+          "duration": 2.6,
+          "enter": 0.35,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "device-and-companion-text",
+          "x": 0.34,
+          "y": 0,
+          "width": 0.66,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S02a-peak.png (rendered peak still); S02a-entry.png and S02a-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S02b",
+      "shotId": "S02b",
+      "purpose": "Absent — cats and labels primary.",
+      "notes": "Source-clock estimate. Paper cream, gentle cards; பூனை label on examples.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02c",
+      "shotId": "S02c",
+      "purpose": "Examine the new cat using a resting magnifier grip; shorten the six-second appearance and release before the diagram.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s02c",
+        "at": 21.066666667,
+        "duration": 4.6,
+        "preset": "observation",
+        "position": {
+          "x": 0.23,
+          "y": 0.84
+        },
+        "scale": 0.55,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": "magnifier",
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "accessorySide": "R"
+      },
+      "protectedAreas": [
+        {
+          "id": "cat-photo",
+          "x": 0.38,
+          "y": 0.2,
+          "width": 0.62,
+          "height": 0.8
+        },
+        {
+          "id": "recognition-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.36,
+          "height": 0.29
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S02c-peak.png (rendered peak still); S02c-entry.png and S02c-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S02d",
+      "shotId": "S02d",
+      "purpose": "Absent during diagram.",
+      "notes": "Source-clock estimate. Ivory/navy geometry; restrained programmatic arrows and label கற்றல்.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02e",
+      "shotId": "S02e",
+      "purpose": "The answer/idea/image examples and their AI badges are reading-first.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02f",
+      "shotId": "S02f",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Soft match dissolve phone-to-kitchen.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S03a",
+      "shotId": "S03a",
+      "purpose": "Smile at the family’s “செய்யம் பா” cooking joke, using restrained hands-on-hips outside the ingredient photo.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s03a",
+        "at": 9.0,
+        "duration": 4.5,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G12",
+          "at": 0.5,
+          "duration": 3.5,
+          "hold": 2.0,
+          "intensity": 0.68
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S03a-peak.png (rendered peak still); S03a-entry.png and S03a-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S03b",
+      "shotId": "S03b",
+      "purpose": "Count four ideas as Kamala asks AI for four suggestions; exit before people/time constraints.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s03b",
+        "at": 15.0,
+        "duration": 4.2,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "discovery",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G10",
+          "at": 0.5,
+          "duration": 3.2,
+          "hold": 1.9,
+          "intensity": 0.68,
+          "side": "R",
+          "count": 4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S03b-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S03c",
+      "shotId": "S03c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Teal/cream, reveal short clauses in narration order.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S03d",
+      "shotId": "S03d",
+      "purpose": "Thumbs-up on the returned cooking result, outside the food and Tamil caption.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s03d",
+        "at": 48.5,
+        "duration": 4.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.78,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "satisfaction",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": 12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G01",
+          "at": 0.5,
+          "duration": 3.8,
+          "hold": 2.2,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S03d-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S04a",
+      "shotId": "S04a",
+      "purpose": "Count the three shopping considerations: colour, design and budget.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "evidence": "renders/ep05-choreography/S04a-peak.png (rendered peak still); owner motion and audio review pending.",
+      "performance": {
+        "id": "ep05-s04a",
+        "at": 8.9,
+        "duration": 4.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.78,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": 12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G10",
+          "at": 0.5,
+          "duration": 3.8,
+          "hold": 2.2,
+          "intensity": 0.68,
+          "side": "R",
+          "count": 3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "cueId": "S04b",
+      "shotId": "S04b",
+      "purpose": "Point with the free hand towards the blouse as an image input; no second prop needed.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s04b",
+        "at": 19.6,
+        "duration": 4.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G05",
+          "at": 0.5,
+          "duration": 3.8,
+          "hold": 2.2,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "blouse-photo-caption",
+          "x": 0.435,
+          "y": 0.16,
+          "width": 0.53,
+          "height": 0.73
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S04b-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S04c",
+      "shotId": "S04c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Muted raspberry backdrop, short text clauses.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S04d",
+      "shotId": "S04d",
+      "purpose": "Gentle shrug at the family’s joke about another saree; stage away from both faces and shopping bag.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s04d",
+        "at": 50.9,
+        "duration": 4.6,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.5,
+          "duration": 3.6,
+          "hold": 2.1,
+          "intensity": 0.68
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S04d-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S05a",
+      "shotId": "S05a",
+      "purpose": "Brief empathetic rest at the child’s alternate-method frustration, then return attention to the family.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "rest",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s05a",
+        "at": 13.4,
+        "duration": 2.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.78,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.68,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": 12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S05a-peak.png (rendered peak still); S05a-entry.png and S05a-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S05b",
+      "shotId": "S05b",
+      "purpose": "Open palm explains adapting the lesson to a small child; the knowledge-book sits as independent educational artwork.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release. Standalone cinematic-v1 knowledge-book is rendered above the mascot and outside its hand footprint; held-book approval remains deferred.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s05b",
+        "at": 21.5,
+        "duration": 5.0,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.3,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        },
+        {
+          "id": "standalone-book",
+          "x": 0.075,
+          "y": 0.12,
+          "width": 0.21,
+          "height": 0.205
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S05b-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S05c",
+      "shotId": "S05c",
+      "purpose": "Absent — keep exact geometry clear.",
+      "notes": "Source-clock estimate. Top-down locked angle; accurate radial division at dosa center; 1, 1/2, 1/4.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S05d",
+      "shotId": "S05d",
+      "purpose": "The learner and narrated takeaway carry the post-fraction return; allow breathing room.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S06a",
+      "shotId": "S06a",
+      "purpose": "Keep the full ledger and budget categories clear; the opening already established thoughtful reaction.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S06b",
+      "shotId": "S06b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Navy on cream, synthetic values shown one line at a time.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S06c",
+      "shotId": "S06c",
+      "purpose": "Raise a calm palm for the privacy warning; keep the ledger photo separate and avoid pointing at a fictional credential.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s06c",
+        "at": 53.8,
+        "duration": 4.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G04",
+          "at": 0.5,
+          "duration": 3.8,
+          "hold": 2.2,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S06c-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S07a",
+      "shotId": "S07a",
+      "purpose": "Offer a gentle open palm as Kamala asks whether we can look after ourselves, away from the wellness still life.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s07a",
+        "at": 9.9,
+        "duration": 4.7,
+        "preset": "observation",
+        "position": {
+          "x": 0.78,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": 12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 3.7,
+          "hold": 2.1,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S07a-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S07b",
+      "shotId": "S07b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Sage and banana-leaf green, brief prompt.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S07c",
+      "shotId": "S07c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Warm daylight with green accents, 2–3 plates per view.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S07d",
+      "shotId": "S07d",
+      "purpose": "Quiet acknowledgment of the doctor-advice reminder; release before the evening transition.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s07d",
+        "at": 55.8,
+        "duration": 3.0,
+        "preset": "observation",
+        "position": {
+          "x": 0.78,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "mirrored",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": 12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "gesture": "nod",
+        "gestureAt": 0.65,
+        "gestureDuration": 1.2
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S07d-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S08a",
+      "shotId": "S08a",
+      "purpose": "A brief exclamation as she remembers her friend’s birthday; the moment resolves before the prompt.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s08a",
+        "at": 10.8,
+        "duration": 3.0,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "surprised",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "effect": {
+          "kind": "exclamation",
+          "at": 0.45,
+          "duration": 1.9,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S08a-peak.png (rendered peak still); S08a-entry.png and S08a-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S08b",
+      "shotId": "S08b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Rose/ivory, light paper texture.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S08c",
+      "shotId": "S08c",
+      "purpose": "Absent — poem is primary.",
+      "notes": "Source-clock estimate. Locked card composition, Tamil typesetting; verify exact spoken last line vs pack.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S08d",
+      "shotId": "S08d",
+      "purpose": "Warm two-handed heart immediately after the narrated friendship poem concludes, before the other-help montage.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s08d",
+        "at": 47.5,
+        "duration": 4.4,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "happy",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G03",
+          "at": 0.5,
+          "duration": 3.4,
+          "hold": 2.0,
+          "intensity": 0.68
+        },
+        "effect": {
+          "kind": "heart",
+          "at": 0.9,
+          "duration": 2.4,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S08d-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S09a",
+      "shotId": "S09a",
+      "purpose": "Raise a hand during the recall question, then withdraw before the detailed prompt lesson.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s09a",
+        "at": 0.2,
+        "duration": 3.9,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "curious",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G04",
+          "at": 0.5,
+          "duration": 2.9,
+          "hold": 1.7,
+          "intensity": 0.68,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S09a-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S09b",
+      "shotId": "S09b",
+      "purpose": "The bilingual prompt definition is a dense reading state; keep the entire field clear.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S09c",
+      "shotId": "S09c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Turquoise, static readable Tamil chips.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S10a",
+      "shotId": "S10a",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Sunrise to evening palette; gentle cross dissolves.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S10b",
+      "shotId": "S10b",
+      "purpose": "Two open palms on saving time, expanding thought and learning; then release before the caution.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s10b",
+        "at": 15.4,
+        "duration": 4.8,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "V02",
+          "at": 0.5,
+          "duration": 3.8,
+          "hold": 2.2,
+          "intensity": 0.68
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S10b-peak.png (rendered peak still); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S10c",
+      "shotId": "S10c",
+      "purpose": "The responsible-decision warning leads without a competing reaction.",
+      "notes": "Story-driven V2 rest and absence; source clock retained.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S10d",
+      "shotId": "S10d",
+      "purpose": "Count the two possible advisers, family and AI, trimmed from seven seconds; leave the final decision message clear.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s10d",
+        "at": 43.7,
+        "duration": 4.6,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G10",
+          "at": 0.5,
+          "duration": 3.6,
+          "hold": 2.1,
+          "intensity": 0.68,
+          "side": "R",
+          "count": 2
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S10d-peak.png (rendered peak still); S10d-entry.png and S10d-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    },
+    {
+      "cueId": "S10e",
+      "shotId": "S10e",
+      "purpose": "Warm farewell wave during the closing tagline with one restrained confetti accent; fully exit before HOLD.",
+      "notes": "Source-clock phrase estimate; separate visual margin with entry, readable hold and release.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s10e",
+        "at": 68.7,
+        "duration": 5.2,
+        "preset": "observation",
+        "position": {
+          "x": 0.22,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.42,
+          "release": 0.45
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.48,
+          "offset": {
+            "x": -12,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.48
+        },
+        "modularGesture": {
+          "id": "G07",
+          "at": 0.5,
+          "duration": 4.2,
+          "hold": 2.5,
+          "intensity": 0.68,
+          "side": "R"
+        },
+        "effect": {
+          "kind": "confetti",
+          "at": 1.1,
+          "duration": 1.7,
+          "enter": 0.3,
+          "exit": 0.4,
+          "backdrop": "cream"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-photo-caption",
+          "x": 0.38,
+          "y": 0,
+          "width": 0.62,
+          "height": 1
+        }
+      ],
+      "evidence": "renders/ep05-choreography/S10e-peak.png (rendered peak still); S10e-entry.png and S10e-release.png (sampled fade/gesture release); owner motion and audio review pending."
+    }
+  ]
+}

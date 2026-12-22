@@ -1,0 +1,352 @@
+{
+  "sourceRoot": "C:\\SK7 Officials\\YouTube Channel\\5_Daily_Life_AI",
+  "files": [
+    {
+      "sourceRelativePath": "Daily Life AI Narration.mp3",
+      "destination": "public/episodes/005-everyday-ai/narration.mp3",
+      "bytes": 9952749,
+      "sha256": "3443ef16157ab633d40b42033a19cdf33cd3bb4e1501acb02e7d5852e35c2fb9"
+    },
+    {
+      "sourceRelativePath": "KWK_EP05_AI_in_Everyday_Life_Script.docx",
+      "destination": "src/episodes/005-everyday-ai/rough-script.docx",
+      "bytes": 37206,
+      "sha256": "c48da9722728cf9eb8c119133a4cc64b32c6d9d4911a83dec4a77be113cd8a2a"
+    },
+    {
+      "sourceRelativePath": "KWK_EP05_AI_Demo_Pack.json",
+      "destination": "src/episodes/005-everyday-ai/demo-pack.json",
+      "bytes": 14825,
+      "sha256": "3973afa83775ddb0192596aeaabfc68a4c6e93a0b29824e21524f60e67d62f16"
+    },
+    {
+      "sourceRelativePath": "KWK_EP05_Core_Artwork_Batch.json",
+      "destination": "src/episodes/005-everyday-ai/artwork/core-batch.json",
+      "bytes": 10366,
+      "sha256": "3ac670b92523aa05852c395103fd14cc1e0a6e8fd471099ad66ced2be5fdd63b"
+    },
+    {
+      "sourceRelativePath": "KWK_EP05_Demo_Artwork_Batch.json",
+      "destination": "src/episodes/005-everyday-ai/artwork/demo-batch.json",
+      "bytes": 7855,
+      "sha256": "90663e02b0cb46cd73a84b17aca86468926b98c326eda28943e6649d0a40758d"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/generation.jsonl",
+      "destination": "src/episodes/005-everyday-ai/artwork/generation.jsonl",
+      "bytes": 37648,
+      "sha256": "9f85af15f15c0187dc9e54021b94ceee7bde7178c3f8154093788a8b367a059f"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A01.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A01.png",
+      "bytes": 1840878,
+      "sha256": "7c7be9447964952e708cadc604205bc33571c8651076a1cb8eeed9c2ed9d48c2",
+      "id": "A01",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A02.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A02.png",
+      "bytes": 1881671,
+      "sha256": "627320383ff4da70ac4410baed8ad954805f56401dc231d6dd63c08ef603ee60",
+      "id": "A02",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A03.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A03.png",
+      "bytes": 2330891,
+      "sha256": "d155ac1dd56d5249a0e03954fd15167d1cb00b7bca2c884e96baeda91567f0fd",
+      "id": "A03",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A04.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A04.png",
+      "bytes": 1885342,
+      "sha256": "d67b98b25395186328ca74b105421558a876a0e25d14732da1ea972912748724",
+      "id": "A04",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A05.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A05.png",
+      "bytes": 1419438,
+      "sha256": "fbc27e9a6a6cd232a76cdbaa775ca2085fc849d30c4246d31c3622725d5d02b7",
+      "id": "A05",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A06.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A06.png",
+      "bytes": 1248292,
+      "sha256": "ecf4d079a5af9bfdb266671b36576b5e85cb0fd551a48cfb48a060ccde3c5a03",
+      "id": "A06",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A07.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A07.png",
+      "bytes": 1376173,
+      "sha256": "19a5f4582098596960ac194f46cca79f711229d8e1eb0e0d50ce3d984e6f8016",
+      "id": "A07",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A08.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A08.png",
+      "bytes": 1889318,
+      "sha256": "0106f10491dc0d7d9a64e453f3c3f99e8e93bb9a45621697bafe33189673aade",
+      "id": "A08",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A09.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A09.png",
+      "bytes": 2406324,
+      "sha256": "1713c043bf213abd3f57b88303f95bb54dc41586a77ed832ba2be9f0ed1c2244",
+      "id": "A09",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A10.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A10.png",
+      "bytes": 2993731,
+      "sha256": "cc52d78e8b9af23c2994f60969c88b4949c65fea4b78e0464c0ec42676eb56b3",
+      "id": "A10",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A11.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A11.png",
+      "bytes": 2201539,
+      "sha256": "f67c9a6001ed3c909ab0c105064dc2a6f0a5223eff89c81efde91ca6b161bf9c",
+      "id": "A11",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A12.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A12.png",
+      "bytes": 2444791,
+      "sha256": "09cd1c9b3f41e4d227f152c427a470a2be2877872bd178ad76230aca86375dcd",
+      "id": "A12",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A13.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A13.png",
+      "bytes": 1718186,
+      "sha256": "808af295476cac535c6e9257983fff89c8f6ace5cff0392330a3c48938c0a4d4",
+      "id": "A13",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A14.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A14.png",
+      "bytes": 1959909,
+      "sha256": "d8397b523d0578d0531b02e39fbfd4dae123f93ce878b62426ff06febcf4b12c",
+      "id": "A14",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A15.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A15.png",
+      "bytes": 1562956,
+      "sha256": "91d0fa9896f24a35bd7cc02a336034991963a5c280452787c5d7f859fa8197e9",
+      "id": "A15",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A16.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A16.png",
+      "bytes": 1770654,
+      "sha256": "55013ba951b9eb33a1003b0d8496691a145d3e1b9cb2a0b57c884358df7b7fd3",
+      "id": "A16",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A17.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A17.png",
+      "bytes": 1745585,
+      "sha256": "c6c6d83b184399d816b8ebc46565a7555c6bbe8b78455dfe2ae34b9347f58069",
+      "id": "A17",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A18.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A18.png",
+      "bytes": 1549571,
+      "sha256": "ec2f816db8e6e040dca11881a2fba20ba59885e4e48597a8fba7e94417ecfbaa",
+      "id": "A18",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A19.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A19.png",
+      "bytes": 1762500,
+      "sha256": "915b2a6945b2f2c37d286bc2899d5ecbf4ff563f6e0c242f09230740f9bccd2a",
+      "id": "A19",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A20.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A20.png",
+      "bytes": 1816765,
+      "sha256": "40deacfca83c6066d9d9f2facd0766bd70404278b961e57f552db8339b3807e8",
+      "id": "A20",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A21.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A21.png",
+      "bytes": 1701335,
+      "sha256": "0ee088f71ecfde102d890b3ebb71572a9a27759e01786452fff8b4ffabcec63b",
+      "id": "A21",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A22.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A22.png",
+      "bytes": 1745746,
+      "sha256": "5258c0334074c70769dae8877ec30f5c4f8f40a888315fb178b613fb3d15c11f",
+      "id": "A22",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A23.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A23.png",
+      "bytes": 1988023,
+      "sha256": "448f74511e3a1d3844ba73478a6087e883fe64b034a995e6cf4a755736b6cdd1",
+      "id": "A23",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A24.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A24.png",
+      "bytes": 1866266,
+      "sha256": "7f8509fa2ff693778a2e4765e74298deb0d6cf6f87f97580e098055ea0034230",
+      "id": "A24",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A25.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A25.png",
+      "bytes": 1805821,
+      "sha256": "e0158db934196c7febe047adb76cfb29ab8cb2236fbc9d45fa8454e0e19f4460",
+      "id": "A25",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A26.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A26.png",
+      "bytes": 1966221,
+      "sha256": "5f8bbdb36f88b3e83015d36bff099684dd31e22ce525bdab57175c2eb059bc38",
+      "id": "A26",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A27.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A27.png",
+      "bytes": 1692880,
+      "sha256": "f9c64706cf56c59a3f5376d43098cc65c8145ca890a7c2e0f6b9e0d05f2b0353",
+      "id": "A27",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A28.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A28.png",
+      "bytes": 1929759,
+      "sha256": "cdf9f73eb60632dbaa57f860e6f5764c93da47a8eef82de2fe988d4828dc9558",
+      "id": "A28",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A29.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A29.png",
+      "bytes": 1936703,
+      "sha256": "356172f40b2b301019b3d4db9df39d67dcf3d5b2ca767f721abf7a448a135568",
+      "id": "A29",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A30.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A30.png",
+      "bytes": 1913902,
+      "sha256": "b8dd2f0e33bb01701320f33334a7704319149e9173f76dacea3fcb4dd04da218",
+      "id": "A30",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    },
+    {
+      "sourceRelativePath": "EP05 Artwork/A31.png",
+      "destination": "public/episodes/005-everyday-ai/artwork/A31.png",
+      "bytes": 1867755,
+      "sha256": "7d486f2e781d516236de5200ca21370b71f8b39ddc9005e5af254dfddcb9ee6f",
+      "id": "A31",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG"
+    }
+  ],
+  "status": "byte-identical copies; artwork owner-supplied; public-use clearance pending"
+}

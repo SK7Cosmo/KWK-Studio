@@ -115,6 +115,7 @@ test("the real episodes stay reserved and a fresh fixture number stays free (rea
     "002-generations",
     "003-mascot-intro",
     "004-banking-kyc",
+    "005-everyday-ai",
   ]);
   assert.throws(() => assertEpisodeDirectoryAvailable(realSrcEpisodes, "001-pillayar-suzhi"), /already exists/);
   assert.throws(() => assertEpisodeDirectoryAvailable(realSrcEpisodes, "003-mascot-intro"), /already exists/);

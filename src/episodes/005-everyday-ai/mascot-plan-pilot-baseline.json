@@ -1,0 +1,1587 @@
+{
+  "schemaVersion": 1,
+  "beats": [
+    {
+      "cueId": "S01a",
+      "shotId": "S01a",
+      "purpose": "Vanakkam G13 warm greeting on separate margin only, 1–6 s; release before montage.",
+      "notes": "Source-clock estimate. Morning jade. Slow push then three short cuts, title நம்ம வீட்டிலும் AI! as spoken.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s01a",
+        "at": 1.0,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G13",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/opening-rendered.png; rendered frame inspection, owner approval pending"
+    },
+    {
+      "cueId": "S01b",
+      "shotId": "S01b",
+      "purpose": "Absent — human stories lead.",
+      "notes": "Source-clock estimate. Match tabletop geometry, shift from green to sky blue. No text.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S01c",
+      "shotId": "S01c",
+      "purpose": "G11 thoughtful, 4.5 s with 2.5 s hold near ledger edge; disappear before reveal.",
+      "notes": "Source-clock estimate. Muted coral then teal. Match rectangular notebook to phone.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s01c",
+        "at": 23.7,
+        "duration": 4.5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G11",
+          "at": 0.5,
+          "duration": 3.5,
+          "hold": 2.1,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S01d",
+      "shotId": "S01d",
+      "purpose": "Curious gaze then realization/nod + bulb, 34–39 s; single effect.",
+      "notes": "Source-clock estimate. Slow dolly, restrained screen glow; AI title at reveal only.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s01d",
+        "at": 34.0,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "realization",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "nod",
+        "gestureAt": 0.6,
+        "gestureDuration": 3.4,
+        "effect": {
+          "kind": "bulb",
+          "at": 1.2,
+          "duration": 2.6,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/ai-reveal-review.png; rendered frame inspection, owner approval pending"
+    },
+    {
+      "cueId": "S01e",
+      "shotId": "S01e",
+      "purpose": "G06 open palm 43–47 s, moderate hold; rest briefly.",
+      "notes": "Source-clock estimate. Teal-to-ivory light wash, text கேள்வி கேட்கத் தெரிந்தாலே போதும்.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s01e",
+        "at": 43.0,
+        "duration": 4,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "happy",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 3.0,
+          "hold": 1.8,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S01f",
+      "shotId": "S01f",
+      "purpose": "Absent to give montage room.",
+      "notes": "Source-clock estimate. Sequential flashes spaced by phrase, no answers/extra text; filmic finish.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02a",
+      "shotId": "S02a",
+      "purpose": "G08 shrug, curious face 66–70 s; exit.",
+      "notes": "Source-clock estimate. Deep indigo editorial title, then soft cream; one title only.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s02a",
+        "at": 6.866666667,
+        "duration": 4,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "confusion",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.5,
+          "duration": 3.0,
+          "hold": 1.8,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S02b",
+      "shotId": "S02b",
+      "purpose": "Absent — cats and labels primary.",
+      "notes": "Source-clock estimate. Paper cream, gentle cards; பூனை label on examples.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02c",
+      "shotId": "S02c",
+      "purpose": "Investigative gaze with magnifier only 80–86 s, supporting 0.59 placement; no point until removed.",
+      "notes": "Source-clock estimate. Push toward A08, faint match line.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s02c",
+        "at": 20.866666667,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": "magnifier",
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "none",
+        "accessorySide": "R"
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/magnifier.png; rendered frame inspection, owner approval pending"
+    },
+    {
+      "cueId": "S02d",
+      "shotId": "S02d",
+      "purpose": "Absent during diagram.",
+      "notes": "Source-clock estimate. Ivory/navy geometry; restrained programmatic arrows and label கற்றல்.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S02e",
+      "shotId": "S02e",
+      "purpose": "G10 count 3, 100–106 s, no accessory; exit before names.",
+      "notes": "Source-clock estimate. Navy and turquoise, icons answer/idea/image. Use plain text names.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s02e",
+        "at": 40.866666667,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G10",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "R",
+          "count": 3
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S02f",
+      "shotId": "S02f",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Soft match dissolve phone-to-kitchen.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S03a",
+      "shotId": "S03a",
+      "purpose": "Amusement G12 135–139 s, side margin; one release.",
+      "notes": "Source-clock estimate. Jade/rust, slow counter slide; no recipe text yet.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s03a",
+        "at": 8.6,
+        "duration": 4,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G12",
+          "at": 0.5,
+          "duration": 3.0,
+          "hold": 1.8,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S03b",
+      "shotId": "S03b",
+      "purpose": "G06 open palm, 146–151 s, facing chips; disappear for question.",
+      "notes": "Source-clock estimate. Ingredient-to-phone match; chips for people, time, taste only if spoken.",
+      "decision": "perform",
+      "status": "implemented",
+      "performance": {
+        "id": "ep05-s03b",
+        "at": 19.6,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "happy",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4; source-clock cue"
+    },
+    {
+      "cueId": "S03c",
+      "shotId": "S03c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Teal/cream, reveal short clauses in narration order.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S03d",
+      "shotId": "S03d",
+      "purpose": "G01 thumbs up, satisfaction 175–180 s; quiet exit.",
+      "notes": "Source-clock estimate. Soft focus handoff dish-to-kitchen; no invented people movement.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s03d",
+        "at": 48.6,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "satisfaction",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G01",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/thumbs-up.png; rendered frame inspection, owner approval pending"
+    },
+    {
+      "cueId": "S04a",
+      "shotId": "S04a",
+      "purpose": "Absent human focus.",
+      "notes": "Source-clock estimate. Emerald, magenta and textile detail. Slow lateral pan.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S04b",
+      "shotId": "S04b",
+      "purpose": "G05 with opposite passive magnifier 204–210 s, aim toward blouse; exit before question.",
+      "notes": "Source-clock estimate. Ivory studio look, subtle image attach motion.",
+      "decision": "perform",
+      "status": "visually-verified",
+      "performance": {
+        "id": "ep05-s04b",
+        "at": 18.4,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": "magnifier",
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G05",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ],
+      "evidence": "renders/ep05-02/pointing.png; rendered frame inspection, owner approval pending"
+    },
+    {
+      "cueId": "S04c",
+      "shotId": "S04c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Muted raspberry backdrop, short text clauses.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S04d",
+      "shotId": "S04d",
+      "purpose": "G12 amused 236–241 s; no overlay on people.",
+      "notes": "Source-clock estimate. Emerald emphasis; subtle pullback from bag to couple.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s04d",
+        "at": 50.4,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G12",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S05a",
+      "shotId": "S05a",
+      "purpose": "Concerned resting face 256–262 s, no prop.",
+      "notes": "Source-clock estimate. Sky blue/cream, slow over-shoulder crop.",
+      "decision": "rest",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s05a",
+        "at": 10.5,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "none"
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S05b",
+      "shotId": "S05b",
+      "purpose": "G06 explanatory 267–272 s; rest/exit before dosa.",
+      "notes": "Source-clock estimate. Paper blue, restrained icon swaps.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s05b",
+        "at": 21.5,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S05c",
+      "shotId": "S05c",
+      "purpose": "Absent — keep exact geometry clear.",
+      "notes": "Source-clock estimate. Top-down locked angle; accurate radial division at dosa center; 1, 1/2, 1/4.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S05d",
+      "shotId": "S05d",
+      "purpose": "G01 encouraging 309–314 s, peripheral placement.",
+      "notes": "Source-clock estimate. Soft blue, slow pull back.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s05d",
+        "at": 63.5,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "happy",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G01",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S06a",
+      "shotId": "S06a",
+      "purpose": "G11 thoughtful 327–333 s, then absent.",
+      "notes": "Source-clock estimate. Slate and muted coral, top-down then clear chart field.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s06a",
+        "at": 10.7,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G11",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S06b",
+      "shotId": "S06b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Navy on cream, synthetic values shown one line at a time.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S06c",
+      "shotId": "S06c",
+      "purpose": "Concerned G05 point toward warning 370–375 s; release.",
+      "notes": "Source-clock estimate. Deep navy/coral; no real credentials, one compact warning.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s06c",
+        "at": 53.7,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G05",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S07a",
+      "shotId": "S07a",
+      "purpose": "G11 thoughtful 390–395 s; exit after one beat.",
+      "notes": "Source-clock estimate. Pale sage and daylight blue. Gentle pan, no health claims.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s07a",
+        "at": 10.2,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "thinking",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G11",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S07b",
+      "shotId": "S07b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Sage and banana-leaf green, brief prompt.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S07c",
+      "shotId": "S07c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Warm daylight with green accents, 2–3 plates per view.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S07d",
+      "shotId": "S07d",
+      "purpose": "Concerned rest, small nod 430–436 s; no comic effect.",
+      "notes": "Source-clock estimate. Cool blue, one short Tamil line மருத்துவரின் ஆலோசனை முக்கியம்; hold.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s07d",
+        "at": 50.2,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "nod",
+        "gestureAt": 0.6,
+        "gestureDuration": 3.4
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S08a",
+      "shotId": "S08a",
+      "purpose": "Curiosity to delighted surprise 450–455 s, single exclamation subtle; exit.",
+      "notes": "Source-clock estimate. Indigo/amber, slow dolly; photo texture a second beat.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s08a",
+        "at": 10.5,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "surprised",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "none",
+        "effect": {
+          "kind": "exclamation",
+          "at": 1.2,
+          "duration": 2.6,
+          "enter": 0.3,
+          "exit": 0.4
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S08b",
+      "shotId": "S08b",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Rose/ivory, light paper texture.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S08c",
+      "shotId": "S08c",
+      "purpose": "Absent — poem is primary.",
+      "notes": "Source-clock estimate. Locked card composition, Tamil typesetting; verify exact spoken last line vs pack.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S08d",
+      "shotId": "S08d",
+      "purpose": "Amusement G08 497–503 s; release before prompt lesson.",
+      "notes": "Source-clock estimate. Indigo with rose accent; icons only as heard.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s08d",
+        "at": 57.5,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S09a",
+      "shotId": "S09a",
+      "purpose": "G05 target-oriented explanation 513–519 s; exit.",
+      "notes": "Source-clock estimate. Clean turquoise, compare short ambiguous question and supplied constraints.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s09a",
+        "at": 4.9,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "investigation",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G05",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S09b",
+      "shotId": "S09b",
+      "purpose": "G06 open palm 529–535 s; rest short.",
+      "notes": "Source-clock estimate. Deep navy and ivory; minimal Prompt / கேள்வி அல்லது வழிமுறை.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s09b",
+        "at": 20.9,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.73,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": 10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "L"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.08,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S09c",
+      "shotId": "S09c",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Turquoise, static readable Tamil chips.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S10a",
+      "shotId": "S10a",
+      "purpose": "Absent.",
+      "notes": "Source-clock estimate. Sunrise to evening palette; gentle cross dissolves.",
+      "decision": "absent"
+    },
+    {
+      "cueId": "S10b",
+      "shotId": "S10b",
+      "purpose": "G06 explanation 563–568 s, exit before caution.",
+      "notes": "Source-clock estimate. Blue-green with amber; restrained motion.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s10b",
+        "at": 15.4,
+        "duration": 5,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G06",
+          "at": 0.5,
+          "duration": 4.0,
+          "hold": 2.4,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S10c",
+      "shotId": "S10c",
+      "purpose": "Concerned rest with subtle nod 574–580 s, then absent.",
+      "notes": "Source-clock estimate. Cool slate, simple text யோசித்து முடிவு செய்யுங்கள்.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s10c",
+        "at": 26.4,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "concern",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "gesture": "nod",
+        "gestureAt": 0.6,
+        "gestureDuration": 3.4
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S10d",
+      "shotId": "S10d",
+      "purpose": "G08 thoughtful then amused face 591–598 s, release.",
+      "notes": "Source-clock estimate. Teal/amber, no false dialogue. Short உதவியாளர் title.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s10d",
+        "at": 43.4,
+        "duration": 7,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "amusement",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G08",
+          "at": 0.5,
+          "duration": 6.0,
+          "hold": 3.6,
+          "intensity": 0.7
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    },
+    {
+      "cueId": "S10e",
+      "shotId": "S10e",
+      "purpose": "Appreciative smile then G07 farewell wave 615–621 s, 3.5 s hold; exit into hold.",
+      "notes": "Source-clock estimate. Warm coffee hero, single Tamil CTA, unobstructed footer.",
+      "decision": "perform",
+      "status": "planned",
+      "performance": {
+        "id": "ep05-s10e",
+        "at": 67.4,
+        "duration": 6,
+        "preset": "observation",
+        "position": {
+          "x": 0.27,
+          "y": 0.84
+        },
+        "scale": 0.59,
+        "orientation": "normal",
+        "acting": {
+          "emotion": "warm",
+          "intensity": 0.78,
+          "onset": 0.45,
+          "release": 0.35
+        },
+        "accessory": null,
+        "enter": {
+          "duration": 0.45,
+          "offset": {
+            "x": -10,
+            "y": 0
+          },
+          "scale": 0.97
+        },
+        "exit": {
+          "duration": 0.4
+        },
+        "modularGesture": {
+          "id": "G07",
+          "at": 0.5,
+          "duration": 5.0,
+          "hold": 3.0,
+          "intensity": 0.7,
+          "side": "R"
+        }
+      },
+      "protectedAreas": [
+        {
+          "id": "primary-shot-and-caption",
+          "x": 0.54,
+          "y": 0.22,
+          "width": 0.38,
+          "height": 0.51
+        }
+      ]
+    }
+  ]
+}

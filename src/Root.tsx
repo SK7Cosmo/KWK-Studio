@@ -37,6 +37,8 @@ import { MascotGestureReview } from "./mascot/MascotGestureReview";
 import { gestureBeatSeconds, gestureCloseupBeats, gestureHeartBeats, gestureMasterBeats, gesturePortraitBeats,
   gestureReviewIds, gestureShowcaseBeats } from "./mascot/mascot-gesture-review";
 
+import { EverydayAIRegistration } from "./episodes/005-everyday-ai/EverydayAI";
+
 export function Root() {
   return (
     <>
@@ -44,6 +46,7 @@ export function Root() {
       <Episode003StagingRegistration />
       <BankingReviewRegistration />
       <BankingEpisodeRegistration />
+      <EverydayAIRegistration />
       <Composition
         id="LandscapePreview"
         component={FormatPreview}

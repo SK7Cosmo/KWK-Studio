@@ -1,0 +1,1466 @@
+{
+  "status": "EP05-02 pilot implementation; full timeline proposed for owner review",
+  "fps": 30,
+  "sampleRate": 48000,
+  "sourceSamples": 29855460,
+  "sourceDurationSeconds": 621.98875,
+  "sourcePictureFrames": 18660,
+  "compositionFrames": 21726,
+  "compositionSeconds": 724.2,
+  "scenes": [
+    {
+      "id": "S01",
+      "startSeconds": 0.0,
+      "endSeconds": 59.13333333333333
+    },
+    {
+      "id": "S02",
+      "startSeconds": 59.13333333333333,
+      "endSeconds": 126.4
+    },
+    {
+      "id": "S03",
+      "startSeconds": 126.4,
+      "endSeconds": 185.6
+    },
+    {
+      "id": "S04",
+      "startSeconds": 185.6,
+      "endSeconds": 245.5
+    },
+    {
+      "id": "S05",
+      "startSeconds": 245.5,
+      "endSeconds": 316.3
+    },
+    {
+      "id": "S06",
+      "startSeconds": 316.3,
+      "endSeconds": 379.8
+    },
+    {
+      "id": "S07",
+      "startSeconds": 379.8,
+      "endSeconds": 439.5
+    },
+    {
+      "id": "S08",
+      "startSeconds": 439.5,
+      "endSeconds": 508.1
+    },
+    {
+      "id": "S09",
+      "startSeconds": 508.1,
+      "endSeconds": 547.6
+    },
+    {
+      "id": "S10",
+      "startSeconds": 547.6,
+      "endSeconds": 621.98875
+    }
+  ],
+  "narrationSubscenes": 43,
+  "clock": "Half-open frame and sample ranges; source audio preserved exactly, final picture frame includes 0.01125 s padding. Insertions consume composition time only.",
+  "segments": [
+    {
+      "id": "S01a",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 0,
+      "sourceEndSampleExclusive": 360000,
+      "sourceStartFrame": 0,
+      "sourceEndFrameExclusive": 225,
+      "compositionStartFrame": 0,
+      "compositionEndFrameExclusive": 225,
+      "excerpt": "வணக்கங்க… நம்ம வீட்டுல AI",
+      "purpose": "Open on A01 with a narrow view of the woman at the counter. Within 3–5 s, reveal three household problem glimpses in the surrounding negative space.",
+      "artworkIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "visualDirection": "Morning jade. Slow push then three short cuts, title நம்ம வீட்டிலும் AI! as spoken.",
+      "mascot": "Vanakkam G13 warm greeting on separate margin only, 1–6 s; release before montage.",
+      "transition": "Cut to ingredients",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S01b",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 360000,
+      "sourceEndSampleExclusive": 916800,
+      "sourceStartFrame": 225,
+      "sourceEndFrameExclusive": 573,
+      "compositionStartFrame": 225,
+      "compositionEndFrameExclusive": 573,
+      "excerpt": "காலையில எழுந்தவுடன… குழந்திங்க கேக்கிற கணக்கு",
+      "purpose": "Ingredients, then mother and child at the desk, matching the problems.",
+      "artworkIds": [
+        "A02",
+        "A03"
+      ],
+      "visualDirection": "Match tabletop geometry, shift from green to sky blue. No text.",
+      "mascot": "Absent — human stories lead.",
+      "transition": "Cut on month-end phrase",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S01c",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 916800,
+      "sourceEndSampleExclusive": 1390400,
+      "sourceStartFrame": 573,
+      "sourceEndFrameExclusive": 869,
+      "compositionStartFrame": 573,
+      "compositionEndFrameExclusive": 869,
+      "excerpt": "மாச கடைசில… நம்ம கைல ஒரு உதவியாளர்",
+      "purpose": "Track over ledger and calculator, then introduce the phone.",
+      "artworkIds": [
+        "A04",
+        "A05"
+      ],
+      "visualDirection": "Muted coral then teal. Match rectangular notebook to phone.",
+      "mascot": "G11 thoughtful, 4.5 s with 2.5 s hold near ledger edge; disappear before reveal.",
+      "transition": "Phone becomes focus",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S01d",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 1390400,
+      "sourceEndSampleExclusive": 1900800,
+      "sourceStartFrame": 869,
+      "sourceEndFrameExclusive": 1188,
+      "compositionStartFrame": 869,
+      "compositionEndFrameExclusive": 1188,
+      "excerpt": "சம்பளம் கொடுக்க வேண்டாம்… அதுதான் AI",
+      "purpose": "Phone/coffee hero, playful pause then AI reveal.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Slow dolly, restrained screen glow; AI title at reveal only.",
+      "mascot": "Curious gaze then realization/nod + bulb, 34–39 s; single effect.",
+      "transition": "Widen into invitation",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S01e",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 1900800,
+      "sourceEndSampleExclusive": 2308800,
+      "sourceStartFrame": 1188,
+      "sourceEndFrameExclusive": 1443,
+      "compositionStartFrame": 1188,
+      "compositionEndFrameExclusive": 1443,
+      "excerpt": "AI பயன்படுத்த… கேள்வி கேட்க மட்டும்",
+      "purpose": "Phone stays foreground, prompt cursor and Tamil question motif.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Teal-to-ivory light wash, text கேள்வி கேட்கத் தெரிந்தாலே போதும்.",
+      "mascot": "G06 open palm 43–47 s, moderate hold; rest briefly.",
+      "transition": "Preview montage",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S01f",
+      "sceneId": "S01",
+      "kind": "narration",
+      "sourceStartSample": 2308800,
+      "sourceEndSampleExclusive": 2838400,
+      "sourceStartFrame": 1443,
+      "sourceEndFrameExclusive": 1774,
+      "compositionStartFrame": 1443,
+      "compositionEndFrameExclusive": 1774,
+      "excerpt": "ஆறு சுவாரசியமான உதாரணங்களோட…",
+      "purpose": "Six small outcome glimpses, settle back on phone before brand.",
+      "artworkIds": [
+        "A19",
+        "A24",
+        "A12",
+        "A04",
+        "A14",
+        "A17",
+        "A05"
+      ],
+      "visualDirection": "Sequential flashes spaced by phrase, no answers/extra text; filmic finish.",
+      "mascot": "Absent to give montage room.",
+      "transition": "Hard cut to approved intro at seam",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "INTRO",
+      "sceneId": "S01",
+      "kind": "intro",
+      "sourceAnchorSample": 2838400,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 1774,
+      "compositionEndFrameExclusive": 1924,
+      "artworkIds": [],
+      "purpose": "Approved official channel intro",
+      "visualDirection": "Official clip unchanged",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "proposed seam; listening approval pending"
+    },
+    {
+      "id": "S02a",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 2838400,
+      "sourceEndSampleExclusive": 3446400,
+      "sourceStartFrame": 1774,
+      "sourceEndFrameExclusive": 2154,
+      "compositionStartFrame": 1924,
+      "compositionEndFrameExclusive": 2304,
+      "excerpt": "AI… Artificial Intelligence… ஒரு சின்ன உதாரணம்",
+      "purpose": "Define AI with clean bilingual title then transition into analogy.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Deep indigo editorial title, then soft cream; one title only.",
+      "mascot": "G08 shrug, curious face 66–70 s; exit.",
+      "transition": "Cut to training examples",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S02b",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 3446400,
+      "sourceEndSampleExclusive": 3796800,
+      "sourceStartFrame": 2154,
+      "sourceEndFrameExclusive": 2373,
+      "compositionStartFrame": 2304,
+      "compositionEndFrameExclusive": 2523,
+      "excerpt": "பல விதமான பூனைகள்… இது பூனை",
+      "purpose": "Distinct orange and tuxedo cats side by side.",
+      "artworkIds": [
+        "A06",
+        "A07"
+      ],
+      "visualDirection": "Paper cream, gentle cards; பூனை label on examples.",
+      "mascot": "Absent — cats and labels primary.",
+      "transition": "Reveal new cat",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S02c",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 3796800,
+      "sourceEndSampleExclusive": 4219200,
+      "sourceStartFrame": 2373,
+      "sourceEndFrameExclusive": 2637,
+      "compositionStartFrame": 2523,
+      "compositionEndFrameExclusive": 2787,
+      "excerpt": "பாக்காத ஒரு பூனையை… அடையாளம் கண்டுபிடிச்சுரும்",
+      "purpose": "New grey cat on cushion; compare silhouettes visually.",
+      "artworkIds": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "visualDirection": "Push toward A08, faint match line.",
+      "mascot": "Investigative gaze with magnifier only 80–86 s, supporting 0.59 placement; no point until removed.",
+      "transition": "Move into visual analogy",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S02d",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 4219200,
+      "sourceEndSampleExclusive": 4718400,
+      "sourceStartFrame": 2637,
+      "sourceEndFrameExclusive": 2949,
+      "compositionStartFrame": 2787,
+      "compositionEndFrameExclusive": 3099,
+      "excerpt": "computer கு பல தகவல்களையும்… கற்றுக் கொள்ள",
+      "purpose": "Three cat cards feed a simple learned pattern/recognized cat diagram.",
+      "artworkIds": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "visualDirection": "Ivory/navy geometry; restrained programmatic arrows and label கற்றல்.",
+      "mascot": "Absent during diagram.",
+      "transition": "Return to phone",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S02e",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 4718400,
+      "sourceEndSampleExclusive": 5644800,
+      "sourceStartFrame": 2949,
+      "sourceEndFrameExclusive": 3528,
+      "compositionStartFrame": 3099,
+      "compositionEndFrameExclusive": 3678,
+      "excerpt": "கேள்விகளுக்கு பதில்… idea… படம்… ChatGPT, Gemini",
+      "purpose": "Three procedural icons unfold beside generic phone, then tool names.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Navy and turquoise, icons answer/idea/image. Use plain text names.",
+      "mascot": "G10 count 3, 100–106 s, no accessory; exit before names.",
+      "transition": "Cut to kitchen",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S02f",
+      "sceneId": "S02",
+      "kind": "narration",
+      "sourceStartSample": 5644800,
+      "sourceEndSampleExclusive": 6067200,
+      "sourceStartFrame": 3528,
+      "sourceEndFrameExclusive": 3792,
+      "compositionStartFrame": 3678,
+      "compositionEndFrameExclusive": 3942,
+      "excerpt": "இந்த AI நம்ம வீட்டுல என்ன வேலை… சமையல் அறை",
+      "purpose": "Return to the same home for a human-centered tour.",
+      "artworkIds": [
+        "A01"
+      ],
+      "visualDirection": "Soft match dissolve phone-to-kitchen.",
+      "mascot": "Absent.",
+      "transition": "Kitchen scene continues",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S03a",
+      "sceneId": "S03",
+      "kind": "narration",
+      "sourceStartSample": 6067200,
+      "sourceEndSampleExclusive": 6744000,
+      "sourceStartFrame": 3792,
+      "sourceEndFrameExclusive": 4215,
+      "compositionStartFrame": 3942,
+      "compositionEndFrameExclusive": 4365,
+      "excerpt": "உருளைக்கிழங்கு, வெங்காயம், தக்காளி… ஏதாவது செய்",
+      "purpose": "Wide kitchen then close ingredients; hold on joke.",
+      "artworkIds": [
+        "A01",
+        "A02"
+      ],
+      "visualDirection": "Jade/rust, slow counter slide; no recipe text yet.",
+      "mascot": "Amusement G12 135–139 s, side margin; one release.",
+      "transition": "Ingredients to prompt",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S03b",
+      "sceneId": "S03",
+      "kind": "narration",
+      "sourceStartSample": 6744000,
+      "sourceEndSampleExclusive": 7502400,
+      "sourceStartFrame": 4215,
+      "sourceEndFrameExclusive": 4689,
+      "compositionStartFrame": 4365,
+      "compositionEndFrameExclusive": 4839,
+      "excerpt": "எத்தனை பேருக்கு… எவ்வளவு நேரத்துக்குள்ள",
+      "purpose": "Show how constraints narrow ideas.",
+      "artworkIds": [
+        "A02",
+        "A05"
+      ],
+      "visualDirection": "Ingredient-to-phone match; chips for people, time, taste only if spoken.",
+      "mascot": "G06 open palm, 146–151 s, facing chips; disappear for question.",
+      "transition": "Zoom out to prompt",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S03c",
+      "sceneId": "S03",
+      "kind": "narration",
+      "sourceStartSample": 7502400,
+      "sourceEndSampleExclusive": 8286400,
+      "sourceStartFrame": 4689,
+      "sourceEndFrameExclusive": 5179,
+      "compositionStartFrame": 4839,
+      "compositionEndFrameExclusive": 5329,
+      "excerpt": "என்கிட்ட உருளைக்கிழங்கு… twenty minutesல என்ன சமைக்கலானு கேட்டா",
+      "purpose": "Build prompt in neutral custom panel alongside three ingredients.",
+      "artworkIds": [
+        "A02"
+      ],
+      "visualDirection": "Teal/cream, reveal short clauses in narration order.",
+      "mascot": "Absent.",
+      "transition": "Freeze prompt, D01 begins",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D01",
+      "sceneId": "S03",
+      "kind": "demo",
+      "sourceAnchorSample": 8286400,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 5329,
+      "compositionEndFrameExclusive": 6049,
+      "artworkIds": [
+        "A02",
+        "A19",
+        "A20",
+        "A21",
+        "A22"
+      ],
+      "purpose": "4 recipe options 8 s; one chosen recipe structure 12 s; 4 s settle.",
+      "visualDirection": "Original KWK editorial response panel with progressive reveal and stable reading hold. Draft content only.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S03d",
+      "sceneId": "S03",
+      "kind": "narration",
+      "sourceStartSample": 8286400,
+      "sourceEndSampleExclusive": 8908800,
+      "sourceStartFrame": 5179,
+      "sourceEndFrameExclusive": 5568,
+      "compositionStartFrame": 6049,
+      "compositionEndFrameExclusive": 6438,
+      "excerpt": "பாத்தீங்களா… சமைக்க வேண்டியது நம்மதா",
+      "purpose": "Return to actual kitchen and one finished dish.",
+      "artworkIds": [
+        "A19",
+        "A01"
+      ],
+      "visualDirection": "Soft focus handoff dish-to-kitchen; no invented people movement.",
+      "mascot": "G01 thumbs up, satisfaction 175–180 s; quiet exit.",
+      "transition": "Cut to saree boutique",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S04a",
+      "sceneId": "S04",
+      "kind": "narration",
+      "sourceStartSample": 8908800,
+      "sourceEndSampleExclusive": 9734400,
+      "sourceStartFrame": 5568,
+      "sourceEndFrameExclusive": 6084,
+      "compositionStartFrame": 6438,
+      "compositionEndFrameExclusive": 6954,
+      "excerpt": "ஒரு கல்யாணத்துக்கு… கலர்… design… budget",
+      "purpose": "Boutique shelves, problem of selecting a saree.",
+      "artworkIds": [
+        "A09"
+      ],
+      "visualDirection": "Emerald, magenta and textile detail. Slow lateral pan.",
+      "mascot": "Absent human focus.",
+      "transition": "Match textile to blouse",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S04b",
+      "sceneId": "S04",
+      "kind": "narration",
+      "sourceStartSample": 9734400,
+      "sourceEndSampleExclusive": 10272000,
+      "sourceStartFrame": 6084,
+      "sourceEndFrameExclusive": 6420,
+      "compositionStartFrame": 6954,
+      "compositionEndFrameExclusive": 7290,
+      "excerpt": "blouseகளை படை எடுத்துக் காட்டி… ideas",
+      "purpose": "Present actual blouse as visual input.",
+      "artworkIds": [
+        "A10",
+        "A05"
+      ],
+      "visualDirection": "Ivory studio look, subtle image attach motion.",
+      "mascot": "G05 with opposite passive magnifier 204–210 s, aim toward blouse; exit before question.",
+      "transition": "Prompt panel",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S04c",
+      "sceneId": "S04",
+      "kind": "narration",
+      "sourceStartSample": 10272000,
+      "sourceEndSampleExclusive": 11068800,
+      "sourceStartFrame": 6420,
+      "sourceEndFrameExclusive": 6918,
+      "compositionStartFrame": 7290,
+      "compositionEndFrameExclusive": 7788,
+      "excerpt": "maroon color blouse… 2000 rupees… மூன்று… colors… design",
+      "purpose": "Prompt alongside blouse; budget and occasion recorded.",
+      "artworkIds": [
+        "A10"
+      ],
+      "visualDirection": "Muted raspberry backdrop, short text clauses.",
+      "mascot": "Absent.",
+      "transition": "D02 begins",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D02",
+      "sceneId": "S04",
+      "kind": "demo",
+      "sourceAnchorSample": 11068800,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 7788,
+      "compositionEndFrameExclusive": 8298,
+      "artworkIds": [
+        "A10",
+        "A23",
+        "A24",
+        "A25"
+      ],
+      "purpose": "Prompt with blouse 3 s, matching fabric options 11 s, selection summary 3 s.",
+      "visualDirection": "Original KWK editorial response panel with progressive reveal and stable reading hold. Draft content only.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S04d",
+      "sceneId": "S04",
+      "kind": "narration",
+      "sourceStartSample": 11068800,
+      "sourceEndSampleExclusive": 11784000,
+      "sourceStartFrame": 6918,
+      "sourceEndFrameExclusive": 7365,
+      "compositionStartFrame": 8298,
+      "compositionEndFrameExclusive": 8745,
+      "excerpt": "கடைக்குப் போறதுக்கு முன்னாடி… இன்னொரு புடவை",
+      "purpose": "Green saree bought, playful reaction.",
+      "artworkIds": [
+        "A11"
+      ],
+      "visualDirection": "Emerald emphasis; subtle pullback from bag to couple.",
+      "mascot": "G12 amused 236–241 s; no overlay on people.",
+      "transition": "Cut to homework",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S05a",
+      "sceneId": "S05",
+      "kind": "narration",
+      "sourceStartSample": 11784000,
+      "sourceEndSampleExclusive": 12657600,
+      "sourceStartFrame": 7365,
+      "sourceEndFrameExclusive": 7911,
+      "compositionStartFrame": 8745,
+      "compositionEndFrameExclusive": 9291,
+      "excerpt": "homework… எங்க miss… என்ன செய்யலாம்",
+      "purpose": "Homework friction, mother and child at desk.",
+      "artworkIds": [
+        "A03"
+      ],
+      "visualDirection": "Sky blue/cream, slow over-shoulder crop.",
+      "mascot": "Concerned resting face 256–262 s, no prop.",
+      "transition": "Cut to learning aid",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S05b",
+      "sceneId": "S05",
+      "kind": "narration",
+      "sourceStartSample": 12657600,
+      "sourceEndSampleExclusive": 13632000,
+      "sourceStartFrame": 7911,
+      "sourceEndFrameExclusive": 8520,
+      "compositionStartFrame": 9291,
+      "compositionEndFrameExclusive": 9900,
+      "excerpt": "ஒரு சின்ன குழந்தைக்கு புரியுற மாதிரி… ஆங்கிலம்… அறிவியல்",
+      "purpose": "Show prompt for level and simple explanation then supporting learning icons.",
+      "artworkIds": [
+        "A03",
+        "A05"
+      ],
+      "visualDirection": "Paper blue, restrained icon swaps.",
+      "mascot": "G06 explanatory 267–272 s; rest/exit before dosa.",
+      "transition": "Dosa on clean surface",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S05c",
+      "sceneId": "S05",
+      "kind": "narration",
+      "sourceStartSample": 13632000,
+      "sourceEndSampleExclusive": 14446400,
+      "sourceStartFrame": 8520,
+      "sourceEndFrameExclusive": 9029,
+      "compositionStartFrame": 9900,
+      "compositionEndFrameExclusive": 10409,
+      "excerpt": "ஒரு முழு தோசை… அறை… ஒரு கால் தோசை",
+      "purpose": "Show one whole, half and quarter in sync with spoken explanation.",
+      "artworkIds": [
+        "A12"
+      ],
+      "visualDirection": "Top-down locked angle; accurate radial division at dosa center; 1, 1/2, 1/4.",
+      "mascot": "Absent — keep exact geometry clear.",
+      "transition": "D03 interactive-style recap",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D03",
+      "sceneId": "S05",
+      "kind": "demo",
+      "sourceAnchorSample": 14446400,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 10409,
+      "compositionEndFrameExclusive": 10559,
+      "artworkIds": [
+        "A12"
+      ],
+      "purpose": "Five-second complete equal-part recap",
+      "visualDirection": "Equal radial divisions and exact 1, 1/2, 1/4 labels.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S05d",
+      "sceneId": "S05",
+      "kind": "narration",
+      "sourceStartSample": 14446400,
+      "sourceEndSampleExclusive": 15182400,
+      "sourceStartFrame": 9029,
+      "sourceEndFrameExclusive": 9489,
+      "compositionStartFrame": 10559,
+      "compositionEndFrameExclusive": 11019,
+      "excerpt": "நம்ம குழந்திங்களுக்கு… digital tuition master… homework",
+      "purpose": "Return to learner; match finished fraction sketch to workbook.",
+      "artworkIds": [
+        "A03",
+        "A12"
+      ],
+      "visualDirection": "Soft blue, slow pull back.",
+      "mascot": "G01 encouraging 309–314 s, peripheral placement.",
+      "transition": "Match desk to ledger",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S06a",
+      "sceneId": "S06",
+      "kind": "narration",
+      "sourceStartSample": 15182400,
+      "sourceEndSampleExclusive": 16459200,
+      "sourceStartFrame": 9489,
+      "sourceEndFrameExclusive": 10287,
+      "compositionStartFrame": 11019,
+      "compositionEndFrameExclusive": 11817,
+      "excerpt": "மாச கடைசில பணம் எங்க போச்சு… எப்படி சேமிக்கலாம்",
+      "purpose": "Ledger with expense categories accumulating as mentioned.",
+      "artworkIds": [
+        "A04"
+      ],
+      "visualDirection": "Slate and muted coral, top-down then clear chart field.",
+      "mascot": "G11 thoughtful 327–333 s, then absent.",
+      "transition": "Introduce sample inputs",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S06b",
+      "sceneId": "S06",
+      "kind": "narration",
+      "sourceStartSample": 16459200,
+      "sourceEndSampleExclusive": 17635200,
+      "sourceStartFrame": 10287,
+      "sourceEndFrameExclusive": 11022,
+      "compositionStartFrame": 11817,
+      "compositionEndFrameExclusive": 12552,
+      "excerpt": "மாச வருமான 40,000… மாதம் 5000… AI கொடுக்குங்க",
+      "purpose": "Owner confirmed full six-category example with ₹37,000 expenses",
+      "artworkIds": [
+        "A04"
+      ],
+      "visualDirection": "Distinguish pack-complete values including education and transport from partial ASR recovery.",
+      "mascot": "Absent.",
+      "transition": "D04 begins",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D04",
+      "sceneId": "S06",
+      "kind": "demo",
+      "sourceAnchorSample": 17635200,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 12552,
+      "compositionEndFrameExclusive": 13152,
+      "artworkIds": [
+        "A04"
+      ],
+      "purpose": "Owner-confirmed ₹37,000 current expenses; suggested ₹2,000 monthly reduction",
+      "visualDirection": "Comparative bars for six categories, ₹37,000 → ₹35,000 expenses, ₹3,000 → ₹5,000 conditional saving.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S06c",
+      "sceneId": "S06",
+      "kind": "narration",
+      "sourceStartSample": 17635200,
+      "sourceEndSampleExclusive": 18230400,
+      "sourceStartFrame": 11022,
+      "sourceEndFrameExclusive": 11394,
+      "compositionStartFrame": 13152,
+      "compositionEndFrameExclusive": 13524,
+      "excerpt": "வங்கி கணக்கியன் ATM, PIN number, OTP… கொடுக்க வேண்டிய அவசியம் இல்ல",
+      "purpose": "Security reminder with fictional lock and masked fields.",
+      "artworkIds": [
+        "A04",
+        "A05"
+      ],
+      "visualDirection": "Deep navy/coral; no real credentials, one compact warning.",
+      "mascot": "Concerned G05 point toward warning 370–375 s; release.",
+      "transition": "Shift to wellness palette",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S07a",
+      "sceneId": "S07",
+      "kind": "narration",
+      "sourceStartSample": 18230400,
+      "sourceEndSampleExclusive": 19521600,
+      "sourceStartFrame": 11394,
+      "sourceEndFrameExclusive": 12201,
+      "compositionStartFrame": 13524,
+      "compositionEndFrameExclusive": 14331,
+      "excerpt": "நம்ம உடம்பு… என்ன சாப்பலாம்… skin care",
+      "purpose": "Wellness still life with food/exercise/skin care motifs in sequence.",
+      "artworkIds": [
+        "A13"
+      ],
+      "visualDirection": "Pale sage and daylight blue. Gentle pan, no health claims.",
+      "mascot": "G11 thoughtful 390–395 s; exit after one beat.",
+      "transition": "Breakfast on table",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S07b",
+      "sceneId": "S07",
+      "kind": "narration",
+      "sourceStartSample": 19521600,
+      "sourceEndSampleExclusive": 19940800,
+      "sourceStartFrame": 12201,
+      "sourceEndFrameExclusive": 12463,
+      "compositionStartFrame": 14331,
+      "compositionEndFrameExclusive": 14593,
+      "excerpt": "வீட்டுலே கிடைக்கிற பொருட்களை… ஒரு வாரத்துக்கு சத்தான உணவுகள்",
+      "purpose": "Question on planning; verify breakfast specificity from owner.",
+      "artworkIds": [
+        "A14",
+        "A13"
+      ],
+      "visualDirection": "Sage and banana-leaf green, brief prompt.",
+      "mascot": "Absent.",
+      "transition": "D05 begins",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D05",
+      "sceneId": "S07",
+      "kind": "demo",
+      "sourceAnchorSample": 19940800,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 14593,
+      "compositionEndFrameExclusive": 15253,
+      "artworkIds": [
+        "A14",
+        "A26",
+        "A27",
+        "A28",
+        "A29",
+        "A30",
+        "A31"
+      ],
+      "purpose": "Weekly meal cards progressively group 12 s, complete readable calendar 10 s.",
+      "visualDirection": "Original KWK editorial response panel with progressive reveal and stable reading hold. Draft content only.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S07c",
+      "sceneId": "S07",
+      "kind": "narration",
+      "sourceStartSample": 19940800,
+      "sourceEndSampleExclusive": 20313600,
+      "sourceStartFrame": 12463,
+      "sourceEndFrameExclusive": 12696,
+      "compositionStartFrame": 15253,
+      "compositionEndFrameExclusive": 15486,
+      "excerpt": "ஒரே மாதிரி… விதவிதமான சத்தான உணவுகள்",
+      "purpose": "Show food variety montage as narration resumes.",
+      "artworkIds": [
+        "A14",
+        "A26",
+        "A27",
+        "A28",
+        "A29",
+        "A30",
+        "A31"
+      ],
+      "visualDirection": "Warm daylight with green accents, 2–3 plates per view.",
+      "mascot": "Absent.",
+      "transition": "Dissolve to calm wellness still life",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S07d",
+      "sceneId": "S07",
+      "kind": "narration",
+      "sourceStartSample": 20313600,
+      "sourceEndSampleExclusive": 21096000,
+      "sourceStartFrame": 12696,
+      "sourceEndFrameExclusive": 13185,
+      "compositionStartFrame": 15486,
+      "compositionEndFrameExclusive": 15975,
+      "excerpt": "AI பொதுவான ஆலோசனை… மருத்துவரின் ஆலோசனை",
+      "purpose": "Quiet reminder on general advice and medical decisions.",
+      "artworkIds": [
+        "A13"
+      ],
+      "visualDirection": "Cool blue, one short Tamil line மருத்துவரின் ஆலோசனை முக்கியம்; hold.",
+      "mascot": "Concerned rest, small nod 430–436 s; no comic effect.",
+      "transition": "Fade to night",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S08a",
+      "sceneId": "S08",
+      "kind": "narration",
+      "sourceStartSample": 21096000,
+      "sourceEndSampleExclusive": 22065600,
+      "sourceStartFrame": 13185,
+      "sourceEndFrameExclusive": 13791,
+      "compositionStartFrame": 15975,
+      "compositionEndFrameExclusive": 16581,
+      "excerpt": "ராத்திரி… நாளைக்கு என் friend… Happy Birthday",
+      "purpose": "Night room then old keepsakes as remembered birthday.",
+      "artworkIds": [
+        "A15",
+        "A16"
+      ],
+      "visualDirection": "Indigo/amber, slow dolly; photo texture a second beat.",
+      "mascot": "Curiosity to delighted surprise 450–455 s, single exclamation subtle; exit.",
+      "transition": "Cut to prompt",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S08b",
+      "sceneId": "S08",
+      "kind": "narration",
+      "sourceStartSample": 22065600,
+      "sourceEndSampleExclusive": 22708800,
+      "sourceStartFrame": 13791,
+      "sourceEndFrameExclusive": 14193,
+      "compositionStartFrame": 16581,
+      "compositionEndFrameExclusive": 16983,
+      "excerpt": "25 years friendship… நாலு வரில தமிழ் வாழ்த்து",
+      "purpose": "Prompt over keepsakes, preserve colloquial context.",
+      "artworkIds": [
+        "A16",
+        "A17"
+      ],
+      "visualDirection": "Rose/ivory, light paper texture.",
+      "mascot": "Absent.",
+      "transition": "D06 preview card",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "D06",
+      "sceneId": "S08",
+      "kind": "demo",
+      "sourceAnchorSample": 22708800,
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "compositionStartFrame": 16983,
+      "compositionEndFrameExclusive": 17103,
+      "artworkIds": [
+        "A16",
+        "A17"
+      ],
+      "purpose": "Four-second response arrival then exact four-line poem revealed during narration",
+      "visualDirection": "Card arrival then phrase-timed poem, source 473.1–486.9. Last line uses targeted ASR wording pending listening.",
+      "mascot": "Absent",
+      "transition": "Resume source narration at identical source sample",
+      "timingStatus": "EP05-02 review duration; source seam retained pending listening"
+    },
+    {
+      "id": "S08c",
+      "sceneId": "S08",
+      "kind": "narration",
+      "sourceStartSample": 22708800,
+      "sourceEndSampleExclusive": 23371200,
+      "sourceStartFrame": 14193,
+      "sourceEndFrameExclusive": 14607,
+      "compositionStartFrame": 17103,
+      "compositionEndFrameExclusive": 17517,
+      "excerpt": "வருடங்கள் இருபத்தி ஐந்து… இனிய பிறந்தநாள்",
+      "purpose": "Reveal poem with four spoken phrase onsets",
+      "artworkIds": [
+        "A17"
+      ],
+      "visualDirection": "Provisional line onsets 473.1, 476.0, 478.68, 481.62 s from targeted ASR; final phrase pending listening.",
+      "mascot": "Absent — poem is primary.",
+      "transition": "Keep card edge for handoff",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S08d",
+      "sceneId": "S08",
+      "kind": "narration",
+      "sourceStartSample": 23371200,
+      "sourceEndSampleExclusive": 24388800,
+      "sourceStartFrame": 14607,
+      "sourceEndFrameExclusive": 15243,
+      "compositionStartFrame": 17517,
+      "compositionEndFrameExclusive": 18153,
+      "excerpt": "கடிதம்… சுற்றுலா… ஒரே கேள்வியை நாலு தடவை",
+      "purpose": "Personal help montage using phone and simple original icons.",
+      "artworkIds": [
+        "A15",
+        "A05",
+        "A16"
+      ],
+      "visualDirection": "Indigo with rose accent; icons only as heard.",
+      "mascot": "Amusement G08 497–503 s; release before prompt lesson.",
+      "transition": "Return to prompt mechanics",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S09a",
+      "sceneId": "S09",
+      "kind": "narration",
+      "sourceStartSample": 24388800,
+      "sourceEndSampleExclusive": 25300800,
+      "sourceStartFrame": 15243,
+      "sourceEndFrameExclusive": 15813,
+      "compositionStartFrame": 18153,
+      "compositionEndFrameExclusive": 18723,
+      "excerpt": "ஆறு உதாரணங்களையும்… தேவையை எவ்வளவு தெளிவா",
+      "purpose": "Return to cooking prompt and highlight constraints in sequence.",
+      "artworkIds": [
+        "A02",
+        "A05"
+      ],
+      "visualDirection": "Clean turquoise, compare short ambiguous question and supplied constraints.",
+      "mascot": "G05 target-oriented explanation 513–519 s; exit.",
+      "transition": "Transition to definition",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S09b",
+      "sceneId": "S09",
+      "kind": "narration",
+      "sourceStartSample": 25300800,
+      "sourceEndSampleExclusive": 25905600,
+      "sourceStartFrame": 15813,
+      "sourceEndFrameExclusive": 16191,
+      "compositionStartFrame": 18723,
+      "compositionEndFrameExclusive": 19101,
+      "excerpt": "கேள்வி அல்லது வழி முறைக்கு… Prompt… தமிழிலேயே",
+      "purpose": "Define Prompt bilingually on generic input card.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Deep navy and ivory; minimal Prompt / கேள்வி அல்லது வழிமுறை.",
+      "mascot": "G06 open palm 529–535 s; rest short.",
+      "transition": "Follow-up examples",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S09c",
+      "sceneId": "S09",
+      "kind": "narration",
+      "sourceStartSample": 25905600,
+      "sourceEndSampleExclusive": 26284800,
+      "sourceStartFrame": 16191,
+      "sourceEndFrameExclusive": 16428,
+      "compositionStartFrame": 19101,
+      "compositionEndFrameExclusive": 19338,
+      "excerpt": "பதில் புரியலையா… வேறா ஐடியா",
+      "purpose": "Two follow-up chips appear; show friendly revision cycle.",
+      "artworkIds": [
+        "A05"
+      ],
+      "visualDirection": "Turquoise, static readable Tamil chips.",
+      "mascot": "Absent.",
+      "transition": "Return to day overview",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S10a",
+      "sceneId": "S10",
+      "kind": "narration",
+      "sourceStartSample": 26284800,
+      "sourceEndSampleExclusive": 26678400,
+      "sourceStartFrame": 16428,
+      "sourceEndFrameExclusive": 16674,
+      "compositionStartFrame": 19338,
+      "compositionEndFrameExclusive": 19584,
+      "excerpt": "காலையில சமையல்… ராத்திரி பிறந்தநாள்",
+      "purpose": "Recall day from food to card in a three-panel progression.",
+      "artworkIds": [
+        "A01",
+        "A12",
+        "A17",
+        "A18"
+      ],
+      "visualDirection": "Sunrise to evening palette; gentle cross dissolves.",
+      "mascot": "Absent.",
+      "transition": "Settle at coffee table",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S10b",
+      "sceneId": "S10",
+      "kind": "narration",
+      "sourceStartSample": 26678400,
+      "sourceEndSampleExclusive": 27417600,
+      "sourceStartFrame": 16674,
+      "sourceEndFrameExclusive": 17136,
+      "compositionStartFrame": 19584,
+      "compositionEndFrameExclusive": 20046,
+      "excerpt": "AI… மந்திரம் அல்ல… நேரத்தை மிச்சப்படுத்தவும்",
+      "purpose": "Hold calm phone/coffee, three gentle supporting idea motifs.",
+      "artworkIds": [
+        "A18"
+      ],
+      "visualDirection": "Blue-green with amber; restrained motion.",
+      "mascot": "G06 explanation 563–568 s, exit before caution.",
+      "transition": "Move to caution",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S10c",
+      "sceneId": "S10",
+      "kind": "narration",
+      "sourceStartSample": 27417600,
+      "sourceEndSampleExclusive": 28041600,
+      "sourceStartFrame": 17136,
+      "sourceEndFrameExclusive": 17526,
+      "compositionStartFrame": 20046,
+      "compositionEndFrameExclusive": 20436,
+      "excerpt": "எல்லா பதில்களும் சரியா… முடிவு எடுக்கற பொறுப்பு",
+      "purpose": "Screen fades to calm neutral; decision remains with person.",
+      "artworkIds": [
+        "A18",
+        "A05"
+      ],
+      "visualDirection": "Cool slate, simple text யோசித்து முடிவு செய்யுங்கள்.",
+      "mascot": "Concerned rest with subtle nod 574–580 s, then absent.",
+      "transition": "Return to warm coffee",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S10d",
+      "sceneId": "S10",
+      "kind": "narration",
+      "sourceStartSample": 28041600,
+      "sourceEndSampleExclusive": 28948800,
+      "sourceStartFrame": 17526,
+      "sourceEndFrameExclusive": 18093,
+      "compositionStartFrame": 20436,
+      "compositionEndFrameExclusive": 21003,
+      "excerpt": "AI நம்முடை உதவியாளர்… யாரோட யோசனை… முடிவு",
+      "purpose": "Coffee table emotional takeaway; humorous family/AI choice.",
+      "artworkIds": [
+        "A18",
+        "A11"
+      ],
+      "visualDirection": "Teal/amber, no false dialogue. Short உதவியாளர் title.",
+      "mascot": "G08 thoughtful then amused face 591–598 s, release.",
+      "transition": "Settle to sign-off",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "S10e",
+      "sceneId": "S10",
+      "kind": "narration",
+      "sourceStartSample": 28948800,
+      "sourceEndSampleExclusive": 29855460,
+      "sourceStartFrame": 18093,
+      "sourceEndFrameExclusive": 18660,
+      "compositionStartFrame": 21003,
+      "compositionEndFrameExclusive": 21570,
+      "excerpt": "இன்று நீங்கள்… comment… like… subscribe… லைட்டா சிரிப்போம்",
+      "purpose": "Ask audience first question, then original channel sign-off.",
+      "artworkIds": [
+        "A18"
+      ],
+      "visualDirection": "Warm coffee hero, single Tamil CTA, unobstructed footer.",
+      "mascot": "Appreciative smile then G07 farewell wave 615–621 s, 3.5 s hold; exit into hold.",
+      "transition": "Official outro after 0.2 s hold",
+      "timingStatus": "proposed; ASR and speech-energy evidence, listening approval pending"
+    },
+    {
+      "id": "HOLD",
+      "sceneId": "S10",
+      "kind": "hold",
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "sourceAnchorSample": 29855460,
+      "compositionStartFrame": 21570,
+      "compositionEndFrameExclusive": 21576,
+      "artworkIds": [
+        "A18"
+      ],
+      "purpose": "Canonical closing picture hold",
+      "visualDirection": "Hold sign-off frame",
+      "mascot": "Absent/last picture frozen",
+      "transition": "Official outro",
+      "timingStatus": "canonical brand duration"
+    },
+    {
+      "id": "OUTRO",
+      "sceneId": "S10",
+      "kind": "outro",
+      "sourceStartSample": null,
+      "sourceEndSampleExclusive": null,
+      "sourceAnchorSample": 29855460,
+      "compositionStartFrame": 21576,
+      "compositionEndFrameExclusive": 21726,
+      "artworkIds": [],
+      "purpose": "Approved official channel outro",
+      "visualDirection": "Canonical 15-frame dissolve over first outro frames; preserve embedded audio",
+      "mascot": "Absent",
+      "transition": "End",
+      "timingStatus": "canonical brand duration"
+    }
+  ],
+  "subScenes": [
+    {
+      "sceneId": "S01",
+      "cueId": "S01a",
+      "startMs": 0.0,
+      "endMs": 7500.0,
+      "phrase": "வணக்கங்க… நம்ம வீட்டுல AI"
+    },
+    {
+      "sceneId": "S01",
+      "cueId": "S01b",
+      "startMs": 7500.0,
+      "endMs": 19100.0,
+      "phrase": "காலையில எழுந்தவுடன… குழந்திங்க கேக்கிற கணக்கு"
+    },
+    {
+      "sceneId": "S01",
+      "cueId": "S01c",
+      "startMs": 19100.0,
+      "endMs": 28966.666666666664,
+      "phrase": "மாச கடைசில… நம்ம கைல ஒரு உதவியாளர்"
+    },
+    {
+      "sceneId": "S01",
+      "cueId": "S01d",
+      "startMs": 28966.666666666664,
+      "endMs": 39600.0,
+      "phrase": "சம்பளம் கொடுக்க வேண்டாம்… அதுதான் AI"
+    },
+    {
+      "sceneId": "S01",
+      "cueId": "S01e",
+      "startMs": 39600.0,
+      "endMs": 48100.0,
+      "phrase": "AI பயன்படுத்த… கேள்வி கேட்க மட்டும்"
+    },
+    {
+      "sceneId": "S01",
+      "cueId": "S01f",
+      "startMs": 48100.0,
+      "endMs": 59133.333333333336,
+      "phrase": "ஆறு சுவாரசியமான உதாரணங்களோட…"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02a",
+      "startMs": 59133.333333333336,
+      "endMs": 71800.0,
+      "phrase": "AI… Artificial Intelligence… ஒரு சின்ன உதாரணம்"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02b",
+      "startMs": 71800.0,
+      "endMs": 79100.0,
+      "phrase": "பல விதமான பூனைகள்… இது பூனை"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02c",
+      "startMs": 79100.0,
+      "endMs": 87900.0,
+      "phrase": "பாக்காத ஒரு பூனையை… அடையாளம் கண்டுபிடிச்சுரும்"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02d",
+      "startMs": 87900.0,
+      "endMs": 98300.0,
+      "phrase": "computer கு பல தகவல்களையும்… கற்றுக் கொள்ள"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02e",
+      "startMs": 98300.0,
+      "endMs": 117600.0,
+      "phrase": "கேள்விகளுக்கு பதில்… idea… படம்… ChatGPT, Gemini"
+    },
+    {
+      "sceneId": "S02",
+      "cueId": "S02f",
+      "startMs": 117600.0,
+      "endMs": 126400.0,
+      "phrase": "இந்த AI நம்ம வீட்டுல என்ன வேலை… சமையல் அறை"
+    },
+    {
+      "sceneId": "S03",
+      "cueId": "S03a",
+      "startMs": 126400.0,
+      "endMs": 140500.0,
+      "phrase": "உருளைக்கிழங்கு, வெங்காயம், தக்காளி… ஏதாவது செய்"
+    },
+    {
+      "sceneId": "S03",
+      "cueId": "S03b",
+      "startMs": 140500.0,
+      "endMs": 156300.0,
+      "phrase": "எத்தனை பேருக்கு… எவ்வளவு நேரத்துக்குள்ள"
+    },
+    {
+      "sceneId": "S03",
+      "cueId": "S03c",
+      "startMs": 156300.0,
+      "endMs": 172633.3333333333,
+      "phrase": "என்கிட்ட உருளைக்கிழங்கு… twenty minutesல என்ன சமைக்கலானு கேட்டா"
+    },
+    {
+      "sceneId": "S03",
+      "cueId": "S03d",
+      "startMs": 172633.3333333333,
+      "endMs": 185600.0,
+      "phrase": "பாத்தீங்களா… சமைக்க வேண்டியது நம்மதா"
+    },
+    {
+      "sceneId": "S04",
+      "cueId": "S04a",
+      "startMs": 185600.0,
+      "endMs": 202800.0,
+      "phrase": "ஒரு கல்யாணத்துக்கு… கலர்… design… budget"
+    },
+    {
+      "sceneId": "S04",
+      "cueId": "S04b",
+      "startMs": 202800.0,
+      "endMs": 214000.0,
+      "phrase": "blouseகளை படை எடுத்துக் காட்டி… ideas"
+    },
+    {
+      "sceneId": "S04",
+      "cueId": "S04c",
+      "startMs": 214000.0,
+      "endMs": 230600.0,
+      "phrase": "maroon color blouse… 2000 rupees… மூன்று… colors… design"
+    },
+    {
+      "sceneId": "S04",
+      "cueId": "S04d",
+      "startMs": 230600.0,
+      "endMs": 245500.0,
+      "phrase": "கடைக்குப் போறதுக்கு முன்னாடி… இன்னொரு புடவை"
+    },
+    {
+      "sceneId": "S05",
+      "cueId": "S05a",
+      "startMs": 245500.0,
+      "endMs": 263700.0,
+      "phrase": "homework… எங்க miss… என்ன செய்யலாம்"
+    },
+    {
+      "sceneId": "S05",
+      "cueId": "S05b",
+      "startMs": 263700.0,
+      "endMs": 284000.0,
+      "phrase": "ஒரு சின்ன குழந்தைக்கு புரியுற மாதிரி… ஆங்கிலம்… அறிவியல்"
+    },
+    {
+      "sceneId": "S05",
+      "cueId": "S05c",
+      "startMs": 284000.0,
+      "endMs": 300966.6666666666,
+      "phrase": "ஒரு முழு தோசை… அறை… ஒரு கால் தோசை"
+    },
+    {
+      "sceneId": "S05",
+      "cueId": "S05d",
+      "startMs": 300966.6666666666,
+      "endMs": 316300.0,
+      "phrase": "நம்ம குழந்திங்களுக்கு… digital tuition master… homework"
+    },
+    {
+      "sceneId": "S06",
+      "cueId": "S06a",
+      "startMs": 316300.0,
+      "endMs": 342900.0,
+      "phrase": "மாச கடைசில பணம் எங்க போச்சு… எப்படி சேமிக்கலாம்"
+    },
+    {
+      "sceneId": "S06",
+      "cueId": "S06b",
+      "startMs": 342900.0,
+      "endMs": 367400.0,
+      "phrase": "மாச வருமான 40,000… மாதம் 5000… AI கொடுக்குங்க"
+    },
+    {
+      "sceneId": "S06",
+      "cueId": "S06c",
+      "startMs": 367400.0,
+      "endMs": 379800.0,
+      "phrase": "வங்கி கணக்கியன் ATM, PIN number, OTP… கொடுக்க வேண்டிய அவசியம் இல்ல"
+    },
+    {
+      "sceneId": "S07",
+      "cueId": "S07a",
+      "startMs": 379800.0,
+      "endMs": 406700.0,
+      "phrase": "நம்ம உடம்பு… என்ன சாப்பலாம்… skin care"
+    },
+    {
+      "sceneId": "S07",
+      "cueId": "S07b",
+      "startMs": 406700.0,
+      "endMs": 415433.3333333333,
+      "phrase": "வீட்டுலே கிடைக்கிற பொருட்களை… ஒரு வாரத்துக்கு சத்தான உணவுகள்"
+    },
+    {
+      "sceneId": "S07",
+      "cueId": "S07c",
+      "startMs": 415433.3333333333,
+      "endMs": 423200.0,
+      "phrase": "ஒரே மாதிரி… விதவிதமான சத்தான உணவுகள்"
+    },
+    {
+      "sceneId": "S07",
+      "cueId": "S07d",
+      "startMs": 423200.0,
+      "endMs": 439500.0,
+      "phrase": "AI பொதுவான ஆலோசனை… மருத்துவரின் ஆலோசனை"
+    },
+    {
+      "sceneId": "S08",
+      "cueId": "S08a",
+      "startMs": 439500.0,
+      "endMs": 459700.0,
+      "phrase": "ராத்திரி… நாளைக்கு என் friend… Happy Birthday"
+    },
+    {
+      "sceneId": "S08",
+      "cueId": "S08b",
+      "startMs": 459700.0,
+      "endMs": 473100.0,
+      "phrase": "25 years friendship… நாலு வரில தமிழ் வாழ்த்து"
+    },
+    {
+      "sceneId": "S08",
+      "cueId": "S08c",
+      "startMs": 473100.0,
+      "endMs": 486900.0,
+      "phrase": "வருடங்கள் இருபத்தி ஐந்து… இனிய பிறந்தநாள்"
+    },
+    {
+      "sceneId": "S08",
+      "cueId": "S08d",
+      "startMs": 486900.0,
+      "endMs": 508100.0,
+      "phrase": "கடிதம்… சுற்றுலா… ஒரே கேள்வியை நாலு தடவை"
+    },
+    {
+      "sceneId": "S09",
+      "cueId": "S09a",
+      "startMs": 508100.0,
+      "endMs": 527100.0,
+      "phrase": "ஆறு உதாரணங்களையும்… தேவையை எவ்வளவு தெளிவா"
+    },
+    {
+      "sceneId": "S09",
+      "cueId": "S09b",
+      "startMs": 527100.0,
+      "endMs": 539700.0,
+      "phrase": "கேள்வி அல்லது வழி முறைக்கு… Prompt… தமிழிலேயே"
+    },
+    {
+      "sceneId": "S09",
+      "cueId": "S09c",
+      "startMs": 539700.0,
+      "endMs": 547600.0,
+      "phrase": "பதில் புரியலையா… வேறா ஐடியா"
+    },
+    {
+      "sceneId": "S10",
+      "cueId": "S10a",
+      "startMs": 547600.0,
+      "endMs": 555800.0,
+      "phrase": "காலையில சமையல்… ராத்திரி பிறந்தநாள்"
+    },
+    {
+      "sceneId": "S10",
+      "cueId": "S10b",
+      "startMs": 555800.0,
+      "endMs": 571200.0,
+      "phrase": "AI… மந்திரம் அல்ல… நேரத்தை மிச்சப்படுத்தவும்"
+    },
+    {
+      "sceneId": "S10",
+      "cueId": "S10c",
+      "startMs": 571200.0,
+      "endMs": 584200.0,
+      "phrase": "எல்லா பதில்களும் சரியா… முடிவு எடுக்கற பொறுப்பு"
+    },
+    {
+      "sceneId": "S10",
+      "cueId": "S10d",
+      "startMs": 584200.0,
+      "endMs": 603100.0,
+      "phrase": "AI நம்முடை உதவியாளர்… யாரோட யோசனை… முடிவு"
+    },
+    {
+      "sceneId": "S10",
+      "cueId": "S10e",
+      "startMs": 603100.0,
+      "endMs": 621988.75,
+      "phrase": "இன்று நீங்கள்… comment… like… subscribe… லைட்டா சிரிப்போம்"
+    }
+  ],
+  "narrativeSceneCount": 10,
+  "pilot": {
+    "compositionId": "KWK-EP05-Pilot",
+    "throughNarrationCue": "S03d",
+    "contentEndFrame": 6438,
+    "holdFrames": 6,
+    "outroFrames": 150,
+    "durationFrames": 6594,
+    "sampleIds": [
+      "KWK-EP05-D02",
+      "KWK-EP05-D03-Narrated",
+      "KWK-EP05-D04",
+      "KWK-EP05-D05",
+      "KWK-EP05-D06-Narrated"
+    ],
+    "reviewFiles": {
+      "pilot": "renders/ep05-02/KWK-EP05-Pilot-FinalReview.mp4",
+      "D02": "renders/ep05-02/D02-review.mp4",
+      "D03": "renders/ep05-02/D03-Narrated-review.mp4",
+      "D04": "renders/ep05-02/D04-review.mp4",
+      "D05": "renders/ep05-02/D05-review.mp4",
+      "D06": "renders/ep05-02/D06-Narrated-review.mp4",
+      "pointing": "renders/ep05-02/Pointing.mp4"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "originalSha256": "3443ef16157ab633d40b42033a19cdf33cd3bb4e1501acb02e7d5852e35c2fb9",
+  "method": "Remotion bundled FFmpeg decoded 48kHz mono WAV, Python wave duration and +/-40ms RMS seam check. MP3 container probe 622.032s. Mono review only, original stereo source retained. Silence threshold -38 dBFS, min duration 0.12s.",
+  "sourceSampleRate": 48000,
+  "sourceDurationSamples": 29855460,
+  "sourceDurationSeconds": 621.98875,
+  "seams": [
+    {
+      "id": "INTRO",
+      "sourceSample": 2838400,
+      "sourceFrame": 1774,
+      "sourceSeconds": 59.13333333333333,
+      "rmsDbfs80ms": -57.26,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D01",
+      "sourceSample": 8286400,
+      "sourceFrame": 5179,
+      "sourceSeconds": 172.63333333333333,
+      "rmsDbfs80ms": -62.07,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D02",
+      "sourceSample": 11068800,
+      "sourceFrame": 6918,
+      "sourceSeconds": 230.6,
+      "rmsDbfs80ms": -46.25,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D03",
+      "sourceSample": 14446400,
+      "sourceFrame": 9029,
+      "sourceSeconds": 300.96666666666664,
+      "rmsDbfs80ms": -56.99,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D04",
+      "sourceSample": 17635200,
+      "sourceFrame": 11022,
+      "sourceSeconds": 367.4,
+      "rmsDbfs80ms": -45.77,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D05",
+      "sourceSample": 19940800,
+      "sourceFrame": 12463,
+      "sourceSeconds": 415.43333333333334,
+      "rmsDbfs80ms": -48.16,
+      "status": "proposed; owner listening approval required"
+    },
+    {
+      "id": "D06",
+      "sourceSample": 22708800,
+      "sourceFrame": 14193,
+      "sourceSeconds": 473.1,
+      "rmsDbfs80ms": -46.22,
+      "status": "proposed; owner listening approval required"
+    }
+  ],
+  "recoveryPasses": "excerpts.groq.json",
+  "approval": "pending"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "kwk-transcribe",
+    "version": 1
+  },
+  "backend": "groq",
+  "provider": "groq",
+  "model": "whisper-large-v3",
+  "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+  "languageRequested": "ta",
+  "languageDetected": "ta",
+  "generatedAt": "2026-12-21T12:40:27.703Z",
+  "requestId": "req_01mac9vkmyeys8r454j1dp6qs4",
+  "audio": {
+    "path": "public/episodes/005-everyday-ai/narration.mp3",
+    "sha256": "3443ef16157ab633d40b42033a19cdf33cd3bb4e1501acb02e7d5852e35c2fb9",
+    "bytes": 9952749,
+    "durationMs": 621989,
+    "durationSource": "provider"
+  },
+  "output": {
+    "durationMs": 621989,
+    "segments": 164,
+    "raw": {
+      "path": "src/episodes/005-everyday-ai/audio-sync/transcript.raw.json",
+      "sha256": "263de3cdaa72822d89b7864f61bb3cc36da29a65582d77c31ddeb2c577849faf",
+      "bytes": 91128
+    },
+    "normalized": {
+      "path": "src/episodes/005-everyday-ai/audio-sync/transcript.normalized.json",
+      "sha256": "7b36ee830a78d30fedee2010835fa130ee659593a903ccf6963eb35ceacff446",
+      "bytes": 62633
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 4,
+    "gaps": 34
+  }
+}
