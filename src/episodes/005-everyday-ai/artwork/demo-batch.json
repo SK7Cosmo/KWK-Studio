@@ -1,0 +1,89 @@
+{
+  "width": 1536,
+  "height": 864,
+  "style": "Photorealistic cinematic editorial product or food photography, 90 percent realism and 10 percent subtle cinematic stylization, authentic Tamil Nadu details, accurate color and natural textures, appealing rich natural colors, soft directional daylight, centered card-safe composition, all featured objects fully visible, generous margins, no lettering or graphics, no logos, no watermarks, no cartoon style, no mascot.",
+  "jobs": [
+    {
+      "id": "A19",
+      "prompt": "Authentic Tamil-style urulaikizhangu masala, South Indian potato masala with small tender irregular cubes of cooked potato coated in turmeric-yellow onion and tomato masala, visible black mustard seeds and a few curry leaves, lightly moist but not watery, served in a single shallow stainless steel bowl. Overhead three-quarter food photograph on a clean pale warm neutral table, no accompaniments, no flatbread, no hands. Center the entire bowl with generous breathing room for a cropped recipe card.",
+      "refs": [],
+      "seed": 5119
+    },
+    {
+      "id": "A20",
+      "prompt": "Authentic simple Tamil-style thakkali urulaikizhangu kootu, a mild rustic home-cooked tomato and potato stew with small potato cubes, softened tomato pieces, a few mustard seeds and curry leaves, light orange-red sauce of medium consistency, not a thick yellow dry potato masala and not a red gravy alone. One shallow stainless steel bowl on a clean pale neutral tabletop, entire bowl visible, overhead three-quarter angle, no accompaniments, no people or hands.",
+      "refs": [],
+      "seed": 5120
+    },
+    {
+      "id": "A21",
+      "prompt": "Authentic South Indian urulaikizhangu varuval, a dry pan-roasted potato fry with small irregular potato cubes with browned crispy golden-orange edges, visible red chilli powder seasoning and a few black mustard seeds and curry leaves. No liquid gravy. A single shallow stainless steel bowl centered on a clean pale neutral tabletop, whole bowl visible, overhead three-quarter angle, natural appetizing food photography, no hands or other dishes.",
+      "refs": [],
+      "seed": 5121
+    },
+    {
+      "id": "A22",
+      "prompt": "Authentic Indian home-style urulaikizhangu gravy, small cooked potato chunks submerged in smooth rich reddish-brown onion-tomato masala gravy, soft oily sheen and a tiny coriander garnish, noticeably more liquid than dry potato fry or thick potato masala. Serve in one round stainless steel bowl centered on a clean pale neutral table, entire bowl clearly in frame, overhead three-quarter angle, no accompaniments, no people or hands.",
+      "refs": [],
+      "seed": 5122
+    },
+    {
+      "id": "A23",
+      "prompt": "Elegant catalogue photo of a single mustard yellow cotton-silk Indian saree, folded into a long neat rectangular stack with fabric draped just enough to reveal a broad rich maroon woven border and subtle golden thread accents. Warm mustard is clearly dominant. Place on ivory linen over a pale wooden boutique display table, soft daylight, slightly elevated angled overhead view, realistic textile texture, clean uncluttered product photography. Show the entire folded saree with ample surrounding space, not a blouse, no separate garments, no person, no mannequin, no hangers, no tags, no lettering.",
+      "refs": [],
+      "seed": 5123
+    },
+    {
+      "id": "A24",
+      "prompt": "Elegant catalogue photograph of a single deep bottle-green cotton-silk Indian saree folded into a neat rectangular stack, subtle antique gold zari border clearly visible, bottle green is the dominant color. Match the product framing, ivory linen tabletop, camera angle and lighting of the reference image, but change the saree color and border as specified. Show the entire folded saree with ample surrounding space, not a blouse, no additional garments, no people, no mannequin, no lettering.",
+      "refs": [
+        "@A23"
+      ],
+      "seed": 5124
+    },
+    {
+      "id": "A25",
+      "prompt": "Elegant catalogue photograph of a single soft beige cream cotton-silk Indian saree neatly folded into a rectangular stack, a clearly visible deep wine-maroon woven border with minimal gold accents. Beige is dominant, not yellow or green. Match the framing, ivory linen tabletop, camera angle and lighting of the reference image, but use the newly specified colors. Entire folded saree in frame, generous margins, not a blouse, no additional garments, no person, no mannequin, no text.",
+      "refs": [
+        "@A23"
+      ],
+      "seed": 5125
+    },
+    {
+      "id": "A26",
+      "prompt": "Authentic Tamil-style adai breakfast, two flat round golden-brown lentil adai pancakes, gently irregular edges and natural texture with small visible lentil grains, tiny onions and green herbs mixed into the batter, thicker and darker than plain rice dosa, served on a clean green banana leaf with exactly one small steel bowl of pale creamy coconut chutney garnished with mustard seeds. Warm morning window light, centered appetizing plate-sized composition, no extra dishes, no hands.",
+      "refs": [],
+      "seed": 5126
+    },
+    {
+      "id": "A27",
+      "prompt": "Authentic South Indian vegetable rava upma breakfast, a small fluffy mound of cooked coarse semolina with distinct tiny grains, visible diced carrot and green peas, mustard seeds, curry leaves and occasional cashew, lightly steaming, not rice or couscous salad. Presented on a clean green banana leaf over a warm wooden tabletop, single serving centered, natural morning light, no other dishes, no hands.",
+      "refs": [],
+      "seed": 5127
+    },
+    {
+      "id": "A28",
+      "prompt": "Authentic Tamil Nadu ragi dosa breakfast, one thin round folded finger-millet dosa, natural grey-brown earthy color with crisp delicate lace edges and subtle porous surface, clearly darker than white rice dosa. Served on a clean green banana leaf alongside exactly one small stainless steel bowl of orange-brown vegetable sambar. Natural morning window light, realistic food photography, centered plate-sized composition, no extra dishes or hands.",
+      "refs": [],
+      "seed": 5128
+    },
+    {
+      "id": "A29",
+      "prompt": "Authentic Tamil ven pongal breakfast, a scoop of soft savory rice and split yellow moong dal cooked together into a pale creamy porridge-like mound, visible whole black peppercorns, cumin, curry leaves and a few golden roasted cashews. On a clean green banana leaf with exactly one small stainless steel bowl of orange-brown vegetable sambar, no other dishes. Warm morning light, authentic Tamil home cooking, centered composition, no hands.",
+      "refs": [],
+      "seed": 5129
+    },
+    {
+      "id": "A30",
+      "prompt": "Authentic South Indian pasi payaru dosai (green gram pesarattu), one folded thin round mung bean dosa with subtle natural olive-green and golden-brown cooked surface, porous texture, crispy edges, on a fresh banana leaf, alongside exactly one small stainless steel bowl of pale coconut chutney with black mustard seeds. Distinctly green gram dosa, not ragi dosa, not spinach flatbread. Soft warm morning light, centered plate-sized composition, no other dishes, no hands.",
+      "refs": [],
+      "seed": 5130
+    },
+    {
+      "id": "A31",
+      "prompt": "Authentic Tamil idiyappam breakfast, three separately recognizable soft white round nests of fine steamed rice flour string hoppers, delicate intertwined individual rice noodle strands clearly visible, not idli or rice grains, served on a fresh green banana leaf alongside exactly one small stainless steel bowl of creamy light golden South Indian vegetable kurma with visible carrots, peas and potatoes. Warm natural morning light, single centered plate-sized composition, no other dishes, no hands.",
+      "refs": [],
+      "seed": 5131
+    }
+  ]
+}

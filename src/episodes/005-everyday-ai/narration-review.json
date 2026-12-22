@@ -1,0 +1,48 @@
+{
+  "id": "005-everyday-ai",
+  "title": "நம்ம வீட்டிலும் AI! — AI in Everyday Life",
+  "audio": "public/episodes/005-everyday-ai/narration.mp3",
+  "transcript": "src/episodes/005-everyday-ai/audio-sync/transcript.ta.json",
+  "scenes": [
+    {
+      "id": "S01",
+      "scriptCue": "வணக்கங்க… நம்ம வீட்டுல AI"
+    },
+    {
+      "id": "S02",
+      "scriptCue": "AI… Artificial Intelligence… ஒரு சின்ன உதாரணம்"
+    },
+    {
+      "id": "S03",
+      "scriptCue": "உருளைக்கிழங்கு, வெங்காயம், தக்காளி… ஏதாவது செய்"
+    },
+    {
+      "id": "S04",
+      "scriptCue": "ஒரு கல்யாணத்துக்கு… கலர்… design… budget"
+    },
+    {
+      "id": "S05",
+      "scriptCue": "homework… எங்க miss… என்ன செய்யலாம்"
+    },
+    {
+      "id": "S06",
+      "scriptCue": "மாச கடைசில பணம் எங்க போச்சு… எப்படி சேமிக்கலாம்"
+    },
+    {
+      "id": "S07",
+      "scriptCue": "நம்ம உடம்பு… என்ன சாப்பலாம்… skin care"
+    },
+    {
+      "id": "S08",
+      "scriptCue": "ராத்திரி… நாளைக்கு என் friend… Happy Birthday"
+    },
+    {
+      "id": "S09",
+      "scriptCue": "ஆறு உதாரணங்களையும்… தேவையை எவ்வளவு தெளிவா"
+    },
+    {
+      "id": "S10",
+      "scriptCue": "காலையில சமையல்… ராத்திரி பிறந்தநாள்"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "episode": "EP05",
+  "language": "ta-IN",
+  "status": "pilot_content_for_owner_visual_review",
+  "provenance": {
+    "assistant": "ChatGPT",
+    "method": "Responses authored in the current context-aware ChatGPT conversation against the approved script; no separate fresh-chat transcripts, external API calls, or live captures were produced.",
+    "visual_adaptation": "Display text may be shortened without changing meaning; do not represent the original KWK UI as actual ChatGPT UI.",
+    "timing": "Unassigned until narration audio and cue map are available."
+  },
+  "demos": [
+    {
+      "id": "D01",
+      "scene": "S03",
+      "title": "Cooking assistant",
+      "prompt": "என்னிடம் உருளைக்கிழங்கு, வெங்காயம், தக்காளி இருக்கிறது. வீட்டில் இருக்கும் அடிப்படை மசாலாப் பொருட்களைப் பயன்படுத்தி, இரண்டு பேருக்கு 20 நிமிடத்தில் என்ன சமைக்கலாம்? தமிழில் சொல்லுங்கள்.",
+      "response": "இந்தப் பொருட்களை வைத்து நான்கு விதமான உணவுகள் செய்யலாம்.\nஉருளைக்கிழங்கு மசாலா — 20 நிமிடம்\nதக்காளி உருளைக்கிழங்கு கூட்டு — 20 நிமிடம்\nஉருளைக்கிழங்கு வறுவல் — 15–20 நிமிடம்\nஉருளைக்கிழங்கு கிரேவி — 20 நிமிடம்\n\nஉருளைக்கிழங்கு மசாலா – எளிய செய்முறை:\nஇரண்டு உருளைக்கிழங்குகளைச் சிறிய துண்டுகளாக நறுக்குங்கள்.\nகடாயில் எண்ணெய், கடுகு, வெங்காயம் சேர்த்து வதக்குங்கள்.\nதக்காளி, மஞ்சள் தூள், மிளகாய்த்தூள், உப்பு சேர்க்கவும்.\nஉருளைக்கிழங்கு மற்றும் சிறிது தண்ணீர் சேர்த்து மூடி, மென்மையாக வேகும் வரை சமைக்கவும்.",
+      "visual": {
+        "type": "recipe_cards",
+        "input_artwork": "A02",
+        "cards": [
+          [
+            "உருளைக்கிழங்கு மசாலா",
+            "20 நிமிடம்"
+          ],
+          [
+            "தக்காளி உருளைக்கிழங்கு கூட்டு",
+            "20 நிமிடம்"
+          ],
+          [
+            "உருளைக்கிழங்கு வறுவல்",
+            "15–20 நிமிடம்"
+          ],
+          [
+            "உருளைக்கிழங்கு கிரேவி",
+            "20 நிமிடம்"
+          ]
+        ],
+        "hero_card": 0,
+        "notes": "Times are estimates; verify ingredients against available pantry staples. Use new dish artwork only for the cards that remain visible long enough."
+      }
+    },
+    {
+      "id": "D02",
+      "scene": "S04",
+      "title": "Shopping assistant",
+      "prompt": "என்னிடம் மெரூன் நிற பிளவுஸ் இருக்கிறது. மாலை நேரத் திருமண விழாவுக்கு அணிய, 2,000 ரூபாய் பட்ஜெட்டில் பொருத்தமான மூன்று புடவை கலர் மற்றும் டிசைன்களைப் பரிந்துரையுங்கள்.",
+      "response": "மெரூன் நிற பிளவுஸுக்கு இந்த மூன்று சேர்க்கைகளும் பொருத்தமாக இருக்கும்:\n1. கடுகு மஞ்சள் புடவை — மெரூன் பார்டர்.\n2. பாட்டில் பச்சை புடவை — கோல்டன் ஜரி பார்டர்.\n3. பீஜ் நிற புடவை — மெரூன் பார்டர்.\n₹2,000 பட்ஜெட்டுக்குள் காட்டன் சில்க் அல்லது ஆர்ட் சில்க் வகைகளைத் தேடிப் பார்க்கலாம். விலை கடைக்குக் கடை மாறலாம்.",
+      "visual": {
+        "type": "image_recommendation",
+        "input_artwork": "A10",
+        "cards": [
+          {
+            "color": "கடுகு மஞ்சள்",
+            "design": "மெரூன் பார்டர்",
+            "swatch": "#D3A127"
+          },
+          {
+            "color": "பாட்டில் பச்சை",
+            "design": "கோல்டன் ஜரி",
+            "swatch": "#195B43"
+          },
+          {
+            "color": "பீஜ்",
+            "design": "மெரூன் பார்டர்",
+            "swatch": "#E5D3AF"
+          }
+        ],
+        "outcome_artwork": "A11",
+        "notes": "Fictional illustrative styles, not shopping listings or verified prices. A10 was previously visually reviewed in this conversation; no separate image upload/inference session was executed."
+      }
+    },
+    {
+      "id": "D03",
+      "scene": "S05",
+      "title": "Learning assistant",
+      "prompt": "நான்காம் வகுப்பு படிக்கும் குழந்தைக்கு 1/2, 1/4 என்ற பின்னங்களை ஒரு தோசையை உதாரணமாக வைத்து எளிய தமிழில் விளக்குங்கள்.",
+      "response": "ஒரு முழு தோசையை எடுத்துக்கொள்வோம்.\nஅதை இரண்டு சமமான பகுதிகளாகப் பிரித்தால், ஒவ்வொரு பகுதியும் அரை தோசை. அதுதான் 1/2.\nஅதே முழு தோசையை நான்கு சமமான பகுதிகளாகப் பிரித்தால், ஒவ்வொரு பகுதியும் கால் தோசை. அதுதான் 1/4.\nஇரண்டு கால் தோசைகளைச் சேர்த்தால் ஒரு அரை தோசை! அதாவது 1/4 + 1/4 = 1/2.",
+      "visual": {
+        "type": "fraction_animation",
+        "input_artwork": "A12",
+        "steps": [
+          {
+            "label": "முழு தோசை",
+            "parts": 1,
+            "highlight": 1,
+            "fraction": "1"
+          },
+          {
+            "label": "அரை தோசை",
+            "parts": 2,
+            "highlight": 1,
+            "fraction": "1/2"
+          },
+          {
+            "label": "கால் தோசை",
+            "parts": 4,
+            "highlight": 1,
+            "fraction": "1/4"
+          },
+          {
+            "label": "இரண்டு கால் = அரை",
+            "parts": 4,
+            "highlight": 2,
+            "fraction": "2/4 = 1/2"
+          }
+        ],
+        "notes": "Use equal radial divisions around the geometric centre of the dosa, not the plate. No new artwork required."
+      }
+    },
+    {
+      "id": "D04",
+      "scene": "S06",
+      "title": "Household budget assistant",
+      "prompt": "எங்கள் மாத வருமானம் 40,000 ரூபாய். வீட்டு வாடகை 10,000, மளிகை 8,000, கல்வி 5,000, பில்கள் 3,000, போக்குவரத்து 4,000, இதர செலவுகள் 7,000. மாதம் 5,000 ரூபாய் சேமிக்க என்ன செய்யலாம்?",
+      "response": "மாத வருமானம் ₹40,000. மொத்தச் செலவு ₹37,000. தற்போதைய சேமிப்பு ₹3,000. மளிகை ₹500, பில்கள் ₹300, இதர செலவுகள் ₹1,200 குறைக்க முடிந்தால் மொத்தச் செலவு ₹35,000; சேமிப்பு ₹5,000. வாடகை, கல்வி, போக்குவரத்து செலவுகள் மாறாது. இவை பரிந்துரைகள் மட்டுமே.",
+      "visual": {
+        "type": "budget_comparison",
+        "input_artwork": "A04",
+        "currency": "INR",
+        "income": 40000,
+        "expenses": [
+          {
+            "label": "வாடகை",
+            "before": 10000,
+            "after": 10000
+          },
+          {
+            "label": "மளிகை",
+            "before": 8000,
+            "after": 7500
+          },
+          {
+            "label": "கல்வி",
+            "before": 5000,
+            "after": 5000
+          },
+          {
+            "label": "பில்கள்",
+            "before": 3000,
+            "after": 2700
+          },
+          {
+            "label": "போக்குவரத்து",
+            "before": 4000,
+            "after": 4000
+          },
+          {
+            "label": "இதர செலவுகள்",
+            "before": 7000,
+            "after": 5800
+          }
+        ],
+        "total_before": 37000,
+        "total_after": 35000,
+        "savings_before": 3000,
+        "savings_after": 5000,
+        "notes": "Owner confirmed all six expense categories totaling ₹37,000. Education and transport are supplied pack categories not recovered by the existing ASR excerpt; explicitly identified in the demo. Reductions are illustrative suggestions."
+      }
+    },
+    {
+      "id": "D05",
+      "scene": "S07",
+      "title": "Wellness assistant",
+      "prompt": "வீட்டிலேயே கிடைக்கும் தென்னிந்திய உணவுகளை வைத்து, ஒரு வாரத்திற்கான சத்தான காலை உணவுப் பட்டியலைத் தயாரித்துக் கொடுங்கள்.",
+      "response": "விதவிதமான தென்னிந்திய காலை உணவுகளுக்கான ஒரு வாரத் திட்டம்:\nதிங்கள் — இட்லி, சாம்பார்\nசெவ்வாய் — அடை, சட்னி\nபுதன் — காய்கறி உப்புமா\nவியாழன் — ராகி தோசை, சாம்பார்\nவெள்ளி — பொங்கல், சாம்பார்\nசனி — பாசிப்பயறு தோசை, சட்னி\nஞாயிறு — இடியாப்பம், காய்கறிக் குருமா\nஇது ஒரு பொதுவான உணவு ஐடியா; தனிப்பட்ட உடல்நிலை, ஒவ்வாமை மற்றும் மருத்துவரின் ஆலோசனைக்கு ஏற்ப மாற்றிக் கொள்ளுங்கள்.",
+      "visual": {
+        "type": "weekly_calendar",
+        "input_artwork": "A14",
+        "days": [
+          [
+            "திங்கள்",
+            "இட்லி, சாம்பார்"
+          ],
+          [
+            "செவ்வாய்",
+            "அடை, சட்னி"
+          ],
+          [
+            "புதன்",
+            "காய்கறி உப்புமா"
+          ],
+          [
+            "வியாழன்",
+            "ராகி தோசை, சாம்பார்"
+          ],
+          [
+            "வெள்ளி",
+            "பொங்கல், சாம்பார்"
+          ],
+          [
+            "சனி",
+            "பாசிப்பயறு தோசை, சட்னி"
+          ],
+          [
+            "ஞாயிறு",
+            "இடியாப்பம், காய்கறிக் குருமா"
+          ]
+        ],
+        "notes": "General meal ideas, not a personalised or clinically validated plan. No nutrient or weight-loss claims. Reuse A14 if accepted and generate additional food thumbnails only as needed."
+      }
+    },
+    {
+      "id": "D06",
+      "scene": "S08",
+      "title": "Personal assistant",
+      "prompt": "என்னுடைய 25 வருடத் தோழிக்குப் பிறந்தநாள். எங்கள் நட்பையும் பழைய நினைவுகளையும் கொண்டாடும் விதமாக, அன்பும் கொஞ்சம் நகைச்சுவையும் கலந்த நான்கு வரி தமிழ் வாழ்த்து எழுதுங்கள்.",
+      "response": "வருடங்கள் இருபத்தைந்து ஓடினாலும்,\nநம் அரட்டைக்கு இன்னும் வயதாகவில்லை!\nநினைவுகள் ஆயிரம், சிரிப்புகள் கோடி,\nஇனிய பிறந்தநாள் வாழ்த்துகள் என் தோழி!",
+      "visual": {
+        "type": "greeting_card",
+        "input_artwork": "A16",
+        "card_artwork": "A17",
+        "lines": [
+          "வருடங்கள் இருபத்தைந்து ஓடினாலும்,",
+          "நம் அரட்டைக்கு இன்னும் வயதாகவில்லை!",
+          "நினைவுகள் ஆயிரம், சிரிப்புகள் கோடி,",
+          "இனிய பிறந்தநாள் வாழ்த்துகள் என் தோழி!"
+        ],
+        "notes": "Listening draft wording for pilot; exact final line awaits auditory confirmation."
+      }
+    }
+  ]
+}

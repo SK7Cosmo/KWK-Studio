@@ -1,0 +1,117 @@
+{
+  "width": 1536,
+  "height": 864,
+  "style": "Photorealistic cinematic still, 90 percent realism and 10 percent subtle cinematic stylization, authentic Tamil household details where applicable, realistic natural anatomy, rich varied natural colors, soft directional lighting, premium composition, no cartoon style, no logos, no watermark, no lettering or text, no embedded UI, no added mascot.",
+  "jobs": [
+    {
+      "id": "A01",
+      "prompt": "Wide establishing shot of a lived-in Tamil middle-class family kitchen in early morning, green ceramic backsplash, cream walls, stainless steel vessels, a woman in a muted teal cotton saree viewed strictly from behind standing thoughtfully at the counter, face not visible, arms relaxed and largely hidden, soft sunlight through grilled window. Clear foreground counter and space on right for mascot overlay.",
+      "refs": [],
+      "seed": 5001
+    },
+    {
+      "id": "A02",
+      "prompt": "Close-up still life on the same kitchen countertop as reference image: exactly the three main ingredients, three whole potatoes, two red onions and three ripe red tomatoes arranged separately in shallow steel bowls, small spice containers distant and out of focus. No people, no hands. Natural morning light, rich green and red colors.",
+      "refs": [
+        "@A01"
+      ],
+      "seed": 5002
+    },
+    {
+      "id": "A03",
+      "prompt": "Photorealistic cinematic wide shot inside a bright Tamil family home. Exactly two people: a middle-aged Indian mother wearing a teal cotton saree and her eight-year-old son wearing a light blue school uniform. Both are seated side by side on separate chairs at a wooden study desk, viewed entirely from behind. Both heads and upper bodies are fully visible. An open mathematics notebook, pencil and schoolbooks are on the desk. Their attention is directed towards the notebook. Natural relaxed posture, arms resting below the desk edge. Soft afternoon sunlight, pale blue and cream interior, warm family atmosphere. No additional people, no overlapping bodies, no visible faces, no readable text.",
+      "refs": [],
+      "seed": 6003
+    },
+    {
+      "id": "A04",
+      "prompt": "Overhead still life of household expenses on a tidy Tamil family dining table: plain open accounting notebook with empty pages, ordinary calculator with blank or unlit display, a few Indian rupee notes partly tucked into a wallet, grocery receipts face down, steel filter coffee tumbler. Natural window light, muted terracotta and blue. No readable personal data, no hands.",
+      "refs": [],
+      "seed": 5004
+    },
+    {
+      "id": "A05",
+      "prompt": "Hero AI reveal composition: a modern smartphone propped upright on a wooden tabletop beside a stainless steel South Indian filter coffee tumbler and davara in a bright contemporary Tamil home. Phone screen completely plain solid dark blue, rectangular straight-on and suitable for adding an animated original interface later. Beautiful soft teal and gold light, realistic reflections, negative space on left and right, no floating holograms, no fingers.",
+      "refs": [],
+      "seed": 5005
+    },
+    {
+      "id": "A06",
+      "prompt": "Single photorealistic orange tabby domestic cat sitting upright on a pale cream background, entire cat visible, facing camera slightly, realistic feline anatomy, natural fur, soft studio daylight. Clean uncluttered framing suitable for an educational training-example card.",
+      "refs": [],
+      "seed": 5006
+    },
+    {
+      "id": "A07",
+      "prompt": "Single photorealistic black and white tuxedo domestic cat curled comfortably on a pale cream seamless background, entire cat visible, clearly distinct from an orange tabby, soft daylight, realistic feline anatomy, no props. Clean framing suitable for an educational training-example card.",
+      "refs": [],
+      "seed": 5007
+    },
+    {
+      "id": "A08",
+      "prompt": "Single photorealistic long-haired grey domestic cat standing on a bright blue cushion in a sunlit Tamil living room, full body visible, realistic fur and anatomy, distinct from the other cats, central subject. This is a previously unseen example for an educational AI analogy.",
+      "refs": [],
+      "seed": 5008
+    },
+    {
+      "id": "A09",
+      "prompt": "Photorealistic cinematic wide-angle photograph of a traditional Tamil Nadu saree boutique with beautiful shelves of neatly folded silk and cotton sarees in mustard yellow, emerald green, royal blue, maroon and magenta. One solitary middle-aged Indian woman wearing a teal cotton saree stands on the left third of the frame, viewed from behind, looking at a display of sarees. She has one head, one natural body silhouette and neatly tied hair. Her arms are relaxed and largely concealed by her saree. The shop is otherwise completely empty. Rich textile details, bright natural indoor lighting, elegant composition. No other people, no reflections of people, no mannequins, no readable signage.",
+      "refs": [],
+      "seed": 6009
+    },
+    {
+      "id": "A10",
+      "prompt": "Overhead product photograph of a single maroon Indian saree blouse with short sleeves, laid fully flat and tidy on a neutral pale ivory linen surface, simple gold piping around sleeve edges, realistic cotton-silk fabric and seams, clear recognizable maroon color. No saree, no person, no jewelry, no hands. Clean single-object composition suitable as an AI image input.",
+      "refs": [],
+      "seed": 5010
+    },
+    {
+      "id": "A11",
+      "prompt": "Photorealistic cinematic scene in a comfortable Tamil middle-class living room. A newly purchased emerald green silk saree with a golden border and a plain brown shopping bag are prominently displayed on a wooden coffee table in the foreground. In the softly blurred background, exactly two distinct adults sit on separate armchairs: a middle-aged Indian wife wearing a teal saree on the left and her middle-aged Indian husband wearing a light blue shirt and dark trousers on the right. Both viewed from behind at a slight angle, faces hidden. A clear physical gap separates the two people. Their arms rest naturally on their chairs. Playful domestic atmosphere, warm daylight, authentic South Indian interior. No additional people, no overlapping bodies, no close-up hands.",
+      "refs": [],
+      "seed": 6011
+    },
+    {
+      "id": "A12",
+      "prompt": "Ultra-photorealistic overhead South Indian food photography. Exactly one authentic Tamil Nadu thin crispy plain dosa made from fermented rice and urad dal batter, completely unfolded, flat and uncut. Delicate golden-brown roasted surface with tiny irregular fermentation pores, naturally crisp thin edges and subtle uneven browning. The dosa is approximately circular and precisely centred on a slightly larger round white ceramic plate. Entire dosa and plate fully visible. Camera pointing vertically downward at exactly 90 degrees, with no perspective distortion. Plain pale neutral background, soft even lighting. No thick pancake texture, no raised concentric ridges, no stuffing, no cuts, no side dishes, no utensils, no hands.",
+      "refs": [],
+      "seed": 6012
+    },
+    {
+      "id": "A13",
+      "prompt": "Authentic Tamil household wellness still life in a bright airy room: woven yoga mat neatly rolled, clear glass of water, fresh fruit in a small bowl, simple unbranded moisturizer bottle, indoor leafy plant, pale sky blue and soft sage green textiles. Balanced natural wellness atmosphere, no people, no medical promises, no lettering.",
+      "refs": [],
+      "seed": 5013
+    },
+    {
+      "id": "A14",
+      "prompt": "Ultra-photorealistic food photograph of a traditional Tamil Nadu breakfast served on a fresh green banana leaf over a wooden dining table. Exactly three individual steamed white idlis arranged separately without touching one another. Each idli has a natural soft domed shape, matte white finish and fine porous fluffy texture from fermented rice batter. Beside them are exactly two small stainless steel bowls: one containing orange-brown vegetable sambar with curry leaves, and the other containing creamy white ground coconut chutney garnished with black mustard seeds and curry leaves. Beautiful morning sunlight, realistic food textures, appetizing natural colours. No rice grains, no additional bowls, no translucent or glossy idlis, no fused food, no hands, no text.",
+      "refs": [],
+      "seed": 6014
+    },
+    {
+      "id": "A15",
+      "prompt": "Peaceful evening in a modest contemporary Tamil family living room, wide composition of a comfortable sofa, warm lamp, window with deep blue night outside, side table with a smartphone resting screen-down and a coffee tumbler. Calm end-of-day atmosphere, elegant indigo and amber palette, open foreground for mascot and text overlays, no people.",
+      "refs": [],
+      "seed": 5015
+    },
+    {
+      "id": "A16",
+      "prompt": "Nostalgic friendship still life on a wooden desk: two small vintage printed photographs seen from a distance showing two Indian women as friends from behind on a scenic walk, simple keepsake ribbon, dried jasmine flowers and a closed diary. Warm nostalgic cinematic light, no recognizable faces, no handwritten words, no hands, realistic paper and objects.",
+      "refs": [],
+      "seed": 5016
+    },
+    {
+      "id": "A17",
+      "prompt": "Elegant blank birthday greeting-card design for a close friend, straight-on wide horizontal ivory stationery card on a pale rose tabletop, restrained small jasmine and blush-pink floral accents only around the extreme corners and edges, subtle paper texture, generous completely blank central area occupying at least 75 percent of frame for a separately rendered four-line Tamil poem, no lettering, no symbols, no envelopes covering center.",
+      "refs": [],
+      "seed": 5017
+    },
+    {
+      "id": "A18",
+      "prompt": "Closing shot of a smartphone placed screen-down beside a freshly poured South Indian filter coffee in stainless steel tumbler and davara on a softly lit home table, blue-green evening background, visually distinct from the morning phone reveal, subtle warm reflections, inviting calm coffee-conversation mood. Broad uncluttered foreground with space on left for mascot and closing message, no people or hands.",
+      "refs": [],
+      "seed": 5018
+    }
+  ]
+}
