@@ -1,0 +1,298 @@
+{
+  "cellIndexBase": 1,
+  "sources": {
+    "expressions": "03_kamala_expressions_sheet.png",
+    "poses": "04_kamala_action_poses_sheet.png",
+    "gestures": "05_kamala_arm_hand_gestures_sheet.png"
+  },
+  "assets": [
+    {
+      "filename": "expr_01_neutral.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "filename": "expr_02_warm_smile.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "filename": "expr_03_joyful.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "filename": "expr_04_laughing.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 1,
+      "column": 4
+    },
+    {
+      "filename": "expr_05_curious.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 1,
+      "column": 5
+    },
+    {
+      "filename": "expr_06_thinking.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "filename": "expr_07_surprised.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "filename": "expr_08_amazed.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "filename": "expr_09_confused.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 2,
+      "column": 4
+    },
+    {
+      "filename": "expr_10_skeptical.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 2,
+      "column": 5
+    },
+    {
+      "filename": "expr_11_concerned.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "filename": "expr_12_disappointed.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "filename": "expr_13_reassuring.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "filename": "expr_14_explaining.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 3,
+      "column": 4
+    },
+    {
+      "filename": "expr_15_playful.png",
+      "category": "expressions",
+      "width": 320,
+      "height": 320,
+      "row": 3,
+      "column": 5
+    },
+    {
+      "filename": "pose_01_neutral.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "filename": "pose_02_explaining.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "filename": "pose_03_thinking.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "filename": "pose_04_point_left.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "filename": "pose_05_point_right.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "filename": "pose_06_holding_bowl.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "filename": "pose_07_stirring.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "filename": "pose_08_phone.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "filename": "pose_09_welcoming.png",
+      "category": "poses",
+      "width": 336,
+      "height": 468,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "filename": "gesture_01_right_open_palm.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 1,
+      "column": 1
+    },
+    {
+      "filename": "gesture_02_left_open_palm.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 1,
+      "column": 2
+    },
+    {
+      "filename": "gesture_03_right_point.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 1,
+      "column": 3
+    },
+    {
+      "filename": "gesture_04_left_point.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 1,
+      "column": 4
+    },
+    {
+      "filename": "gesture_05_right_present.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 2,
+      "column": 1
+    },
+    {
+      "filename": "gesture_06_left_present.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 2,
+      "column": 2
+    },
+    {
+      "filename": "gesture_07_right_spoon.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 2,
+      "column": 3
+    },
+    {
+      "filename": "gesture_08_left_spoon.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 2,
+      "column": 4
+    },
+    {
+      "filename": "gesture_09_both_cupped.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 3,
+      "column": 1
+    },
+    {
+      "filename": "gesture_10_right_explain.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 3,
+      "column": 2
+    },
+    {
+      "filename": "gesture_11_left_explain.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 3,
+      "column": 3
+    },
+    {
+      "filename": "gesture_12_both_relaxed.png",
+      "category": "gestures",
+      "width": 352,
+      "height": 360,
+      "row": 3,
+      "column": 4
+    }
+  ]
+}

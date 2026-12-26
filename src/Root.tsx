@@ -4,6 +4,7 @@ import {
 } from "./mascot/MascotFacialRealismReview";
 import { FACE_REALISM_BEAT_SECONDS, FACE_REALISM_EMOTIONS } from "./mascot/mascot-face-realism";
 import { Composition } from "remotion";
+import { KamalaShowcase, showcaseSeconds } from "./compositions/KamalaShowcase";
 import { mascotCapabilities } from "./mascot/mascot-presets";
 import { MascotAnimationShowcase, MascotNeutral, MascotRigDemo, SHOWCASE_DURATION_SECONDS } from "./mascot/MascotPreviews";
 import {
@@ -47,6 +48,8 @@ export function Root() {
       <BankingReviewRegistration />
       <BankingEpisodeRegistration />
       <EverydayAIRegistration />
+      <Composition id="KamalaShowcase" component={KamalaShowcase}
+        {...videoConfig("landscape", showcaseSeconds)} />
       <Composition
         id="LandscapePreview"
         component={FormatPreview}

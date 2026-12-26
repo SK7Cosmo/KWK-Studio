@@ -12,6 +12,7 @@ KWK Studio is the local, reusable video-production workspace for **Koffee with K
 | --- | --- |
 | [Architecture](ARCHITECTURE.md) | Source boundaries, composition registration, engines, rendering, data contracts and mascot system architecture |
 | [Production playbook](PRODUCTION_PLAYBOOK.md) | [Episode workflow and approval gates](PRODUCTION_PLAYBOOK.md#episode-production-workflow), [reusable templates](PRODUCTION_PLAYBOOK.md#reusable-production-templates), setup, transcription, artwork, mascot workflow and QA |
+| [Character direction](production/KWK_CHARACTER_DIRECTION_GUIDE.md) | Required before storyboarding a new episode. Review the [approved Kamala registry](../src/character/kamala.ts), listen to narration and use the episode’s storyboard to select appearances, artifacts and absences. KWK-06 uses Kamala alone. |
 | [Visual asset catalog](VISUAL-ASSET-CATALOG.md) | Studio IDs, reusable assets, scene references, branding, mascot identity/provenance and supported customization |
 | [Episode registry](EPISODE_REGISTRY.md) | Per-episode status, publication evidence, approved decisions and outstanding work |
 | [EP03 final narration and production guide](../src/episodes/003-mascot-intro/KWK-11A-narration-and-direction.md), [artwork manifest and closure](../src/episodes/003-mascot-intro/ARTWORK-PRODUCTION-MANIFEST.md#kwk-12f-closure) | EP03 source and delivery clocks, approved staging, artwork and capability disposition, reproduction and archive evidence |
@@ -186,7 +187,7 @@ The implemented scaffold stays available. Proposed engine work stays deferred du
 ## Resume production
 
 1. For the next episode, check the current reviewed baseline, select KWK-EP and use Stage A to agree on the crux. Preserve the original recording and record its hash on intake. [Episode workflow and templates](PRODUCTION_PLAYBOOK.md#episode-production-workflow)
-2. Sketch the hook, narrative progression, defining moments and close. Obtain human approval of that rough flow before generating episode-specific artwork. Then map the narration, plan and review the mascot choreography, select reusable assets and follow the remaining stages at the level of detail the episode needs. [Rough flow template](PRODUCTION_PLAYBOOK.md#rough-narrative-flow-b)
+2. Sketch the hook, progression, defining moments and close. Obtain rough-flow approval before generating any episode-specific art. Read the [character direction guide](production/KWK_CHARACTER_DIRECTION_GUIDE.md), map the approved narration, review the episode-owned character decisions with the storyboard and select existing assets. Follow the [episode workflow](PRODUCTION_PLAYBOOK.md#episode-production-workflow) at the level of detail required.
 3. During maintenance, retain approved masters, their verified archives, source inputs and the canonical mascot reel. Record confirmed publication metadata and public-use decisions in their owning records when available. [Episode registry](EPISODE_REGISTRY.md) · [Mascot approval and provenance](#kwk-10f-approval-and-provenance) · [Archival policy](PRODUCTION_PLAYBOOK.md#production-and-archival-policies)
 
 ## Parallel workstreams
